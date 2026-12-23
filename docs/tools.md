@@ -182,8 +182,22 @@ what is stored, so it can be stopped and repeated. To read other years, change t
 
 ## Measured
 
-On 23 December 2026, against a local PostgreSQL with all of Wikivoyage: reading, matching, and
-storing the whole advisory feed took 2.5 seconds and 64 MB of memory.
+On 23 December 2026, against a local PostgreSQL with all of Wikivoyage.
+
+| Climate of every country | |
+| --- | --- |
+| Countries with a climate | 220 of 221. The last one, a group of scattered islands, has no coordinates |
+| Places filled | 431: a country's town is stored too |
+| Read at a town, at its own coordinates | 210 and 10 |
+| Requests | 222, one of which failed and worked when repeated |
+| Counted by Open-Meteo's formula | 8,880 calls, 89% of a day's free allowance. No request was refused |
+| Time for each place | 1.2 s in the middle, 13.7 s at most |
+| Time for all, with the pauses | 2 h 4 min |
+
+| Advisories | |
+| --- | --- |
+| Reading, matching, and storing the feed | 2.5 s and 64 MB of memory |
+| The same as a job in the cluster | 9 s |
 
 ## When I Would Not Build This
 
