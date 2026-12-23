@@ -14,9 +14,9 @@ resources:
 # look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "11cec6d188953b0a49502cc8d83d33aaa1138e65"
+    newTag: "5314720c9b6a1df25fe726194c4c34217ded2ba7"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "11cec6d188953b0a49502cc8d83d33aaa1138e65"
+    newTag: "5314720c9b6a1df25fe726194c4c34217ded2ba7"
 
 configMapGenerator:
   - name: telemetry
