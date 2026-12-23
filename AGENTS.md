@@ -24,6 +24,7 @@
 | Logging, observability, Sentry, redaction, or operational PII | [`docs/features/logging.md`](docs/features/logging.md), [`docs/features/security.md`](docs/features/security.md) |
 | SQLite, PostgreSQL, repository SQL, or database migrations | [`docs/architecture.md`](docs/architecture.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
 | Deployment, Kubernetes files, GitHub Actions, containers, proxies, cleanup, runtime dependencies, or timezones | [`docs/guides/deployment.md`](docs/guides/deployment.md), [`docs/configuration.md`](docs/configuration.md), [`docs/features/security.md`](docs/features/security.md) |
+| The cluster's platform: Argo CD, secrets, the database, the tunnel, DNS, telemetry, or anything else in `deploy/platform` or `deploy/argocd` | [`docs/platform.md`](docs/platform.md), [`docs/guides/deployment.md`](docs/guides/deployment.md) |
 | The Python AI service | [`ai/README.md`](ai/README.md) |
 | Taking a fix from the Go boilerplate this API started from | [`docs/guides/updating.md`](docs/guides/updating.md) |
 | Tests, fixtures, provider fakes, migration verification, or coverage decisions | [`docs/test-coverage-audit.md`](docs/test-coverage-audit.md) |
@@ -38,7 +39,7 @@
 
 You are working inside **TravelAmulet**: a Go API at the repository root, a Python AI service in `ai/`, and Kubernetes files in `deploy/`. The website lives in another repository. The rules below are for the Go API unless they name another part.
 
-**This repository is public.** Never commit secrets, real passwords, private host names, internal IP addresses, or personal email addresses, in files or in commit messages. Use placeholders such as `api.travelamulet.example`.
+**This repository is public.** Never commit secrets, real passwords, private host names, internal IP addresses, or personal email addresses, in files or in commit messages. Use placeholders such as `api.travelamulet.example`. Allowed: the public host names under `yashjani.com`, encrypted `*.sealed.yaml` files, and k3s's default pod network range, which every k3s cluster has.
 
 ## Stack
 

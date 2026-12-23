@@ -1,0 +1,17 @@
+# PostgreSQL 19 with pgvector: one copy, on the node that keeps data.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: platform
+resources:
+  - credentials.sealed.yaml
+  - postgres.yaml
+  - network-policy.yaml
+configMapGenerator:
+  # Run once, when the data folder is empty. Editing the file later changes
+  # nothing in an existing database, so its name carries no hash: a changed
+  # name would restart the database for nothing.
+  - name: postgres-init
+    files:
+      - init-app-database.sh
+    options:
+      disableNameSuffixHash: true

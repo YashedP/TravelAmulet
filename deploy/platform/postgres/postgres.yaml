@@ -1,0 +1,157 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  labels:
+    app.kubernetes.io/name: postgres
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: postgres
+  # The volume outlives the StatefulSet.
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postgres
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      nodeSelector:
+        travelamulet.dev/role: stateful
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      # The image stops with SIGINT, PostgreSQL's "fast" shutdown: open
+      # transactions are rolled back and a last checkpoint is written.
+      terminationGracePeriodSeconds: 120
+      containers:
+        - name: postgres
+          image: pgvector/pgvector:1.0.0-pg19-trixie
+          args:
+            - -c
+            - shared_buffers=192MB
+            - -c
+            - effective_cache_size=600MB
+            - -c
+            - work_mem=8MB
+            - -c
+            - maintenance_work_mem=128MB
+            - -c
+            - max_connections=50
+            # The data disk is an SSD.
+            - -c
+            - random_page_cost=1.1
+            - -c
+            - wal_compression=on
+            # Slow statements are logged without the values they were sent with.
+            - -c
+            - log_min_duration_statement=1000
+            - -c
+            - log_parameter_max_length=0
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: superuser-password
+            - name: APP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: app-password
+          ports:
+            - name: postgres
+              containerPort: 5432
+          # Over TCP: on the first start a temporary server without TCP runs
+          # the init script, and that one must not count as ready.
+          startupProbe:
+            exec:
+              command: [pg_isready, -q, -h, 127.0.0.1, -U, postgres]
+            periodSeconds: 2
+            timeoutSeconds: 3
+            # Ten minutes: recovery after a power cut can take a while.
+            failureThreshold: 300
+          readinessProbe:
+            exec:
+              command: [pg_isready, -q, -h, 127.0.0.1, -U, postgres]
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            exec:
+              command: [pg_isready, -q, -h, 127.0.0.1, -U, postgres]
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            # The data itself is in 19/docker below this folder.
+            - name: data
+              mountPath: /var/lib/postgresql
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+            - name: run
+              mountPath: /var/run/postgresql
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: init
+          configMap:
+            name: postgres-init
+        - name: run
+          emptyDir:
+            sizeLimit: 10Mi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 100Mi
+        # Parallel index builds share memory here; the default is 64 MB. It
+        # counts toward the memory limit.
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 256Mi
+  volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 20Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels:
+    app.kubernetes.io/name: postgres
+spec:
+  selector:
+    app.kubernetes.io/name: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

@@ -18,6 +18,17 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
+      # Prefer the node that runs the database and the ingress; run elsewhere
+      # when it is full.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: travelamulet.dev/role
+                    operator: In
+                    values: [stateful]
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -35,8 +46,8 @@ spec:
                 name: telemetry
             - configMapRef:
                 name: api
-            # Not in this repository. The pod does not start until it exists;
-            # docs/guides/deployment.md lists its keys.
+            # The pod does not start until it exists. The overlay brings it,
+            # encrypted; docs/guides/deployment.md lists its keys.
             - secretRef:
                 name: api-secrets
           env:

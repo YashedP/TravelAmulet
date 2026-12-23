@@ -7,8 +7,8 @@ order: 31
 # Deployment
 
 TravelAmulet runs on a small Kubernetes cluster. This page covers the two
-services in this repository. PostgreSQL, the ingress, and Argo CD are not in it
-yet.
+services in this repository. The database, the tunnel, Argo CD, and the other
+things around them are in [The platform](../platform.md).
 
 ## Routing Model
 
@@ -50,14 +50,17 @@ binary that loads named zones needs the same import.
 database or the AI service. The API exits at start-up when it cannot reach its
 database, and Kubernetes starts it again.
 
-The `ai` Deployment prefers nodes labelled `travelamulet.dev/role=stateless`.
+The `ai` Deployment prefers the node labelled `travelamulet.dev/role=stateless`,
+and `api` the one labelled `travelamulet.dev/role=stateful`, beside the database.
 
 Run `make deploy-check` after changing a file in `deploy/`.
 
 ## What The API Needs To Start
 
 A PostgreSQL database, empty on the first start, and a Secret named `api-secrets`
-in the `travelamulet` namespace. The pod waits with `CreateContainerConfigError`
+in the `travelamulet` namespace. In the cluster it comes from
+`deploy/overlays/home/api-secrets.sealed.yaml`; see
+[Add or change a secret](../platform.md#add-or-change-a-secret). The pod waits with `CreateContainerConfigError`
 until the Secret exists. All of these keys are required:
 
 | Key | Value |
@@ -66,7 +69,7 @@ until the Secret exists. All of these keys are required:
 | `ACCESS_TOKEN_SIGNING_KEY` | Output of `make access-token-key` |
 | `OAUTH_STATE_ENCRYPTION_KEY` | 32 random bytes in base64: `openssl rand -base64 32` |
 | `API_KEY_HASH_PEPPER` | A different 32 random bytes in base64 |
-| `RESEND_API_KEY` | Resend API key. The API starts with any value, but sign-in emails need a real one |
+| `RESEND_API_KEY` | Resend API key. The API starts with any value, but sign-in emails need a real one. The cluster has a placeholder for now, so no email is sent |
 
 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`,
 `GITHUB_CLIENT_SECRET`, and `SENTRY_DSN` are optional keys of the same Secret.
@@ -76,8 +79,9 @@ These settings are not secret and live in the `api` ConfigMap:
 | Setting | Where |
 | --- | --- |
 | `APP_NAME`, `APP_ENV`, `AI_SERVICE_URL`, `DB_DRIVER`, `API_KEY_PREFIX`, `OTEL_SERVICE_NAME` | `deploy/base` |
-| `APP_URL`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` | `deploy/overlays/home`, placeholders until the public addresses exist |
-| `EMAIL_FROM`, `SUPPORT_EMAIL`, `TRUSTED_PROXY_CIDRS`, `CLIENT_IP_HEADER_STRATEGY` | Not set yet. Set them with the ingress and the email domain; until then every visitor shares the proxy's address for rate limits |
+| `APP_URL`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` | `deploy/overlays/home` |
+| `TRUSTED_PROXY_CIDRS`, `CLIENT_IP_HEADER_STRATEGY` | `deploy/overlays/home`; [The visitor's address](../platform.md#the-visitors-address) explains them |
+| `EMAIL_FROM`, `SUPPORT_EMAIL` | Not set yet. Set them with the email domain |
 
 The AI service needs no secret and no database.
 
@@ -93,9 +97,9 @@ needs the API's environment and should run hourly with its own
 ## Monitoring
 
 Both services print JSON lines on stdout and send traces and metrics over
-OTLP/HTTP to `OTEL_EXPORTER_OTLP_ENDPOINT`, a value of the `telemetry` ConfigMap
-in `deploy/base`. It is empty now, which keeps export off. Use the collector's
-HTTP port (4318), not its gRPC port (4317). A collector that is down never blocks
+OTLP/HTTP to `OTEL_EXPORTER_OTLP_ENDPOINT`, a value of the `telemetry` ConfigMap.
+It is empty in `deploy/base`, which keeps export off, and `deploy/overlays/home`
+sets it to the collector on the pod's own node. Use the collector's HTTP port (4318), not its gRPC port (4317). A collector that is down never blocks
 a start or a request; the telemetry is dropped.
 
 ## Operational Expectations

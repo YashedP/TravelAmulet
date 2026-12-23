@@ -1,0 +1,8 @@
+# The way in from the internet. The public host name and where it forwards to
+# (Traefik) are set in Cloudflare; the pod only needs the tunnel's token.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: platform
+resources:
+  - token.sealed.yaml
+  - deployment.yaml

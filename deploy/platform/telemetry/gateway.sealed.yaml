@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: otel-gateway
+  namespace: platform
+spec:
+  encryptedData:
+    endpoint: AgBrG3WpEpE+ZVz3G08L3xdI9TD3wyj9q50J9zE/y3EBKetviEGj13mvQjFesE6HL21Z+98T4yYop/bnvmNPOiShCuc3uWKcFHVUAsqyKDGjwJr+blJw8qSG7sMQElX3ZqFTZnRoOmziNwCdjtUvZiIN6B44qpmlD4SgIhJsVInqq0nHML9Qjp+kMgqPttI4U82yHkMZ+6KwWnL59bZB+KAbrroCfYeDPIPrzEoDpy8vevCLVEmajNQbgFtUAsp9wMFDBuuboct1LzL7Ut25QR6xxk3JWZ052xVBUJCVpyv7iXzF7PyCHXVPhv9BOSvRDG454hHObFGv5NqkWEtfS4xqF7fqsLl/TERNOLV+B2VngqFl2h+He+aCzsF1jBziGUgsONIG1ZRTWMay6CQMqgYvgfiOI8XJFv57P53FNnndOeubbJ7EwJcWcBrI8BzX0qst7L/hiTusAJbBC4rksqgsrOEl+xFLHmHlMROxRm7oJ5j2jLZpEtG3NQjPr6eXqt9vuEuAZgeE4Lei//wOvcGkmteYqjfITLaUIhQV/Qvgos9FGZR8JMXlHGTwKoMh93citHpnGJH2qT46mbH9SCaSbl2EgJ2F/3juZ66mQvSkgX306j6oWVZTuS+kyH580dbed906msFH8NB1RyMCKHpSM99fDlAzlHFkJH3h7IlgVK5IUlzaiuaD923uKr2BRbEyhreGM5A0nkFJbCYGJu8XYu8=
+  template:
+    metadata:
+      name: otel-gateway
+      namespace: platform

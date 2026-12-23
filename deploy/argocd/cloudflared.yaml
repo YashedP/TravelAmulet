@@ -1,0 +1,34 @@
+# The public door opens last.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudflared
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YashedP/TravelAmulet.git
+    targetRevision: main
+    path: deploy/platform/cloudflared
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 5m
+  ignoreDifferences:
+    # The controller writes the result of decrypting here.
+    - group: bitnami.com
+      kind: SealedSecret
+      jsonPointers: [/status]

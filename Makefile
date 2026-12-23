@@ -20,6 +20,8 @@ UV ?= uv
 KUBECTL ?= kubectl
 KUBECONFORM_VERSION ?= v0.8.0
 KUBERNETES_VERSION ?= 1.34.0
+# Kinds that Kubernetes itself has no schema for.
+CUSTOM_KINDS ?= Application,CustomResourceDefinition,HelmChartConfig,SealedSecret
 ACCESS_TOKEN_ALG ?= ML-DSA-44
 
 # A cache of this repository's own: verify empties it, and the default one is
@@ -139,11 +141,11 @@ deploy-check: ## Render the Kubernetes files and check them against the API sche
 		exit 0; \
 	fi; \
 	set -e; \
-	for directory in deploy/base deploy/overlays/home; do \
+	for directory in deploy/base deploy/overlays/home deploy/argocd deploy/platform/*/; do \
 		echo "checking $$directory"; \
 		rendered="$$($(KUBECTL) kustomize "$$directory")"; \
 		printf '%s\n' "$$rendered" | $(GO) run github.com/yannh/kubeconform/cmd/kubeconform@$(KUBECONFORM_VERSION) \
-			-strict -summary -kubernetes-version $(KUBERNETES_VERSION); \
+			-strict -summary -kubernetes-version $(KUBERNETES_VERSION) -skip $(CUSTOM_KINDS); \
 	done
 
 docs: ## Regenerate OpenAPI documents
