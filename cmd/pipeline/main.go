@@ -33,6 +33,7 @@ func commands() []command {
 		{"relay", "send the outbox to Kafka, and measure what waits", runRelay},
 		{"lag", "print what waits at each step", runLag},
 		{"dead-letters", "list the messages that failed, or with --replay send them again", runDeadLetters},
+		{"reembed", "ask the workers for pages again; prints the plan unless --apply is given", runReembed},
 		{"topics", "create the Kafka topics and correct their settings", runTopics},
 	}
 }

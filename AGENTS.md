@@ -129,7 +129,7 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Search: words, vectors, merging, re-ranking, limits, and the endpoint | `ai/src/travelamulet_ai/search/` |
 | Answers: reading the question, the graph, the citation check, the endpoint | `ai/src/travelamulet_ai/answers/`, `ai/src/travelamulet_ai/regions.py` |
 | Passages that speak to a model | `ai/src/travelamulet_ai/scan.py`, `ai/src/travelamulet_ai/rescan.py` |
-| Live updates: Kafka topics, messages, and the Go processes | `events/`, `internal/events/`, `internal/pipeline/`, `cmd/pipeline/` |
+| Live updates: Kafka topics, messages, and the Go processes | `events/`, `internal/events/`, `internal/pipeline/`, `cmd/pipeline/`; the embedding worker: `ai/src/travelamulet_ai/updates/` |
 | Search quality: questions, judgments, and the scoring command | `evals/` |
 
 ## Existing Backend Surface

@@ -143,13 +143,70 @@ model. **What this cannot do is judge the words:** a signed-in editor can write 
 it is shown until 90 days have passed or someone deletes the row in `article_changes`. The raw topic
 holds the original text for a day.
 
+## The Worker
+
+`python -m travelamulet_ai.updates` runs in the AI service's image, so an edit is cleaned, split,
+and embedded by the same code as the full load. For each request it:
+
+1. Reads the page's newest text from `article_sources`. The request holds only the page id, so an
+   old request is as good as a new one.
+2. Cleans and splits it, and works out the parent, the country, and the breadcrumb.
+3. Runs the model over the passages that have no vector yet. A passage's id is made from its text,
+   so a passage that did not change is found and left alone.
+4. Writes everything in **one transaction**: the place, the passages that are new, the removal of
+   those that are gone, the vectors, and the time at which the change became searchable. It first
+   locks the page's row in `article_sources`. If the text changed while the model ran, it starts again.
+
+It commits its place in Kafka after that. The model runs before the transaction, because locks
+should not wait for it.
+
+- **Which index versions:** every one that is `building`, `ready`, or `active`. A version whose model
+  is not in the image is skipped with an error in the log, except the active one. `embed build` fills
+  the gaps before it can be activated.
+- **A page that is no article any more** (deleted, a redirect, a disambiguation page, moved to a
+  user's drafts) loses its row in `places`, and passages, vectors, and climate go with it.
+- **A renamed or moved region** changes the breadcrumb of everything below it, and so the text the
+  model reads. The worker asks for the articles directly below it, and they do the same. With more
+  than 300 articles below, nothing is asked, so that one bad edit to "Europe" does not embed half the
+  guide twice. Those wait for the next full load.
+- **A parent named by a redirect** keeps the parent it had. Only the full load knows redirects.
+- **Vandalism** becomes searchable as fast as a good edit, and so does its removal. Text that speaks
+  to a language model is flagged as in the full load.
+
+### None, One, Or Two
+
+[KEDA](https://keda.sh) asks Kafka every 10 seconds how many requests wait. One is enough to start
+a worker, more than 50 for each worker start the second, and after five minutes with none the last
+one stops. Two is the most that the node has memory for.
+
+**When I would not:** a worker that is needed every few minutes can just as well stay. Scaling to
+zero saves about 350 MB on a laptop here. With a large model, or a GPU by the hour, it saves money.
+
+### Embedding Many Pages Again
+
+```bash
+kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline reembed                    # what it would do
+kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline reembed --pages 100 --apply
+```
+
+It sends one request for each page. Without `--recompute` a page costs little unless an index
+version lacks its vectors, which is what a change of model needs: create the new version, run this,
+and the workers fill it. With `--recompute` every passage goes through the model, and a vector is
+written only when it differs, because each write adds an entry to the index.
+
+Edits wait behind such a run, because they share the topic. For a run of hours I would give edits a
+topic of their own.
+
 ## When Something Fails
 
-- **A message that is at fault itself** (unreadable, or a value the database refuses) is tried three
-  times, after 2 and 4 seconds, and then goes to `wikivoyage.dead-letters` with the error. What is
+- **A message that is at fault itself** (unreadable, a value the database refuses, or a page our code
+  cannot handle) is tried three times, after 2 and 4 seconds, and then goes to `wikivoyage.dead-letters` with the error. What is
   behind it goes on.
 - **Everything else** (Wikivoyage, PostgreSQL, or Kafka is away) is tried for ever, at most a minute
   apart. Setting these messages aside would only move them all to another topic.
+- **Not covered:** a page that kills the worker's process, for example by using up its memory. The
+  attempts are counted in memory, so it would be tried for ever, and its partition would stand still.
+  MediaWiki's limit of 2 MB for a page makes this unlikely. The lag would show it.
 
 ## Operating
 
@@ -168,6 +225,7 @@ Each dead letter is replayed once: the consumer group `dead-letter-replay` remem
 | Stop reading Wikimedia | Set `replicas: 0` for `pipeline-reader` in `deploy/base/pipeline.yaml` and merge. It continues where it was, for at least a week |
 | Stop asking Wikivoyage | The same for `pipeline-filter`. The changes wait in Kafka for a day |
 | Stop sending requests | The same for `pipeline-relay`. The outbox grows |
+| Stop the workers | `kubectl -n travelamulet annotate scaledobject embedding-worker autoscaling.keda.sh/paused-replicas=0`. To go on, the same with `autoscaling.keda.sh/paused-replicas-` |
 
 ## Messages
 

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -42,21 +43,25 @@ func testDatabase(t *testing.T) *sqlx.DB {
 		t.Skip("TRAVELAMULET_POSTGRES_TEST_DSN is not set")
 	}
 
-	database, err := sqlx.Open("pgx", dsn)
+	admin, err := sqlx.Open("pgx", dsn)
 	if err != nil {
 		t.Fatalf("open database: %v", err)
 	}
 
-	// One connection, because the search path belongs to it.
-	database.SetMaxOpenConns(1)
-
-	schema := `"pipeline_test_` + uuid.NewString() + `"`
-	mustExec(t, database, "CREATE SCHEMA "+schema)
-	mustExec(t, database, "SET search_path TO "+schema)
+	schema := "pipeline_test_" + strings.ReplaceAll(uuid.NewString(), "-", "")
+	mustExec(t, admin, "CREATE SCHEMA "+schema)
 	t.Cleanup(func() {
-		_, _ = database.ExecContext(context.Background(), "DROP SCHEMA "+schema+" CASCADE")
-		_ = database.Close()
+		_, _ = admin.ExecContext(context.Background(), "DROP SCHEMA "+schema+" CASCADE")
+		_ = admin.Close()
 	})
+
+	// In the address, because a cancelled query closes its connection.
+	database, err := sqlx.Open("pgx", dsn+"&search_path="+schema)
+	if err != nil {
+		t.Fatalf("open schema: %v", err)
+	}
+
+	t.Cleanup(func() { _ = database.Close() })
 
 	migrating.Lock()
 	defer migrating.Unlock()
@@ -450,8 +455,10 @@ func TestPipelineFromTheFeedToTheRequest(t *testing.T) {
 		t.Fatalf("EnsureTopics() error = %v", err)
 	}
 
+	// The topics can hold what other tests left, so this page is nobody else's.
+	id := int(time.Now().UnixNano() / int64(time.Microsecond))
 	raw := &eventsv1.WikiEdit{
-		Wiki: Wiki, Type: "edit", Title: "Kyoto", RevisionId: 12, PreviousRevisionId: 11, EditedAt: timestamppb.Now(), ReadAt: timestamppb.Now(),
+		Wiki: Wiki, Type: "edit", Title: "Kyoto", RevisionId: int64(id), PreviousRevisionId: 11, EditedAt: timestamppb.Now(), ReadAt: timestamppb.Now(),
 		Comment: "/* See */ new museum",
 	}
 	other := proto.CloneOf(raw)
@@ -463,9 +470,10 @@ func TestPipelineFromTheFeedToTheRequest(t *testing.T) {
 
 	ctx, cancel := context.WithCancel(t.Context())
 	done := make(chan error, 3)
-	wiki := newStubWiki(t, map[string]any{"revids=12": page(7, 12, "Kyoto", "twelve")})
+	wiki := newStubWiki(t, map[string]any{fmt.Sprintf("revids=%d", id): page(id, id, "Kyoto", "text")})
 	filter := NewFilter(connect(ConsumerOptions("filter-"+suffix, events.TopicWikiEdits)...))
 	fetcher := NewFetcher(connect(ConsumerOptions("fetch-"+suffix, events.TopicPageChanges)...), wiki, NewArticleStore(database))
+	fetcher.retryMissing = time.Millisecond
 	relay := NewRelay(database, kafka)
 
 	for _, run := range []func(context.Context) error{filter.Run, fetcher.Run, relay.Run} {
@@ -477,10 +485,21 @@ func TestPipelineFromTheFeedToTheRequest(t *testing.T) {
 
 	defer stopWaiting()
 
-	received := requests.PollRecords(wait, 10).Records()
+	received := 0
 
-	// Give the repeated edit time to do harm.
-	time.Sleep(time.Second)
+	for wait.Err() == nil {
+		for _, record := range requests.PollRecords(wait, 100).Records() {
+			if string(record.Key) != strconv.Itoa(id) {
+				continue
+			}
+
+			if received++; received == 1 {
+				// Time for the repeated edit to do harm.
+				time.AfterFunc(time.Second, stopWaiting)
+			}
+		}
+	}
+
 	cancel()
 
 	for range 3 {
@@ -489,12 +508,11 @@ func TestPipelineFromTheFeedToTheRequest(t *testing.T) {
 		}
 	}
 
-	var request eventsv1.EmbeddingRequest
-	if len(received) != 1 || proto.Unmarshal(received[0].Value, &request) != nil || request.GetPageId() != 7 || string(received[0].Key) != "7" {
-		t.Errorf("received %d requests, the first is %v", len(received), &request)
+	if received != 1 {
+		t.Errorf("received %d requests, want 1", received)
 	}
 
-	if got, want := readOutcome(t, database), (outcome{"7 Kyoto@12 twelve", 1, 1}); got != want {
+	if got, want := readOutcome(t, database), (outcome{fmt.Sprintf("%d Kyoto@%d text", id, id), 1, 1}); got != want {
 		t.Errorf("database = %+v, want %+v", got, want)
 	}
 
@@ -521,6 +539,35 @@ func TestDelaysAreMeasuredOnce(t *testing.T) {
 	var measured string
 	if err := database.GetContext(t.Context(), &measured, `SELECT string_agg(change_key, ',') FROM article_changes WHERE measured_at IS NOT NULL`); err != nil || measured != "a" {
 		t.Errorf("measured = %q, error = %v, want only the searchable one", measured, err)
+	}
+}
+
+func TestReembedAsksForEachPageOnce(t *testing.T) {
+	t.Parallel()
+
+	database := testDatabase(t)
+	mustExec(t, database, `
+		INSERT INTO places (id, page_id, title, url, kind, breadcrumb)
+			SELECT 'wv-' || n, n AS page, 'T' || n, 'u', 'city', 'T' FROM generate_series(1, 3) n;
+		INSERT INTO article_versions (place_id, revision_id, revised_at, ingested_at, content_hash)
+			SELECT id, 1, '2026-12-23T18:00Z', '2026-12-23T18:00Z', '' FROM places;
+		INSERT INTO passages (id, place_id, revision_id, ordinal, title, breadcrumb, section_path, text, token_count, content_hash)
+			SELECT gen_random_uuid(), id, 1, o, title, 'T', '', 'text', 10 - page_id, '' FROM places, generate_series(1, 2) o`)
+
+	plan, err := PlanReembed(t.Context(), database, ReembedOptions{Pages: 2, Shortest: true})
+	if err != nil || !slices.Equal(plan.PageIDs, []int64{3, 2}) || plan.Passages != 4 {
+		t.Fatalf("PlanReembed() = %+v, %v", plan, err)
+	}
+
+	kafka := &memoryKafka{}
+	if err := Reembed(t.Context(), kafka, plan, true); err != nil {
+		t.Fatalf("Reembed() error = %v", err)
+	}
+
+	var request eventsv1.EmbeddingRequest
+	if len(kafka.produced) != 2 || proto.Unmarshal(kafka.produced[0].Value, &request) != nil ||
+		request.GetPageId() != 3 || request.GetReason() != eventsv1.EmbeddingRequest_REASON_RECOMPUTE {
+		t.Errorf("sent %d requests, the first is %v", len(kafka.produced), &request)
 	}
 }
 

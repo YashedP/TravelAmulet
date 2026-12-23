@@ -118,8 +118,7 @@ passage. `embed_query` adds it. Embed a question no other way.
 
 ## How A Page Update Flows
 
-`save_articles` stores the articles it is given. The loader calls it with 200 at a time,
-and a live update can call it with one.
+`save_articles` stores the articles it is given. The loader calls it with 200 at a time.
 
 1. Lock the place. A revision older than the stored one stops here, so an old dump never
    overwrites a live update.
@@ -134,12 +133,10 @@ and a live update can call it with one.
 The hash is over the passages and not the wikitext, so a better cleaner also replaces
 articles whose revision is the same, and an edit that changes only markup costs nothing.
 
-Not covered yet:
+A live update calls it with one article: [Live updates](live-updates.md#the-worker). It embeds the
+new passages in the same transaction, so step 5 is only for the full load.
 
-- **A moved parent.** When a region changes its parent, the articles below it get their
-  new breadcrumb at the next full load.
-- **Deleted pages.** The loader never deletes a place, because a dump can be older than a
-  live update. Deleting the row in `places` removes its passages and vectors.
+**The loader never deletes a place,** because a dump can be older than a live update.
 
 ## Text That Speaks To A Model
 

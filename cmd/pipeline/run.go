@@ -153,6 +153,53 @@ func runDeadLetters(ctx context.Context, env environment, args []string) error {
 	return nil
 }
 
+func runReembed(ctx context.Context, env environment, args []string) error {
+	var options pipeline.ReembedOptions
+
+	flags := flag.NewFlagSet("reembed", flag.ContinueOnError)
+	flags.IntVar(&options.Pages, "pages", 0, "how many pages; 0 means all")
+	flags.BoolVar(&options.Shortest, "shortest", false, "take the pages with the least text first")
+	flags.BoolVar(&options.Recompute, "recompute", false, "compute every vector again, and not only missing ones")
+	apply := flags.Bool("apply", false, "send the requests")
+
+	if err := flags.Parse(args); err != nil {
+		return fmt.Errorf("read options: %w", err)
+	}
+
+	database, err := openDatabase(ctx, env, "places")
+	if err != nil {
+		return err
+	}
+	defer closeDatabase(database)
+
+	plan, err := pipeline.PlanReembed(ctx, database, options)
+	if err != nil {
+		return err //nolint:wrapcheck // Says what failed.
+	}
+
+	_, _ = fmt.Fprintf(os.Stdout, "%d pages with %d passages\n", len(plan.PageIDs), plan.Passages)
+
+	if !*apply {
+		_, _ = fmt.Fprintln(os.Stdout, "Nothing was sent. Add --apply to send one request for each page.")
+
+		return nil
+	}
+
+	kafka, err := openKafka(ctx, env)
+	if err != nil {
+		return err
+	}
+	defer kafka.Close()
+
+	if err := pipeline.Reembed(ctx, kafka, plan, options.Recompute); err != nil {
+		return err //nolint:wrapcheck // Says what failed.
+	}
+
+	_, _ = fmt.Fprintf(os.Stdout, "%d requests sent\n", len(plan.PageIDs))
+
+	return nil
+}
+
 // together runs both until one fails or ctx ends, and then stops the other.
 func together(ctx context.Context, first, second func(context.Context) error) error {
 	ctx, cancel := context.WithCancel(ctx)
