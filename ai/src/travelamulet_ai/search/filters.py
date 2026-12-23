@@ -13,8 +13,56 @@ KINDS = (*DEFAULT_KINDS, "continent", "topic", "other")
 # world would walk past thousands of passages elsewhere to find the few inside.
 SCAN_PLACES = 600
 
-# Names people use that Wikivoyage has no working hierarchy for.
-_GROUPS = {
+# Names people use for areas that Wikivoyage has no working hierarchy for: the article exists and
+# has few or no places below it. Each stands for the articles that together cover it.
+GROUPS = {
+    "Alps": (
+        "Alps",
+        "French Alps",
+        "Haute-Savoie",
+        "Savoie",
+        "Isère",
+        "Hautes-Alpes",
+        "Switzerland",
+        "Liechtenstein",
+        "Tyrol",
+        "Vorarlberg",
+        "Salzburg (state)",
+        "Carinthia",
+        "Aosta Valley",
+        "Trentino-Alto Adige",
+        "Lombardian Alps and Prealps",
+        "Julian Alps",
+    ),
+    "Andes": ("Andean Highlands", "Bolivia", "Chile", "Colombia", "Ecuador", "Peru"),
+    "Arabian Peninsula": (
+        "Bahrain",
+        "Kuwait",
+        "Oman",
+        "Qatar",
+        "Saudi Arabia",
+        "United Arab Emirates",
+        "Yemen",
+    ),
+    "Black Sea": (
+        "Black Sea Turkey",
+        "Bulgaria",
+        "Georgia (country)",
+        "Romania",
+        "Ukraine",
+    ),
+    # In everyday use, and in the article's own words, wider than what is filed below it.
+    "Eastern Europe": ("Eastern Europe", "Balkans", "Baltic states"),
+    "Himalayas": (
+        "Himalayas",
+        "Nepal",
+        "Bhutan",
+        "Himalayan North",
+        "Sikkim",
+        "Arunachal Pradesh",
+        "Tibet",
+    ),
+    "Lapland": ("Finnish Lapland", "Norrland", "Northern Norway"),
     "Latin America": (
         "Mexico",
         "Central America",
@@ -22,7 +70,44 @@ _GROUPS = {
         "Cuba",
         "Dominican Republic",
         "Puerto Rico",
-    )
+    ),
+    "Maghreb": ("Algeria", "Libya", "Morocco", "Tunisia", "Western Sahara"),
+    "Mediterranean Sea": (
+        "Albania",
+        "Andalusia",
+        "Balearic Islands",
+        "Catalonia",
+        "Corsica",
+        "Croatia",
+        "Cyprus",
+        "Greece",
+        "Israel",
+        "Italy",
+        "Malta",
+        "Mediterranean Morocco",
+        "Mediterranean Turkey",
+        "Aegean Turkey",
+        "Monaco",
+        "Montenegro",
+        "Murcia (region)",
+        "Provence-Alpes-Côte d'Azur",
+        "Tunisia",
+        "Valencian Community",
+    ),
+    "Patagonia": ("Patagonia (Argentina)", "Patagonia (Chile)", "Tierra del Fuego"),
+    "Red Sea": ("Red Sea Coast", "Sinai", "Aqaba", "Eilat"),
+    "Sahara": ("Algeria", "Egypt", "Libya", "Mauritania", "Morocco", "Tunisia", "Western Sahara"),
+    "Southern Hemisphere": (
+        "Botswana",
+        "Madagascar",
+        "Mauritius",
+        "Oceania",
+        "South America",
+        "Southern Africa",
+        "Tanzania",
+        "Zambia",
+    ),
+    "Scandinavia": ("Denmark", "Norway", "Sweden"),
 }
 
 
@@ -87,4 +172,4 @@ async def allowed_places(connection: psycopg.AsyncConnection, filters: Filters) 
 
 
 def _expand(names: Sequence[str]) -> list[str]:
-    return [title for name in names for title in _GROUPS.get(name, (name,))]
+    return [title for name in names for title in GROUPS.get(name, (name,))]

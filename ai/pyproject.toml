@@ -39,6 +39,9 @@ select = ["A", "ARG", "ASYNC", "B", "C4", "E", "F", "G", "I", "LOG", "N", "PT", 
 "tests/*" = ["RUF001", "S101", "S608"]
 # Text that really holds these dashes and marks.
 "src/travelamulet_ai/wikivoyage/clean.py" = ["RUF001"]
+"src/travelamulet_ai/answers/*.py" = ["RUF001"]
+"src/travelamulet_ai/regions.py" = ["RUF001"]
+"src/travelamulet_ai/scan.py" = ["RUF001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -3,9 +3,11 @@
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from uuid import UUID
 
 import psycopg
 
+from travelamulet_ai.scan import SCANNER_VERSION
 from travelamulet_ai.wikivoyage.article import Article
 from travelamulet_ai.wikivoyage.places import Location, Place
 
@@ -177,6 +179,23 @@ def _replace_passages(cursor: psycopg.Cursor, articles: list[Article], saved: Sa
     written = cursor.execute(
         f"INSERT INTO passages ({columns}) SELECT {columns} FROM new_passages"  # noqa: S608
     ).rowcount
+    # A kept passage has the text it had, and so the flags of the last scan.
+    save_flags(cursor, [(p.id, p.flags) for a in articles for p in a.passages if p.flags])
     saved.passages_deleted += deleted
     saved.passages_kept += kept
     saved.passages_written += written
+
+
+def save_flags(cursor: psycopg.Cursor, flagged: Sequence[tuple[UUID, tuple[str, ...]]]) -> None:
+    """Record the passages that search has to leave out."""
+    now = datetime.now(UTC)
+    cursor.executemany(
+        """INSERT INTO passage_flags AS f (passage_id, reasons, scanner_version, flagged_at)
+           VALUES (%s, %s, %s, %s)
+           ON CONFLICT (passage_id) DO UPDATE SET
+               reasons = excluded.reasons, scanner_version = excluded.scanner_version,
+               flagged_at = excluded.flagged_at
+           WHERE (f.reasons, f.scanner_version)
+               IS DISTINCT FROM (excluded.reasons, excluded.scanner_version)""",
+        [(id_, list(reasons), SCANNER_VERSION, now) for id_, reasons in flagged],
+    )
