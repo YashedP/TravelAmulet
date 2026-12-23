@@ -29,6 +29,10 @@ type command struct {
 func commands() []command {
 	return []command{
 		{"read", "copy Wikimedia's feed of changes to Kafka", runReader},
+		{"filter", "find changed Wikivoyage articles, fetch them, and store them", runFilter},
+		{"relay", "send the outbox to Kafka, and measure what waits", runRelay},
+		{"lag", "print what waits at each step", runLag},
+		{"dead-letters", "list the messages that failed, or with --replay send them again", runDeadLetters},
 		{"topics", "create the Kafka topics and correct their settings", runTopics},
 	}
 }

@@ -21,6 +21,7 @@ const (
 	GroupFilter = "pipeline-filter"
 	GroupFetch  = "pipeline-fetch"
 	GroupWorker = "embedding-worker"
+	GroupReplay = "dead-letter-replay"
 )
 
 const (

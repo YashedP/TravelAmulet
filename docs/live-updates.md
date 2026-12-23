@@ -75,6 +75,100 @@ The place is in PostgreSQL and not in Kafka. Kafka could store it in one transac
 events, and repeats would disappear. But the next step has to survive repeats anyway, so that
 would only add a second mechanism.
 
+## From An Edit To A Request
+
+`pipeline filter` runs two consumers.
+
+**The first** reads `wiki.edits` and copies what concerns an article of English Wikivoyage to
+`wikivoyage.page-changes`: edits, new pages, moves, deletions, and restores. Talk pages, users'
+drafts, and categories are left out.
+
+**The second** reads `wikivoyage.page-changes`, asks Wikivoyage for the page, and writes three
+things in **one database transaction**:
+
+| Table | What |
+| --- | --- |
+| `article_changes` | The change, once: its key is `rev:<revision>` or `log:<log id>` |
+| `article_sources` | The page's newest text, or that it is deleted. An older revision never replaces a newer one |
+| `outbox` | The message "embed this page" |
+
+It commits its place in Kafka after the transaction. A crash in between brings the message
+again, the key is already there, and nothing happens.
+
+- **An edit** is fetched at its own revision, and not at all when we have a newer one.
+- **A move, deletion, or restore** only says that something happened to a title. The consumer
+  asks what is true now, by page id where it knows one. So the order of such events does not
+  matter, and deleting the redirect that a move left behind does not delete the moved page.
+- **Politeness:** one request at a time, at most one a second, compressed, with `maxlag=5`, so
+  Wikivoyage can refuse us while its own databases are behind. `Retry-After` is followed.
+
+`pipeline relay` sends the outbox. Each second it locks up to 200 unsent rows with
+`FOR UPDATE SKIP LOCKED`, sends them, marks them, and commits. Killed after sending and before the
+commit, it sends them again. Sent rows are deleted after a day.
+
+### Why An Outbox
+
+The text and the message must both exist or neither. Writing to PostgreSQL and then to Kafka
+can stop in between, and then a page is never embedded and nobody knows. With the outbox there
+is only one write, to one database, and the relay repeats the second step until it works.
+
+- **Two-phase commit** would also do it: both systems first promise to commit and then commit.
+  It is needed when two databases must change together and neither can wait. Its price is that a
+  coordinator that dies between the phases leaves locks behind. Here there is one database, and
+  Kafka can wait.
+- **Debezium** reads the outbox from PostgreSQL's log instead of asking each second. It is faster
+  and costs the database less, and it needs Kafka Connect, another JVM of about 1 GB, and a
+  replication slot that keeps the log for ever while Debezium is down. For one message every two
+  minutes a query each second on a partial index is cheaper. I would switch when many services have
+  outboxes, or when messages must leave within milliseconds.
+- **Kafka's transactions** cover reads and writes within Kafka and not PostgreSQL.
+
+### An Edit's Summary
+
+Editors describe their edits in free text. `internal/pipeline/note.go` turns it into the section
+and a note, before it reaches `wikivoyage.page-changes` or the database:
+
+1. The part between `/*` and `*/` at the start is the section.
+2. **No note at all** when the editor was not signed in, or when the text names an account or an
+   address: `User:`, `Special:`, `@`, an IP address, or a temporary account. These are mostly "reverted
+   edits by", which says something about a person and nothing about the place.
+3. HTML entities are decoded three times, so that hidden markup becomes visible to the next step.
+4. Comments, templates, HTML tags, and web addresses are removed. Links keep their label.
+5. What is left of `[ ] { } < > |` is removed, and so are control characters and the invisible
+   ones that turn text around.
+6. One line, at most 200 characters. Without a single letter it is empty.
+
+The result is plain text. It must still be shown as text and never as HTML, and never be given to a
+model. **What this cannot do is judge the words:** a signed-in editor can write something rude, and
+it is shown until 90 days have passed or someone deletes the row in `article_changes`. The raw topic
+holds the original text for a day.
+
+## When Something Fails
+
+- **A message that is at fault itself** (unreadable, or a value the database refuses) is tried three
+  times, after 2 and 4 seconds, and then goes to `wikivoyage.dead-letters` with the error. What is
+  behind it goes on.
+- **Everything else** (Wikivoyage, PostgreSQL, or Kafka is away) is tried for ever, at most a minute
+  apart. Setting these messages aside would only move them all to another topic.
+
+## Operating
+
+Kafka's own tools start a second JVM inside the broker's memory limit. Use ours:
+
+```bash
+kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline lag
+kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline dead-letters            # list
+kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline dead-letters --replay   # send again
+```
+
+Each dead letter is replayed once: the consumer group `dead-letter-replay` remembers the place.
+
+| To | Do |
+| --- | --- |
+| Stop reading Wikimedia | Set `replicas: 0` for `pipeline-reader` in `deploy/base/pipeline.yaml` and merge. It continues where it was, for at least a week |
+| Stop asking Wikivoyage | The same for `pipeline-filter`. The changes wait in Kafka for a day |
+| Stop sending requests | The same for `pipeline-relay`. The outbox grows |
+
 ## Messages
 
 `events/travelamulet/events/v1/events.proto` defines them as Protobuf, and `make events`

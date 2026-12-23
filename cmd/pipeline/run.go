@@ -2,8 +2,11 @@ package main
 
 import (
 	"context"
+	"errors"
+	"flag"
 	"fmt"
 	"log/slog"
+	"os"
 	"time"
 
 	"github.com/jmoiron/sqlx"
@@ -48,6 +51,124 @@ func runReader(ctx context.Context, env environment, _ []string) error {
 	defer kafka.Close()
 
 	return pipeline.NewReader(pipeline.FeedURL, kafka, pipeline.NewPositionStore(database)).Run(ctx) //nolint:wrapcheck // Says what failed.
+}
+
+// runFilter runs two consumers: one chooses from the whole feed, and one asks
+// Wikivoyage. The topic between them keeps the slow one from holding up the
+// fast one.
+func runFilter(ctx context.Context, env environment, _ []string) error {
+	database, err := openDatabase(ctx, env, "article_sources")
+	if err != nil {
+		return err
+	}
+	defer closeDatabase(database)
+
+	edits, err := openKafka(ctx, env, pipeline.ConsumerOptions(events.GroupFilter, events.TopicWikiEdits)...)
+	if err != nil {
+		return err
+	}
+	defer edits.Close()
+
+	changes, err := openKafka(ctx, env, pipeline.ConsumerOptions(events.GroupFetch, events.TopicPageChanges)...)
+	if err != nil {
+		return err
+	}
+	defer changes.Close()
+
+	filter := pipeline.NewFilter(edits)
+	fetcher := pipeline.NewFetcher(changes, pipeline.NewWikivoyage(pipeline.WikivoyageAPI), pipeline.NewArticleStore(database))
+
+	return together(ctx, filter.Run, fetcher.Run)
+}
+
+func runRelay(ctx context.Context, env environment, _ []string) error {
+	database, err := openDatabase(ctx, env, "outbox")
+	if err != nil {
+		return err
+	}
+	defer closeDatabase(database)
+
+	kafka, err := openKafka(ctx, env)
+	if err != nil {
+		return err
+	}
+	defer kafka.Close()
+
+	return together(ctx, pipeline.NewRelay(database, kafka).Run, pipeline.NewMonitor(database, kadm.NewClient(kafka)).Run)
+}
+
+func runLag(ctx context.Context, env environment, _ []string) error {
+	database, err := openDatabase(ctx, env, "outbox")
+	if err != nil {
+		return err
+	}
+	defer closeDatabase(database)
+
+	kafka, err := openKafka(ctx, env)
+	if err != nil {
+		return err
+	}
+	defer kafka.Close()
+
+	backlog, err := pipeline.NewMonitor(database, kadm.NewClient(kafka)).Measure(ctx)
+	if err != nil {
+		return err //nolint:wrapcheck // Says what failed.
+	}
+
+	for _, lag := range backlog.Lags {
+		_, _ = fmt.Fprintf(os.Stdout, "%8d  %s waits for %s\n", lag.Count, lag.Topic, lag.Group)
+	}
+
+	_, _ = fmt.Fprintf(os.Stdout, "%8d  outbox, oldest %s\n", backlog.Outbox, backlog.OutboxAge.Round(time.Second))
+
+	return nil
+}
+
+func runDeadLetters(ctx context.Context, env environment, args []string) error {
+	flags := flag.NewFlagSet("dead-letters", flag.ContinueOnError)
+	replay := flags.Bool("replay", false, "send each message to its topic again")
+
+	if err := flags.Parse(args); err != nil {
+		return fmt.Errorf("read options: %w", err)
+	}
+
+	kafka, err := openKafka(ctx, env, pipeline.ConsumerOptions(events.GroupReplay, events.TopicDeadLetters)...)
+	if err != nil {
+		return err
+	}
+	defer kafka.Close()
+
+	count, err := pipeline.ReplayDeadLetters(ctx, kafka, os.Stdout, *replay)
+	if err != nil {
+		return err //nolint:wrapcheck // Says what failed.
+	}
+
+	action := "listed. Add --replay to send them again"
+	if *replay {
+		action = "sent again"
+	}
+
+	_, _ = fmt.Fprintf(os.Stdout, "%d dead letters %s.\n", count, action)
+
+	return nil
+}
+
+// together runs both until one fails or ctx ends, and then stops the other.
+func together(ctx context.Context, first, second func(context.Context) error) error {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	results := make(chan error, 2) //nolint:mnd // One for each.
+
+	for _, run := range []func(context.Context) error{first, second} {
+		go func() {
+			defer cancel()
+
+			results <- run(ctx)
+		}()
+	}
+
+	return errors.Join(<-results, <-results)
 }
 
 // openKafka waits for the broker and makes sure that the topics exist. Every
