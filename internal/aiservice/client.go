@@ -2,6 +2,7 @@
 package aiservice
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -18,7 +19,7 @@ const (
 	helloPath    = "/v1/hello"
 	helloTimeout = 2 * time.Second
 	// maxResponseBytes bounds how much of an answer is read.
-	maxResponseBytes = 64 << 10
+	maxResponseBytes = 1 << 20
 )
 
 // ErrUnavailable reports that the AI service could not be reached in time or
@@ -35,6 +36,7 @@ var (
 type Client struct {
 	baseURL    string
 	httpClient *http.Client
+	maxSilence time.Duration
 }
 
 // NewClient returns a client for the service at baseURL, an origin such as
@@ -43,49 +45,90 @@ func NewClient(baseURL string) *Client {
 	return &Client{
 		baseURL:    baseURL,
 		httpClient: &http.Client{Transport: telemetry.HTTPTransport(nil)},
+		maxSilence: maxSilence,
 	}
+}
+
+// WithMaxSilence returns a client that gives up on an answer after another
+// quiet time. Tests use it.
+func (c *Client) WithMaxSilence(silence time.Duration) *Client {
+	changed := *c
+	changed.maxSilence = silence
+
+	return &changed
 }
 
 // Hello asks the service for its name and version. Every failure wraps
 // ErrUnavailable.
 func (c *Client) Hello(ctx context.Context) (model.ServiceInfo, error) {
-	ctx, cancel := context.WithTimeout(ctx, helloTimeout)
-	defer cancel()
+	var info model.ServiceInfo
 
-	info, err := c.hello(ctx)
-	if err != nil {
+	status, err := c.getJSON(ctx, helloPath, helloTimeout, &info)
+
+	switch {
+	case err != nil:
 		return model.ServiceInfo{}, fmt.Errorf("%w: hello: %w", ErrUnavailable, err)
+	case status != http.StatusOK:
+		return model.ServiceInfo{}, fmt.Errorf("%w: hello: %w: %d", ErrUnavailable, errUnexpectedStatus, status)
+	case info.Name == "" || info.Version == "":
+		return model.ServiceInfo{}, fmt.Errorf("%w: hello: %w", ErrUnavailable, errIncompleteAnswer)
 	}
 
 	return info, nil
 }
 
-func (c *Client) hello(ctx context.Context) (model.ServiceInfo, error) {
-	var info model.ServiceInfo
+// getJSON decodes the reply of a GET into value when the status is 200, and
+// returns the status.
+func (c *Client) getJSON(ctx context.Context, path string, timeout time.Duration, value any) (int, error) {
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
 
-	request, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+helloPath, nil)
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+path, nil)
 	if err != nil {
-		return info, fmt.Errorf("build request: %w", err)
+		return 0, fmt.Errorf("build request: %w", err)
 	}
 
 	response, err := c.httpClient.Do(request)
 	if err != nil {
-		return info, fmt.Errorf("send request: %w", err)
+		return 0, fmt.Errorf("send request: %w", err)
 	}
 
 	defer func() { _ = response.Body.Close() }()
 
 	if response.StatusCode != http.StatusOK {
-		return info, fmt.Errorf("%w: %d", errUnexpectedStatus, response.StatusCode)
+		return response.StatusCode, nil
 	}
 
-	if err := json.NewDecoder(io.LimitReader(response.Body, maxResponseBytes)).Decode(&info); err != nil {
-		return info, fmt.Errorf("decode answer: %w", err)
+	return response.StatusCode, decodeJSON(response.Body, value)
+}
+
+// post sends value as JSON. The caller closes the reply's body.
+func (c *Client) post(ctx context.Context, path, accept string, value any) (*http.Response, error) {
+	body, err := json.Marshal(value)
+	if err != nil {
+		return nil, fmt.Errorf("encode request: %w", err)
 	}
 
-	if info.Name == "" || info.Version == "" {
-		return info, errIncompleteAnswer
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+path, bytes.NewReader(body))
+	if err != nil {
+		return nil, fmt.Errorf("build request: %w", err)
 	}
 
-	return info, nil
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Accept", accept)
+
+	response, err := c.httpClient.Do(request)
+	if err != nil {
+		return nil, fmt.Errorf("send request: %w", err)
+	}
+
+	return response, nil
+}
+
+func decodeJSON(body io.Reader, value any) error {
+	if err := json.NewDecoder(io.LimitReader(body, maxResponseBytes)).Decode(value); err != nil {
+		return fmt.Errorf("decode answer: %w", err)
+	}
+
+	return nil
 }

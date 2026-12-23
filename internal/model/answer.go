@@ -1,0 +1,202 @@
+package model
+
+import (
+	"encoding/json"
+
+	"github.com/YashedP/TravelAmulet/internal/timestamp"
+)
+
+// AnswerMode says whether the model wrote the answer.
+type AnswerMode string
+
+const (
+	AnswerModeWritten    AnswerMode = "written"
+	AnswerModeSearchOnly AnswerMode = "search_only"
+)
+
+// LimitReason says why an answer is search results only.
+type LimitReason string
+
+const (
+	LimitReasonModelUnavailable LimitReason = "model_unavailable"
+	// LimitReasonVisitor is this visitor's own daily number of written answers.
+	LimitReasonVisitor LimitReason = "visitor_limit"
+	// LimitReasonDaily is everybody's daily number or budget.
+	LimitReasonDaily LimitReason = "daily_limit"
+)
+
+// AnswerOutcome is how an answer ended.
+type AnswerOutcome string
+
+const (
+	AnswerOutcomeAnswered      AnswerOutcome = "answered"
+	AnswerOutcomeNoInformation AnswerOutcome = "no_information"
+)
+
+// NeedKind says what fills a need's column.
+type NeedKind string
+
+const (
+	NeedKindWeather NeedKind = "weather"
+	NeedKindGuide   NeedKind = "guide"
+	NeedKindSafety  NeedKind = "safety"
+)
+
+// ClaimKind says whether a claim speaks for a place or warns about it.
+type ClaimKind string
+
+const (
+	ClaimKindSupport ClaimKind = "support"
+	ClaimKindCaution ClaimKind = "caution"
+)
+
+// Cite marks the words that support a claim. Start and End count Unicode code
+// points in the passage's text, and End is exclusive.
+type Cite struct {
+	PassageID string `json:"passage_id"`
+	Start     int    `json:"start"`
+	End       int    `json:"end"`
+	Quote     string `json:"quote"`
+}
+
+// Match is a passage that made search pick a place. The offsets and the quote
+// are left out together when search knows the passage and not the words.
+type Match struct {
+	PassageID string  `json:"passage_id"`
+	Start     *int    `json:"start,omitempty"`
+	End       *int    `json:"end,omitempty"`
+	Quote     *string `json:"quote,omitempty"`
+}
+
+// Phrase is a piece of the question. All pieces joined are the question.
+type Phrase struct {
+	Text   string  `json:"text"`
+	NeedID *string `json:"need_id"`
+}
+
+// Need is something the visitor asked for, and a column of the answer's table.
+type Need struct {
+	ID    string   `json:"id"`
+	Label string   `json:"label"`
+	Kind  NeedKind `json:"kind"`
+}
+
+// AnswerHead is the first event of an answer.
+type AnswerHead struct {
+	ID        string          `json:"id"`
+	Question  string          `json:"question"`
+	Mode      AnswerMode      `json:"mode"`
+	Reason    *LimitReason    `json:"reason"`
+	ResetsAt  *timestamp.Time `json:"resets_at"`
+	Month     *int            `json:"month"`
+	Phrases   []Phrase        `json:"phrases"`
+	Needs     []Need          `json:"needs"`
+	CreatedAt timestamp.Time  `json:"created_at"`
+}
+
+// AnswerStart is AnswerHead as the stream sends it.
+type AnswerStart struct {
+	AnswerHead
+
+	// Cached is true when an earlier visitor's answer to the same question is sent again.
+	Cached bool `json:"cached"`
+}
+
+type RankedPlace struct {
+	Rank    int     `json:"rank"`
+	Place   Place   `json:"place"`
+	Matches []Match `json:"matches"`
+}
+
+// AnswerPlaces is the event with the places and every passage later events cite.
+type AnswerPlaces struct {
+	Places   []RankedPlace      `json:"places"`
+	Passages map[string]Passage `json:"passages"`
+}
+
+// LeadSegment is a piece of the opening paragraph. A segment with a fact has a cite.
+type LeadSegment struct {
+	Index int    `json:"index"`
+	Text  string `json:"text"`
+	Cite  *Cite  `json:"cite"`
+}
+
+// Claim is one finding about one place and one need.
+type Claim struct {
+	PlaceID string    `json:"place_id"`
+	NeedID  string    `json:"need_id"`
+	Kind    ClaimKind `json:"kind"`
+	Text    string    `json:"text"`
+	Cite    Cite      `json:"cite"`
+}
+
+// AnswerModeChange is sent when the model fails after the places were sent.
+type AnswerModeChange struct {
+	Mode     AnswerMode      `json:"mode"`
+	Reason   LimitReason     `json:"reason"`
+	ResetsAt *timestamp.Time `json:"resets_at"`
+}
+
+// AnswerDone is the last event of an answer.
+type AnswerDone struct {
+	Outcome    AnswerOutcome `json:"outcome"`
+	NotChecked *string       `json:"not_checked"`
+}
+
+// AnswerFailure is the last event of a stream that ended with an error.
+type AnswerFailure struct {
+	Code   string `json:"code"`
+	Title  string `json:"title"`
+	Status int    `json:"status"`
+}
+
+// Answer is a whole answer in one piece.
+type Answer struct {
+	AnswerHead
+	AnswerPlaces
+	AnswerDone
+
+	Lead   []LeadSegment `json:"lead"`
+	Claims []Claim       `json:"claims"`
+}
+
+// AnswerVersions names what produced an answer.
+type AnswerVersions struct {
+	Prompt *string `db:"prompt_version"`
+	Model  *string `db:"model"`
+	Index  *int64  `db:"index_version"`
+}
+
+// TripPlace is a place in the list of trips.
+type TripPlace struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	// HighC is the daytime high of the month asked about, or null.
+	HighC *float64 `json:"high_c"`
+}
+
+// TripSummary is a saved trip in a list.
+type TripSummary struct {
+	ID       string         `json:"id"`
+	SavedAt  timestamp.Time `json:"saved_at"`
+	AnswerID string         `json:"answer_id"`
+	// Name is the visitor's own name for the trip, or null.
+	Name     *string     `json:"name"`
+	Question string      `json:"question"`
+	Month    *int        `json:"month"`
+	Places   []TripPlace `json:"places"`
+}
+
+type TripListResponse struct {
+	Items      []TripSummary `json:"items"`
+	NextCursor *string       `json:"next_cursor"`
+}
+
+// Trip is a saved trip with its answer, exactly as it was shown.
+type Trip struct {
+	ID      string         `json:"id"`
+	SavedAt timestamp.Time `json:"saved_at"`
+	Name    *string        `json:"name"`
+	// Answer has the form of model.Answer.
+	Answer json.RawMessage `json:"answer" swaggertype:"object"`
+}

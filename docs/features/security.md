@@ -33,6 +33,9 @@ Every authenticated request carries one principal. Product code reads only its s
 | Recent-auth confirmation, session list, email-change verify | Access token from a session principal; email-code steps also need their capability cookie | No; confirmation updates the row |
 | Password change | Access token from a session principal plus the current password | Yes; a missing row is `401` with cookies cleared. Password change replaces the row in the same transaction |
 | Session deletion, email-change start, password set/remove, OAuth connect/disconnect, account deletion, API-key management | Access token plus recent auth | Yes |
+| `GET /v1/places/*`, `GET /v1/changes`, `GET /v1/answers/{id}` | Anonymous. The first two set no CSRF cookie, because shared caches may keep them | No |
+| `POST /v1/answers` | Anonymous with a CSRF token, within the [limits on asking](../public-api.md#limits) | No |
+| `/v1/trips*` | Access token, or API key with `trips:read` or `trips:write` | No |
 | `GET /v1/me` | Access token, or API key with the route's action | No |
 | `/webhooks/*` (reserved; the base registers none) | Provider signature | No |
 
@@ -87,7 +90,8 @@ Every authenticated request carries one principal. Product code reads only its s
 - Rate-limit auth, token refresh, API-key use, and failed credential checks. The OAuth callback limiter (5 failures per client IP per 15 minutes) counts each callback before it runs and refunds it on success, so a concurrent burst cannot exceed the limit; as a consequence, more than five callbacks in flight at once from one IP get `429`. The refresh limiter counts only presented-but-rejected refresh tokens and acts after the handler, so it never blocks a valid token. Logout limits, per client IP, requests whose refresh cookie matched no session and that ended no session (20 per 15 minutes, then `429` with cookies still cleared); a logout that ends a session is never limited.
 - Expose `Retry-After` through CORS so the frontend can honour rate-limit back-off.
 - Default to generic forwarded headers and trust forwarded or provider-specific headers only from configured proxy CIDRs.
-- In-memory rate limits support one instance; multiple instances require a shared limiter or enforcement by a proxy, load balancer, CDN, or WAF.
+- The limits on asking questions are in PostgreSQL and hold for any number of instances. Visitors are stored as keyed hashes of their address, with a key derived from `API_KEY_HASH_PEPPER`; changing the pepper only resets the counts.
+- All other rate limits are in memory and support one instance; multiple instances require a shared limiter or enforcement by a proxy, load balancer, CDN, or WAF.
 
 ## Error Behavior
 

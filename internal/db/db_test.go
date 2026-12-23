@@ -291,8 +291,8 @@ func TestMigrateDownSQLiteLatestMigrationAndBackUp(t *testing.T) {
 		t.Fatal("users.onboarded_at survived migration 007")
 	}
 
-	// 011, 010, and 009 change nothing in SQLite.
-	for _, version := range []string{"011", "010", "009"} {
+	// 012 to 009 change nothing in SQLite.
+	for _, version := range []string{"012", "011", "010", "009"} {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown(%s) error = %v", version, err)
 		}
@@ -859,7 +859,7 @@ func TestMigrateDownSQLiteInitialSchemaWithChallengeAndSession(t *testing.T) {
 		t.Fatalf("seed challenge and session: %v", err)
 	}
 
-	for version := 11; version >= 1; version-- {
+	for version := 12; version >= 1; version-- {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown() version %d error = %v", version, err)
 		}
@@ -1041,8 +1041,10 @@ func TestSearchDataMigrationPostgresDownAndUp(t *testing.T) {
 		t.Fatalf("seed search data: %v", err)
 	}
 
-	if err := MigrateDown(database, "pgx"); err != nil {
-		t.Fatalf("MigrateDown(postgres 011) error = %v", err)
+	for _, version := range []string{"012", "011"} {
+		if err := MigrateDown(database, "pgx"); err != nil {
+			t.Fatalf("MigrateDown(postgres %s) error = %v", version, err)
+		}
 	}
 
 	// 010 leaves the search data alone.
@@ -1414,4 +1416,43 @@ func assertPostgresTimestampColumn(t *testing.T, database *sql.DB, schema, table
 
 func quotePostgresIdent(identifier string) string {
 	return `"` + strings.ReplaceAll(identifier, `"`, `""`) + `"`
+}
+
+// Hypothesis: the migration fails or gives two places one address on a database
+// that is already loaded, as the cluster's is.
+//
+//nolint:gosmopolitan // Titles are in many scripts.
+func TestPublicAPIMigrationGivesLoadedPlacesTheirAddress(t *testing.T) {
+	database, _ := openPostgresMigrationDB(t)
+
+	if err := setupGoose("pgx"); err != nil {
+		t.Fatalf("setupGoose(postgres) error = %v", err)
+	}
+	if err := goose.UpTo(database, ".", 11); err != nil {
+		t.Fatalf("apply postgres migrations to 011: %v", err)
+	}
+	if _, err := database.ExecContext(context.Background(), `
+		INSERT INTO places (id, page_id, title, url, kind, breadcrumb) VALUES
+			('wv-9', 9, 'Tromso', 'x', 'city', 'x'),
+			('wv-5', 5, 'Tromsø', 'x', 'city', 'x'),
+			('wv-7', 7, 'Featured', 'x', 'city', 'x'),
+			('wv-8', 8, '東京', 'x', 'city', 'x'),
+			('wv-6', 6, '京都', 'x', 'city', 'x')
+	`); err != nil {
+		t.Fatalf("seed places: %v", err)
+	}
+	if err := RunMigrations(database, "pgx"); err != nil {
+		t.Fatalf("RunMigrations(postgres) error = %v", err)
+	}
+
+	var slugs string
+	if err := database.QueryRowContext(
+		context.Background(),
+		`SELECT string_agg(slug, ' ' ORDER BY page_id) FROM places`,
+	).Scan(&slugs); err != nil {
+		t.Fatalf("read slugs: %v", err)
+	}
+	if want := "tromso 6 featured-7 8 tromso-9"; slugs != want {
+		t.Fatalf("slugs = %q, want %q", slugs, want)
+	}
 }

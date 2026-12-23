@@ -53,6 +53,10 @@ type App struct {
 	LegalService       *service.LegalService
 	SitemapService     *service.SitemapService
 	HelloService       *service.HelloService
+	PlaceService       *service.PlaceService
+	AnswerService      *service.AnswerService
+	TripService        *service.TripService
+	TravelCleanup      *service.TravelCleanup
 }
 
 func New(ctx context.Context, cfg *config.Config) (*App, error) {
@@ -136,7 +140,24 @@ func New(ctx context.Context, cfg *config.Config) (*App, error) {
 	docsService := service.NewDocsService(cfg.ContentPath)
 	legalService := service.NewLegalService(cfg.ContentPath)
 	sitemapService := service.NewSitemapService(cfg.AppURL)
-	helloService := service.NewHelloService(cfg.ServiceName, cfg.Version, aiservice.NewClient(cfg.AIServiceURL))
+	aiClient := aiservice.NewClient(cfg.AIServiceURL)
+	helloService := service.NewHelloService(cfg.ServiceName, cfg.Version, aiClient)
+
+	answerRepository := repository.NewAnswerRepository(database)
+	askLimitRepository := repository.NewAskLimitRepository(database)
+	tripRepository := repository.NewTripRepository(database)
+	placeService := service.NewPlaceService(repository.NewPlaceRepository(database), aiClient)
+	// The pepper only seeds a key of its own for the hashes of addresses.
+	answerService := service.NewAnswerService(aiClient, placeService, answerRepository, askLimitRepository, cfg.APIKeyHashPepper,
+		service.AnswerSettings{
+			RateLimit:      cfg.AskRateLimitRequests,
+			RateWindow:     cfg.AskRateLimitWindow,
+			DailyWritten:   cfg.AskVisitorDailyWrites,
+			Timeout:        cfg.AskTimeout,
+			CacheTTL:       cfg.AskCacheTTL,
+			Retention:      cfg.AskRetention,
+			TraceQuestions: cfg.AskTraceQuestions,
+		})
 
 	return &App{
 		Cfg:                cfg,
@@ -154,6 +175,10 @@ func New(ctx context.Context, cfg *config.Config) (*App, error) {
 		LegalService:       legalService,
 		SitemapService:     sitemapService,
 		HelloService:       helloService,
+		PlaceService:       placeService,
+		AnswerService:      answerService,
+		TripService:        service.NewTripService(tripRepository, answerService, cfg.TripsPerUser),
+		TravelCleanup:      service.NewTravelCleanup(answerRepository, askLimitRepository, tripRepository),
 	}, nil
 }
 
@@ -208,6 +233,12 @@ func newAccessTokenService(ctx context.Context, cfg *config.Config) (*authtoken.
 	}
 
 	return accessTokens, nil
+}
+
+// HasTravelData reports whether the database can hold places, answers, and
+// trips. SQLite cannot: search needs pgvector.
+func (a *App) HasTravelData() bool {
+	return a.Cfg.DBDriver == "pgx"
 }
 
 func (a *App) Close() error {

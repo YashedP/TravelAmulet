@@ -280,3 +280,44 @@ func TestAIServiceURLConfiguration(t *testing.T) {
 		}
 	})
 }
+
+func TestAskConfiguration(t *testing.T) {
+	setRequiredDevelopmentEnv(t)
+
+	cfg, err := config.Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+
+	if cfg.AskRateLimitRequests != 10 || cfg.AskRateLimitWindow != 10*time.Minute || cfg.AskVisitorDailyWrites != 20 ||
+		cfg.AskCacheTTL != 24*time.Hour || cfg.AskRetention != 72*time.Hour || cfg.AskTraceQuestions || cfg.TripsPerUser != 100 {
+		t.Errorf("defaults = %+v", cfg)
+	}
+
+	// Zero would divide by nothing or stop every answer.
+	t.Setenv("ASK_RATE_LIMIT_WINDOW", "0s")
+	t.Setenv("ASK_TIMEOUT", "-1s")
+
+	if cfg, err = config.Load(); err != nil || cfg.AskRateLimitWindow != 10*time.Minute || cfg.AskTimeout != 90*time.Second {
+		t.Errorf("zero durations = %v, %v, %v", cfg.AskRateLimitWindow, cfg.AskTimeout, err)
+	}
+
+	t.Setenv("ASK_RETENTION", "30h")
+
+	if _, err := config.Load(); !errors.Is(err, config.ErrInvalidAskRetention) {
+		t.Errorf("short retention: error = %v", err)
+	}
+
+	t.Setenv("ASK_RETENTION", "")
+	t.Setenv("ASK_DEBUG_TRACE_QUESTIONS", "true")
+
+	if cfg, err := config.Load(); err != nil || !cfg.AskTraceQuestions {
+		t.Errorf("debug setting in development: %v", err)
+	}
+
+	setRequiredProductionEnv(t)
+
+	if _, err := config.Load(); !errors.Is(err, config.ErrTraceQuestions) {
+		t.Errorf("debug setting in production: error = %v", err)
+	}
+}

@@ -5,8 +5,8 @@ metadata:
   labels:
     app.kubernetes.io/name: api
 spec:
-  # Rate limits are held in memory, and migrations run at start-up without a
-  # lock, so keep one copy until both are changed.
+  # The rate limits for sign-in and API keys are held in memory, and migrations
+  # run at start-up without a lock, so keep one copy until both are changed.
   replicas: 1
   selector:
     matchLabels:

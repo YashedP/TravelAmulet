@@ -83,6 +83,10 @@ func runMain() error {
 		return fmt.Errorf("initialize app: %w", err)
 	}
 
+	if application.HasTravelData() {
+		go application.TravelCleanup.Run(ctx)
+	}
+
 	handler := routes.SetupRoutes(application)
 
 	slog.Info("server starting", "port", cfg.Port, "url", "http://localhost:"+cfg.Port)

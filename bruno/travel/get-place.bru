@@ -1,0 +1,21 @@
+meta {
+  name: Get Place
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/v1/places/{{place_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # Get Place
+
+  Returns the page of a place, such as `lisbon`.
+}

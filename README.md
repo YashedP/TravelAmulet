@@ -3,9 +3,9 @@
 A travel assistant. Ask in plain English where to go, and get places with cited
 sources from [Wikivoyage](https://www.wikivoyage.org/).
 
-**Status:** the platform is being built. Today the Go API and the Python AI
-service run, and `GET /v1/hello` proves the path between them. Search, answers,
-live updates, and most of the diagram below are planned, not built.
+**Status:** being built. The Go API answers questions with search results, serves
+place pages, and keeps saved trips ([`docs/public-api.md`](docs/public-api.md)).
+Written answers, live updates, and parts of the diagram below are planned.
 
 ## Architecture
 
@@ -32,7 +32,7 @@ live updates, and most of the diagram below are planned, not built.
 
 | Path | What it is |
 | --- | --- |
-| [`cmd/`](cmd), [`internal/`](internal) | The Go API: accounts, sign-in, API keys, rate limits, and access to the AI service |
+| [`cmd/`](cmd), [`internal/`](internal) | The Go API: questions, places, saved trips, accounts, sign-in, API keys, and rate limits |
 | [`ai/`](ai) | The Python AI service (FastAPI) |
 | [`deploy/`](deploy) | Kubernetes files (kustomize), followed by Argo CD |
 | [`docs/`](docs) | Architecture, configuration, and operation |

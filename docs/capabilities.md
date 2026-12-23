@@ -41,7 +41,7 @@ A product requirement's silence is not authorization to remove reusable platform
 - Adds account-owned server-to-server API keys for explicitly approved routes.
 - Displays each raw secret once and stores only an HMAC-SHA256 digest protected by a dedicated `API_KEY_HASH_PEPPER`.
 - Uses a parseable `<prefix>_<key_id>_<base32_secret>_<checksum>` format for efficient lookup and malformed-key rejection.
-- Supports immutable action grants. The base ships one, `account:read`; products add their own in `internal/model/api_key.go`.
+- Supports immutable action grants. The base ships `account:read`; the product adds `trips:read` and `trips:write` in `internal/model/api_key.go`.
 - Enforces an explicit route allowlist so API keys cannot inherit access to browser-only account and security endpoints.
 - Supports optional IP allowlists, expiry, not-before controls, usage metadata, and per-key/per-user throttling.
 - Returns standard Bearer challenges and Problem Details errors for invalid credentials and insufficient actions.
@@ -75,6 +75,10 @@ A product requirement's silence is not authorization to remove reusable platform
 ## AI Service
 
 - Calls the Python service in `ai/` with a time limit and trace propagation; `GET /v1/hello` proves the path end to end.
+
+## Answers, Places, And Trips
+
+- Streams answers as server-sent events, caches full ones, limits visitors across copies of the API, serves place pages by address, and keeps trips that never change ([`public-api.md`](public-api.md)).
 
 ## Search Data
 

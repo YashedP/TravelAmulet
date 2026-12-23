@@ -141,6 +141,9 @@ func Normalize(jsonPath, yamlPath, handlerDir string) error {
 	if err := normalizeSecurity(spec); err != nil {
 		return err
 	}
+	if err := normalizeStreamErrors(spec); err != nil {
+		return err
+	}
 	if err := writeSpecs(spec, jsonPath, yamlPath); err != nil {
 		return err
 	}
@@ -913,6 +916,39 @@ func normalizeSecurity(spec map[string]any) error {
 	return nil
 }
 
+// normalizeStreamErrors gives the errors of an operation that streams events
+// their own media type. Swag has one list of media types for all responses.
+func normalizeStreamErrors(spec map[string]any) error {
+	const eventStream = "text/event-stream"
+
+	operations, err := specOperations(spec)
+	if err != nil {
+		return err
+	}
+	for key := range operations {
+		operation, err := getOperation(spec, key)
+		if err != nil {
+			return err
+		}
+		responses, ok := object(operation["responses"])
+		if !ok {
+			continue
+		}
+		for status, value := range responses {
+			response, _ := object(value)
+			content, _ := object(response["content"])
+			media, streams := content[eventStream]
+			if !streams || strings.HasPrefix(status, "2") {
+				continue
+			}
+			delete(content, eventStream)
+			content["application/json"] = media
+		}
+	}
+
+	return nil
+}
+
 func verifyContracts(spec map[string]any, contracts handlerContracts) error {
 	if err := verifySecuritySchemes(spec); err != nil {
 		return err
@@ -1560,6 +1596,9 @@ func parseBrunoRequest(data []byte) (string, string, bool) {
 			"recent_email_challenge_id":   "id",
 			"password_reset_challenge_id": "id",
 			"email_change_challenge_id":   "id",
+			"answer_id":                   "id",
+			"place_id":                    "id",
+			"trip_id":                     "id",
 		}
 		if alias, ok := aliases[name]; ok {
 			name = alias

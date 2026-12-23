@@ -1,0 +1,21 @@
+meta {
+  name: List Featured Places
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/v1/places/featured
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # List Featured Places
+
+  Returns the places on the home page with their climates.
+}
