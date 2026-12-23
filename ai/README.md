@@ -17,7 +17,23 @@ uv run pytest
 ```
 
 `make ai-verify` in the repository root runs the lint, format, and test checks.
-Tests never use the network or a model API.
+Tests never use the network or a model API. Those that need PostgreSQL are skipped
+without one: `make with-test-db TARGET=ai-test` runs them all.
+`uv run pytest -m real_model` downloads the embedding model and checks that both ways
+to run it agree; its CoreML half needs a Mac.
+
+## Search data
+
+[`docs/search-data.md`](../docs/search-data.md) explains these commands. The API's
+migrations create the tables, so start the API once first.
+
+```bash
+uv run python -I -m travelamulet_ai.load DUMP.xml.bz2                # dry run
+export DATABASE_URL=postgres://app:dev_password@localhost:5433/app   # Compose
+uv run python -I -m travelamulet_ai.load DUMP.xml.bz2 --apply
+uv run python -I -m travelamulet_ai.embed build                      # --coreml on a Mac
+uv run python -I -m travelamulet_ai.embed activate 1
+```
 
 ## Settings
 

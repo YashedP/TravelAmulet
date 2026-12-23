@@ -30,7 +30,7 @@ Keep plain DTOs, getters, thin commands, framework glue, behavior-free SDK adapt
 
 ## Databases And Migrations
 
-- Use real migrations for repository tests; gate optional PostgreSQL coverage behind `TRAVELAMULET_POSTGRES_TEST_DSN` and skip cleanly without it.
+- Use real migrations for repository tests; gate PostgreSQL coverage behind `TRAVELAMULET_POSTGRES_TEST_DSN` and skip cleanly without it. `make verify` and CI set it to a pgvector server.
 - For each appended migration, upgrade representative data from the immediately previous version and prove unrelated data survives.
 - `internal/identity/boundary_test.go` checks table ownership: product tables come from the migrations, identity tables from its list, so add a new identity-owned table there.
 - Use fakes or local servers for OAuth, email, and other providers; normal tests must not require live services, external network access, or credentials.

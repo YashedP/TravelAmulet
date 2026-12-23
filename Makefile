@@ -17,6 +17,9 @@ IMAGE_PLATFORM ?= linux/amd64
 VERIFY_IMAGE ?= travelamulet-api:verify
 AI_VERIFY_IMAGE ?= travelamulet-ai:verify
 UV ?= uv
+POSTGRES_IMAGE ?= pgvector/pgvector:1.0.0-pg19-trixie
+# An empty port lets Docker pick a free one, so checkouts do not collide.
+TEST_DB_PORT ?=
 KUBECTL ?= kubectl
 KUBECONFORM_VERSION ?= v0.8.0
 KUBERNETES_VERSION ?= 1.34.0
@@ -30,7 +33,7 @@ export GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump ai-container-build deploy-check
+.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump ai-container-build deploy-check with-test-db test-db-suites
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -94,6 +97,26 @@ db-cleanup: ## Delete expired database resources in bounded batches
 
 test: ## Run all Go tests
 	$(GO) test ./...
+
+with-test-db: ## Run a target against a temporary PostgreSQL: make with-test-db TARGET=ai-test
+	@command -v docker >/dev/null || { echo "docker is required"; exit 1; }
+	@set -eu; \
+	container="$$(docker run --detach --rm --tmpfs /var/lib/postgresql \
+		--env POSTGRES_PASSWORD=test --publish "127.0.0.1:$(TEST_DB_PORT):5432" $(POSTGRES_IMAGE))"; \
+	trap 'docker stop --time 1 "$$container" >/dev/null' EXIT; \
+	trap 'exit 1' HUP INT TERM; \
+	attempts=0; \
+	until docker exec "$$container" pg_isready --quiet --host 127.0.0.1; do \
+		attempts=$$((attempts + 1)); \
+		[ "$$attempts" -lt 60 ] || { echo "PostgreSQL did not start"; exit 1; }; \
+		sleep 1; \
+	done; \
+	port="$$(docker port "$$container" 5432/tcp | head -n 1 | sed 's/.*://')"; \
+	TRAVELAMULET_POSTGRES_TEST_DSN="postgres://postgres:test@127.0.0.1:$$port/postgres?sslmode=disable" \
+		$(MAKE) $(TARGET)
+
+test-db-suites: ai-verify ## Run the checks of both services that use PostgreSQL when it is there
+	$(GO) test -race -covermode=atomic -coverprofile=coverage.out ./...
 
 race: ## Run all Go tests with the race detector
 	$(GO) test -race ./...
@@ -176,10 +199,9 @@ govuln: ## Scan reachable Go code for known vulnerabilities
 
 verify: ## Run every check for both services
 	git diff --check
-	$(MAKE) ai-verify
 	$(MAKE) deploy-check
 	$(MAKE) govuln
-	$(GO) test -race -covermode=atomic -coverprofile=coverage.out ./...
+	$(MAKE) with-test-db TARGET=test-db-suites
 	$(MAKE) build
 	$(MAKE) docs
 	@before_file="$$(mktemp)"; after_file="$$(mktemp)"; \

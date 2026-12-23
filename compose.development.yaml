@@ -2,3 +2,6 @@ services:
   api:
     ports:
       - "127.0.0.1:8090:8080"
+  postgres:
+    ports:
+      - "127.0.0.1:5433:5432"

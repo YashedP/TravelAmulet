@@ -7,7 +7,8 @@ order: 2
 # Installation
 
 A local setup needs Go, Docker, and [uv](https://docs.astral.sh/uv/) for the
-Python service. The default SQLite database needs no setup.
+Python service. Neither database needs setup: Compose starts PostgreSQL, and
+running without containers uses SQLite.
 
 ## Local Setup
 
@@ -16,7 +17,8 @@ local provider values, and run the backend from the repository root.
 The default workflow uses Docker Compose, with direct Go execution available for
 developers who do not want to run the container. `make run` combines the
 internal-only base Compose definition with the development overlay, runs both
-services, and publishes the API at `http://localhost:8090`.
+services with PostgreSQL, and publishes the API at `http://localhost:8090` and the
+database at `localhost:5433`.
 
 Without containers, run `make run-ai` and `make run-native` in two terminals.
 The API finds the AI service at `AI_SERVICE_URL`, `http://localhost:8000` by

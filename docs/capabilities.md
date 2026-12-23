@@ -76,6 +76,10 @@ A product requirement's silence is not authorization to remove reusable platform
 
 - Calls the Python service in `ai/` with a time limit and trace propagation; `GET /v1/hello` proves the path end to end.
 
+## Search Data
+
+- Loads Wikivoyage's articles into places and passages, keeps each unchanged passage and its vectors when an article changes, and builds vectors for a new model beside the active ones ([`search-data.md`](search-data.md)).
+
 ## Database And Transactions
 
 - Splits migrations by dialect: SQLite stores normalized timestamps as `TEXT`; PostgreSQL uses `TIMESTAMPTZ(0)`.
@@ -100,7 +104,7 @@ A product requirement's silence is not authorization to remove reusable platform
 ## Testing And Operations
 
 - Adds bug-hypothesis-driven coverage across middleware security boundaries, API contracts, repositories, services, provider adapters, and tooling.
-- Uses real SQLite migrations for repository tests, with optional environment-gated PostgreSQL compatibility tests.
+- Uses real SQLite migrations for repository tests, with environment-gated PostgreSQL tests that `make verify` and CI always run.
 - Covers ownership isolation, one-time credential consumption, auth state transitions, rate-limit behavior, and migration up/down behavior.
 - Tests OAuth provider and email behavior with fakes or local servers instead of live credentials.
 - Validates production configuration for OAuth, cookies, CORS, API-key hashing, email, and secrets.

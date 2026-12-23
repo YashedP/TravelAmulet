@@ -120,4 +120,8 @@ honor the standard `OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_EXPORTER_OTLP_TIMEOUT`,
 ## Operational Defaults
 
 SQLite is the default: `./data/app.db`, which is `/app/data/app.db` in the
-container. The cluster uses PostgreSQL (`DB_DRIVER=pgx`).
+container. Compose and the cluster use PostgreSQL (`DB_DRIVER=pgx`); Compose sets
+both database variables itself.
+
+The Python commands that load and embed [search data](search-data.md) read the same
+kind of URL from `DATABASE_URL`.

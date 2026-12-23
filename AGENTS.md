@@ -25,6 +25,7 @@
 | SQLite, PostgreSQL, repository SQL, or database migrations | [`docs/architecture.md`](docs/architecture.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
 | Deployment, Kubernetes files, GitHub Actions, containers, proxies, cleanup, runtime dependencies, or timezones | [`docs/guides/deployment.md`](docs/guides/deployment.md), [`docs/configuration.md`](docs/configuration.md), [`docs/features/security.md`](docs/features/security.md) |
 | The cluster's platform: Argo CD, secrets, the database, the tunnel, DNS, telemetry, or anything else in `deploy/platform` or `deploy/argocd` | [`docs/platform.md`](docs/platform.md), [`docs/guides/deployment.md`](docs/guides/deployment.md) |
+| Wikivoyage loading, wikitext cleaning, passages, embeddings, or index versions | [`docs/search-data.md`](docs/search-data.md), [`ai/README.md`](ai/README.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
 | The Python AI service | [`ai/README.md`](ai/README.md) |
 | Taking a fix from the Go boilerplate this API started from | [`docs/guides/updating.md`](docs/guides/updating.md) |
 | Tests, fixtures, provider fakes, migration verification, or coverage decisions | [`docs/test-coverage-audit.md`](docs/test-coverage-audit.md) |
@@ -45,7 +46,7 @@ You are working inside **TravelAmulet**: a Go API at the repository root, a Pyth
 
 - **Go 1.27**, standard library `net/http` router.
 - **sqlx** with raw SQL. SQLite by default, PostgreSQL through `DB_DRIVER=pgx`.
-- **goose** migrations embedded and run on startup.
+- **goose** migrations embedded and run on startup. They hold the whole schema, including the tables the Python commands write.
 - **Signed JWT access tokens** (five minutes, ML-DSA-44 by default) and rotating opaque refresh tokens in HttpOnly cookies, anchored to server-side session rows; the API is the token issuer.
 - **Problem Details JSON** for API errors.
 - **Resend** for email and optional Sentry error tracking.
@@ -115,6 +116,7 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Identity/product boundary | `internal/identity/identity.go` (`accountProducts`), `internal/service/account_hooks.go`, `internal/repository/account.go`, `.golangci.yml` (`depguard`), `internal/identity/boundary_test.go` |
 | Content APIs | `internal/service/{docs,legal}.go`, `internal/handler/content.go` |
 | Migrations | `internal/db/migrations/` |
+| Search data: dump, cleaning, passages, vectors | `ai/src/travelamulet_ai/{load,corpus,embed,embedding,index_versions}.py`, `ai/src/travelamulet_ai/wikivoyage/` |
 
 ## Existing Backend Surface
 

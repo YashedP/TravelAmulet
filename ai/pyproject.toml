@@ -5,10 +5,16 @@ description = "The AI service of TravelAmulet"
 requires-python = "==3.12.*"
 dependencies = [
     "fastapi>=0.168.4",
+    "fastembed>=0.10.0",
+    "mwparserfromhell>=0.7.3",
+    "numpy>=2.5.5",
     "opentelemetry-exporter-otlp-proto-http>=1.46.2",
     "opentelemetry-instrumentation-fastapi>=0.67b2",
     "opentelemetry-sdk>=1.46.2",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
+    "tokenizers>=0.23.3",
     "uvicorn>=0.58.0",
 ]
 
@@ -27,9 +33,12 @@ target-version = "py312"
 select = ["A", "ARG", "ASYNC", "B", "C4", "E", "F", "G", "I", "LOG", "N", "PT", "RET", "RUF", "S", "SIM", "T20", "UP", "W"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]
+"tests/*" = ["RUF001", "S101", "S608"]
+# Text that really holds these dashes and marks.
+"src/travelamulet_ai/wikivoyage/clean.py" = ["RUF001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not real_model'"
+markers = ["real_model: downloads a model and runs it; select with -m real_model"]
 filterwarnings = ["error"]
