@@ -227,6 +227,8 @@ used file cache too, which the system can take back.
 | | AI service, one copy | 47 | 50 | 400 | 1,400 for two copies with models |
 | | **All of the cluster's part** | **748** | | | **3,500 to 4,100** |
 
+Kafka, the live updates, and KEDA came later: [their memory](live-updates.md#measured).
+
 **The platform alone is not under the 2,200 MB gate.** Without the API and the
 AI service it uses about 2,690 MiB: 1,990 on `amulet` and 700 on `arch`.
 
