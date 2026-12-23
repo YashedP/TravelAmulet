@@ -9,6 +9,24 @@ resources:
   - ingress.yaml
   - network-policy.yaml
 
+# The network policies let a new pod's address in only a second or so after it
+# starts. The API exits when it cannot reach its database, so without this wait
+# every release would begin with one crash.
+patches:
+  - target: {kind: Deployment, name: api}
+    patch: |
+      - op: add
+        path: /spec/template/spec/initContainers
+        value:
+          - name: wait-for-database
+            image: ghcr.io/yashedp/travelamulet-api
+            command: [sh, -c, "until nc -z -w 2 postgres.platform 5432; do sleep 1; done"]
+            resources: {requests: {cpu: 10m, memory: 10Mi}, limits: {memory: 20Mi}}
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: [ALL]}
+
 # .github/workflows/images.yml writes both tags after each merge. All zeros
 # means that no image has been built yet. Keep the quotes: a commit SHA can
 # look like a number.

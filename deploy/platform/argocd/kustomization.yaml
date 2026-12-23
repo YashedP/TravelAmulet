@@ -35,7 +35,12 @@ patches:
     patch: |
       - op: add
         path: /spec/template/spec/containers/0/resources
-        value: {requests: {cpu: 50m, memory: 200Mi}, limits: {memory: 400Mi}}
+        value: {requests: {cpu: 50m, memory: 200Mi}, limits: {memory: 500Mi}}
+      # It reached 379 MiB while first syncing everything. Go frees memory
+      # harder near this value instead of running into the limit.
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: GOMEMLIMIT, value: 400MiB}
   - target: {kind: Deployment, name: argocd-repo-server}
     patch: |
       - op: add
