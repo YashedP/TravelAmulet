@@ -7,6 +7,7 @@ from pathlib import Path
 import psycopg
 from confluent_kafka import Consumer, Producer
 from opentelemetry import trace
+from pgvector.psycopg import register_vector
 from pydantic import Field
 
 from travelamulet_ai.embedding import (
@@ -74,6 +75,9 @@ class Pages:
             self._connection = psycopg.connect(
                 self._database_url, autocommit=True, connect_timeout=5
             )
+            # Once for each connection. Each call makes new classes that are never freed: called for
+            # every page, it cost 20 KB a page.
+            register_vector(self._connection)
         try:
             return apply_page(
                 self._connection,
@@ -100,6 +104,10 @@ def main() -> None:
             "group.id": WORKER_GROUP,
             "auto.offset.reset": "earliest",
             "enable.auto.commit": False,
+            # A worker that dies without a word keeps its partitions this long. The default of 45 s
+            # was most of the recovery time in the failure test.
+            "session.timeout.ms": 20_000,
+            "heartbeat.interval.ms": 5_000,
             # Between two polls lies one page. A long one takes seconds; an outage can take longer,
             # and then the group moves on without us and we join again.
             "max.poll.interval.ms": 600_000,

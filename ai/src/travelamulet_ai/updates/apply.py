@@ -9,7 +9,6 @@ from uuid import UUID
 import numpy as np
 import psycopg
 from pgvector import HalfVector
-from pgvector.psycopg import register_vector
 from psycopg import sql
 from psycopg.rows import class_row
 
@@ -114,9 +113,9 @@ def apply_page(
     """Make the database match the page's newest text. Doing it again changes nothing.
 
     The model runs before the transaction, which would otherwise hold its locks for seconds. When
-    the page changed meanwhile, the work starts again with the newer text.
+    the page changed meanwhile, the work starts again with the newer text. The connection must know
+    pgvector's types.
     """
-    register_vector(connection)
     while True:
         source = _read_source(connection, page_id)
         if source is None:

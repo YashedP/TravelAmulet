@@ -49,6 +49,8 @@ func ConsumerOptions(group, topic string) []kgo.Opt {
 		kgo.ConsumeTopics(topic),
 		kgo.ConsumeResetOffset(kgo.NewOffset().AtStart()),
 		kgo.DisableAutoCommit(),
+		// A copy that dies without a word keeps its partitions this long.
+		kgo.SessionTimeout(20 * time.Second), //nolint:mnd // The default is 45 seconds.
 		// Little memory, and little to repeat after a crash.
 		kgo.FetchMaxBytes(4 << 20),          //nolint:mnd // 4 MiB.
 		kgo.FetchMaxPartitionBytes(1 << 20), //nolint:mnd // 1 MiB.
