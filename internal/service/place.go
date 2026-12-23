@@ -439,9 +439,10 @@ func placeName(title string) string {
 	return title
 }
 
-// regionOf is the article one step up when that is a region, or the town of a district.
+// regionOf is the article one step up when that is a region, or the town of a
+// district. A country has none, although Wikivoyage puts it in one.
 func regionOf(row *repository.PlaceRow) *string {
-	if row.ParentTitle == nil || row.ParentKind == nil {
+	if row.ParentTitle == nil || row.ParentKind == nil || placeKind(row.Kind) == model.PlaceKindCountry {
 		return nil
 	}
 
