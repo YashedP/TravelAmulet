@@ -56,3 +56,26 @@ func TestSectionAnchor(t *testing.T) {
 		}
 	}
 }
+
+func TestRegionOf(t *testing.T) {
+	t.Parallel()
+
+	for _, test := range []struct{ kind, parent, parentKind, want string }{
+		{"city", "Krabi Province", "region", "Krabi Province"},
+		{"district", "Kyoto", "city", "Kyoto"},
+		{"region", "Canary Islands", "region", "Canary Islands"},
+		{"city", "Springfield (region)", "region", "Springfield"},
+		{"city", "Singapore", "country", ""},
+		{"country", "Nordic countries", "region", ""},
+		{"country", "Europe", "continent", ""},
+	} {
+		got := ""
+		if region := regionOf(&repository.PlaceRow{Kind: test.kind, ParentTitle: &test.parent, ParentKind: &test.parentKind}); region != nil {
+			got = *region
+		}
+
+		if got != test.want {
+			t.Errorf("region of a %s in %s = %q, want %q", test.kind, test.parent, got, test.want)
+		}
+	}
+}

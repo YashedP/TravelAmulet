@@ -50,10 +50,16 @@ func TestRefreshTokenOwnerNamesSessionAndLiveness(t *testing.T) {
 			}
 		}
 
+		// The first letter always changes. A fixed ending is now and then the real one.
+		replaced := "A"
+		if first[0] == 'A' {
+			replaced = "B"
+		}
+
 		for name, token := range map[string]string{
 			"empty":     "",
 			"malformed": "not a token",
-			"unknown":   fixture.start.RefreshToken[:len(fixture.start.RefreshToken)-2] + "AA",
+			"unknown":   replaced + first[1:],
 		} {
 			if _, err := owner(token); !errors.Is(err, identity.ErrRefreshTokenInvalid) {
 				t.Fatalf("RefreshTokenOwner(%s) error = %v, want ErrRefreshTokenInvalid", name, err)

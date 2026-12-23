@@ -98,6 +98,11 @@ Nothing between the AI service and the browser may collect events.
 | Cloudflare Tunnel | `cloudflared` flushes `text/event-stream` at once |
 | Cloudflare | `cache-control: no-store, no-transform` keeps it from storing and compressing |
 
+**Measured** on 23 December 2026 through the public address, with search results and gzip and brotli
+offered: `answer` arrived after 0.15 s and `places` after 4.25 s. A buffer would have delivered both
+at the end. Cloudflare removes `x-accel-buffering` and compresses nothing.
+When a visitor left after the first line, the API's request ended at once.
+
 A deploy gives running answers 10 seconds to end. After that the connection breaks and the
 visitor has to ask again.
 
@@ -114,7 +119,8 @@ because two programs write places and only one rule must exist.
 | `region`, `country` | the same |
 | No page, `404` | continent, itinerary, topic, other |
 
-- `region` is the article one step up when that is a region, or the town of a district.
+- `region` is the article one step up when that is a region, or the town of a district. It is
+  `null` for a country.
 - `climate_status` and `advisory_status` say why something is missing. `none_found` does not mean
   safe, and `unavailable` can pass.
 - `climate.source` must be shown and linked next to the numbers: the licence asks for it.
