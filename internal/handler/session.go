@@ -144,6 +144,7 @@ func writeSessionResponse(ctx context.Context, w http.ResponseWriter, status int
 			SupportEmail:       cfg.SupportEmail,
 			GoogleOAuthEnabled: cfg.GoogleClientID != "",
 			GitHubOAuthEnabled: cfg.GitHubClientID != "",
+			EmailEnabled:       cfg.EmailEnabled,
 		}
 	}
 

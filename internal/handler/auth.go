@@ -1049,6 +1049,7 @@ func (h *authHandler) APIConfirmRecentAuthPassword(w http.ResponseWriter, r *htt
 //	@Failure		403	{object}	api.Problem
 //	@Failure		429	{object}	api.Problem
 //	@Failure		500	{object}	api.Problem
+//	@Failure		503	{object}	api.Problem	"email_not_configured"
 //	@Router			/v1/auth/recent/email-challenges [post]
 func (h *authHandler) APIStartRecentEmailChallenge(w http.ResponseWriter, r *http.Request) error {
 	userID := ctxkeys.Get(r.Context(), ctxkeys.Principal).Subject
@@ -1247,6 +1248,7 @@ func (h *authHandler) APIDisconnectOAuth(w http.ResponseWriter, r *http.Request)
 //	@Failure		429	{object}	api.Problem
 //	@Failure		422	{object}	api.Problem
 //	@Failure		500	{object}	api.Problem
+//	@Failure		503	{object}	api.Problem	"email_not_configured"
 //	@Router			/v1/auth/email-challenges [post]
 func (h *authHandler) APIStartEmailChallenge(w http.ResponseWriter, r *http.Request) error {
 	var body apiEmailRequest
@@ -1525,6 +1527,7 @@ func (h *authHandler) APIRefresh(w http.ResponseWriter, r *http.Request) error {
 //	@Failure		429	{object}	api.Problem
 //	@Failure		422	{object}	api.Problem
 //	@Failure		500	{object}	api.Problem
+//	@Failure		503	{object}	api.Problem	"email_not_configured"
 //	@Router			/v1/auth/password-reset/email-challenges [post]
 func (h *authHandler) APIStartPasswordResetChallenge(w http.ResponseWriter, r *http.Request) error {
 	var body apiEmailRequest

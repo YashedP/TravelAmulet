@@ -45,6 +45,9 @@ const (
 	apiKeyPepperBytes       = 32
 )
 
+// resendKeyPrefix begins every Resend API key.
+const resendKeyPrefix = "re_"
+
 const (
 	defaultAPIKeyPerKeyRateLimitRequests     = 300
 	defaultAPIKeyPerUserRateLimitRequests    = 1000
@@ -152,6 +155,9 @@ type Config struct {
 	// Email
 	EmailFrom    string
 	ResendAPIKey string
+	// EmailEnabled says that ResendAPIKey is a real key, not the placeholder a
+	// deployment starts with. Browsers read it to offer sign-in by email or not.
+	EmailEnabled bool
 
 	// Observability (optional)
 	SentryDSN string
@@ -257,6 +263,8 @@ func Load() (*Config, error) {
 	if err := missing.Err(); err != nil {
 		return nil, err
 	}
+
+	cfg.EmailEnabled = strings.HasPrefix(cfg.ResendAPIKey, resendKeyPrefix)
 
 	// The service is reached inside the cluster, so plain http is accepted.
 	normalizedAIServiceURL, err := normalizeBaseURL(cfg.AIServiceURL, false, ErrInvalidAIServiceURL)
@@ -588,6 +596,12 @@ func (c *Config) IsProduction() bool {
 	return c.AppEnv == appEnvProduction
 }
 
+// CanSendCodes reports whether a requested sign-in code reaches its reader. In
+// development the code is written to the log, so no mail key is needed.
+func (c *Config) CanSendCodes() bool {
+	return c.EmailEnabled || !c.IsProduction()
+}
+
 func (c *Config) FrontendURLFor(path string) string {
 	if path == "" {
 		return c.FrontendURL
@@ -620,7 +634,8 @@ func (c *Config) Sanitized() *Config {
 		FrontendAppPath:    c.FrontendAppPath,
 		CORSAllowedOrigins: append([]string(nil), c.CORSAllowedOrigins...),
 
-		EmailFrom: c.EmailFrom,
+		EmailFrom:    c.EmailFrom,
+		EmailEnabled: c.EmailEnabled,
 
 		GoogleClientID: c.GoogleClientID,
 		GitHubClientID: c.GitHubClientID,

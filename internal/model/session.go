@@ -71,4 +71,6 @@ type SessionPublicConfig struct {
 	SupportEmail       string `json:"support_email"`
 	GoogleOAuthEnabled bool   `json:"google_oauth_enabled"`
 	GitHubOAuthEnabled bool   `json:"github_oauth_enabled"`
+	// False while the server has no real mail key: no code can arrive.
+	EmailEnabled bool `json:"email_enabled"`
 }
