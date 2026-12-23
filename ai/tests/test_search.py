@@ -293,8 +293,12 @@ def test_the_reranker_has_the_last_word(service: Service) -> None:
 
 
 def test_only_the_asked_number_is_reranked(service: Service) -> None:
-    service.search(query="coral reef", rerank=2)
+    query = "a coral reef, a camel in the desert, or deep snow"
+    places = service.search(query=query, rerank=2)["places"]
     assert len(service.reranker.seen) == 2
+    # The rest still comes back, behind what the re-ranker read.
+    assert len(places) > 2
+    assert places[-1]["score"] == 0
 
 
 @pytest.mark.parametrize("version", ["words", "vectors", "hybrid", "hybrid_rerank"])

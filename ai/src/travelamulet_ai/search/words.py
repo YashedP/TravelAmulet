@@ -19,8 +19,9 @@ from travelamulet_ai.search.filters import (
     kind_parameters,
 )
 
-# Rank at most about this share of the passages. More did not change the results, only the time.
-CANDIDATE_SHARE = 0.03
+# Rank at most about this share of the passages: 8,000 of 400,000. More changed the results little,
+# and the time grows with it.
+CANDIDATE_SHARE = 0.02
 # Every part of a passage counts the same. The stored weights favour titles, which lets "Safari
 # West" win every question about a safari.
 _WEIGHTS = "{1, 1, 1, 1}"
@@ -82,7 +83,7 @@ async def search_words(
         parameters[f"weight_{number}"] = math.log(1 / share[word])
         parts.append(
             f"%(weight_{number})s::float8 * "
-            f"ts_rank('{_WEIGHTS}', search_text, %(word_{number})s::tsquery, {_NORMALIZATION})"
+            f"ts_rank('{_WEIGHTS}', words, %(word_{number})s::tsquery, {_NORMALIZATION})"
         )
     # Every passage of a small region is read by its place, so common words can count there too.
     # In a large one the words come first, and the region only drops rows.
@@ -92,11 +93,16 @@ async def search_words(
     else:
         source = "passages"
         inside = "TRUE" if places is None else "place_id IN (SELECT unnest(%(places)s::text[]))"
+    # A long search_text is stored compressed, and every ts_rank would unpack it again. Adding
+    # nothing to it unpacks it once, and OFFSET 0 keeps the planner from undoing that.
     cursor = await connection.execute(
         f"""SELECT p.id::text, p.place_id, p.score
             FROM (
-                SELECT passages.id, place_id, {" + ".join(parts)} AS score FROM {source}
-                WHERE search_text @@ %(candidates)s::tsquery AND {inside}
+                SELECT id, place_id, {" + ".join(parts)} AS score FROM (
+                    SELECT passages.id, place_id, search_text || ''::tsvector AS words FROM {source}
+                    WHERE search_text @@ %(candidates)s::tsquery AND {inside}
+                    OFFSET 0
+                ) unpacked
             ) p JOIN places l ON l.id = p.place_id
             WHERE {ALLOWED_KIND}
             ORDER BY p.score DESC, p.id LIMIT %(limit)s""",  # noqa: S608 - only constants

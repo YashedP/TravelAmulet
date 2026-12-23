@@ -45,7 +45,11 @@ def isolated(monkeypatch: pytest.MonkeyPatch) -> None:
 FIXTURES = Path(__file__).parent / "fixtures"
 MIGRATIONS = [
     Path(__file__).parents[2] / "internal/db/migrations/postgres" / name
-    for name in ("009_search_data.sql", "010_model_and_tools.sql")
+    for name in (
+        "009_search_data.sql",
+        "010_model_and_tools.sql",
+        "011_search_word_statistics.sql",
+    )
 ]
 
 

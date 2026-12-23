@@ -45,7 +45,7 @@ class Query:
     filters: Filters = field(default_factory=Filters)
     places: int = 10
     passages_per_place: int = 3
-    rerank: int = 30
+    rerank: int = 20
 
 
 @dataclass(frozen=True, slots=True)
@@ -228,7 +228,7 @@ class SearchEngine:
     async def _rerank(
         self, query: Query, stages: _Stages, passages: Sequence[ScoredPassage]
     ) -> list[ScoredPassage]:
-        """Order the best passages again. The others do not come back."""
+        """Order the best passages again. The others keep their order behind them, with score 0."""
         candidates = passages[: query.rerank]
         with stages("rerank") as span:
             span.set_attribute("search.rerank.passages", len(candidates))
@@ -243,7 +243,9 @@ class SearchEngine:
             ScoredPassage(passage.id, passage.place_id, score)
             for passage, score in zip(candidates, scores, strict=True)
         ]
-        return sorted(ranked, key=lambda passage: (-passage.score, passage.id))
+        ranked.sort(key=lambda passage: (-passage.score, passage.id))
+        rest = [ScoredPassage(p.id, p.place_id, 0.0) for p in passages[query.rerank :]]
+        return ranked + rest
 
 
 async def _texts(connection: psycopg.AsyncConnection, ids: Sequence[str]) -> dict[str, str]:
