@@ -2799,9 +2799,11 @@ paths:
       - auth
   /v1/changes:
     get:
-      description: Lists the newest revision we hold of each article, newest first.
-        Until live updates arrive these are as old as the last load of Wikivoyage,
-        and `section`, `note`, and `bytes` are null.
+      description: 'Lists the edits of Wikivoyage''s articles that search already
+        knows, newest first, minutes after they were made. `section`, `note`, and
+        `bytes` are null when unknown. `note` is the editor''s own summary as plain
+        text of at most 200 characters, and null when the editor was not signed in
+        or it names a person: show it as text, never as HTML.'
       parameters:
       - description: Page size
         in: query

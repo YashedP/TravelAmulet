@@ -134,7 +134,8 @@ type FeaturedPlacesResponse struct {
 	Places []FeaturedPlace `json:"places"`
 }
 
-// Change is an edit of an article. What we do not hold is null.
+// Change is an edit, a move, or a restore of an article. What we do not know is
+// null.
 type Change struct {
 	ID       string         `json:"id"`
 	Article  string         `json:"article"`

@@ -143,8 +143,12 @@ def test_an_older_revision_does_not_replace_a_newer_one(desk: Desk) -> None:
     desk.apply()
     before = desk.fingerprint()
     desk.edit("Nothing here. {{usablecity}} {{IsPartOf|Djibouti}}", revision=150)
-    desk.apply()
-    assert desk.fingerprint()[1:] == before[1:]
+    assert desk.apply().changes_searchable == 1
+    assert desk.fingerprint() == before
+
+    # The stored passages still get what they lack.
+    desk.connection.execute("DELETE FROM passage_vectors_1")
+    assert desk.apply().vectors_written > 1
 
 
 @pytest.mark.parametrize(
@@ -357,12 +361,14 @@ def test_a_page_that_always_fails_is_set_aside_and_the_next_goes_on() -> None:
     def apply(page: int, _: bool) -> Applied:
         if page == 5:
             raise ValueError("bad page")
+        if page == 7:
+            raise psycopg.errors.ProgramLimitExceeded("index row too large")
         done.append(page)
         return Applied("updated")
 
-    kafka = FakeKafka(request(5), b"\xff", request(6))
+    kafka = FakeKafka(request(5), b"\xff", request(7), request(6))
     waits = run_worker(kafka, apply)
-    assert (done, kafka.committed, len(waits)) == ([6], 3, 4)
+    assert (done, kafka.committed, len(waits)) == ([6], 4, 6)
     letters = [DeadLetter.FromString(value) for _, value in kafka.produced]
     first = letters[0]
     assert (first.error, first.attempts, first.offset) == ("ValueError: bad page", 3, 7)

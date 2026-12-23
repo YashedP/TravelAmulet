@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strings"
 	"time"
 
@@ -92,10 +93,10 @@ func (f *Fetcher) handle(ctx context.Context, record *kgo.Record) (err error) {
 }
 
 // isOwnFault is true for an error that this page would cause again: a reply we
-// cannot use, or a value the database refuses (PostgreSQL's classes 22 and 23).
+// cannot use, or a value the database refuses (PostgreSQL's classes 22, 23, and 54).
 func isOwnFault(err error) bool {
 	if refused, ok := errors.AsType[*pgconn.PgError](err); ok {
-		return strings.HasPrefix(refused.Code, "22") || strings.HasPrefix(refused.Code, "23")
+		return slices.ContainsFunc([]string{"22", "23", "54"}, func(class string) bool { return strings.HasPrefix(refused.Code, class) })
 	}
 
 	return errors.Is(err, errBadReply) && !errors.Is(err, errTryLater)

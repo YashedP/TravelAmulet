@@ -85,6 +85,13 @@ const seed = `
 		('wv-6', 6, 'Northern lights', 'https://en.wikivoyage.org/wiki/Northern_lights', 'topic', NULL, NULL, 'x');
 	INSERT INTO article_versions (place_id, revision_id, revised_at, ingested_at, content_hash)
 		SELECT id, 1000 + page_id, '2026-12-01T00:00:00Z'::timestamptz + page_id * interval '1 second', now(), '\x00' FROM places;
+	INSERT INTO article_changes (change_key, page_id, revision_id, title, edited_at, read_at, stored_at, searchable_at, bytes_changed, section, note)
+		SELECT 'rev:' || v.revision_id, p.page_id, v.revision_id, p.title, v.revised_at, now(), now(), now(), -7, 'Eat', 'closed <b>'
+		FROM article_versions v JOIN places p ON p.id = v.place_id;
+	INSERT INTO article_changes (change_key, page_id, revision_id, title, edited_at, read_at, stored_at, searchable_at) VALUES
+		('log:77', 5, 1005, 'Tromso', '2026-11-30T00:00:00Z', now(), now(), now()),
+		('rev:9001', 5, 9001, 'Tromsø', now(), now(), now(), NULL),
+		('rev:9002', 404, 9002, 'Deleted', now(), now(), now(), now());
 	INSERT INTO passages (id, place_id, revision_id, ordinal, title, breadcrumb, section_path, text, token_count, content_hash) VALUES
 		('00000000-0000-4000-8000-000000000001', 'wv-19798', 20798, 0, 'Lisbon', 'x', '', 'Lisbon is the capital.', 5, '\x00'),
 		('00000000-0000-4000-8000-000000000002', 'wv-19798', 20798, 1, 'Lisbon', 'x', 'Eat > Budget', '` + lisbonText + `', 5, '\x00'),

@@ -134,15 +134,21 @@ because two programs write places and only one rule must exist.
 
 ## Recently Changed
 
-`GET /v1/changes` lists the newest revision we hold of each article, from `article_versions`.
+`GET /v1/changes` lists edits, moves, and restores of the articles, newest first. A change appears
+when search knows the new text, usually minutes after the edit. [Live updates](live-updates.md)
+explains how it gets here.
 
-**Not live yet.** The list is as old as the last load of Wikivoyage. A later phase follows
-Wikivoyage's edits, and then the same route is live and lists each edit.
-
-`note`, `section`, and `bytes` are `null`: we store none of them. **When the live pipeline adds the
-note, clean it before it is stored.** It is free text by strangers: strip wiki markup, HTML, links,
-and control characters, cut it to 200 characters, and use `null` when in doubt. Never give it to a
-model.
+- **`id`** is opaque. `url` leads to what the edit changed, or to the log entry of a move or restore.
+- **`bytes`** is the change of the page's size in bytes, and `null` for a move or restore.
+- **`section`** is the section that the editor chose to edit.
+- **`note`** is the editor's own summary, cleaned: plain text on one line, at most 200 characters, with
+  no markup, link, or address. It is `null` when there was none, when the editor was not signed in, or
+  when it names an account. [The exact rules](live-updates.md#an-edits-summary). It is still a stranger's
+  text: **show it as text and never as HTML, and never give it to a model.**
+- **The article's name and page address** are today's, also for a change before a rename.
+- **Deleted articles** and pages that are not articles are left out.
+- Changes are kept for 90 days. At the start, the list was filled with the 500 newest articles of the
+  full load of December 2026, for which `bytes`, `section`, and `note` are `null`.
 
 ## Trips
 

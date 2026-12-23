@@ -55,19 +55,23 @@ type StoredClimateRow struct {
 	Months    []model.ClimateMonth
 }
 
-// ChangeRow is the newest revision we hold of one article.
+// ChangeRow is one change of an article that search already knows.
 type ChangeRow struct {
-	RevisionID int64          `db:"revision_id"`
-	RevisedAt  timestamp.Time `db:"revised_at"`
-	Slug       string         `db:"slug"`
-	Title      string         `db:"title"`
-	Kind       string         `db:"kind"`
+	ID           int64          `db:"id"`
+	Key          string         `db:"change_key"` // "rev:<revision>" or "log:<log id>"
+	EditedAt     timestamp.Time `db:"edited_at"`
+	BytesChanged *int           `db:"bytes_changed"`
+	Section      *string        `db:"section"`
+	Note         *string        `db:"note"`
+	Slug         string         `db:"slug"`
+	Title        string         `db:"title"`
+	Kind         string         `db:"kind"`
 }
 
 // ChangeBoundary is the last change of the page before.
 type ChangeBoundary struct {
-	RevisedAt  timestamp.Time
-	RevisionID int64
+	EditedAt timestamp.Time
+	ID       int64
 }
 
 // PlaceRepository reads the places, which the Python loader writes. They exist
@@ -198,11 +202,13 @@ func (r *placeRepository) StoredClimates(ctx context.Context, ids []string) (map
 }
 
 func (r *placeRepository) Changes(ctx context.Context, before *ChangeBoundary, limit int) ([]ChangeRow, error) {
+	// The inner join leaves out deleted articles, and pages that are none.
 	const columns = `
-		SELECT v.revision_id, v.revised_at, p.slug, p.title, p.kind
-		FROM article_versions v JOIN places p ON p.id = v.place_id`
+		SELECT c.id, c.change_key, c.edited_at, c.bytes_changed, c.section, c.note, p.slug, p.title, p.kind
+		FROM article_changes c JOIN places p ON p.page_id = c.page_id
+		WHERE c.searchable_at IS NOT NULL`
 
-	const order = ` ORDER BY v.revised_at DESC, v.revision_id DESC LIMIT `
+	const order = ` ORDER BY c.edited_at DESC, c.id DESC LIMIT `
 
 	var (
 		rows []ChangeRow
@@ -213,8 +219,8 @@ func (r *placeRepository) Changes(ctx context.Context, before *ChangeBoundary, l
 		err = r.db.SelectContext(ctx, &rows, columns+order+`$1`, limit)
 	} else {
 		err = r.db.SelectContext(ctx, &rows,
-			columns+` WHERE (v.revised_at, v.revision_id) < ($1::timestamptz, $2)`+order+`$3`,
-			before.RevisedAt, before.RevisionID, limit)
+			columns+` AND (c.edited_at, c.id) < ($1::timestamptz, $2)`+order+`$3`,
+			before.EditedAt, before.ID, limit)
 	}
 
 	if err != nil {

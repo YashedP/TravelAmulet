@@ -121,10 +121,10 @@ type pageRequest struct {
 	Cursor string `query:"cursor" validate:"max=200"`
 }
 
-// APIChanges lists the newest revisions of the articles.
+// APIChanges lists the newest edits of the articles.
 //
 //	@Summary		List recently changed places
-//	@Description	Lists the newest revision we hold of each article, newest first. Until live updates arrive these are as old as the last load of Wikivoyage, and `section`, `note`, and `bytes` are null.
+//	@Description	Lists the edits of Wikivoyage's articles that search already knows, newest first, minutes after they were made. `section`, `note`, and `bytes` are null when unknown. `note` is the editor's own summary as plain text of at most 200 characters, and null when the editor was not signed in or it names a person: show it as text, never as HTML.
 //	@Tags			places
 //	@Produce		json
 //	@Param			limit	query		int		false	"Page size"	default(25)	minimum(1)	maximum(100)

@@ -37,6 +37,9 @@ REASONS = {
 # Not the page's fault: trying the next page would fail the same way.
 OUTAGES = (psycopg.OperationalError, psycopg.InterfaceError, KafkaException, ModelMissingError)
 
+# PostgreSQL's class for "this row is too large". psycopg counts it among the outages.
+ROW_TOO_LARGE = "54"
+
 logger = logging.getLogger(__name__)
 
 
@@ -134,7 +137,7 @@ class Worker:
                 try:
                     request, applied = self._try(record)
                 except Exception as error:
-                    outage = isinstance(error, OUTAGES)
+                    outage = is_outage(error)
                     own += not outage
                     reason = "outage" if outage else "message"
                     self._failures.add(1, {"stage": "worker", "reason": reason})
@@ -216,6 +219,11 @@ class Worker:
                 )
                 return True
         return False
+
+
+def is_outage(error: Exception) -> bool:
+    state = getattr(error, "sqlstate", None) or ""
+    return isinstance(error, OUTAGES) and not state.startswith(ROW_TOO_LARGE)
 
 
 def describe(error: Exception) -> str:
