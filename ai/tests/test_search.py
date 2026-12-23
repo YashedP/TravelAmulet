@@ -23,7 +23,12 @@ from travelamulet_ai.app import create_app
 from travelamulet_ai.embedding import DEFAULT_MODEL, Model
 from travelamulet_ai.search.filters import Filters, UnknownRegionError, allowed_places
 from travelamulet_ai.search.ranking import ScoredPassage, fuse, group_by_place
-from travelamulet_ai.search.words import Statistics, _rarest, read_statistics, search_words
+from travelamulet_ai.search.words import (
+    Statistics,
+    _candidates,
+    read_statistics,
+    search_words,
+)
 from travelamulet_ai.settings import Settings
 from travelamulet_ai.telemetry import Telemetry
 
@@ -74,8 +79,8 @@ class PrefersDeserts:
 
 @pytest.fixture
 def world(database: psycopg.Connection, monkeypatch: pytest.MonkeyPatch) -> psycopg.Connection:
-    # In eight articles every word is common, so none may be left out for that.
-    monkeypatch.setattr("travelamulet_ai.search.words.CANDIDATE_SHARE", 100)
+    # In eight articles every word is common, so each one has to be enough alone.
+    monkeypatch.setattr("travelamulet_ai.search.words.RARE_WORD", 1)
     ids = {title: f"wv-{number}" for number, (title, *_) in enumerate(WORLD)}
     for number, (title, kind, template, parent, passages) in enumerate(WORLD):
         place = ids[title]
@@ -178,10 +183,11 @@ def test_a_place_takes_the_score_of_its_best_passage() -> None:
     ]
 
 
-def test_common_words_do_not_choose_the_candidates() -> None:
-    share = {"beach": 0.2, "whale": 0.004, "shark": 0.003, "swim": 0.045}
-    assert _rarest(share) == ["shark", "whale"]
-    assert _rarest({"beach": 0.2, "town": 0.5}) == ["beach"]
+def test_rare_words_and_unusual_pairs_choose_the_candidates() -> None:
+    share = {"shoebill": 0.0005, "snorkel": 0.0012, "calm": 0.01, "beach": 0.2, "town": 0.5}
+    assert _candidates(share) == "'shoebill' | ('snorkel' & 'calm') | ('snorkel' & 'beach')"
+    # Neither word is unusual, and nor are both together.
+    assert _candidates({"beach": 0.2, "town": 0.5}) == "'beach'"
 
 
 def test_a_word_outside_the_statistics_counts_as_rare() -> None:
@@ -227,7 +233,16 @@ def test_words_respect_the_limits(world: psycopg.Connection) -> None:
     assert sorted(hills) == ["Hill Country", "Snow Village"]
 
 
-@pytest.mark.parametrize("question", ["the and of", "?!", "' | \\ & !( :*", "it's a \\'reef"])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "the and of",
+        "?!",
+        " ".join(f"word{n}" for n in range(60)),
+        "' | \\ & !( :*",
+        "it's a \\'reef",
+    ],
+)
 def test_words_survive_odd_questions(world: psycopg.Connection, question: str) -> None:
     by_words(world, question)
 

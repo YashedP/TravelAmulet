@@ -1,14 +1,18 @@
 """Word search: PostgreSQL full text search, with the weight of rare words added.
 
 A question ANDed together finds nothing, because no passage holds every word of it. ORed, it finds
-half the corpus, and ts_rank_cd cannot tell a rare word from a common one. So each word counts by
-its inverse document frequency, as in BM25, and only passages with one of the rarer words are
-ranked. PostgreSQL already keeps the frequencies: ANALYZE stores them for the commonest words.
+half the corpus, and ts_rank_cd cannot tell a rare word from a common one. So:
+
+- Candidates hold one very rare word, or two words that are seldom together. The index alone
+  decides that, without reading a passage.
+- Each word counts by its inverse document frequency, as in BM25. PostgreSQL already keeps the
+  frequencies: ANALYZE stores them for the commonest words.
 """
 
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import combinations
 
 import psycopg
 
@@ -19,9 +23,13 @@ from travelamulet_ai.search.filters import (
     kind_parameters,
 )
 
-# Rank at most about this share of the passages: 8,000 of 400,000. More changed the results little,
-# and the time grows with it.
-CANDIDATE_SHARE = 0.02
+# A word in at most this share of the passages (400 of 400,000) makes a candidate alone.
+RARE_WORD = 0.001
+# Two words make one together when chance alone would put both in at most this share. Beach and
+# town do not. A higher limit reads more passages and does not find more.
+RARE_PAIR = 0.0003
+# A question of 500 characters has more words than are worth the time. The rarest ones stay.
+MOST_WORDS = 30
 # Every part of a passage counts the same. The stored weights favour titles, which lets "Safari
 # West" win every question about a safari.
 _WEIGHTS = "{1, 1, 1, 1}"
@@ -65,14 +73,14 @@ async def search_words(
         "SELECT tsvector_to_array(to_tsvector('english', %s))", (question,)
     )
     row = await cursor.fetchone()
-    words = row[0] if row else []
-    if not words:
+    if not row or not row[0]:
         return []
+    words = sorted(row[0], key=lambda word: (statistics.share(word), word))[:MOST_WORDS]
     share = {word: statistics.share(word) for word in words}
     small = places is not None and len(places) <= SCAN_PLACES
 
     parameters: dict[str, object] = {
-        "candidates": " | ".join(_quote(word) for word in (words if small else _rarest(share))),
+        "candidates": " | ".join(map(_quote, words)) if small else _candidates(share),
         "places": list(places or []),
         "limit": limit,
         **kind_parameters(filters),
@@ -111,15 +119,17 @@ async def search_words(
     return await cursor.fetchall()
 
 
-def _rarest(share: Mapping[str, float]) -> list[str]:
-    chosen: list[str] = []
-    total = 0.0
-    for word in sorted(share, key=lambda word: (share[word], word)):
-        total += share[word]
-        if chosen and total > CANDIDATE_SHARE:
-            break
-        chosen.append(word)
-    return chosen
+def _candidates(share: Mapping[str, float]) -> str:
+    """The query that chooses which passages are worth ranking. The rarest word comes first."""
+    words = list(share)
+    alone = [_quote(word) for word in words if share[word] <= RARE_WORD]
+    pairs = [
+        f"({_quote(first)} & {_quote(second)})"
+        for first, second in combinations(words, 2)
+        if share[first] > RARE_WORD and share[first] * share[second] <= RARE_PAIR
+    ]
+    # Only common words: the rarest of them has to do.
+    return " | ".join(alone + pairs) or _quote(words[0])
 
 
 def _quote(word: str) -> str:
