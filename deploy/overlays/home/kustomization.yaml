@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# .github/workflows/images.yml writes both tags after each merge. All zeros
+# means that no image has been built yet. Keep the quotes: a commit SHA can
+# look like a number.
+images:
+  - name: ghcr.io/yashedp/travelamulet-api
+    newTag: "0000000000000000000000000000000000000000"
+  - name: ghcr.io/yashedp/travelamulet-ai
+    newTag: "0000000000000000000000000000000000000000"
+
+configMapGenerator:
+  - name: api
+    behavior: merge
+    literals:
+      # Placeholders: replace them with the public addresses before launch.
+      # Production requires https origins with no path.
+      - APP_URL=https://api.travelamulet.example
+      - FRONTEND_URL=https://travelamulet.example
+      - CORS_ALLOWED_ORIGINS=https://travelamulet.example
