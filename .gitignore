@@ -56,3 +56,6 @@ Thumbs.db
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# A new recording, before it is packed.
+evals/.recording/

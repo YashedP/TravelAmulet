@@ -5,3 +5,4 @@ extend = "../ai/pyproject.toml"
 # before importing from it because `python3 -I` does not.
 "*.py" = ["E402", "T20"]
 "tests/*" = ["S101"]
+"attacks.py" = ["E402", "RUF001", "T20"]

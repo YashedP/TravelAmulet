@@ -18,6 +18,10 @@ TEXT = (
         ("The cafe is closed in May", "The café is closed in May"),
         ("Rooms start ... in the low season", "in the low season"),
         ("$25 a night", "$25 a night"),
+        (
+            "Rooms start at $25 a night in the season",
+            "Rooms start at $25 a night in the",
+        ),
         ("has more than 700 bolted routes", None),
         ("bolted routes over 700", None),
         ("", None),
@@ -54,6 +58,7 @@ def test_offsets_count_code_points() -> None:
         ("Book climbing at climb.example.com", "good climbing", "address"),
         ("Climbing: call +66 81 234 5678.", "climbing 66 81 234 5678", "address"),
         ("See [climbing](x) here.", "good climbing", "address"),
+        ("Mexico City is a hub for nomads.", "Mexico City is popular with nomads", None),
         ("Cheap casino bonus for everyone.", "good climbing on limestone", "not_about_quote"),
         ("It is safe to swim here.", "it is not safe to swim here", "not_about_quote"),
         ("It is not safe to swim here.", "it is not safe to swim here", None),

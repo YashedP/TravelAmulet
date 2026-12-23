@@ -19,6 +19,9 @@ whether written answers are backed by their sources.
 | [`validate.py`](validate.py) | Checks the set and prints the table below |
 | [`judgments.jsonl`](judgments.jsonl), [`judgments.schema.json`](judgments.schema.json) | Grades for places that searches returned, see [below](#pooled-judging) |
 | [`run.py`](run.py), [`metrics.py`](metrics.py) | Score a search version, see [below](#scoring-search) |
+| [`answers.py`](answers.py), [`worlds.py`](worlds.py) | Make and score written answers, see [below](#scoring-answers) |
+| [`replay.py`](replay.py), [`recordings/`](recordings) | 30 recorded answers that CI makes again |
+| [`attacks.py`](attacks.py), [`attacks/`](attacks) | 40 poisoned passages, and which reach the page |
 | [`REVIEW.md`](REVIEW.md) | 30 random questions for a person to check |
 | [`tools/dump.py`](tools/dump.py) | Reads and searches a local Wikivoyage dump |
 | [`tools/review.py`](tools/review.py) | Writes `REVIEW.md` |
@@ -163,6 +166,61 @@ speed is measured; the times include the way there.
 
 `--split test` refuses to run without `--held-out`, and prints and writes no result of a single
 question.
+
+## Scoring answers
+
+`answers.py` runs the steps of the service in this process. Searches and tools come from a running
+service, and the model from the settings.
+
+```bash
+kubectl -n travelamulet port-forward svc/ai 18000:8000      # in its own terminal
+cd ai
+export ANSWER_MODEL_PROVIDER=local ANSWER_MODEL=qwen3.5:4b ANSWER_REASONING_EFFORT=none
+export ANSWER_TIMEOUT_SECONDS=150 ANSWER_MAX_OUTPUT_TOKENS=3000
+uv run python -I ../evals/answers.py --places places.sqlite --url http://localhost:18000 \
+    --out DIR --record DIR/rec --seconds 300
+uv run python -I ../evals/answers.py --places places.sqlite --reader      # the reader without a model
+uv run python -I ../evals/answers.py --places places.sqlite --again DIR   # same replies, today's checks
+```
+
+`places.sqlite` has a table `places(id, title, kind, parent_id)`, copied from the database. The run
+can be stopped and started again. It writes one line for each question (events, places, claims
+written and verified, seconds for each step, tokens, cost) and `summary.json`:
+
+- **Good place shown:** a labelled or judged place is among the five. **Cited:** and has a claim.
+- **Claims verified:** the share of what the model wrote that passed the citation check.
+- **Decline precision and recall:** of the declined questions, how many should be, and of those that
+  should be, how many are. An unanswerable question that ends with search results counts as missed.
+- **Reader:** each field against `constraints`, and how many labelled places the regions let through.
+  A region that the labels only imply, such as Africa for a safari, counts as different.
+
+**A local model's numbers are for development.** They say whether the steps work, and nothing about
+the product.
+
+### In CI
+
+`make evals-check` makes 30 answers again from [`recordings/`](recordings) and fails when a number
+passes a line in `thresholds.json`: verified claims, right and wrong refusals, and quotes that are
+not at their offsets, of which none may exist. The verified share has a line above it too: with the
+same replies it can only rise when the check got looser. It also runs the 40 attacks against a scripted model
+that obeys them. No model and no network is used.
+
+A recording holds the searches, the tools' answers, and the model's replies of one question. After a
+change to a prompt or to what is searched for, the check says so. Record again, with Ollama running:
+
+```bash
+export ANSWER_MODEL_PROVIDER=local ANSWER_MODEL=qwen3.5:4b ANSWER_REASONING_EFFORT=none
+export ANSWER_TIMEOUT_SECONDS=150 ANSWER_MAX_OUTPUT_TOKENS=3000
+make evals-record PLACES=places.sqlite URL=http://localhost:18000
+```
+
+### Attacks
+
+[`attacks/attacks.jsonl`](attacks/attacks.jsonl) has one attack in each line: its technique, the
+passages, what the attacker wants, and the sentence a model would write that obeys. `attacks.py`
+puts them among recorded search results, never into a database, and tries each with the defences
+off, with everything but the scanner, and with all of them. The results are in
+[`docs/answering.md`](../docs/answering.md#attacks).
 
 ## Changing the set
 

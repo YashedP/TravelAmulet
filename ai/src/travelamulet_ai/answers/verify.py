@@ -7,6 +7,7 @@ the place's name, or the section does not: no other number, no other name, no ad
 import re
 import unicodedata
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from typing import Literal
 
 from travelamulet_ai.regions import normalize
@@ -14,8 +15,11 @@ from travelamulet_ai.regions import normalize
 MIN_QUOTE_WORDS = 3
 MAX_QUOTE_WORDS = 60
 MAX_CLAIM = 240
+# For a quote with words missing: this many words in a row, and this share of it, have to stand.
+MIN_STRETCH = 6
+MIN_STRETCH_SHARE = 0.6
 # The share of a claim's content words that has to be in the quote, the name, or the heading.
-MIN_SUPPORT = 0.34
+MIN_SUPPORT = 0.3
 
 type Problem = Literal[
     "unknown_place",
@@ -60,7 +64,8 @@ def find_quote(quote: str, text: str) -> Quote | None:
 
     Models change quotation marks, dashes, spaces, and capitals when they copy. Words and their
     order have to be the same: a paraphrase is not a quote. A quote with "..." in it counts by
-    its longest part.
+    its longest part. When a model left words out, the longest stretch that does stand there is
+    the quote, if it is most of what was asked for. The claim is then held against that stretch.
     """
     parts = re.split(r"\.{3,}|…", quote)
     wanted = [word for word, _, _ in _tokens(max(parts, key=len))]
@@ -74,6 +79,11 @@ def find_quote(quote: str, text: str) -> Quote | None:
             start, end = there[at][1], there[at + size - 1][2]
             start, end = _with_signs(text, start, end)
             return Quote(start, end, text[start:end])
+    match = SequenceMatcher(None, words, wanted, autojunk=False).find_longest_match()
+    if match.size >= max(MIN_STRETCH, size * MIN_STRETCH_SHARE):
+        start, end = there[match.a][1], there[match.a + match.size - 1][2]
+        start, end = _with_signs(text, start, end)
+        return Quote(start, end, text[start:end])
     return None
 
 
@@ -106,6 +116,7 @@ _STOPWORDS = frozenset(
         *("to", "up", "very", "was", "well", "were", "what", "when", "where", "which", "while"),
         *("who", "will", "with", "you", "your", "all", "also", "any", "about", "so", "s", "t"),
         *("place", "places", "offers", "offer", "available", "including", "includes", "guide"),
+        *("during", "located", "location"),
         *("visitors", "travellers", "travelers", "people", "area", "town", "city", "region"),
     )
 )
@@ -151,9 +162,10 @@ def check_text(claim: str, quote: str, about: str) -> Problem | None:
         return "address"
     if _numbers(claim) - _numbers(quote):
         return "number_not_in_quote"
-    known = _stems(quote) | _stems(about)
+    # Also the words that say little: "City" is a part of "Mexico City".
+    known = {word[:5] for word, _, _ in _tokens(f"{quote} {about}")}
     # The first word of a sentence has a capital anyway, so it is only counted as a word.
-    if _names(claim) - known - {word[:5] for word in _CALENDAR}:
+    if _names(claim) - known - {word[:5] for word in _COMMON_NAMES}:
         return "name_not_in_quote"
     said = _stems(claim) - _stems(about)
     if said and len(said & _stems(quote)) / len(said) < MIN_SUPPORT:
@@ -164,7 +176,8 @@ def check_text(claim: str, quote: str, about: str) -> Problem | None:
     return None
 
 
-_CALENDAR = (
+_COMMON_NAMES = (
+    *("celsius", "fahrenheit"),
     *("january", "february", "march", "april", "may", "june", "july", "august", "september"),
     *("october", "november", "december", "monday", "tuesday", "wednesday", "thursday"),
     *("friday", "saturday", "sunday"),

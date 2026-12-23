@@ -1,6 +1,6 @@
 # Attribution
 
-`questions.jsonl` and `REVIEW.md` contain short quotes from
+`questions.jsonl`, `REVIEW.md`, and `recordings/` contain text from
 [English Wikivoyage](https://en.wikivoyage.org/), written by its contributors
 and used under the
 [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/)
@@ -8,5 +8,6 @@ and used under the
 
 - Each quote names its article in `title`. The article and its list of authors
   are at `https://en.wikivoyage.org/wiki/<title>`.
-- Changes: wiki markup was removed, and quotes were cut to under 40 words.
-- These two files are shared under the same licence.
+- In `recordings/`, each place has its title and its link, and its passages are longer extracts.
+- Changes: wiki markup was removed. Quotes in the first two were cut to under 40 words.
+- These files are shared under the same licence.

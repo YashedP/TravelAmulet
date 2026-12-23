@@ -1,0 +1,321 @@
+{
+ "id": "una-013",
+ "question": "Two weeks in Switzerland including flights from Sydney, five star hotels, total budget $400",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"Two weeks in Switzerland including flights from , five star hotels, total budget $400\", \"hybrid_rerank\", [\"Switzerland\"], []]": {
+   "places": [
+    {
+     "id": "wv-3552",
+     "title": "Bern",
+     "url": "https://en.wikivoyage.org/wiki/Bern",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Bern Region > Bern",
+     "score": 0.6924805151524098,
+     "passages": [
+      {
+       "id": "c18ac76d-7bed-5eb8-b1d0-b6ce8e9dcafa",
+       "section_path": "Sleep > Splurge",
+       "text": "- Hotel Schweizerhof & The Spa, Bahnhofplatz 11. In 2016 the Hotel Schweizerhof in Bern was awarded the \"Luxury Hotel of the Year\" by the Luxury Travel Guide Awards. This five-star hotel is in the core of the city.\n- Bellevue Palace, Kochergasse 3-5. This five-star hotel provides exquisite rooms and attentive service. It is situated next to the Federal Council building, which is appropriate, as it belongs to the state and frequently houses visiting dignitaries and heads of state. The bathrooms alone make this place worth the price, if you can afford it. There is a public bar with tons of old-world charm (and a dress code – no shorts, no trainers) on the ground floor, which is usually nice for a quiet drink. Price: Doubles from Fr. 350 per night, presidential suite from Fr. 2500 a night.\n- Hotel Bern, Zeughausgasse 9. A good value nearing the upper end the Hotel Bern has a great location, near-perfect service and impeccable rooms for somewhat less money than the five-star options. The hotel mainly caters to business travelers, which means that they are more likely to be booked up during the week, and more likely to give you a deal on the weekend. Ask for room 508, not just because it's named for the only Swiss astronaut to date, but also because it has a lovely bay window with a view of the cathedral and of course of neighboring rooftops, offering an especially nice view when it snows. Price: Doubles start at Fr. 180.",
+       "score": 0.6924805151524098
+      },
+      {
+       "id": "d211e337-9ebd-5a08-a985-924d6efb0b24",
+       "section_path": "Sleep",
+       "text": "Price ranges. Budget: Under Fr. 150; Mid-range: Fr. 150 to 300; Splurge: Over Fr. 300\nThe main train station has a tourist office on the west side on the ground floor. They'll try to help you find a hotel room, if you arrive without booking. However, it is better to book ahead if you can, as Bern is a capital city; the budget hotels do tend to fill up on the weekends.",
+       "score": 0.009406722644856355
+      },
+      {
+       "id": "33fedd80-48fe-55c2-a871-39bb9b26e341",
+       "section_path": "Sleep > Budget",
+       "text": "- Landhaus, Altenbergstrasse 4 (near the bear pit). A cute, friendly, and well-kept place with a good restaurant and bar downstairs. (If they are fully booked ask to crash in the TV room, Fr. 34). Check-out: Reception is open until 22:00. Price: Fr. 90-160.\n- Bern backpackers - Hotel Glocke, Rathausgasse 75. A member of the Swiss Backpackers Association in the centre of the old town this highly favored backpackers' hotel is a 10-15 min walk from the central train station they have Internet, games and laundry facilities, solid security and no more than six beds in a room. There are also kitchen facilities, a big common room with a TV, a pool table, games, movies at night, and a gift shop. Price: Prices from Fr. 31 per person, per night.\n- Youth Hostel, Weihergasse 4. 187 beds in all, consisting of two, four, five and six-bed rooms and two group rooms, one with eighteen and one with 20 beds. Showers and WC on each floor, the security is lacking though, and theft is common in the dorms, given the area the hostel is in.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-34835",
+     "title": "Switzerland",
+     "url": "https://en.wikivoyage.org/wiki/Switzerland",
+     "kind": "country",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland",
+     "score": 0.5986315161166212,
+     "passages": [
+      {
+       "id": "27ef9e10-8731-5e3e-a362-8a308cdd241c",
+       "section_path": "Sleep",
+       "text": "These go from 5-star hotels to campgrounds, youth hostels or sleeping in the hay. Types of hotels in Switzerland include historic hotels, traditional hotels, inns located in the country, spas and bed and breakfasts.\nCompared to other European countries, accommodation in Switzerland is in general amongst the more expensive. Hotel rates in Switzerland can get quite expensive, especially in popular ski resort areas and major cities.\nThe following prices can be used as a rule of thumb:\n- 5-star-hotel: from Fr. 350 per person/night\n- 4-star-hotel: from Fr. 180 per person/night\n- 3-star-hotel: from Fr. 120 per person/night\n- 2-star-hotel: from Fr. 80 per person/night\n- Hostel: from Fr. 30 per person/night\nThe Swiss hotel stars are issued by the hotelleriesuisse Swiss Hotel Association. All members of hotelleriesuisse must undergo regular quality tests to obtain their hotel stars. On swisshotels.com you can find information on hotel stars, infrastructure and specialisations.\nTips are included with all services. For special efforts, a small tip, usually by rounding up the sum, is always welcome.\nThere is also a hostel network in Switzerland for students, the prices of Swiss Youth Hostels are on the usual European level.",
+       "score": 0.5986315161166212
+      },
+      {
+       "id": "0cb00fd4-637c-58d6-80fe-ef5cdb2b69e2",
+       "section_path": "Sleep",
+       "text": "Most accommodation in Switzerland can now be found and booked through the major internet booking sites, even hotels and huts in remote areas. Even so, most tourist areas in Switzerland have a tourist office where you can call and have them book a hotel for you for a small fee. Each town usually has a comprehensive list of hotels on their web site, and it is often easier and cheaper to simply book directly with the hotel. Some hotels will request that you fax or email them your credit card information in order to secure a reservation. In general, hotel staff are helpful and competent, and speak English quite well.\nAs in most European countries, Switzerland offers a wide range of accommodation possibilities. These go from 5-star hotels to campgrounds, youth hostels or sleeping in the hay. Types of hotels in Switzerland include historic hotels, traditional hotels, inns located in the country, spas and bed and breakfasts.",
+       "score": 0.03984033512611038
+      },
+      {
+       "id": "0ac2c726-e9fe-5234-a499-9683992298ef",
+       "section_path": "Get in > By plane",
+       "text": "Major international airports are in Zurich ZRH, Geneva GVA and Basel (for the Swiss part: BSL), with smaller airports in Lugano LUG and Bern BRN. Some airlines fly to Friedrichshafen, Germany which is just across Lake Constance (the Bodensee) from Romanshorn, not too far from Zurich.\nBasel airport is a peculiar case, as it also serves neighbouring Mulhouse and Freiburg and has three different IATA codes, as well as different customs procedure (and sometimes even airfares) depending on whether you fly to \"Basel\" or \"Mulhouse\". The airport also has an area code for the \"metro-area\" EAP that should get you flights for both destinations.\nAlmost all major European airlines fly to at least one Swiss airport. The flag carrier of Switzerland is Swiss International Airlines, a member of Star Alliance and the Lufthansa Group. Together with their subsidiaries, charter/holiday airline Edelweiss Air, they offer connections to most major airports across Europe, as well as many intercontinental destinations.\nAdditionally, some smaller Swiss-based airlines also offer connections to Switzerland: Etihad Regional mainly from Geneva and Lugano, Helvetic Airways from Zurich and Bern.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-40481",
+     "title": "Zurich",
+     "url": "https://en.wikivoyage.org/wiki/Zurich",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Zurich (region) > Zurich",
+     "score": 0.39426725286118836,
+     "passages": [
+      {
+       "id": "a5a94957-8ebe-5e6d-86d0-4e36528421e8",
+       "section_path": "Sleep > Splurge",
+       "text": "- Hotel Widder, Rennweg 7. Known for excellent service and location in the old town, 1-2 min from Bahnhofstrasse. Price: From Fr. 600 single room to Fr. 1500 for 1-bedroom suite.\n- Movenpick Zurich Airport Hotel. Glattbrugg. 5-star hotel minutes from Zurich Airport offering accommodation, 3 restaurants, meeting & conference facilities and a gym.\n- Hotel zum Storchen, Am Weinplatz 2. On the river Limmat with an exclusive restaurant.\n- Baur au lac, Talstrasse 1. Located at the lake, excellent restaurant, popular with actors, celebrities, and politicians.\n- Savoy Baur en Ville, Paradeplatz. Rooms are clean and modern but small.\n- Park Hyatt Zurich, Beethovenstrasse 21. expensive but has a very nice room and spa there is a casino too. Price: Fr. 1650.\n- Dolder Grand. Kurhausstrasse 65, flagship hotel of Zurich with amazing view and excellent spa.\n- ALDEN Hotel Splügenschloss, Splügenstr. 2. A small and intimate five-star boutique hotel in Zürich, located on a quiet side street, near the lakeshore and Bahnhofstrasse. The hotel comprises of two restored landmark buildings and has a modern interior.\n- Zurich Marriott Hotel, Neumühlequai 42 (5 walking minutes from Zurich HB (Main Train Station)). International business hotel with spacious guest rooms, popular restaurants, meeting facilities and a fitness center.",
+       "score": 0.39426725286118836
+      },
+      {
+       "id": "cdbcb7f4-7367-5e82-81c8-74f0e27eebec",
+       "section_path": "Get in > By plane",
+       "text": "Almost every large hotel in Zurich provides shuttle buses from the airport to your hotel. The stops for these buses are a short walk to the right from Terminal 1 arrivals.\nZurich Airport has high passenger costs due to several noise reduction and approach restrictions. Most no-frill airlines fly to Basel which is 1 hour away by train. EasyJet offer several flights to Germany, the UK and Southern Europe.\nIf you are travelling without a Schengen Visa to another destination in Europe (via Zurich airport) and if you are not a European citizen, you must not stay in Europe for longer than 90 days — even if your final destination would allow citizens of your country to stay for more than 90 days. Failure to do so will lead to very high fines (around €8100) should you try to leave Europe via Zurich airport.\nZurich Airport offers free WiFi for all guests for a maximum of two hours. A mobile phone capable of receiving texts in Switzerland is required. Travelers have to connect to the \"ZurichAirport\" network and register their cell phone number. The user will receive the access code via text message. After the free hour, there is a five-hour waiting period before you can access the next free hour.",
+       "score": 0.049872265070936214
+      },
+      {
+       "id": "bf14861d-b889-51cf-b643-4a666ad320cb",
+       "section_path": "Sleep > Budget",
+       "text": "- Hotel Schäfli, Badergasse 6. The location is the draw in this somewhat run-down hotel. Situated in the old town near the station and by the charming Niederdorfstrasse, where there are tons of bars and restaurants. The shower has a timer. Be sure to get all the coins for the shower you need by Saturday, as the reception desk closes on Sundays. Fr. 102 for a double room.\n- Hotel Neufeld, Friesenbergstrasse 15. The comfortable, modern 3-star owner-run hotel is located just a few minutes away from the city centre. All 40 new renovated rooms are comfortable and modern furnished. Perfect for businespeople and tourists. The rates start from Fr. 110 for a single and Fr. 155 for a double room, including tax breakfast and free wifi.\n- Hotel St. Georges, Weberstrasse 11. Traditional and charming owner run hotel in the city centre, 10 minutes walking distance to the train station. Convenient for businespeople as well as tourists and backpackers. The rates start from Fr. 99 for a single and Fr. 228 for a double room, including tax, breakfast and free Wifi.",
+       "score": 0.03602875423472923
+      }
+     ]
+    },
+    {
+     "id": "wv-12572",
+     "title": "Geneva",
+     "url": "https://en.wikivoyage.org/wiki/Geneva",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Western Switzerland > Geneva",
+     "score": 0.3219969238550039,
+     "passages": [
+      {
+       "id": "292e7999-91e9-5d93-b383-946f08b840fe",
+       "section_path": "Sleep > Splurge",
+       "text": "- Grand Hotel Kempinski, 19, Quai du Mont-Blanc (Central on north shore). Very modern and luxurious 5-star hotel, popular with corporate clients. Features a mini-mall, health club and conference rooms. Price: From Fr 580.\n- Hotel President Wilson, 47 Quai Wilson (North shore 1 km N of Pont du Mont-Blanc). Modern five-star hotel, bright decor and many rooms with lake view. Popular with UN staff and Arab families, has one of the best Lebanese restaurants in town. Price: From Fr. 400.\n- Hotel Metropole Geneva, 34 Quai Général Guisan (Central, on south shore of lake). Five-star hotel with nice old ambiance, good service. Faces the Jardin Anglais, but for views of the lake or jet d'eau take a room on 3rd floor or higher (one of the suites). Price: From Fr. 430.\n- Le Richemond, Jardin Brunswick (Central, on north shore of lake). Five-star hotel in Art Deco style. With restaurant & spa. The Royal Armleder Suite rates as one of the top ten most expensive suites in the world.",
+       "score": 0.3219969238550039
+      },
+      {
+       "id": "c1f14b4f-b3d9-5f3e-801e-16d97e989e2f",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Grand-Pré Hotel, 35, rue du Grand-Pré (1 km NE of centre). Four-star hotel, was under Swiss Quality banner but no longer listed there, and may not be open.\n- Hotel Mon-Repos, 131, rue de Lausanne (2 km N of centre). Three-star superior hotel situated close to UN and botanic gardens. Price: Doubles from Fr. 230.\n- Hotel N'vY, 18, rue Richemont (Bus up Rue Paquis). Arty, renovated mid-range hotel. Internet is included. Good location close to the lake. Price: from Fr. 190.\n- Hotel Ibis Genève Centre Gare, 10 rue Voltaire (three blocks S from Cornavin station, just N of railway viaduct). A typical clean chain hotel, with basic room facilities. The hotel is centrally located, yet on a quiet street so it's a great base for weekend sightseeing travellers. Check-out: 12:00. Price: Doubles from Fr. 156, excluding breakfast.\n- Residence La Reserve, 1 Avenue du Jura, Ferney Voltaire France (Just N of airport through tunnel into France). Pleasant 4-star hotel with garden, gym and swimming pool. Free wifi internet. Suites & studios with small kitchens. Take bus F to the airport or downtown Geneva. Price: €150.",
+       "score": 0.13283217043810927
+      },
+      {
+       "id": "09d5da0b-bde6-593e-bda2-853fee504d0c",
+       "section_path": "Sleep > Splurge",
+       "text": "There are several grand hotels in Geneva with old-world luxury and distinguished guest lists.\n- Les Armures, 1 Rue du Puits St-Pierre (In the centre of old town near St Pierre Cathedral). Lovely 17th-century building in the old town with notable guest list, rooms modern Scandinavian-style. Price: From Fr. 450.\n- Beau Rivage, 13 Quai du Mont-Blanc (Central, north shore of the lake). Grand old five-star hotel with beautiful interior, old European style, impeccable service. Outstanding restaurants & choice of vintage wines. In 1898 Empress Elisabeth of Austria stayed here, but she was stabbed by an anarchist on the promenade outside and died. Price: From Fr. 600.\n- Four Seasons Hotel Des Bergues, Quai des Bergues 33 (North shore next to Pont du Mont-Blanc). The oldest of Geneva's super-luxury hotels, this palace faces the old town from a superb central right-bank position. A favourite among European royalty. Price: From Fr. 500.",
+       "score": 0.08092833926091579
+      }
+     ]
+    },
+    {
+     "id": "wv-2883",
+     "title": "Basel",
+     "url": "https://en.wikivoyage.org/wiki/Basel",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Northwestern Switzerland > Basel",
+     "score": 0.09907117578085764,
+     "passages": [
+      {
+       "id": "ab0b85bc-464c-5e11-9616-0ebf720f3730",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Radisson Blu Hotel, Basel, Steinentorstrasse 25 (by Heuwaage viaduct). Renovated, fully air conditioned, great lobby bar and fair restaurants: Steinenpick and Kaffi-Muehli. Pleasant and helpful staff. Standard rooms are of modest size, not much view, unless you go high-end deluxe business class. Price: Fr. 150-250.\n- Hotel Metropol, Elisabethenanlage 5, CH-4002 (Close to railway station). Modern 4-star city hotel. Price: From Fr. 100.\n- Muttenz Hotel Baslertor, St. Jakob-Strasse 1, CH-4132 (3 km east of centre). Three-star hotel in suburb of Muttenz. Price: From Fr. 100.\n- Pullman Basel Europe (formerly Mercure Basel Europe), Clarastrasse 43 (Next to Messe and Congresszentrum, take Tram 1 or 2 from SBB). Modern and elegant Pullman, 4-star, decked out in a subdued mix of beige, brown and gray. Upper floor rooms have a terrace with views over the rooftops of Basel. With gym and restaurant. Price: Fr. 120.\n- Dorint Hotel An der Messe, Schönaustrasse 10, 4058 Basel. Modern boxy affair with 171 rooms & studios, two minutes' walk from the fair and congress centre. Price: Fr. 100.\n- Engel, Kasernenstrasse 10, Liesta (Liestal is a suburb 15 km from the centre.) Four-star hotel. Price: Fr 150-200.",
+       "score": 0.09907117578085764
+      },
+      {
+       "id": "f422462b-df00-5f28-99f9-2d0229ac1c83",
+       "section_path": "Sleep > Splurge",
+       "text": "- Teufelhof, Leonhardsgraben 49 (edge of the old town). 3-star boutique hotel, with spacious modern rooms in an 18th-century mansion. Each room has an individual artistic design. Also two restaurants and its own theatre. Price: Fr. 350-550.\n- Les Trois Rois (Drei Könige / Three Kings), Blumenrain 8 (on the bank of the Rhine by Mittlere Brücke). Sumptuous, grand old 5-star hotel. The Three Kings are understood to mean the Magi - who didn't stay, but the glittering clientele has included Napoleon Bonaparte, Voltaire, Charles Dickens, Theodor Herzl, Jean-Paul Sartre, Duke Ellington, and the Dalai Lama. In 2001 Pierre Boulez was brusquely awoken at 06:00 by the police. They'd discovered that he'd said that \"opera hoses should be blown up\" - in an interview in 1967. Price: Fr. 500.\n- Hotel Euler, Centralbahnplatz 14 (Next to main railway station). Lovely if somewhat old-fashioned 4-star hotel. With own garage. Price: From Fr. 250 single to Fr. 880 for a suite.",
+       "score": 0.09877872242755582
+      },
+      {
+       "id": "ab78048a-ca27-5b2f-ae73-15e075f1d41b",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Aparthotel Adagio Basel City, Hammerstrasse 46. Central 3-star with 77 self-catering studios or 1-bedroom apartments, with contemporary decor. Price: From Fr. 100.\n- Au Violon, Im Lohnhof 4. 3-star boutique hotel in converted detention centre - no surprise the rooms in former cells are small. Those in former police offices are a bit bigger. Ranged around a tree-lined courtyard with fountain. Also a French brasserie restaurant, with indoor and outdoor seating. Price: From Fr. 150 double.\n- Schweizerhof, Centralbahnplatz (next to the SBB Station). 3 star, handy for local transport. Price: Double from Fr. 130.\n- Krafft Basel, Rheingasse 12, Kleinbasel (on the shore of the Rhine). 3-star historic hotel (Hermann Hesse wrote parts of his novel Steppenwolf here); renovated in boutique-style, mixes old with contemporary design. Price: Doubles from Fr. 230.\n- Münchnerhof Swiss Q Hotel, Riehenring 75 (Opposite fair ground, 600 m from main railway station). Three star hotel. Price: From Fr. 70.\n- Gaia Hotel (formerly St.Gotthard), Centralbahnstrasse 13, CH-4002 (Opposite main railway station). Four-star hotel. Price: From Fr. 150.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-33857",
+     "title": "Spiez",
+     "url": "https://en.wikivoyage.org/wiki/Spiez",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Bernese Highlands > Spiez",
+     "score": 0.0957736678516934,
+     "passages": [
+      {
+       "id": "92494b83-8393-5e22-a635-0d572f96e8f4",
+       "section_path": "Sleep",
+       "text": "Budget:\n- Krone. Seestrasse. Shared bathrooms.\nMid-range:\n- Hotel Bellevue, Seestrasse 36. Price: Fr. 150.\n- Eden Swiss Quality Hotel, Seestrasse 58. Four star superior hotel situated 0.5km away from the railway station, 100 m from the city center. Price: Single room from Fr. 215, double room from Fr. 305.\nSplurge:\n- Hotel Belvédère, Schachenstrasse 39.",
+       "score": 0.0957736678516934
+      }
+     ]
+    },
+    {
+     "id": "wv-22909",
+     "title": "Montreux",
+     "url": "https://en.wikivoyage.org/wiki/Montreux",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Western Switzerland > Vaud > Montreux",
+     "score": 0.041393326981619086,
+     "passages": [
+      {
+       "id": "97b49cad-df72-5b4d-8db5-91a26d0f03fc",
+       "section_path": "Sleep > Splurge",
+       "text": "- Le Montreux Palace, Grand Rue 100. A Belle Epoque-style building constructed in 1906, this renovated hotel is part of the Fairmont group (previously owned by Raffles), offers the usual 5-star amenities, and overlooks Lake Geneva.\n- Suisse-Majestic, Avenue des Alpes 45. In a town of very fancy hotels the Suisse-Majestic stands out at least for its fine location. Also it's a four-star and as such not nearly as expensive as the five-stars further down the list, so given that it receives rave reviews this makes the Majestic a great value.\n- Mirador Kempski, 1801 Mont-Pèlerin. A chateux-like hotel sitting in the foothills above Vevey and Montreux.\n- Royal Plaza, Grand-Rue 97. This renovated hotel sits right on the shores of Lake Geneva and can offer you 5-star views of the \"Swiss Riviera\" - if you manage to get a room on that side of the hotel.",
+       "score": 0.041393326981619086
+      },
+      {
+       "id": "71dfcbd6-9d84-54fe-b759-a3a6e60a23e0",
+       "section_path": "",
+       "text": "Montreux is mostly known for its world-famous two-week-long Jazz Festival, but it is well worth a wander through, if only to get to the scenic Château de Chillon or to get to the hiker's paradise of Hauts de Montreux.",
+       "score": 0.0
+      },
+      {
+       "id": "58685859-8f77-552f-bcd3-a63d9e7bf95b",
+       "section_path": "Sleep > Budget",
+       "text": "- Hôtel-Restaurant de la Rouvenaz, Rue du Marché 1. The Italian restaurant in this family-owned hotel seems to get more attention than the building, however accommodations are an inexpensive bet near the city center. Groups of up to 24 can rent out the entire place.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-20462",
+     "title": "Lucerne",
+     "url": "https://en.wikivoyage.org/wiki/Lucerne",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Central Switzerland > Lucerne",
+     "score": 0.017085421887534886,
+     "passages": [
+      {
+       "id": "f62fe2e2-944f-5fe4-98b9-11120d5b15f9",
+       "section_path": "Sleep",
+       "text": "For its size, there are quite a few places to stay in Lucerne, in all price ranges. If you stay overnight, your accommodation should give you a free Visitor Card Lucerne which grants various discounts, most notably free travel within zone 10 (Lucerne city) on all public transport except ferries. This includes transport to your lodgings, just show your reservation if asked.\nBudget:\n- Lion Lodge Luzern, Zürichstrasse 57. Next to Lion Monument, Old Town and shopping centre. Free kitchen facilities and bed sheets. 3 large verandas. Dorm/shared rooms from Fr. 32.\n- Backpackers Lucerne, Alpenquai 42. Dormitory: no curfew, no lockout, no membership, Phone them as they don't accept e-mail booking. Free kitchen facilities. It's a very nice place, clean, close to the lake and the old town. A lot of clubs (Treibhaus, Schüür) are just around. Price: Fr. 32/person/night; Double Room: Fr. 36/person/night (sheets included).\n- Youthhostel Lucerne, Am Rotsee, Sedelstrasse 12. Dorm rooms only, from Fr. 30.\n- Private rooms. Ask for them at the tourist information.\n- Capsule Hotel Old Town, Zürichstrasse 33. Capsule Hotel for the light budget. With good common room facilities.",
+       "score": 0.017085421887534886
+      },
+      {
+       "id": "5ddc4cda-feb9-5b1e-a178-7e83b23c56b0",
+       "section_path": "Sleep > Splurge",
+       "text": "- Grand Hotel National, Haldenstrasse 4. Opened 1870, the Grand instantly became Lucerne's most recognizable hotel and arguably remains so do this day. César Ritz learned the ropes of the luxury hotel trade by managing the Grand Hotel here for ten years before striking off on his own. Price: A single room starts at Fr. 300 per room per night.\n- Hotel Schweizerhof, Schweizerhofquai 3a. Price: Opened 1845 as Lucerne's first proper hotel and housed in a palatial lakeside building on the north shore, the Schweizerhof is one of the grand old hotels of Lucerne, and is priced accordingly.\n- Palace Luzern, Haldenstrasse 10. The hotel is a haven of hospitality which combines old world charm with the most modern comforts. The ambience is one of stylish elegance.\n- The Hotel, Sempacherstrasse 14. Billing itself as a boutique hotel, with interior design by the French architect Jean Nouvele, \"The Hotel\" is as posh as it gets just about anywhere. The theme is classic French with an Indochinese touch which suggests an easy-beats/spy film soundtrack.\n- Art-Deco Hotel Montana, Adligenswilerstrasse 22. Slightly above the lake and offers amazing views over the lake and mountains. Its rooms are modern (art deco), well maintained and the service is superior. Also the Scala Restaurant (15 Gault Millau points) and the Sunday brunch are very popular. Check-in: 14:00. Check-out: 12:00. Price: from Fr. 250.",
+       "score": 0.0
+      },
+      {
+       "id": "be4970ea-2162-5ea0-b12b-71476df7699e",
+       "section_path": "Do > Events",
+       "text": "- Fasnacht. Some cities of Switzerland, including Lucerne and Basel, celebrate a rousing carnival just before Lent each year. The version celebrated here is famous for its chaotic \"march any direction you like\" street parades of the so-called Guugemusig (band of wind instruments and drummer, typical to the carnival of Central Switzerland) and elaborate masks. The carnival week of Lucerne starts at the end of February on Fat Tuesday and ends at Ash Wednesday. The programme in short: Fat Tuesday, Urknall (big bang) at 05:00 is the official beginning, music on the streets all the day in the city, mask parade from 14:00 along the lake, music on the streets in the evening; Friday to Sunday music and mask parades in all the towns and villages of the region; Güdis Monday, second Urknall at 06:00, rest ditto Fat Tuesday; Thursday, big street concert in the whole old town and surroundings, end of the official carnival at midnight, but it continues in the bars until the morning of Ash Wednesday. As with carnival elsewhere, the exact date on the calendar is variable according to the phase of the moon. You find the date of the next Fat Tuesday (SchuDo, Schmutziger Donnerstag) here. If you don't want to be recognised as a tourist, put on some colorful clothes. Most of the locals dress in colors or in masks. The cities of Zürich and Berne have started to copy Central Switzerland's carnival.\n- Luzer Live. Music festival in July.\n- Lucerne Festival, Lucerne, Switzerland. Classical music festival. Thrice a year, visiting world-class orchestras and star conductors.\n- Luzerner Fest. Music festival in June–July.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-19233",
+     "title": "Lausanne",
+     "url": "https://en.wikivoyage.org/wiki/Lausanne",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Western Switzerland > Vaud > Lausanne",
+     "score": 0.0009668620652935678,
+     "passages": [
+      {
+       "id": "52abf63a-f393-58c0-a6fd-854edc9d7ceb",
+       "section_path": "Eat > Budget",
+       "text": "The usual tricks for budget travel dining work in Lausanne as well. There are three grocery stores inside the train station which are open every day until midnight (a bit expensive), Aldi is in the back of the station below track 9, and it represents a good alternative. There are plenty of great places to take your picnic: for instance, you might try the Crêt de Montriond. To get there go below the railways, take the stairs and go to the main avenue, then turn to the left. After the turn you should see a green hill around the size of a five-storey building directly in front of you. If you are closer to the port of Ouchy, there are two groceries open every day: \"Migros\" which is near the Mövenpick Hotel and another \"Coop Pronto\", which is just uphill from the Chateâu d'Ouchy.\nIf you have a valid student ID, many budget and even some mid-range restaurants offer a student menu for a reduced price.",
+       "score": 0.0009668620652935678
+      },
+      {
+       "id": "a163cae8-e39e-53c2-a54b-b97432f54442",
+       "section_path": "Get around > By metro",
+       "text": "A free metro and bus pass valid for two weeks is provided to all Lausanne hotel guests.\nMetro (and bus) tickets are sold from vending machines at all stops, and at the main train station and the Flon. Normal tickets are sold by distance, as determined by a zone system. You can determine the number of zones your ticket needs to cover by inspecting the diagram on the ticket machines, or on the free map available at all ticket-sales points. Tickets are available for single rides, return, and in day and week passes. Most ticket machines at Metro and bus stops do not issue change. The CFF Abonnement General rail passes are good for unlimited travel throughout the TL and LEB system.\nIf you have a CFF pass for non-Swiss travellers you should ask at the main station if your pass covers the local transit system, since some passes do and others don't.\nAs of Jul 2013 a \"short ride\" ticket costs (3 stops max, valid 30min) Fr. 1.90, a one-hour ticket, Fr. 3.50 and a day ticket Fr. 8.80. As in Geneva, there are ticket vending machines at the stations.",
+       "score": 0.0
+      },
+      {
+       "id": "da9ccc8e-d534-57ce-aad2-20e0ea881ad9",
+       "section_path": "Sleep",
+       "text": "Most of the hotels in Lausanne are in the mid-price range, though there are also a number of luxury hotels as you would expect in the city which hosts the International Olympic Committee. There are also a few cheapies.\nBudget:\n- ADA-Logements, Av. de Tivoli 60. A good value bed and breakfast with 12 rooms, with a pleasant and relaxed atmosphere. Price: Fr. 50/100.\n- Jeunotel, Ch. du Bois-de-Vaux. This hotel near the university and sporting complexes offers 55 casual rooms aimed at younger travellers, with 6 rooms designed for the needs of chaperones. Price: Starting at Fr. 32 for a bed in a triple, Fr. 54/85 for singles without/with shower.\n- Lausanne GuestHouse, Epinettes 4. Near the CFF railway station, thus in easy range of the centre of Lausanne. It's in a nice 19th-century town house. Unfortunately the guest house is scheduled for demolition in a few years to make way for another rail platform. Price: Place in a four-bed room starting at Fr. 36, Fr. 88 for a single (with shower).",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-40354",
+     "title": "Zermatt",
+     "url": "https://en.wikivoyage.org/wiki/Zermatt",
+     "kind": "city",
+     "country": "Switzerland",
+     "breadcrumb": "Europe > Central Europe > Switzerland > Valais > Zermatt",
+     "score": 0.0,
+     "passages": [
+      {
+       "id": "2d52c720-7a04-5a65-94e2-b807dcd9e9cb",
+       "section_path": "Sleep",
+       "text": "For a tiny hamlet, Zermatt has more hotels than most big cities. There are 126 hotels and over 2700 apartments to rent for holidays. However, hotels and apartments can be sold out months, or even a full year before the major holidays. If you want a reasonably priced room, consider booking many months before your stay.\nThere are other options. You can camp, or as throughout Europe vacation apartments are the rage. Timeshares are another option: if you know you want to ski one week per year, maybe go in with a friend or two on a property. Foreigners are allowed to buy up to a certain square meterage in Switzerland, and you are free to lease, rent, or otherwise assign the property any way you like, barring industrial use.\nCamping:\nIf you're on a budget, try camping there is a camping area open in Zermatt during the summer months. It's to the left of the train station's main exit. Follow the street for a couple of hundred metres.\nThe campsite in Täsch is only about 100 metres (330 ft) from the train station and works out at about Fr. 20 a night for 2 people sharing a small tent without a car.\nStove fuels are quite hard to find although you can buy them in some of the outdoor shops in Zermatt. You are unlikely to find any in Täsch. MSR butane/propane canisters and Coleman's liquid fuel are definitely available if you hunt around. You can also buy fondue fuel (usually meths) which will work well in Trangia stoves.",
+       "score": 0.0
+      },
+      {
+       "id": "5b1bc58d-aec1-5194-8a85-d0820e1c2e1c",
+       "section_path": "Sleep > Budget",
+       "text": "Despite the great number of hotels, pensions, and vacation apartments in Zermatt, few can be considered \"budget\".\n- Hotel Bahnhof, Bahnhofplatz 54. Simple accommodation opposite the station. There are rooms with and without bathrooms. Check-in: 08:00–11:00. Check-out: 14:00–19:00. Price: Dorm Fr. 36, rooms from Fr. 55/95.\n- Matterhorn Hostel, Schluhmattstrasse 32. Price: Dorm accommodation for Fr. 33, or Fr. 29 for stays of 3 nights and longer.\nIf extensive hiking is in your plans, mountain huts may be an option.\nNear the base of the Matterhorn, the SAC-operated Schönbielhütte offers dormitory lodging for Fr. 80. SAC members are accommodated first and enjoy cheaper rates. Schönbielhütte is a 4-hour hike from Zermatt via Zmutt, but consider the more scenic 6 hour route via Pension Edelweiss, Hotel du Trift, and Höhbalmen.\nNear Rothorn, the Fluhalp Restaurant offers dorm accommodation for Fr. 29 or doubles for Fr. 86. Fluhalp is accessible on foot (3 hours from Zermatt via Winkelmatten) or by funicular or cable car (Zermatt-Sunnega-Blauhard, then 45 min walk).\nThe mountain hut Regina Margherita is located at the top of a 4554m mountain, making it the highest-placed building in Europe. It provides around 100 places to sleep and basic amenities including food.\nIf you are planning to ski in Zermatt, consider staying on the Italian side. Lodging there is much cheaper compared to Zermatt, and you can still easily access the Zermatt Ski Resort, but you will need a more expensive ski pass to cover access to the two regions.",
+       "score": 0.0
+      },
+      {
+       "id": "579f4821-bb8d-5b24-bcf1-59409672e747",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Hotel Allalin, Kirchstrasse 40. A beautiful hotel that is in the centre of the action in Zermatt. The hotel features incredible woodwork a friendly and accommodating staff and some rooms feature views of the Matterhorn.\n- Walliserhof, Bahnhofstrasse0. The four-star hotel built in typical Valaisan chalet style is on the main street, 300m from the train station. Price: Double from Fr. 350.\n- Alpenroyal. Three-star hotel 300m away from the train station and the city centre. Price: Single room from Fr. 180, two-person room from Fr. 239 (low season 2009).\n- Schönegg. Four-star superior hotel 300m away from the train station and the city centre. Price: Single room from Fr. 180, Two-person room from Fr. 239 (low season 2009).",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\n  \"thought\": \"The user requests a two-week trip to Switzerland starting from Sydney with flights and five-star hotels within a $400 budget; this contradicts geography and economic feasibility, making it impossible.\",\n  \"verdict\": \"impossible\",\n  \"months\": [6, 7, 8],\n  \"regions\": [],\n  \"not_regions\": [\"anywhere but Switzerland\"],\n  \"budget_amount\": 400.0,\n  \"budget_currency\": \"USD\",\n  \"budget_period\": \"trip\",\n  \"budget_level\": \"low\",\n  \"trip_days\": 14,\n  \"traveller\": null,\n  \"place_kind\": null,\n  \"temperature\": null,\n  \"dry\": false,\n  \"needs\": []\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1478,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 176,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\"thought\": \"The traveler asks for five-star hotels with a total budget of $400 for two weeks (14 nights). This equates to roughly $29 per night, or Fr. 85-90 (assuming current exchange rate), which is extremely low for a 5-star experience in Switzerland where the passages state rates start from Fr. 350–600+ per night. None of the listed five-star hotels can fit within the financial limit. No place meets the criteria.\", \"answerable\": false, \"best\": []}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 4191,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 118,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

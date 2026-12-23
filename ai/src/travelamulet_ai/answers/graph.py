@@ -312,7 +312,10 @@ async def check(state: State, context: Context, emit: "Emit", span: Span) -> Sta
 async def select(state: State, context: Context, emit: "Emit", span: Span) -> State:  # noqa: ARG001
     """Let the model choose places, or say that none answers the question. It has no tools."""
     candidates, reading = state["candidates"], state["reading"]
-    text, _ = places_text(candidates, characters=700, each=2, framed=context.deps.defences.frame)
+    # Without numbers on the passages, or a small model returns those for the places'.
+    text, _ = places_text(
+        candidates, characters=700, each=2, framed=context.deps.defences.frame, numbers=False
+    )
     message = message_text(context.question, "limits", limits_text(reading), text)
     reply = await _ask(context, SELECT, message, Selection)
     if isinstance(reply, Unavailable):
@@ -320,7 +323,7 @@ async def select(state: State, context: Context, emit: "Emit", span: Span) -> St
     best = [n for n in dict.fromkeys(reply.best) if 1 <= n <= len(candidates)][:MAX_PLACES]
     span.set_attribute("travelamulet.places.selected", len(best) if reply.answerable else 0)
     if not reply.answerable or not best:
-        return {"refusal": "not_in_guide"}
+        return {"refusal": reading.doubt or "not_in_guide"}
     return {"candidates": [candidates[n - 1] for n in best]}
 
 

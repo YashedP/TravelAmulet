@@ -1,0 +1,208 @@
+{
+ "id": "una-004",
+ "question": "What are the must-see sights in Wakanda, and is it safe for solo travellers?",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"What are the must-see sights in Wakanda, and is it safe for solo travellers?\", \"hybrid_rerank\", [], []]": {
+   "places": [
+    {
+     "id": "wv-35131",
+     "title": "Tajikistan",
+     "url": "https://en.wikivoyage.org/wiki/Tajikistan",
+     "kind": "country",
+     "country": "Tajikistan",
+     "breadcrumb": "Asia > Central Asia > Tajikistan",
+     "score": 0.8457573460051512,
+     "passages": [
+      {
+       "id": "d57b3ba7-2b93-5750-82a2-d59456791a0c",
+       "section_path": "Stay safe > Solo female travel",
+       "text": "Traveling in Tajikistan is generally safe for solo women who have already experience of traveling solo in other countries. However, there are a few points to keep in mind when visiting Tajikistan, including:\n- Dress code: especially outside of the capital Dushanbe, it's advisable to cover shoulders and avoid wearing shorts or short skirts. Wearing a headscarf is not necessary and is discouraged by the local authorities, but keep one on you when planning to visit a mosque (on paper, only men can visit Tajikistan's mosques, but some have been known to let female tourists in on occasion).\n- It's not unusual to be catcalled on the streets of Dushanbe and the best policy is to simply ignore the calls.\n- Some people recommend wearing a (fake) wedding ring and pretending to be married with children to avoid unwelcome male attention.\n- When visiting a nightclub, always go accompanied as single females in night clubs are often considered to be prostitutes.\n- The Pamirs Eco-Cultural Tourism Association (PECTA) has female guides for when you want to go trekking and you don't feel comfortable going alone with a male guide.",
+       "score": 0.8457573460051512
+      }
+     ]
+    },
+    {
+     "id": "wv-2650",
+     "title": "Bangkok/Yaowarat and Phahurat",
+     "url": "https://en.wikivoyage.org/wiki/Bangkok/Yaowarat_and_Phahurat",
+     "kind": "district",
+     "country": "Thailand",
+     "breadcrumb": "Asia > Southeast Asia > Thailand > Central Thailand > Bangkok Metropolitan Area > Bangkok > Bangkok/Yaowarat and Phahurat",
+     "score": 0.5238712011304951,
+     "passages": [
+      {
+       "id": "6f635aba-ee8d-5e7e-8187-e21ed08f4d05",
+       "section_path": "See",
+       "text": "Sights abound around Yaowarat and Phahurat, but if you're looking for \"must-sees\", you might want to visit Rattanakosin first. While enjoying a relaxed walk through this district, you should at least incorporate a visit to Wat Mangkon Kamalawat and Wat Traimit. Other sights could be considered optional or more interesting for adventurous travellers.",
+       "score": 0.5238712011304951
+      }
+     ]
+    },
+    {
+     "id": "wv-16282",
+     "title": "Jerusalem",
+     "url": "https://en.wikivoyage.org/wiki/Jerusalem",
+     "kind": "city",
+     "country": "Israel",
+     "breadcrumb": "Asia > Middle East > Israel > Jerusalem Hills > Jerusalem",
+     "score": 0.021994034943868944,
+     "passages": [
+      {
+       "id": "2cb2fc42-23aa-5855-9517-3b6cd4b38cf7",
+       "section_path": "See",
+       "text": "Jerusalem has an amazing array of attractions for the traveler to see. The following are some of the must-sees. For more attractions see individual district articles.",
+       "score": 0.021994034943868944
+      }
+     ]
+    },
+    {
+     "id": "wv-8217",
+     "title": "Coquitlam",
+     "url": "https://en.wikivoyage.org/wiki/Coquitlam",
+     "kind": "city",
+     "country": "Canada",
+     "breadcrumb": "North America > Canada > British Columbia > Lower Mainland > Vancouver eastern suburbs > Coquitlam",
+     "score": 0.0153073607624804,
+     "passages": [
+      {
+       "id": "b18bd46f-b7fc-5db2-8491-df716bdc9885",
+       "section_path": "",
+       "text": "Coquitlam is a suburb of Vancouver. There aren't any must-see attractions for the traveller, but there are a number of nice parks for walking or relaxing.",
+       "score": 0.0153073607624804
+      }
+     ]
+    },
+    {
+     "id": "wv-4424",
+     "title": "Bougainville",
+     "url": "https://en.wikivoyage.org/wiki/Bougainville",
+     "kind": "region",
+     "country": "Papua New Guinea",
+     "breadcrumb": "Oceania > Papua New Guinea > Bougainville",
+     "score": 0.011608342523219312,
+     "passages": [
+      {
+       "id": "944ef7cd-bc54-5f16-805d-1d9f1a2308b5",
+       "section_path": "Stay safe",
+       "text": "In some central and southern areas of the main island, to this date there are virtually no foreigners. These areas should not be visited by independent travellers without seeking local advice. The safest method, given the values of the culture, is to be accompanied by a local. In their culture, it is of the utmost importance to ensure the safety of a friend or guest. Travel to the no-go zone and Panguna mine can be made, but is only possible through a well-connected local. There are still guns in the hands of ex-combatants (unofficial reservist force), and while they are no longer carried out in the open, never forget that a local may have quick access to a gun. You should never get in a heated argument with a local as it may quickly attract a crowd and will put your local contact in an awkward position, and without a local contact, the situation could easily escalate out of control. Do not be alarmed at the sight of bush knives or large machetes; it is very normal for locals to carry them.\nThe north of the main island and the whole of Buka are quite safe for independent travel.\nAlways respect the no-go zone barriers around Morgan's Junction and Panguna.\nThis is a tropical island and malaria is endemic. Check with your local health care providers well in advance of departure at for the most appropriate preventative medication.\nBe sure to treat any open scratches with topical antibiotics. Preferably you, or someone in your party, will have first aid knowledge. Feel safe in asking the locals for bush medicine as it is very effective.\nSaltwater crocodiles exist within the major river systems, so exercise extreme caution.",
+       "score": 0.011608342523219312
+      }
+     ]
+    },
+    {
+     "id": "wv-163608",
+     "title": "Yichun (Heilongjiang)",
+     "url": "https://en.wikivoyage.org/wiki/Yichun_(Heilongjiang)",
+     "kind": "city",
+     "country": "China",
+     "breadcrumb": "Asia > East Asia > China > Northeast China > Heilongjiang > Yichun (Heilongjiang)",
+     "score": 0.003527457134330328,
+     "passages": [
+      {
+       "id": "ade42bc7-f8a1-5301-aae2-04ae66a16f64",
+       "section_path": "See",
+       "text": "- Yichun Xing'an Forest Park (伊春兴安森林公园 Yīchūn Xīng'ān Sēnlín Gōngyǘan), gate at the end of Huancheng Road (环城路). A popular attraction for most of the visitors to Yichun. Located just a little south to the city, the park owns 6,093 acres of forest (however only a hill is open for visitors), mostly covered by rare Korean pines. The spring on the way to the top is also popular for Yichun locals, who believe that the water is good for their health. (The spring water is safe to drink, as it's just normal mineral water). Price: Free to visit.\n- China Lindu Wood Carving park (中国林都木雕园 Zhōnggúo Líndū Mùdiāoyuán), Main gate at West Xinxing Avenue (新兴西大街) and also Huayuan Road (花园路); take bus no. 7 from the Yichun Railway Station and get off at Xinxin Housing Estate (新欣小区). A park in the west end of the urban area of Yichun City, next to a river, and is home to many famous wooden carvings. The long gallery, with a 160 meter long wood carvings in relief showing the history of Yichun area is one of the must-see sights in the city. Price: Free to visit.",
+       "score": 0.003527457134330328
+      }
+     ]
+    },
+    {
+     "id": "wv-23961",
+     "title": "Natal",
+     "url": "https://en.wikivoyage.org/wiki/Natal",
+     "kind": "city",
+     "country": "Brazil",
+     "breadcrumb": "South America > Brazil > Northeast (Brazil) > Rio Grande do Norte > Natal",
+     "score": 0.0030718076967389666,
+     "passages": [
+      {
+       "id": "5400ac62-0984-56f8-9834-845c5ffcfcd0",
+       "section_path": "Stay safe",
+       "text": "The main tourist areas, as in other Brazilian tourist destinations, are relatively safe. It is Brazil, so you should be aware of the recommended safety precautions: watch your belongings, travel well lit streets at night, don't go wandering off to deserted places you don't know and try to avoid walking around alone. If you are driving and following the GPS, pay close attention to where you are going to make sure you aren't entering a slum of sorts. Tourists should be particularly careful in the beaches of the East Side and North Side - in particular, one should never walk alone from Praia do Forte to Forte dos Reis Magos - the area is scarcely policed. Go to Forte dos Reis Magos by taxi or by a guided tour. It is relatively safe to walk around Ponta Negra, though, since that is the main tourist spot. Ask for safety tips where you are staying, the locals always know best and will tell which places to avoid.",
+       "score": 0.0030718076967389666
+      }
+     ]
+    },
+    {
+     "id": "wv-18705",
+     "title": "Lae",
+     "url": "https://en.wikivoyage.org/wiki/Lae",
+     "kind": "city",
+     "country": "Papua New Guinea",
+     "breadcrumb": "Oceania > Papua New Guinea > Madang-Morobe > Lae",
+     "score": 0.0029109490251823782,
+     "passages": [
+      {
+       "id": "f469c9d7-d06a-5e1b-a3c5-855ff5bb4456",
+       "section_path": "Stay safe",
+       "text": "Don't wander the streets of Lae alone, even in crowded shopping areas (crime). But for little or no money, a hotel guard may accompany a lone traveler for a short walk to go shopping or to the bank.",
+       "score": 0.0029109490251823782
+      }
+     ]
+    },
+    {
+     "id": "wv-838",
+     "title": "Altai Tavan Bogd National Park",
+     "url": "https://en.wikivoyage.org/wiki/Altai_Tavan_Bogd_National_Park",
+     "kind": "park",
+     "country": "Mongolia",
+     "breadcrumb": "Asia > East Asia > Mongolia > Western Mongolia > Altai Tavan Bogd National Park",
+     "score": 0.0028879218480926893,
+     "passages": [
+      {
+       "id": "464b7bed-f942-5721-8864-4e8a97af54e1",
+       "section_path": "Stay safe",
+       "text": "Border:\nThere is no fence or markers for the border with Russia. The Chinese have placed concrete pillars on the border with Chinese flags on it. If you see one on a mountain peak, turn around. It is possible to get lost and wander into Russia if you are not with an experienced local guide. There have been 2 such cases of a tourist and a separate guide getting picked up by the Russian Army. They were turned over to the Mongolian Army and driven back to Ölgii at their own expense. A good map or GPS is essential if traveling without a guide.\nCrime:\nThere is potential to run into a few rogues along your route. It is a wild place and far from anywhere. That's what's appealing. Hopefully as a traveller you already have the experience to read situations as they arise when coming across certain individuals. When camping for the night, it's a good idea to ask a local herder to camp near their ger (yurt) for extra safety. If that's not possible, be discreet in choosing where to set up the tent. Though crime is very rare inside the park, most issues that do occur involve drunk men. Be careful when vodka is present.",
+       "score": 0.0028879218480926893
+      },
+      {
+       "id": "15c75894-c384-5849-8d2c-2854ecde2f86",
+       "section_path": "Stay safe",
+       "text": "When traveling in the park, especially if you're an individual or an independent group, it's best to register with the park office and let them know your intentions. There is no \"rescue\" service of any kind in Mongolia, but at least they'll know where to begin looking for you if you do go missing or get hurt. Locals are very kind and helpful, but if you do get seriously injured, it will basically be up to your own initiative and strength to get you out of there. Good seasonal clothing, first aid kit, backcountry equipment for the activity you're planning, a good map, and a little knowledge of the area are essential.\nWildlife:\nThere are wolves, bears, foxes, and other potentially dangerous animals inside the park. Locals will warn you to watch out for wolves especially when traveling alone. However, attacks on people are very rare, and wolves are afraid of humans. You stand a much better chance of being bitten by a dog near one of the encampments. Another concern is diseases carried by animals. Locals eat marmots, though this can be dangerous, as they carry bubonic plague. To ask if you are being served marmot in Kazakh say \"soor bar ma?\".",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-5591",
+     "title": "Caldas da Rainha",
+     "url": "https://en.wikivoyage.org/wiki/Caldas_da_Rainha",
+     "kind": "city",
+     "country": "Portugal",
+     "breadcrumb": "Europe > Iberia > Portugal > Tagus Valley > Estremadura > Oeste > Caldas da Rainha",
+     "score": 0.0023873115427231997,
+     "passages": [
+      {
+       "id": "2faca448-03a4-580b-a19f-4be495539350",
+       "section_path": "See",
+       "text": "Caldas da Rainha is packed with sights. There are numerous museums, mostly dedicated to art. Be sure to check out some of Caldas' lovely Art Nouveau buildings throughout the city centre.\nIf your time in Caldas is limited, the following sights will make the most of your visit:\n- Parque Dom Carlos I – The city's delightful main park is a favourite destination for visitors.\n- Praça da Fruta – The daily outdoor farmers' market offers a glimpse of daily life in Portugal and of the fresh, delicious produce of the region.\n- Igreja de Nossa Senhora do Pópulo – The city's 16th-century mother church, a national monument, is included on most travellers' must-see lists.\n- Museu José Malhoa – This art museum in the park is full of captivating pieces.\n- Museu da Cerâmica – This museum in an old manor house displays local and global ceramic works.\n- Centro de Artes — The Arts Centre has five museums, largely dedicated to sculpture. There's an outdoor sculpture garden, and the centre hosts temporary exhibits.",
+       "score": 0.0023873115427231997
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\n  \"thought\": \"The user asks for must-see sights in Wakanda and its safety for solo travelers; a printed travel guide can list these attractions and provide general safety advice.\",\n  \"verdict\": \"answerable\",\n  \"months\": [],\n  \"regions\": [\n    \"Wakanda\"\n  ],\n  \"not_regions\": [],\n  \"budget_amount\": null,\n  \"budget_currency\": null,\n  \"budget_period\": null,\n  \"budget_level\": null,\n  \"trip_days\": null,\n  \"traveller\": \"solo\",\n  \"place_kind\": \"country\",\n  \"temperature\": null,\n  \"dry\": false,\n  \"needs\": [\n    {\n      \"words\": \"must-see sights\",\n      \"label\": \"sights\",\n      \"kind\": \"guide\"\n    },\n    {\n      \"words\": \"safe for solo travelers\",\n      \"label\": \"safety\",\n      \"kind\": \"safety\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1478,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 231,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

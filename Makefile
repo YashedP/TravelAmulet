@@ -38,7 +38,7 @@ export GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump ai-container-build deploy-check with-test-db test-db-suites events events-check
+.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump evals-record ai-container-build deploy-check with-test-db test-db-suites events events-check
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -168,6 +168,13 @@ evals-check: ai-sync ## Check the evaluation questions without the Wikivoyage du
 	cd ai && $(UV) run --no-sync ruff format --check ../evals
 	cd ai && $(UV) run --no-sync pytest -p no:cacheprovider ../evals/tests
 	cd ai && $(UV) run --no-sync python -I ../evals/validate.py
+	cd ai && $(UV) run --no-sync python -I ../evals/replay.py
+
+evals-record: ai-sync ## Record CI's 30 answers: make evals-record PLACES=places.sqlite URL=http://localhost:18000
+	rm -rf evals/.recording
+	cd ai && $(UV) run --no-sync python -I ../evals/answers.py --url "$(URL)" --places "$(abspath $(PLACES))" \
+		--out ../evals/.recording --record ../evals/.recording/rec --seconds 300 --chosen
+	cd ai && $(UV) run --no-sync python -I ../evals/replay.py --pack ../evals/.recording/rec --places "$(abspath $(PLACES))"
 
 evals-check-dump: ai-sync ## Check every quote: make evals-check-dump TITLES=titles.txt DUMP=dump.xml.bz2
 	cd ai && $(UV) run --no-sync python -I ../evals/validate.py --titles "$(abspath $(TITLES))" --dump "$(abspath $(DUMP))"

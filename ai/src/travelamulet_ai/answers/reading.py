@@ -57,6 +57,8 @@ class Reading:
     safety: bool = False
     needs: tuple[Need, ...] = ()
     refusal: Refusal | None = None
+    # The model thinks that no guide can answer. The passages decide: small models say this easily.
+    doubt: Refusal | None = None
     search_text: str = ""
     # Which reader made this, for the trace.
     reader: Literal["model", "rules"] = "rules"
@@ -180,6 +182,14 @@ _DRY = re.compile(
     r"\b(?:dry|no rain|without rain|avoid(?:ing)? (?:the )?(?:rain|monsoon|rainy season)|sunny)\b",
     re.IGNORECASE,
 )
+_WEATHER = re.compile(
+    r"\b(?:warm|hot|heat|cold|cool|mild|sun(?:ny|shine)?|weather|temperatures?|climate|freezing"
+    r"|chilly|tropical|spring all year)\b",
+    re.IGNORECASE,
+)
+_RAIN = re.compile(
+    r"\b(?:dry|rain\w*|wet|monsoon|humid\w*|showers|sun(?:ny|shine)?)\b", re.IGNORECASE
+)
 _SAFETY = re.compile(
     r"\b(?:safe(?:st|r|ty|ly)?|crime|dangerous|alone at night|lgbtq?\+?|gay|nervous about)\b",
     re.IGNORECASE,
@@ -236,6 +246,16 @@ def _unknown_names(question: str, regions: Regions) -> tuple[str, ...]:
         if not known and not _MONTH.fullmatch(words[0]) and not match[1].isupper():
             found.append(match[1])
     return tuple(dict.fromkeys(found))
+
+
+# Words that ask for the state of things at this moment.
+_NOW = re.compile(
+    r"\b(?:now|today|tonight|tomorrow|yesterday|current(?:ly)?|latest|live|ago|open(?:ing)? hours"
+    r"|(?:this|last|next|past) (?:week|month|year|hour|\w+day)"
+    r"|(?:mon|tues|wednes|thurs|fri|satur|sun)day"
+    r"|gate|available|availability|booked|cancel+ed|delayed)\b",
+    re.IGNORECASE,
+)
 
 
 def read_with_rules(question: str, regions: Regions) -> Reading:
@@ -452,8 +472,9 @@ def finish_reading(question: str, read: QuestionRead, regions: Regions) -> Readi
         for name in names:
             if title := regions.resolve(name):
                 found.append(title)
-            elif normalize(name) and normalize(name) in normalize(question):
-                # A region the visitor did not write is the model's guess and is dropped.
+            elif name[:1].isupper() and name in question:
+                # A region the visitor did not write is the model's guess and is dropped, and so is
+                # one that is no name, such as "same country".
                 unknown.append(name)
         return found
 
@@ -474,8 +495,16 @@ def finish_reading(question: str, read: QuestionRead, regions: Regions) -> Readi
     amount = read.budget_amount or None
     if amount is not None and not _is_written(amount, question):
         amount = None
-    refusal: Refusal | None = None if read.verdict == "answerable" else read.verdict
-    weather = read.temperature or rules.temperature
+    refusal: Refusal | None = None
+    doubt: Refusal | None = "impossible" if read.verdict == "impossible" else None
+    if read.verdict == "live_information" and not _NOW.search(question):
+        # "Lowest crime" and "cheapest permit" sound like today's figures, and guides have them.
+        doubt = "live_information"
+    elif read.verdict not in ("answerable", "impossible"):
+        refusal = read.verdict
+    # A wish the visitor did not write would rule places out by their climate.
+    about_weather = _WEATHER.search(question) is not None
+    weather = (read.temperature if about_weather else None) or rules.temperature
     needs = _needs(
         question,
         # "In Kenya" is a limit and not something to compare places in Kenya by.
@@ -493,13 +522,14 @@ def finish_reading(question: str, read: QuestionRead, regions: Regions) -> Readi
         budget_period=(read.budget_period or rules.budget_period or "trip") if amount else None,
         budget_level=None if amount else read.budget_level or rules.budget_level,
         trip_days=read.trip_days or rules.trip_days,
-        traveller=read.traveller or rules.traveller,
+        traveller=rules.traveller or read.traveller,
         place_kind=read.place_kind or rules.place_kind,
         temperature=weather,
-        dry=read.dry or rules.dry,
+        dry=(read.dry and _RAIN.search(question) is not None) or rules.dry,
         safety=rules.safety or any(need.kind == "safety" for need in needs),
         needs=needs,
         refusal=refusal,
+        doubt=doubt,
         reader="model",
     )
 

@@ -1,0 +1,450 @@
+{
+ "id": "com-020",
+ "question": "Birding trip to India between November and February, wetlands for preference, ok with basic lodging",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"Birding trip to India between November and February, wetlands for preference, ok with basic lodging\", \"hybrid_rerank\", [\"India\"], []]": {
+   "places": [
+    {
+     "id": "wv-34573",
+     "title": "Sultanpur National Park",
+     "url": "https://en.wikivoyage.org/wiki/Sultanpur_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Plains (India) > Haryana > South Haryana > Sultanpur National Park",
+     "score": 0.5850135821499728,
+     "passages": [
+      {
+       "id": "707ed985-e856-5534-97c4-36fdf8efd775",
+       "section_path": "Do",
+       "text": "An early morning walk is a must for anyone interested in birdwatching. The best season for this would be November to February when winter migratory birds visit the park. Summer is also a pretty good time to visit since a number of resident bird species along with nilgai, monitor lizards and jungle cats can be seen. However, the park remains closed from June to October for breeding.",
+       "score": 0.5850135821499728
+      },
+      {
+       "id": "b3defcae-2841-5ee7-ba75-a9ffe4e63690",
+       "section_path": "Understand > Flora and fauna",
+       "text": "The resident bird population include Gray and Black Franklolins, Hoopoe, Indian Roller, Drongo, Paddyfield Pipit, at least five variety of larks, three types of egrets, Purple Sunbird, Kingfishers, Lapwings, Indian Courser, Bushchats, Indian and Magpie Robins, Prinias, Black Kites, Shikra, Marsh Harrier, Oriental Honey Buzzard, Black Shouldered Kite, Sarus Crane, Comb Duck, Spotbilled Duck, Cormorants, Night Heron, Spotted Owlet and two types of parakeets.\nMigrants includes almost all common ducks who visit Northern India, including, Teal, Gaganey, Northern Shoveller, Pintail and Brahminy Duck. Various species of storks, ibis and Spoonbills are also commonly seen in the park.\nOther migratory waterbirds like sandpipers, plovers, Black-winged Stilt, Green Shank, and Red Shanks, also visit this Sanctuary in good numbers. Summer Migrants include Asian Koel, Cuckoos, Golden Oriole, Bee Eaters, and others.\nThe Sanctuary has a lot of resident Neelgai (Boselaphus tragocamelus Pallas) besides some jackals, porcupines and mongooses.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-38108",
+     "title": "Visakhapatnam",
+     "url": "https://en.wikivoyage.org/wiki/Visakhapatnam",
+     "kind": "city",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Andhra Pradesh > North Andhra > Visakhapatnam",
+     "score": 0.24904048260312386,
+     "passages": [
+      {
+       "id": "fbf41f71-7972-5f26-86cc-6aa27cd51b64",
+       "section_path": "Go next",
+       "text": "- Araku Valley (110 km) — Many tourists visit Araku Valley along with Visakhapatnam. It is a scenic valley that can be reached by train or bus. It is definitely not a day trip, but the APTDC facilities can serve as a decent lodging. November to February are the best months to visit.\n- Hyderabad\n- Chennai\n- Kolkata\n- Vijayawada\n- Guntur",
+       "score": 0.24904048260312386
+      }
+     ]
+    },
+    {
+     "id": "wv-220433",
+     "title": "Trishna Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Trishna_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Tripura > Trishna Wildlife Sanctuary",
+     "score": 0.24438719702803247,
+     "passages": [
+      {
+       "id": "39d14c16-a841-5ac2-8f10-01ef36823c2a",
+       "section_path": "Understand > Climate",
+       "text": "Trishna has a humid tropical climate with very high rainfall. The most comfortable period for visitors is generally October through March. November–February brings the coolest conditions and is particularly suitable for:\n- Birdwatching\n- Walking\n- Wildlife viewing\n- Photography\nThe temperature and humidity rises from March onwards.\nThe monsoon brings heavy rainfall, with the wettest conditions generally during the summer. Forest roads and trails can become muddy, slippery or flooded. Rain also causes vegetation to become extremely dense, making wildlife more difficult to see.\nCarry insect repellent throughout the year.",
+       "score": 0.24438719702803247
+      },
+      {
+       "id": "5fcb15db-207f-5614-a559-10a6f5bb4157",
+       "section_path": "Sleep",
+       "text": "Most visitors either stay in Agartala, Udaipur or Belonia.\nStaying near Trishna is useful for visitors primarily interested in wildlife or early-morning birding.\nLodging:\n- Trishna Forest Rest House, Trishna Wildlife Sanctuary (within the protected-area complex). Basic Forest Department accommodation inside the Trishna area. Advance booking is essential, and visitors should confirm meals, electricity and check-in arrangements before travelling.\n- Muhuri Tourist Lodge, Belonia (in the principal town about 19 km from Trishna.) Tripura Tourism accommodation in Belonia and a practical base for travellers who prefer town facilities to staying inside the forest. Confirm present room availability before arrival.\n- Pilak Tourist Lodge, Jolaibari (near the Pilak archaeological area). Tourist accommodation at Jolaibari that can be useful when combining Trishna with the nearby archaeological remains at Pilak.\nAgartala has by far the widest choice of accommodation but is a long drive away for a same-day wildlife visit.\nCamping:\nIndependent camping is not a normal visitor activity within Trishna Wildlife Sanctuary or Bison National Park.\nDo not pitch a tent in forest or grassland without explicit Forest Department permission.\nBackcountry:\nThe sanctuary is a protected wildlife area rather than unrestricted backcountry. Walking away from designated routes can disturb wildlife, create risk from gaur and bring visitors toward restricted border areas. Remain on authorized trails.",
+       "score": 0.0
+      },
+      {
+       "id": "45bef4a3-b5f8-575a-b2c1-d9fefa62c074",
+       "section_path": "Understand",
+       "text": "Trishna combines moist tropical forest with bamboo, open grassland, wetlands and numerous perennial streams.\nThis mixture of habitats makes it very different from the much smaller and more developed Sepahijala Wildlife Sanctuary near Agartala. Visitors to Trishna should expect a broader natural landscape where wildlife sightings are less predictable.\nThe sanctuary is especially associated with the gaur or Indian bison. Despite the common English name, gaur are not true bison; they are the world's largest living wild cattle.\nGrasslands and waterholes are deliberately managed in parts of Trishna to provide suitable habitat for gaur and other herbivores.\nThe visitor attractions around Joychandpur and Silapathar include wildlife-viewing areas, a lake, watchtower, trails, the Butterfly Eco-Park and the tourism area marketed as the Eden of Bison.\nHistory:\nTrishna Wildlife Sanctuary was formally declared on 18 November 1988.\nThe original legal notification covered 194.708 km² of South Tripura and included forest, wetlands, grasslands and settlements within a landscape adjoining Bangladesh. A core area of approximately 50 km² was subsequently identified for stronger wildlife protection. Within that core, 31.63 km² was notified as Bison National Park in 2009, primarily to strengthen conservation of gaur and their habitat.\nThis creates some confusing modern area figures. Recent Tripura documents list:\n- 163.08 km² — Trishna Wildlife Sanctuary\n- 31.63 km² — Bison National Park\nTogether these correspond closely to the original 194.708-km² sanctuary landscape. A formal eco-sensitive zone extending up to 500 m around parts of Trishna was notified by the Government of India in 2019.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-17311",
+     "title": "Keoladeo Bird Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Keoladeo_Bird_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Western India > Rajasthan > Bharatpur Division > Keoladeo Bird Sanctuary",
+     "score": 0.1649021118769194,
+     "passages": [
+      {
+       "id": "4496f955-04e8-52fc-8def-8bb7b47e57e9",
+       "section_path": "Understand",
+       "text": "Flora and fauna:\nOverall 350 species of birds, mostly aquatic, congregate within the small wetlands within the national park. The sanctuary hosts a small wintering population of the rare Siberian Cranes as well as the threatened greater spotted eagle and imperial eagle. Other species include the ruddy shelducks, gulls, northern shovelers, northern pintails, coots, garganey, tufted ducks and common pochard.\nIn addition, there many species of deer, jackals and reptiles, in particular pythons, found throughout the sanctuary.\nClimate:\nThe best time to go to the park is from October to February when there are a lot of migratory birds, otherwise it can be relatively bird free. These are the post-monsoon cooler months when the rains fill the wetlands and turn the sanctuary green, which attracts the migratory birds. The best times for bird spotting is in the early evening or morning.",
+       "score": 0.1649021118769194
+      }
+     ]
+    },
+    {
+     "id": "wv-1154",
+     "title": "Aner Dam Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Aner_Dam_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Western India > Maharashtra > North Maharashtra > Aner Dam Wildlife Sanctuary",
+     "score": 0.12401878618994201,
+     "passages": [
+      {
+       "id": "6d6bc2f0-5195-5662-8e00-3fbb3db48da4",
+       "section_path": "Understand",
+       "text": "Anerdam Wildlife Sanctuary is on southwestern range of the Satpura range of Dhule District. It shares boundaries with Yawal sanctuary and other sanctuaries in Madhya Pradesh. The sanctuary was once very rich in wildlife; now it is trying to regain its previous status. The best time to visit the sanctuary is November to February.\nFlora and fauna:\nCommon animals found in this area are the barking deer, chikaras, hares, porcupines and jungle cats. The monitor lizard is the common reptile in this sanctuary. Migrant animals in the area include hyenas, jackals, wolves and wild boars. There are also birds that can be found in the park, like leafs, quails, partridges, egrets, herons, cormorants, corts, spot bills, and owls. Brahminy ducks, cranes, stokes and waders are the migratory birds that live in the sanctuary.",
+       "score": 0.12401878618994201
+      }
+     ]
+    },
+    {
+     "id": "wv-220432",
+     "title": "Sipahijala Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Sipahijala_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Tripura > Sipahijala Wildlife Sanctuary",
+     "score": 0.04539841387592267,
+     "passages": [
+      {
+       "id": "b9d71e39-583c-5021-b8d5-37504fee7e47",
+       "section_path": "Understand > Climate",
+       "text": "Sepahijala has a humid tropical climate.\nThe coolest and generally most comfortable time to visit is from roughly November through February, when mornings are milder and migratory birds may be present.\nTemperatures rise during March and April, with increasingly humid conditions before the monsoon.\nThe main rainy period extends approximately from May through September or October. Heavy showers can make forest paths muddy and reduce the usefulness of outdoor attractions.\nRainfall keeps the sanctuary green throughout most of the year.\nCarry:\n- drinking water\n- insect repellent\n- sun protection\n- light rain protection outside the dry season",
+       "score": 0.04539841387592267
+      },
+      {
+       "id": "9c7df45c-ca83-59b5-8cea-3383555b8398",
+       "section_path": "Do",
+       "text": "- Go birdwatching. Arrive close to opening time for the greatest activity and least disturbance. Winter is particularly good for waterbirds and migrants.\n- Walk the forest paths. Even though Sepahijala is heavily visited, quieter sections provide an introduction to Tripura's lowland forest environment.\n- Visit the zoological park. Allow several hours if you intend to look carefully at the primate and carnivore sections rather than rushing through.\n- Go boating. Boating has traditionally been available on one of the lakes. Confirm operation and ticket prices on arrival, since service can stop because of weather or maintenance.\n- Ride the toy train. A small tourist train has long been one of Sepahijala's family attractions. Check whether it is operating on the day of your visit.\n- Photograph wildlife and forest. A telephoto lens is useful for birds and zoo animals. Avoid flash where prohibited and never disturb animals merely to obtain a photograph.\n- Learn about primates. Sepahijala is one of the most accessible places in Tripura for learning about the state's unusual diversity of macaques, langurs and lorises.\n- Have a picnic. Use only designated visitor areas and take all rubbish away.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-26998",
+     "title": "Patiala",
+     "url": "https://en.wikivoyage.org/wiki/Patiala",
+     "kind": "city",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Plains (India) > Punjab (India) > Malwa (Punjab) > Patiala",
+     "score": 0.02341419208289139,
+     "passages": [
+      {
+       "id": "ab8a7ff5-f4e1-59b4-a64a-8cc2118b96e9",
+       "section_path": "Understand",
+       "text": "So, you can also say Patiala is a mini-capital of Punjab State.\nAs elsewhere in Punjab, November marks the disappearance of the monsoon. Sunny skies prevail till mid February. Daytime temperatures are comfortable. This is undoubtedly one of the best times to visit.",
+       "score": 0.02341419208289139
+      }
+     ]
+    },
+    {
+     "id": "wv-17156",
+     "title": "Kaziranga National Park",
+     "url": "https://en.wikivoyage.org/wiki/Kaziranga_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Assam > Upper Assam > Kaziranga National Park",
+     "score": 0.015220936325002606,
+     "passages": [
+      {
+       "id": "bbe0f844-cb57-5361-b920-1fd5a799b0fa",
+       "section_path": "Understand > Best time to visit",
+       "text": "- Summer (April - May): Dry and windy. Animal sighting near water bodies.\n- Monsoon (June - September): Hot and humid. Lots of rainfall. Not good for animal sighting.\n- Winter (November - February): Cool and dry. Good time for animal sighting as the grass burns off. Also good tie for migratory bird watching.\nNote: The park remains closed from May to October due to the Brahmaputra river floods.",
+       "score": 0.015220936325002606
+      },
+      {
+       "id": "7959718c-328d-5598-8f63-60b5751839a2",
+       "section_path": "Fees and permits",
+       "text": "₹500 (₹100) entry fee\nTerrain vehicle ride: Based on which part of the National Park one wants to visit, the terrain vehicle fare may vary.\nCentral Range: ₹1800, Western Range: ₹1900, Eastern Range: ₹1800, Kalapahar Range: ₹2200 as of Feb 2016.\nIt is recommended to visit the Western and the Central Ranges both by Terrain vehicle and elephant. If you prefer birds and have a good camera, the Eastern Range is preferred. The costs will vary depending on your hotel. The price will be the for Indians and foreigners.\nElephant ride: ₹1950 (₹950) Central Range. You can see rhinos very up and close while on an elephant ride. There are two batches (015-06:15, 06:15-07:15) for the elephant ride. It is advisable to make the trip in the second slot during winter months as fog and a late sunrise does not allow one to see anything during the first slot.\nThere are extra charges for carrying a nicer camera (still or video) inside the park. The charges are different for Indian and foreign tourists. The charges are also different for amateurs and professionals depending on the level of equipment you bring in.\nYour hotel should be able to book everything for you if you advise them before 19:00 the day before.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-10112",
+     "title": "Dudhsagar Falls",
+     "url": "https://en.wikivoyage.org/wiki/Dudhsagar_Falls",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Western India > Goa > South Goa > Sanguem > Dudhsagar Falls",
+     "score": 0.011146241807002265,
+     "passages": [
+      {
+       "id": "ca29eb5e-800e-5038-bbea-445b7006e401",
+       "section_path": "Understand > Climate",
+       "text": "The most pleasant weather is to be experienced between November and February. March to May can be warm and uncomfortably humid. The monsoon months of June to September, are the most scenic when the entire area is lush and green. However, during these months, the access to the waterfalls could be cut off due to flooded rivers and huge quantities of water cascading down the falls.",
+       "score": 0.011146241807002265
+      }
+     ]
+    },
+    {
+     "id": "wv-23687",
+     "title": "Nagarhole National Park",
+     "url": "https://en.wikivoyage.org/wiki/Nagarhole_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Karnataka > Cauvery Basin > Kodagu > Nagarhole National Park",
+     "score": 0.007941239151962048,
+     "passages": [
+      {
+       "id": "e3451978-b2b7-540b-80cb-0be06e67e201",
+       "section_path": "Understand > Climate",
+       "text": "Temperature during summer would be around 32°C. Winter is brief from November to January and has the temperature dipping to 12 °C and rains from June to October.\nDuring the summer heat, March and April, the waterholes are dry and the animals congregate near the lake, so it is the best time to see wildlife. From November to February, the weather is more pleasant though, for hiking or touring.\nFrom July to October, the monsoons may make the roads impassable, and safaris may not operate. It is difficult to spot wildlife during this season.",
+       "score": 0.007941239151962048
+      },
+      {
+       "id": "c76e4d11-f71d-58eb-96f6-744ea22de9ad",
+       "section_path": "Sleep",
+       "text": "Lodging:\n- Nagarhole Forest Guest house requires prior booking from Wildlife department in Mysore: +91-821-2480902.\n- Private resorts & guest houses are available at Kutta just outside the reserve on the way to Irrupu Falls. There are hotels and restaurants at Hunsur also.\n- You can also stay at Murkal which is within the reserve.\n- Kabini River Lodge, Karapura (30 km after H.D. Kote). At the south of the park, between the reserve and the Bandipur National Park, it is one of the state lodging. One of the best place to observe wild elephant specially from February to April when they converge to the lake. Check-in: noon. Check-out: 11AM. Price: ₹3,500 and above for 24 hours and 2 safaris.\nLodging > Outside but very close to the park:\n- Machaan Resorts, Churikad, K.Bagada Village (from Mysore move towards Hunsur, drive through the reserve). Offers accommodation set amidst a lush coffee plantation near the boundary of the reserve. The cottages have a tranquil view of an open stretch of a body of water that attracts a large variety of bird life. They have also been thoughtfully designed using green ideas and materials. The rooms have two single beds using hypoallergenic materials. A diwan is also placed in the room that can sleep a third person. A study table is provided. Also provided are in-room tea and coffee making facilities. The bathroom has hot and cold water supply and a set of eco-friendly toiletries. Each room comes with umbrella, torchlight, solar lamp, ceiling fan and electrical outlets. Check-in: 1PM. Check-out: noon.\nCamping:\nCamping is not allowed inside the reserve since it has fairly good number of tigers and other such wild animals.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"basic lodging\", \"hybrid\", [\"Sultanpur National Park\", \"Keoladeo Bird Sanctuary\", \"Trishna Wildlife Sanctuary\", \"Sipahijala Wildlife Sanctuary\", \"Kaziranga National Park\"], []]": {
+   "places": [
+    {
+     "id": "wv-220432",
+     "title": "Sipahijala Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Sipahijala_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Tripura > Sipahijala Wildlife Sanctuary",
+     "score": 0.03252247488101534,
+     "passages": [
+      {
+       "id": "28926d50-3783-56ec-a170-3ec6f191eb58",
+       "section_path": "Sleep",
+       "text": "Most visitors stay in Agartala and visit Sepahijala on a day trip.\nLimited forest accommodation is available within or beside the sanctuary.\nLodging:\n- Abasarika Forest Rest House (Abasharika Forest Rest House), Sepahijala Wildlife Sanctuary (Within the Sepahijala forest complex near the lake and visitor facilities.) Basic forest rest-house accommodation in the sanctuary. Its wooded location allows a much quieter experience after day visitors leave. Advance reservation is strongly recommended; do not assume rooms will be available on arrival. Price: Confirm current rate and availability.\n- Sepahijala Log Hut, Sepahijala Wildlife Sanctuary (Within the sanctuary tourism complex.) Simple tourist accommodation promoted by Tripura Tourism for visitors wanting to stay within the forest environment. Confirm present operation, room condition and booking arrangements before travelling. Price: Confirm with Tripura Tourism.\nAccommodation in Agartala provides substantially more choice, including budget hotels, business hotels and higher-end properties.\nBishalgarh also has some simple local accommodation but is less oriented toward tourists.\nCamping:\nOrdinary independent camping is not a normal visitor activity within the sanctuary.\nDo not pitch a tent in forest, picnic or lake areas without explicit permission from the Forest Department.\nBackcountry:\nSepahijala is too small and too developed to be treated as an unrestricted backcountry destination.\nForest sectors away from tourist paths are primarily conservation and management areas.\nRemain on authorized routes.",
+       "score": 0.03252247488101534
+      }
+     ]
+    },
+    {
+     "id": "wv-220433",
+     "title": "Trishna Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Trishna_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Tripura > Trishna Wildlife Sanctuary",
+     "score": 0.032266458495966696,
+     "passages": [
+      {
+       "id": "5fcb15db-207f-5614-a559-10a6f5bb4157",
+       "section_path": "Sleep",
+       "text": "Most visitors either stay in Agartala, Udaipur or Belonia.\nStaying near Trishna is useful for visitors primarily interested in wildlife or early-morning birding.\nLodging:\n- Trishna Forest Rest House, Trishna Wildlife Sanctuary (within the protected-area complex). Basic Forest Department accommodation inside the Trishna area. Advance booking is essential, and visitors should confirm meals, electricity and check-in arrangements before travelling.\n- Muhuri Tourist Lodge, Belonia (in the principal town about 19 km from Trishna.) Tripura Tourism accommodation in Belonia and a practical base for travellers who prefer town facilities to staying inside the forest. Confirm present room availability before arrival.\n- Pilak Tourist Lodge, Jolaibari (near the Pilak archaeological area). Tourist accommodation at Jolaibari that can be useful when combining Trishna with the nearby archaeological remains at Pilak.\nAgartala has by far the widest choice of accommodation but is a long drive away for a same-day wildlife visit.\nCamping:\nIndependent camping is not a normal visitor activity within Trishna Wildlife Sanctuary or Bison National Park.\nDo not pitch a tent in forest or grassland without explicit Forest Department permission.\nBackcountry:\nThe sanctuary is a protected wildlife area rather than unrestricted backcountry. Walking away from designated routes can disturb wildlife, create risk from gaur and bring visitors toward restricted border areas. Remain on authorized trails.",
+       "score": 0.032266458495966696
+      }
+     ]
+    },
+    {
+     "id": "wv-17311",
+     "title": "Keoladeo Bird Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Keoladeo_Bird_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Western India > Rajasthan > Bharatpur Division > Keoladeo Bird Sanctuary",
+     "score": 0.03149801587301587,
+     "passages": [
+      {
+       "id": "570b7f28-211e-5521-a5dd-bae2d7fd213b",
+       "section_path": "Sleep",
+       "text": "Prices fluctuate through the seasons, and air conditioning generally costs up to ₹50 more.\n- Jungle Lodge. Price: ₹150-₹300.\n- Kiran Guest House. Short walk from the park. Price: Single, shared bathroom. ₹80 double, private bathroom ₹150-₹300.\n- Rainbow Lodge. Price: Dm/r ₹100/₹300.\n- The Grand Barso - A Luxury Heritage, N.H. 21, Agra-Jaipur Rd (near Barso village). Spacious rooms. Has a swimming pool. Price: From ₹4,700.",
+       "score": 0.03149801587301587
+      }
+     ]
+    },
+    {
+     "id": "wv-17156",
+     "title": "Kaziranga National Park",
+     "url": "https://en.wikivoyage.org/wiki/Kaziranga_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Assam > Upper Assam > Kaziranga National Park",
+     "score": 0.031054405392392875,
+     "passages": [
+      {
+       "id": "824f9cc0-3095-5999-8663-6a76ad72245c",
+       "section_path": "Sleep > Lodging",
+       "text": "Some other commercial private resorts are:\n- Aranya. Under Assam Tourism Development Corporation.\n- Borgos Resort, No. 1 Sildubi Goan, Kohora. It is a lush green resort at the gate of the Kaziranga National Park.\n- IORA, The Retreat, Bogorijuri. Around 2 km from Kaziranga National Park. IORA has 42 rooms including 4 thematic suites, 4 supreme rooms, 23 luxury rooms and 11 deluxe rooms.\n- Landmark Woods. A resort near the western range of the park.\n- The Nature-Hunt Eco Camp. Relatively new and not commercialized. They provide excellent service as the owners personally take care of the guests. Apart from offering services in Kaziranga they also offer services in other North Eastern states and can arrange stay in all the national parks.\n- Wild Grass. They have specialist guides and very beautiful grounds. The resorts offer an old world charm Jungle resort environment, with no distractions of Cable Television. The rooms are large and comfortable, and staff efficient. Make advance reservations during season to avoid disappointment. The resort is a little away from the highway, and easy to miss. A simple phone call, and the lodge's vehicle will come to the highway to receive guests.\n- Wild Mahseer. Wild Mahaseer is a colonial plantation bungalow. This property is a historic one characterized by its Victorian architecture and has spacious rooms across four bungalows.\n- Bonani/Banashree/Kunajabon Tourist Lodge.\n- Agaratoli Resort, Agaratoli.\n- Tesco Resort (Tesco Resort), kaziranga (Bokakhat). Tesco is 7 km from Kaziranga National Park. Tesco has 25 rooms including 1 suite, 12 Supreme deluxe rooms, and 10 Deluxe rooms. Check-in: 1PM. Check-out: 11AM. Price: ₹2000, 3000, 5000.",
+       "score": 0.031054405392392875
+      }
+     ]
+    },
+    {
+     "id": "wv-34573",
+     "title": "Sultanpur National Park",
+     "url": "https://en.wikivoyage.org/wiki/Sultanpur_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Plains (India) > Haryana > South Haryana > Sultanpur National Park",
+     "score": 0.015384615384615385,
+     "passages": [
+      {
+       "id": "e8a194ea-43cc-57bf-b965-960c39662e9c",
+       "section_path": "Sleep",
+       "text": "The Haryana Tourism Department runs a decent resort with good rooms in the park area.",
+       "score": 0.015384615384615385
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"wetlands\", \"hybrid\", [\"Sultanpur National Park\", \"Keoladeo Bird Sanctuary\", \"Trishna Wildlife Sanctuary\", \"Sipahijala Wildlife Sanctuary\", \"Kaziranga National Park\"], []]": {
+   "places": [
+    {
+     "id": "wv-17311",
+     "title": "Keoladeo Bird Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Keoladeo_Bird_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Western India > Rajasthan > Bharatpur Division > Keoladeo Bird Sanctuary",
+     "score": 0.03278688524590164,
+     "passages": [
+      {
+       "id": "4496f955-04e8-52fc-8def-8bb7b47e57e9",
+       "section_path": "Understand",
+       "text": "Flora and fauna:\nOverall 350 species of birds, mostly aquatic, congregate within the small wetlands within the national park. The sanctuary hosts a small wintering population of the rare Siberian Cranes as well as the threatened greater spotted eagle and imperial eagle. Other species include the ruddy shelducks, gulls, northern shovelers, northern pintails, coots, garganey, tufted ducks and common pochard.\nIn addition, there many species of deer, jackals and reptiles, in particular pythons, found throughout the sanctuary.\nClimate:\nThe best time to go to the park is from October to February when there are a lot of migratory birds, otherwise it can be relatively bird free. These are the post-monsoon cooler months when the rains fill the wetlands and turn the sanctuary green, which attracts the migratory birds. The best times for bird spotting is in the early evening or morning.",
+       "score": 0.03278688524590164
+      }
+     ]
+    },
+    {
+     "id": "wv-220433",
+     "title": "Trishna Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Trishna_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Tripura > Trishna Wildlife Sanctuary",
+     "score": 0.03128054740957967,
+     "passages": [
+      {
+       "id": "45bef4a3-b5f8-575a-b2c1-d9fefa62c074",
+       "section_path": "Understand",
+       "text": "Trishna combines moist tropical forest with bamboo, open grassland, wetlands and numerous perennial streams.\nThis mixture of habitats makes it very different from the much smaller and more developed Sepahijala Wildlife Sanctuary near Agartala. Visitors to Trishna should expect a broader natural landscape where wildlife sightings are less predictable.\nThe sanctuary is especially associated with the gaur or Indian bison. Despite the common English name, gaur are not true bison; they are the world's largest living wild cattle.\nGrasslands and waterholes are deliberately managed in parts of Trishna to provide suitable habitat for gaur and other herbivores.\nThe visitor attractions around Joychandpur and Silapathar include wildlife-viewing areas, a lake, watchtower, trails, the Butterfly Eco-Park and the tourism area marketed as the Eden of Bison.\nHistory:\nTrishna Wildlife Sanctuary was formally declared on 18 November 1988.\nThe original legal notification covered 194.708 km² of South Tripura and included forest, wetlands, grasslands and settlements within a landscape adjoining Bangladesh. A core area of approximately 50 km² was subsequently identified for stronger wildlife protection. Within that core, 31.63 km² was notified as Bison National Park in 2009, primarily to strengthen conservation of gaur and their habitat.\nThis creates some confusing modern area figures. Recent Tripura documents list:\n- 163.08 km² — Trishna Wildlife Sanctuary\n- 31.63 km² — Bison National Park\nTogether these correspond closely to the original 194.708-km² sanctuary landscape. A formal eco-sensitive zone extending up to 500 m around parts of Trishna was notified by the Government of India in 2019.",
+       "score": 0.03128054740957967
+      }
+     ]
+    },
+    {
+     "id": "wv-220432",
+     "title": "Sipahijala Wildlife Sanctuary",
+     "url": "https://en.wikivoyage.org/wiki/Sipahijala_Wildlife_Sanctuary",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Tripura > Sipahijala Wildlife Sanctuary",
+     "score": 0.015873015873015872,
+     "passages": [
+      {
+       "id": "b9d71e39-583c-5021-b8d5-37504fee7e47",
+       "section_path": "Understand > Climate",
+       "text": "Sepahijala has a humid tropical climate.\nThe coolest and generally most comfortable time to visit is from roughly November through February, when mornings are milder and migratory birds may be present.\nTemperatures rise during March and April, with increasingly humid conditions before the monsoon.\nThe main rainy period extends approximately from May through September or October. Heavy showers can make forest paths muddy and reduce the usefulness of outdoor attractions.\nRainfall keeps the sanctuary green throughout most of the year.\nCarry:\n- drinking water\n- insect repellent\n- sun protection\n- light rain protection outside the dry season",
+       "score": 0.015873015873015872
+      }
+     ]
+    },
+    {
+     "id": "wv-34573",
+     "title": "Sultanpur National Park",
+     "url": "https://en.wikivoyage.org/wiki/Sultanpur_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Plains (India) > Haryana > South Haryana > Sultanpur National Park",
+     "score": 0.014285714285714285,
+     "passages": [
+      {
+       "id": "b3defcae-2841-5ee7-ba75-a9ffe4e63690",
+       "section_path": "Understand > Flora and fauna",
+       "text": "The resident bird population include Gray and Black Franklolins, Hoopoe, Indian Roller, Drongo, Paddyfield Pipit, at least five variety of larks, three types of egrets, Purple Sunbird, Kingfishers, Lapwings, Indian Courser, Bushchats, Indian and Magpie Robins, Prinias, Black Kites, Shikra, Marsh Harrier, Oriental Honey Buzzard, Black Shouldered Kite, Sarus Crane, Comb Duck, Spotbilled Duck, Cormorants, Night Heron, Spotted Owlet and two types of parakeets.\nMigrants includes almost all common ducks who visit Northern India, including, Teal, Gaganey, Northern Shoveller, Pintail and Brahminy Duck. Various species of storks, ibis and Spoonbills are also commonly seen in the park.\nOther migratory waterbirds like sandpipers, plovers, Black-winged Stilt, Green Shank, and Red Shanks, also visit this Sanctuary in good numbers. Summer Migrants include Asian Koel, Cuckoos, Golden Oriole, Bee Eaters, and others.\nThe Sanctuary has a lot of resident Neelgai (Boselaphus tragocamelus Pallas) besides some jackals, porcupines and mongooses.",
+       "score": 0.014285714285714285
+      }
+     ]
+    },
+    {
+     "id": "wv-17156",
+     "title": "Kaziranga National Park",
+     "url": "https://en.wikivoyage.org/wiki/Kaziranga_National_Park",
+     "kind": "park",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > North-Eastern India > Assam > Upper Assam > Kaziranga National Park",
+     "score": 0.012048192771084338,
+     "passages": [
+      {
+       "id": "bbe0f844-cb57-5361-b920-1fd5a799b0fa",
+       "section_path": "Understand > Best time to visit",
+       "text": "- Summer (April - May): Dry and windy. Animal sighting near water bodies.\n- Monsoon (June - September): Hot and humid. Lots of rainfall. Not good for animal sighting.\n- Winter (November - February): Cool and dry. Good time for animal sighting as the grass burns off. Also good tie for migratory bird watching.\nNote: The park remains closed from May to October due to the Brahmaputra river floods.",
+       "score": 0.012048192771084338
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\n  \"thought\": \"The user wants a birding trip recommendation in India during specific months, preferring wetlands and budget lodging.\",\n  \"verdict\": \"answerable\",\n  \"months\": [\n    11,\n    12,\n    1,\n    2\n  ],\n  \"regions\": [\n    \"India\"\n  ],\n  \"not_regions\": [],\n  \"budget_amount\": null,\n  \"budget_currency\": null,\n  \"budget_period\": null,\n  \"budget_level\": null,\n  \"trip_days\": null,\n  \"traveller\": null,\n  \"place_kind\": null,\n  \"temperature\": null,\n  \"dry\": false,\n  \"needs\": [\n    {\n      \"words\": \"wetlands\",\n      \"label\": \"wetlands\",\n      \"kind\": \"guide\"\n    },\n    {\n      \"words\": \"basic lodging\",\n      \"label\": \"budget\",\n      \"kind\": \"guide\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1478,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 234,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\"thought\": \"Places 1, 3, 4, 6, and 8 explicitly state that November to February is the ideal time for birding in their wetlands or protected areas. Place 2 mentions these months but lists other cities rather than focusing on birding.\", \"answerable\": true, \"best\": [1, 4, 3, 6, 8]}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 3136,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 82,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"claims\": [\n    {\n      \"place\": 1,\n      \"need\": \"wetlands\",\n      \"passage\": 4,\n      \"quote\": \"Overall 350 species of birds, mostly aquatic, congregate within the small wetlands within the national park.\",\n      \"kind\": \"support\",\n      \"text\": \"The sanctuary hosts many aquatic bird species in its small wetlands.\"\n    },\n    {\n      \"place\": 1,\n      \"need\": \"budget\",\n      \"passage\": 5,\n      \"quote\": \"Jungle Lodge. Price: ₹150-₹300.\",\n      \"kind\": \"support\",\n      \"text\": \"A lodge offers lodging with a price range between 150 and 300 rupees.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"wetlands\",\n      \"passage\": 4,\n      \"quote\": \"The best time to go to the park is from October to February when there are a lot of migratory birds, otherwise it can be relatively bird free.\",\n      \"kind\": \"support\",\n      \"text\": \"During October to February, many migratory birds visit the park.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"budget\",\n      \"passage\": 5,\n      \"quote\": \"Jungle Lodge. Price: ₹150-₹300.\",\n      \"kind\": \"support\",\n      \"text\": \"A lodge charges between 150 and 300 rupees for its rooms.\"\n    },\n    {\n      \"place\": 3,\n      \"need\": \"wetlands\",\n      \"passage\": 8,\n      \"quote\": \"Trishna combines moist tropical forest with bamboo, open grassland, wetlands and numerous perennial streams.\",\n      \"kind\": \"support\",\n      \"text\": \"The sanctuary includes wetlands along with other habitats.\"\n    },\n    {\n      \"place\": 3,\n      \"need\": \"budget\",\n      \"passage\": 7,\n      \"quote\": \"Trishna Forest Rest House, Trishna Wildlife Sanctuary (within the protected-area complex). Basic Forest Department accommodation inside the Trishna area.\",\n      \"kind\": \"support\",\n      \"text\": \"A basic forest rest house is located within the protected area.\"\n    },\n    {\n      \"place\": 4,\n      \"need\": \"wetlands\",\n      \"passage\": 9,\n      \"quote\": \"Rainfall keeps the sanctuary green throughout most of the year.\",\n      \"kind\": \"support\",\n      \"text\": \"The sanctuary remains green because rainfall is present most of the year.\"\n    },\n    {\n      \"place\": 4,\n      \"need\": \"budget\",\n      \"passage\": 11,\n      \"quote\": \"Abasarika Forest Rest House (Abasharika Forest Rest House), Sepahijala Wildlife Sanctuary (Within the Sepahijala forest complex near the lake and visitor facilities.) Basic forest rest-house accommodation in the sanctuary.\",\n      \"kind\": \"support\",\n      \"text\": \"A basic rest house is available within the sanctuary.\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 4328,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 734,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}
