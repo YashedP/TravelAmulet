@@ -44,7 +44,7 @@ You need Go, Docker, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 make setup                             # writes .env with generated development keys
-make run                               # both services, API at http://localhost:8090
+make run                               # everything, API at http://localhost:8090
 curl http://localhost:8090/v1/hello    # names and versions of both services
 ```
 

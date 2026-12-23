@@ -291,6 +291,11 @@ func TestMigrateDownSQLiteLatestMigrationAndBackUp(t *testing.T) {
 		t.Fatal("users.onboarded_at survived migration 007")
 	}
 
+	// 009 changes nothing in SQLite.
+	if err := MigrateDown(database, "sqlite"); err != nil {
+		t.Fatalf("MigrateDown(009) error = %v", err)
+	}
+
 	if err := MigrateDown(database, "sqlite"); err != nil {
 		t.Fatalf("MigrateDown(008) error = %v", err)
 	}
@@ -852,7 +857,7 @@ func TestMigrateDownSQLiteInitialSchemaWithChallengeAndSession(t *testing.T) {
 		t.Fatalf("seed challenge and session: %v", err)
 	}
 
-	for version := 8; version >= 1; version-- {
+	for version := 9; version >= 1; version-- {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown() version %d error = %v", version, err)
 		}
@@ -863,7 +868,11 @@ func TestMigrateDownSQLiteInitialSchemaWithChallengeAndSession(t *testing.T) {
 	assertSQLiteTableMissing(t, database, "email_auth_challenges")
 }
 
-func TestRunMigrationsPostgresCompatibility(t *testing.T) {
+// openPostgresMigrationDB opens the optional PostgreSQL test database in a new
+// schema of its own.
+func openPostgresMigrationDB(t *testing.T) (*sql.DB, string) {
+	t.Helper()
+
 	dsn := os.Getenv("TRAVELAMULET_POSTGRES_TEST_DSN")
 	if dsn == "" {
 		t.Skip("TRAVELAMULET_POSTGRES_TEST_DSN is not set")
@@ -890,6 +899,12 @@ func TestRunMigrationsPostgresCompatibility(t *testing.T) {
 	if _, err := database.ExecContext(context.Background(), "SET search_path TO "+quotedSchema); err != nil {
 		t.Fatalf("set postgres search_path: %v", err)
 	}
+
+	return database, schema
+}
+
+func TestRunMigrationsPostgresCompatibility(t *testing.T) {
+	database, schema := openPostgresMigrationDB(t)
 
 	if err := setupGoose("pgx"); err != nil {
 		t.Fatalf("setupGoose(postgres) error = %v", err)
@@ -940,8 +955,8 @@ func TestRunMigrationsPostgresCompatibility(t *testing.T) {
 		t.Fatalf("apply postgres migration 007: %v", err)
 	}
 	seedRemovedSubsystemRows(t, database)
-	if err := RunMigrations(database, "pgx"); err != nil {
-		t.Fatalf("RunMigrations(postgres) error = %v", err)
+	if err := goose.UpTo(database, ".", 8); err != nil {
+		t.Fatalf("apply postgres migration 008: %v", err)
 	}
 	assertRemovedSubsystemOwnerKept(t, database)
 	if err := MigrateDown(database, "pgx"); err != nil {
@@ -993,6 +1008,60 @@ func TestRunMigrationsPostgresCompatibility(t *testing.T) {
 	assertPostgresTimestampColumn(t, database, schema, "users", "created_at")
 	assertPostgresTimestampColumn(t, database, schema, "sessions", "expires_at")
 	assertPostgresTimestampColumn(t, database, schema, "api_keys", "created_at")
+}
+
+// The Python tests in ai/ cover what the search tables hold. This one covers
+// the migration: the way down with a vector table present, and back up.
+func TestSearchDataMigrationPostgresDownAndUp(t *testing.T) {
+	database, schema := openPostgresMigrationDB(t)
+
+	if err := RunMigrations(database, "pgx"); err != nil {
+		t.Fatalf("RunMigrations(postgres) error = %v", err)
+	}
+	tables := []string{"places", "article_versions", "passages", "index_versions"}
+	for _, table := range tables {
+		assertPostgresTableExists(t, database, schema, table)
+	}
+	assertPostgresIndexExists(t, database, schema, "idx_passages_search_text")
+	assertPostgresIndexExists(t, database, schema, "idx_index_versions_one_active")
+
+	if _, err := database.ExecContext(context.Background(), `
+		INSERT INTO users (id, email, created_at)
+		VALUES ('search-migration-user', 'search@example.com', '2026-12-23T12:00:00Z');
+		INSERT INTO index_versions (model, dimensions, distance, status, created_at)
+		VALUES ('test', 3, 'cosine', 'active', '2026-12-23T12:00:00Z');
+		CREATE TABLE passage_vectors_1 (
+			passage_id UUID PRIMARY KEY REFERENCES passages(id) ON DELETE CASCADE,
+			embedding public.vector(3) NOT NULL
+		);
+	`); err != nil {
+		t.Fatalf("seed search data: %v", err)
+	}
+
+	if err := MigrateDown(database, "pgx"); err != nil {
+		t.Fatalf("MigrateDown(postgres 009) error = %v", err)
+	}
+	for _, table := range append(tables, "passage_vectors_1") {
+		if count := postgresTableCount(t, database, schema, table); count != 0 {
+			t.Fatalf("table %s survived rolling back migration 009", table)
+		}
+	}
+
+	if err := RunMigrations(database, "pgx"); err != nil {
+		t.Fatalf("RunMigrations(postgres) after down error = %v", err)
+	}
+	assertPostgresTableExists(t, database, schema, "passages")
+
+	var users int
+	if err := database.QueryRowContext(
+		context.Background(),
+		`SELECT COUNT(*) FROM users WHERE id = 'search-migration-user'`,
+	).Scan(&users); err != nil {
+		t.Fatalf("count users: %v", err)
+	}
+	if users != 1 {
+		t.Fatalf("users after migration 009 = %d, want 1", users)
+	}
 }
 
 func seedPaymentProviderMigrationFixture(t *testing.T, database *sql.DB) {

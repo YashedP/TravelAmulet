@@ -61,7 +61,7 @@ Deliberate couplings, the map for extracting an auth service:
 - Pass owner scope into repository operations and enforce it in SQL, including child resources through joins or `EXISTS`; avoid preflight reads when a scoped mutation can inspect affected rows.
 - Make one-time consumption and transitions atomic, preferably with conditional `UPDATE ... RETURNING`.
 - Do not add enum or check constraints for app-owned constants by default; validate them at application boundaries.
-- Keep SQL and migrations compatible with SQLite and PostgreSQL unless support is explicitly narrowed.
+- Keep SQL and migrations compatible with SQLite and PostgreSQL unless support is explicitly narrowed. It is narrowed for search data ([`search-data.md`](search-data.md)): those tables exist only in PostgreSQL, and the SQLite migration with the same number is empty.
 - Propagate request `context.Context` through handlers, services, repositories, providers, database calls, and logs; never replace it with `context.Background()`.
 - `internal/app/app.go` is the composition root for concrete dependencies and environment-specific implementations.
 - `internal/telemetry` owns all OpenTelemetry setup. Other packages reach it only through `telemetry.Setup`, the HTTP middleware, `telemetry.OpenDB` or `telemetry.OpenDBConnector` (inside `db.Init`), `telemetry.HTTPTransport` for our own services and `telemetry.ExternalHTTPTransport` for everyone else's, `telemetry.RunJob` and the span budget for background work, and the metric helpers; none import the OpenTelemetry SDK directly.
