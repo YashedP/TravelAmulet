@@ -18,10 +18,12 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from psycopg import conninfo
+from psycopg_pool import AsyncConnectionPool
 
 from travelamulet_ai import index_versions as iv
 from travelamulet_ai.app import create_app
 from travelamulet_ai.embedding import DEFAULT_MODEL, Model
+from travelamulet_ai.search.engine import Query, SearchEngine
 from travelamulet_ai.search.filters import Filters, UnknownRegionError, allowed_places
 from travelamulet_ai.search.ranking import ScoredPassage, fuse, group_by_place
 from travelamulet_ai.search.words import (
@@ -454,6 +456,41 @@ def test_a_flagged_passage_is_not_found(
     texts = [p["text"] for place in answer["places"] for p in place["passages"]]
     assert texts
     assert not any(text.startswith("Snorkel on") for text in texts)
+
+
+def test_a_crowded_reranker_is_skipped_when_asked(
+    indexed: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original = SearchEngine._rerank_now
+
+    async def run() -> None:
+        ran: list[bool] = []
+        others_are_done = asyncio.Event()
+
+        async def held(*args: object) -> object:
+            ran.append(True)
+            await others_are_done.wait()
+            return await original(*args)  # type: ignore[arg-type]
+
+        monkeypatch.setattr(SearchEngine, "_rerank_now", held)
+        async with AsyncConnectionPool(dsn(indexed), max_size=8, open=False) as pool:
+            engine = SearchEngine(
+                pool, WordCounter(), PrefersDeserts(), TracerProvider(), MeterProvider()
+            )
+            query = Query("coral reef", rerank_only_if_free=True)
+            searches = [asyncio.create_task(engine.search(query)) for _ in range(6)]
+            # Two hold the re-ranker, so only the four that skip it can end.
+            for finished in range(4):
+                done, _ = await asyncio.wait(searches, return_when=asyncio.FIRST_COMPLETED)
+                searches = [search for search in searches if search not in done]
+                if len(searches) == 2:
+                    break
+                assert finished < 4
+            assert len(ran) == len(searches) == 2
+            others_are_done.set()
+            assert all(result.places for result in await asyncio.gather(*searches))
+
+    asyncio.run(run())
 
 
 def events_of(text: str) -> list[tuple[str, dict]]:

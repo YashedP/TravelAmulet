@@ -105,9 +105,6 @@ RECONSIDER_TRAVEL = 3
 
 
 class Searcher(Protocol):
-    @property
-    def busy(self) -> bool: ...
-
     async def search(self, query: Query) -> Result: ...
 
 
@@ -497,15 +494,13 @@ async def _search(
     places: int = CANDIDATES,
     passages: int = PASSAGES_EACH,
 ) -> Result:
-    if version is Version.HYBRID_RERANK and context.deps.search.busy:
-        # Re-rankings run one after another. A slightly worse order beats a time limit.
-        version = Version.HYBRID
     query = Query(
         text[:500],
         version,
         Filters(tuple(inside), tuple(outside), KINDS),
         places=places,
         passages_per_place=passages,
+        rerank_only_if_free=True,
     )
     try:
         async with asyncio.timeout(context.deps.limits.search):

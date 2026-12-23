@@ -90,7 +90,7 @@ hierarchy for, such as the Alps. Those are lists of articles in `search/filters.
 | **A country keeps its place** when one town's climate does not fit, only lower | Chile ruled out by Santiago |
 | **The time for all steps is limited** to 75 seconds, below the Go API's 90 | A visitor who sees an error instead of the places |
 | **When the visitor leaves,** the model call is cancelled | Paying for answers nobody reads |
-| **When two re-rankings wait,** the next search does without | The fifth visitor at once gets an error |
+| **When two re-rankings run or wait,** the next search keeps the order it has | With eight visitors at once, 18 of 60 answers ran out of time |
 
 What these checks cannot see: whether the quote is true, and whether a sentence with the right words
 twists the meaning. They compare words, not meaning.

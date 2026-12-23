@@ -77,7 +77,8 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 500Mi
+              # 508 MiB after the first answers, 634 with eight visitors at once.
+              memory: 650Mi
             limits:
               memory: 1Gi
           securityContext:
