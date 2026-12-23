@@ -25,7 +25,7 @@ KUBECTL ?= kubectl
 KUBECONFORM_VERSION ?= v0.8.0
 KUBERNETES_VERSION ?= 1.34.0
 # Kinds that Kubernetes itself has no schema for.
-CUSTOM_KINDS ?= Application,CustomResourceDefinition,HelmChartConfig,SealedSecret
+CUSTOM_KINDS ?= Application,CustomResourceDefinition,HelmChartConfig,ScaledObject,SealedSecret
 ACCESS_TOKEN_ALG ?= ML-DSA-44
 BUF_VERSION ?= v1.76.0
 BUF ?= $(GO) run github.com/bufbuild/buf/cmd/buf@$(BUF_VERSION)
