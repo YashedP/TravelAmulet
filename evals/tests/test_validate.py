@@ -142,11 +142,60 @@ def test_reports_repeated_ids_and_wrong_sizes():
 
 
 def test_reports_unknown_titles():
+    # The near miss of DECLINE is not an article to search, and need not be.
     errors = list(validate.title_errors([ANSWER, DECLINE], {"Cliffland"}))
-    assert errors == [
-        "act-001: no article titled Cliff Bay",
-        "una-001: no article titled Cliff Bay",
+    assert errors == ["act-001: no article titled Cliff Bay"]
+
+
+def test_a_near_miss_is_a_page_of_the_dump(dump):
+    *_, titles = validate.read_dump(dump, set())
+    assert list(validate.near_miss_errors([DECLINE], titles)) == []
+    invented = {**DECLINE, "near_misses": ["Nowhere"]}
+    assert list(validate.near_miss_errors([invented], titles)) == [
+        "una-001: no page titled Nowhere"
     ]
+
+
+JUDGMENT = {"id": "act-001", "title": "Cliffland", "grade": 0}
+GOOD = {**JUDGMENT, "grade": 1, "section": "Lead", "quote": "Cliffland is a country."}
+
+
+def judgment_errors_of(*judgments):
+    schema = json.loads((EVALS / "judgments.schema.json").read_text(encoding="utf-8"))
+    errors = [e for j in judgments for e in validate.schema_errors(j, schema, "j")]
+    return errors or list(validate.judgment_errors(judgments, [ANSWER, DECLINE]))
+
+
+def test_accepts_judgments(dump):
+    assert judgment_errors_of(JUDGMENT) == judgment_errors_of(GOOD) == []
+    labels = validate.as_labels([GOOD])
+    articles, *_ = validate.read_dump(dump, {"Cliffland"})
+    assert list(validate.quote_errors(labels, articles)) == []
+    wrong = validate.as_labels([{**GOOD, "quote": "Cliffland is an island."}])
+    assert len(list(validate.quote_errors(wrong, articles))) == 1
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"grade": 3}, "is not one of"),
+        ({"grade": 2}, "exactly when its grade"),
+        ({**GOOD, "grade": 0}, "exactly when its grade"),
+        ({"title": "Cliff Bay"}, "repeats a label"),
+        ({"id": "act-999"}, "does not exist"),
+        ({"id": "una-001"}, "without a good answer"),
+        ({"reason": "because"}, "unknown field"),
+    ],
+)
+def test_rejects_a_wrong_judgment(change, message):
+    assert any(message in error for error in judgment_errors_of({**JUDGMENT, **change}))
+
+
+def test_rejects_a_repeated_and_a_held_out_judgment():
+    assert "act-001: Cliffland is judged 2 times" in judgment_errors_of(JUDGMENT, JUDGMENT)
+    held_out = [{**ANSWER, "split": "test"}]
+    errors = list(validate.judgment_errors([JUDGMENT], held_out))
+    assert errors == ["act-001: judgment of Cliffland is for a held-out question"]
 
 
 def test_reports_a_review_file_that_is_out_of_date():
@@ -156,7 +205,7 @@ def test_reports_a_review_file_that_is_out_of_date():
 
 
 def test_finds_quotes_and_countries_in_a_dump(dump):
-    articles, located = validate.read_dump(dump, {"Cliff Bay"})
+    articles, located, _ = validate.read_dump(dump, {"Cliff Bay"})
     assert located == {"Cliff Bay": "Cliffland"}
     assert list(validate.quote_errors([ANSWER], articles)) == []
 
@@ -172,7 +221,7 @@ def test_finds_quotes_and_countries_in_a_dump(dump):
 def test_reports_a_quote_that_is_not_in_the_article(dump, change):
     question = copy.deepcopy(ANSWER)
     question["expected"][0].update(change)
-    articles, _ = validate.read_dump(dump, {"Cliff Bay", "Old Bay"})
+    articles, *_ = validate.read_dump(dump, {"Cliff Bay", "Old Bay"})
     assert len(list(validate.quote_errors([question], articles))) == 1
 
 

@@ -7,7 +7,7 @@ the labelling tool must share this file. Standard library only.
 import html
 import re
 
-LISTINGS = {"see", "do", "buy", "eat", "drink", "sleep", "listing", "go", "marker"}
+LISTINGS = {"see", "do", "buy", "eat", "drink", "sleep", "listing", "go", "marker", "event"}
 BOXES = {"cautionbox", "warningbox", "infobox", "disclaimerbox"}
 UNITS = {
     "km", "mi", "m", "ft", "ha", "acre", "km2", "sqmi", "kg", "lb", "l", "gal", "c", "f",
