@@ -274,6 +274,19 @@ func TestReaderLeavesASilentConnection(t *testing.T) {
 	}
 }
 
+func TestRewindAsksForAMomentBefore(t *testing.T) {
+	t.Parallel()
+
+	for id, want := range map[string]string{
+		`[{"topic":"eqiad","partition":0,"offset":-1},{"topic":"codfw","partition":0,"timestamp":1798051111429}]`: `[{"offset":-1,"partition":0,"topic":"eqiad"},{"partition":0,"timestamp":1798051106429,"topic":"codfw"}]`,
+		`something new`: `something new`,
+	} {
+		if got := rewind(id, 5*time.Second); got != want {
+			t.Errorf("rewind(%s) = %s, want %s", id, got, want)
+		}
+	}
+}
+
 func TestParseFeedEvent(t *testing.T) {
 	t.Parallel()
 

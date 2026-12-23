@@ -53,8 +53,10 @@ Wikimedia's artificial "canary" events.
 
 **Nothing is missed:**
 
-1. Every event carries an id. The feed continues after the id it gets as `Last-Event-ID`, and
-   it remembers at least a week.
+1. Every event carries an id, and the feed continues from the one it gets as `Last-Event-ID`. It
+   remembers at least a week. The id is a time in milliseconds, and events can share one, so the
+   reader asks for five seconds before the last event. Without that, one event was skipped at one
+   of the first nine reconnects.
 2. Every five seconds the reader waits until Kafka has acknowledged everything, and then saves
    the id of five seconds before in the table `stream_positions`. So the saved place is never
    ahead of Kafka, not even when a power cut takes what was not on the disk yet.
