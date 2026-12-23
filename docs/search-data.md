@@ -28,7 +28,7 @@ passages ───────────────────────�
 
 | Table | One row is |
 | --- | --- |
-| `places` | An article: title, address, kind, parent, country, coordinates, and a breadcrumb such as `Europe > Greece > Dodecanese > Kalymnos`. The id is `wv-` and Wikivoyage's page id, so it is the same in every database and survives a rename |
+| `places` | An article: title, address, kind, parent, country, coordinates, and a breadcrumb such as `Europe > Greece > Dodecanese > Kalymnos`. The id is `wv-` and Wikivoyage's page id, so it is the same in every database and survives a rename. The database adds `slug`, the [page address](public-api.md#places) |
 | `article_versions` | The revision whose passages are stored now, with a hash over them |
 | `passages` | A piece of one section, with its path (`See > Museums`), position, text, token count, and `search_text` for word search. Words in the title weigh most, then the section, the breadcrumb, and the text |
 | `index_versions` | One set of vectors: model, dimensions, distance, and status |

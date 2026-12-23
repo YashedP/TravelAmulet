@@ -81,6 +81,7 @@ These settings are not secret and live in the `api` ConfigMap:
 | `APP_NAME`, `APP_ENV`, `AI_SERVICE_URL`, `DB_DRIVER`, `API_KEY_PREFIX`, `OTEL_SERVICE_NAME` | `deploy/base` |
 | `APP_URL`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` | `deploy/overlays/home` |
 | `TRUSTED_PROXY_CIDRS`, `CLIENT_IP_HEADER_STRATEGY` | `deploy/overlays/home`; [The visitor's address](../platform.md#the-visitors-address) explains them |
+| `ASK_*`, `TRIPS_PER_USER` | Not set: the [defaults](../configuration.md#questions-and-trips) apply |
 | `EMAIL_FROM`, `SUPPORT_EMAIL` | Not set yet. Set them with the email domain |
 
 The AI service and the CronJob `advisory-refresh`, which uses its image, take the database's
@@ -88,7 +89,7 @@ address from `DB_CONNECTION`: see [Tools](../tools.md#us-travel-advisory).
 Search reads the database over read-only connections. The AI service is not ready until an [index version](../search-data.md#commands) is active, so in a new cluster
 load the search data once. The API starts without it.
 
-Keep one `api` copy for now: the rate limits are held in memory, and the
+Keep one `api` copy for now: the rate limits for sign-in and API keys are held in memory, and the
 migrations take no lock.
 
 ## Scheduled Cleanup

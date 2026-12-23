@@ -1,0 +1,32 @@
+meta {
+  name: Ask A Question
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/v1/answers
+  body: json
+  auth: none
+}
+
+headers {
+  X-CSRF-Token: {{csrf_token}}
+}
+
+body:json {
+  {
+    "question": "Where can I see the northern lights?"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # Ask A Question
+
+  Answers with server-sent events. Copy the `id` of the `answer` event into
+  `answer_id`. Anonymous visitors may ask.
+}

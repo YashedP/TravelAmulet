@@ -26,6 +26,8 @@ var (
 	ErrProductionConfig      = errors.New("required configuration is missing")
 	ErrConflictingKeySource  = errors.New("set either the access-token key value or its _FILE path, not both")
 	ErrAccessTokenKeyFile    = errors.New("access-token key file could not be read")
+	ErrTraceQuestions        = errors.New("ASK_DEBUG_TRACE_QUESTIONS must not be true in production")
+	ErrInvalidAskRetention   = errors.New("ASK_RETENTION must be at least 24h longer than ASK_CACHE_TTL")
 	ErrInvalidAccessTokenTTL = errors.New("ACCESS_TOKEN_EXPIRY must be between 30s and 15m and no longer than SESSION_EXPIRY")
 )
 
@@ -51,6 +53,19 @@ const (
 	defaultAPIKeyRateLimitWindow             = time.Minute
 	defaultAPIKeyFailedRateLimitWindow       = 5 * time.Minute
 	defaultAPIKeyUsageMetadataUpdateInterval = time.Hour
+)
+
+const (
+	defaultAskRateLimitRequests  = 10
+	defaultAskRateLimitWindow    = 10 * time.Minute
+	defaultAskVisitorDailyWrites = 20
+	defaultAskTimeout            = 90 * time.Second
+	defaultAskCacheTTL           = 24 * time.Hour
+	defaultAskRetention          = 72 * time.Hour
+	defaultTripsPerUser          = 100
+	// minAnswerReadTime is how long the last visitor to get a cached answer can
+	// read it again.
+	minAnswerReadTime = 24 * time.Hour
 )
 
 const (
@@ -83,6 +98,21 @@ type Config struct {
 
 	// AIServiceURL is AI_SERVICE_URL, the origin of the Python AI service.
 	AIServiceURL string
+
+	// Asking questions. ASK_RATE_LIMIT_REQUESTS questions are free at once, and
+	// the allowance fills up again over ASK_RATE_LIMIT_WINDOW.
+	AskRateLimitRequests int
+	AskRateLimitWindow   time.Duration
+	// AskVisitorDailyWrites is how many written answers one visitor gets a day.
+	AskVisitorDailyWrites int
+	AskTimeout            time.Duration
+	AskCacheTTL           time.Duration
+	// AskRetention is how long a finished answer can be read again. It covers
+	// the cache's time plus a day.
+	AskRetention time.Duration
+	// AskTraceQuestions puts questions on trace spans. Production refuses it.
+	AskTraceQuestions bool
+	TripsPerUser      int
 
 	// Database (optional driver switch via ENV, default: sqlite)
 	DBDriver     string
@@ -174,6 +204,16 @@ func Load() (*Config, error) {
 
 		AIServiceURL: aiServiceURL,
 
+		// Asking questions
+		AskRateLimitRequests:  envInt("ASK_RATE_LIMIT_REQUESTS", defaultAskRateLimitRequests),
+		AskRateLimitWindow:    envPositiveDuration("ASK_RATE_LIMIT_WINDOW", defaultAskRateLimitWindow),
+		AskVisitorDailyWrites: envInt("ASK_VISITOR_DAILY_WRITTEN_ANSWERS", defaultAskVisitorDailyWrites),
+		AskTimeout:            envPositiveDuration("ASK_TIMEOUT", defaultAskTimeout),
+		AskCacheTTL:           envPositiveDuration("ASK_CACHE_TTL", defaultAskCacheTTL),
+		AskRetention:          envPositiveDuration("ASK_RETENTION", defaultAskRetention),
+		AskTraceQuestions:     strings.EqualFold(strings.TrimSpace(os.Getenv("ASK_DEBUG_TRACE_QUESTIONS")), "true"),
+		TripsPerUser:          envInt("TRIPS_PER_USER", defaultTripsPerUser),
+
 		// Database
 		DBDriver:     envString("DB_DRIVER", "sqlite"),
 		DBConnection: envString("DB_CONNECTION", "./data/app.db?_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)"),
@@ -236,6 +276,14 @@ func Load() (*Config, error) {
 
 	if err := errors.Join(signingKeyErr, verificationKeysErr); err != nil {
 		return nil, err
+	}
+
+	if isProduction && cfg.AskTraceQuestions {
+		return nil, ErrTraceQuestions
+	}
+
+	if cfg.AskRetention < cfg.AskCacheTTL+minAnswerReadTime {
+		return nil, ErrInvalidAskRetention
 	}
 
 	if cfg.AccessTokenExpiry < MinAccessTokenTTL || cfg.AccessTokenExpiry > MaxAccessTokenTTL || cfg.AccessTokenExpiry > cfg.SessionExpiry {
@@ -463,6 +511,18 @@ func envDuration(key string, def time.Duration) time.Duration {
 	}
 
 	return d
+}
+
+// envPositiveDuration is envDuration for a value that zero or less makes no sense for.
+func envPositiveDuration(key string, def time.Duration) time.Duration {
+	value := envDuration(key, def)
+	if value <= 0 {
+		slog.Warn("config duration must be positive, using default", "key", key, "default", def)
+
+		return def
+	}
+
+	return value
 }
 
 // serviceNameFromAppName turns APP_NAME into the default service name, for

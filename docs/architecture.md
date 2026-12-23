@@ -11,6 +11,7 @@ The API keeps ownership explicit: handlers own HTTP contracts, services own work
 ## Request And Service Boundaries
 
 - Handlers parse input, normalize values, validate DTOs, call services, and serialize responses.
+- Send server-sent events only through `api.EventStream`, and cacheable JSON only through `api.WriteCacheableJSON` on a route that sets no cookie (`isPublicDataPath`).
 - Use shared `api.Handle`, `api.DecodeJSON`, `api.ParseQuery`, `api.MergePatch`, `api.Validate`, `api.WriteJSON`, `api.WriteNoContent`, and Problem Details instead of endpoint-specific infrastructure.
 - Normalize before validation and use the same value for persistence, authentication, and queries.
 - Define DTO validation with tags and optional `Validate() error` methods; expose safe JSON or query field names and messages.
@@ -61,11 +62,11 @@ Deliberate couplings, the map for extracting an auth service:
 - Pass owner scope into repository operations and enforce it in SQL, including child resources through joins or `EXISTS`; avoid preflight reads when a scoped mutation can inspect affected rows.
 - Make one-time consumption and transitions atomic, preferably with conditional `UPDATE ... RETURNING`.
 - Do not add enum or check constraints for app-owned constants by default; validate them at application boundaries.
-- Keep SQL and migrations compatible with SQLite and PostgreSQL unless support is explicitly narrowed. It is narrowed for search data ([`search-data.md`](search-data.md)): those tables exist only in PostgreSQL, and the SQLite migration with the same number is empty.
+- Keep SQL and migrations compatible with SQLite and PostgreSQL unless support is explicitly narrowed. It is narrowed for search data ([`search-data.md`](search-data.md)): those tables, and the answers, limits, and trips built on them, exist only in PostgreSQL, and the SQLite migrations with the same numbers are empty.
 - Propagate request `context.Context` through handlers, services, repositories, providers, database calls, and logs; never replace it with `context.Background()`.
 - `internal/app/app.go` is the composition root for concrete dependencies and environment-specific implementations.
 - `internal/telemetry` owns all OpenTelemetry setup. Other packages reach it only through `telemetry.Setup`, the HTTP middleware, `telemetry.OpenDB` or `telemetry.OpenDBConnector` (inside `db.Init`), `telemetry.HTTPTransport` for our own services and `telemetry.ExternalHTTPTransport` for everyone else's, `telemetry.RunJob` and the span budget for background work, and the metric helpers; none import the OpenTelemetry SDK directly.
-- `internal/aiservice` is the only client of the Python AI service. It maps every failure to `aiservice.ErrUnavailable`, which handlers answer with `502 ai_service_unavailable`.
+- `internal/aiservice` is the only client of the Python AI service. It maps every failure to `aiservice.ErrUnavailable`. `GET /v1/hello` answers it with `502 ai_service_unavailable`; the travel routes degrade as [`public-api.md`](public-api.md) says. [`internal-api.md`](internal-api.md) is the contract.
 - Production wires real providers and required configuration; development wires explicit development or disabled implementations without leaking infrastructure into service APIs.
 
 ## Dependency Interfaces

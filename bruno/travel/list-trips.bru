@@ -1,0 +1,21 @@
+meta {
+  name: List Trips
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{base_url}}/v1/trips?limit=25
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # List Trips
+
+  Lists saved trips, newest first.
+}

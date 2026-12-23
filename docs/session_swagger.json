@@ -142,7 +142,9 @@
                     "actions": {
                         "items": {
                             "enum": [
-                                "account:read"
+                                "account:read",
+                                "trips:read",
+                                "trips:write"
                             ],
                             "type": "string"
                         },
@@ -277,6 +279,17 @@
                 ],
                 "type": "object"
             },
+            "handler.askRequest": {
+                "properties": {
+                    "question": {
+                        "description": "Question is 1 to 400 characters after trimming.",
+                        "maxLength": 400,
+                        "minLength": 1,
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
             "handler.authorizationServerMetadata": {
                 "properties": {
                     "grant_types_supported": {
@@ -384,13 +397,37 @@
                 },
                 "type": "object"
             },
+            "handler.tripCreateRequest": {
+                "properties": {
+                    "answer_id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "answer_id"
+                ],
+                "type": "object"
+            },
+            "handler.tripPatchRequest": {
+                "properties": {
+                    "name": {
+                        "description": "Name is at most 120 characters. Null or an empty text takes the name away.",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
             "model.APIAction": {
                 "enum": [
-                    "account:read"
+                    "account:read",
+                    "trips:read",
+                    "trips:write"
                 ],
                 "type": "string",
                 "x-enum-varnames": [
-                    "APIActionAccountRead"
+                    "APIActionAccountRead",
+                    "APIActionTripsRead",
+                    "APIActionTripsWrite"
                 ]
             },
             "model.APIKey": {
@@ -527,6 +564,149 @@
                     "APIKeyStatusSuspended"
                 ]
             },
+            "model.Advisory": {
+                "properties": {
+                    "checked_at": {
+                        "description": "CheckedAt is when the department's feed last contained it.",
+                        "type": "string"
+                    },
+                    "country": {
+                        "type": "string"
+                    },
+                    "issued_at": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "level": {
+                        "type": "integer"
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "stale": {
+                        "description": "Stale is true when the feed could not be read for some days.",
+                        "type": "boolean"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.AdvisoryStatus": {
+                "enum": [
+                    "ok",
+                    "domestic",
+                    "no_country",
+                    "none_found",
+                    "unavailable"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "AdvisoryOK",
+                    "AdvisoryDomestic",
+                    "AdvisoryNoCountry",
+                    "AdvisoryNoneFound",
+                    "AdvisoryUnavailable"
+                ]
+            },
+            "model.Answer": {
+                "properties": {
+                    "claims": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.Claim"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "created_at": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "lead": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.LeadSegment"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "mode": {
+                        "$ref": "#/components/schemas/model.AnswerMode"
+                    },
+                    "month": {
+                        "type": "integer"
+                    },
+                    "needs": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.Need"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "not_checked": {
+                        "type": "string"
+                    },
+                    "outcome": {
+                        "$ref": "#/components/schemas/model.AnswerOutcome"
+                    },
+                    "passages": {
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/model.Passage"
+                        },
+                        "type": "object"
+                    },
+                    "phrases": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.Phrase"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "places": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.RankedPlace"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "$ref": "#/components/schemas/model.LimitReason"
+                    },
+                    "resets_at": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.AnswerMode": {
+                "enum": [
+                    "written",
+                    "search_only"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "AnswerModeWritten",
+                    "AnswerModeSearchOnly"
+                ]
+            },
+            "model.AnswerOutcome": {
+                "enum": [
+                    "answered",
+                    "no_information"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "AnswerOutcomeAnswered",
+                    "AnswerOutcomeNoInformation"
+                ]
+            },
             "model.AuthIdentity": {
                 "properties": {
                     "connected_at": {
@@ -542,6 +722,166 @@
                         "$ref": "#/components/schemas/model.OAuthProvider"
                     },
                     "provider_email": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Change": {
+                "properties": {
+                    "article": {
+                        "type": "string"
+                    },
+                    "bytes": {
+                        "type": "integer"
+                    },
+                    "edited_at": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "note": {
+                        "type": "string"
+                    },
+                    "place_id": {
+                        "type": "string"
+                    },
+                    "section": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.ChangeListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.Change"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "next_cursor": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Cite": {
+                "properties": {
+                    "end": {
+                        "type": "integer"
+                    },
+                    "passage_id": {
+                        "type": "string"
+                    },
+                    "quote": {
+                        "type": "string"
+                    },
+                    "start": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Claim": {
+                "properties": {
+                    "cite": {
+                        "$ref": "#/components/schemas/model.Cite"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/model.ClaimKind"
+                    },
+                    "need_id": {
+                        "type": "string"
+                    },
+                    "place_id": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.ClaimKind": {
+                "enum": [
+                    "support",
+                    "caution"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "ClaimKindSupport",
+                    "ClaimKindCaution"
+                ]
+            },
+            "model.Climate": {
+                "properties": {
+                    "at": {
+                        "description": "At names the spot the numbers were read at. It is null for a town, which is the spot.",
+                        "type": "string"
+                    },
+                    "first_year": {
+                        "type": "integer"
+                    },
+                    "last_year": {
+                        "type": "integer"
+                    },
+                    "months": {
+                        "description": "Months has twelve entries, January first.",
+                        "items": {
+                            "$ref": "#/components/schemas/model.ClimateMonth"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "source": {
+                        "description": "Source must be named and linked wherever the numbers are shown.",
+                        "type": "string"
+                    },
+                    "source_url": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.ClimateMonth": {
+                "properties": {
+                    "high_c": {
+                        "type": "number"
+                    },
+                    "low_c": {
+                        "type": "number"
+                    },
+                    "wet_days": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "model.ClimateStatus": {
+                "enum": [
+                    "ok",
+                    "no_location",
+                    "unavailable"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "ClimateOK",
+                    "ClimateNoLocation",
+                    "ClimateUnavailable"
+                ]
+            },
+            "model.Crumb": {
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
                         "type": "string"
                     }
                 },
@@ -623,6 +963,32 @@
                 },
                 "type": "object"
             },
+            "model.FeaturedPlace": {
+                "properties": {
+                    "climate": {
+                        "$ref": "#/components/schemas/model.Climate"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.FeaturedPlacesResponse": {
+                "properties": {
+                    "places": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.FeaturedPlace"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    }
+                },
+                "type": "object"
+            },
             "model.HelloResponse": {
                 "properties": {
                     "ai": {
@@ -630,6 +996,20 @@
                     },
                     "api": {
                         "$ref": "#/components/schemas/model.ServiceInfo"
+                    }
+                },
+                "type": "object"
+            },
+            "model.LeadSegment": {
+                "properties": {
+                    "cite": {
+                        "$ref": "#/components/schemas/model.Cite"
+                    },
+                    "index": {
+                        "type": "integer"
+                    },
+                    "text": {
+                        "type": "string"
                     }
                 },
                 "type": "object"
@@ -651,6 +1031,36 @@
                 },
                 "type": "object"
             },
+            "model.LimitReason": {
+                "enum": [
+                    "model_unavailable",
+                    "visitor_limit",
+                    "daily_limit"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "LimitReasonModelUnavailable",
+                    "LimitReasonVisitor",
+                    "LimitReasonDaily"
+                ]
+            },
+            "model.Match": {
+                "properties": {
+                    "end": {
+                        "type": "integer"
+                    },
+                    "passage_id": {
+                        "type": "string"
+                    },
+                    "quote": {
+                        "type": "string"
+                    },
+                    "start": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
             "model.MeResponse": {
                 "properties": {
                     "profile": {
@@ -661,6 +1071,33 @@
                     }
                 },
                 "type": "object"
+            },
+            "model.Need": {
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/model.NeedKind"
+                    },
+                    "label": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.NeedKind": {
+                "enum": [
+                    "weather",
+                    "guide",
+                    "safety"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "NeedKindWeather",
+                    "NeedKindGuide",
+                    "NeedKindSafety"
+                ]
             },
             "model.OAuthProvider": {
                 "enum": [
@@ -673,10 +1110,146 @@
                     "OAuthProviderGitHub"
                 ]
             },
+            "model.Passage": {
+                "properties": {
+                    "article": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "revised_at": {
+                        "type": "string"
+                    },
+                    "revision_id": {
+                        "type": "integer"
+                    },
+                    "section": {
+                        "type": "string"
+                    },
+                    "source": {
+                        "$ref": "#/components/schemas/model.PassageSource"
+                    },
+                    "text": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.PassageSource": {
+                "enum": [
+                    "wikivoyage",
+                    "advisory"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "PassageSourceWikivoyage",
+                    "PassageSourceAdvisory"
+                ]
+            },
             "model.PasswordSignInMethod": {
                 "properties": {
                     "enabled": {
                         "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Phrase": {
+                "properties": {
+                    "need_id": {
+                        "type": "string"
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Place": {
+                "properties": {
+                    "advisory": {
+                        "$ref": "#/components/schemas/model.Advisory"
+                    },
+                    "advisory_status": {
+                        "$ref": "#/components/schemas/model.AdvisoryStatus"
+                    },
+                    "article_url": {
+                        "type": "string"
+                    },
+                    "climate": {
+                        "$ref": "#/components/schemas/model.Climate"
+                    },
+                    "climate_status": {
+                        "$ref": "#/components/schemas/model.ClimateStatus"
+                    },
+                    "country": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/model.PlaceKind"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "region": {
+                        "type": "string"
+                    },
+                    "revised_at": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.PlaceKind": {
+                "enum": [
+                    "town",
+                    "region",
+                    "country"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "PlaceKindTown",
+                    "PlaceKindRegion",
+                    "PlaceKindCountry"
+                ]
+            },
+            "model.PlacePage": {
+                "properties": {
+                    "breadcrumb": {
+                        "description": "Breadcrumb starts at the continent and ends at the place itself.",
+                        "items": {
+                            "$ref": "#/components/schemas/model.Crumb"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "cites": {
+                        "description": "Cites are those of the answer named in the request that fall in these passages.",
+                        "items": {
+                            "$ref": "#/components/schemas/model.Cite"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "passages": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.Passage"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "place": {
+                        "$ref": "#/components/schemas/model.Place"
+                    },
+                    "question": {
+                        "type": "string"
                     }
                 },
                 "type": "object"
@@ -700,6 +1273,24 @@
                     },
                     "user_id": {
                         "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.RankedPlace": {
+                "properties": {
+                    "matches": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.Match"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "place": {
+                        "$ref": "#/components/schemas/model.Place"
+                    },
+                    "rank": {
+                        "type": "integer"
                     }
                 },
                 "type": "object"
@@ -793,6 +1384,85 @@
                     },
                     "password": {
                         "$ref": "#/components/schemas/model.PasswordSignInMethod"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Trip": {
+                "properties": {
+                    "answer": {
+                        "description": "Answer has the form of model.Answer.",
+                        "type": "object"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "saved_at": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.TripListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.TripSummary"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "next_cursor": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.TripPlace": {
+                "properties": {
+                    "high_c": {
+                        "description": "HighC is the daytime high of the month asked about, or null.",
+                        "type": "number"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.TripSummary": {
+                "properties": {
+                    "answer_id": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "month": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "description": "Name is the visitor's own name for the trip, or null.",
+                        "type": "string"
+                    },
+                    "places": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.TripPlace"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "saved_at": {
+                        "type": "string"
                     }
                 },
                 "type": "object"
@@ -2337,6 +3007,167 @@
                 ]
             }
         },
+        "/v1/answers": {
+            "post": {
+                "description": "Answers with server-sent events, each with an id, a name, and one line of JSON: `answer` (model.AnswerStart), `places` (model.AnswerPlaces), any number of `lead` (model.LeadSegment) and then `claim` (model.Claim), and `done` (model.AnswerDone). `mode` (model.AnswerModeChange) before `done` means that the model failed: drop what was written. `error` (model.AnswerFailure) ends the stream instead of `done`. Comment lines keep a quiet stream open. Open to visitors who are not signed in.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.askRequest",
+                                "description": "Question",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Question",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/event-stream": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "The events"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Ask a question",
+                "tags": [
+                    "answers"
+                ]
+            }
+        },
+        "/v1/answers/{id}": {
+            "get": {
+                "description": "Returns a finished answer for reloads and shared links. Answers are kept for three days by default. A stream that broke off leaves no answer.",
+                "parameters": [
+                    {
+                        "description": "Answer ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.Answer"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "summary": "Read an answer again",
+                "tags": [
+                    "answers"
+                ]
+            }
+        },
         "/v1/auth/email-challenges": {
             "post": {
                 "description": "Sends a code to an email address without revealing whether an account exists.",
@@ -3381,6 +4212,78 @@
                 ]
             }
         },
+        "/v1/changes": {
+            "get": {
+                "description": "Lists the newest revision we hold of each article, newest first. Until live updates arrive these are as old as the last load of Wikivoyage, and `section`, `note`, and `bytes` are null.",
+                "parameters": [
+                    {
+                        "description": "Page size",
+                        "in": "query",
+                        "name": "limit",
+                        "schema": {
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "description": "Opaque pagination cursor",
+                        "in": "query",
+                        "name": "cursor",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.ChangeListResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "summary": "List recently changed places",
+                "tags": [
+                    "places"
+                ]
+            }
+        },
         "/v1/content/docs": {
             "get": {
                 "description": "Returns the docs navigation tree, default docs page, and adjacent pages.",
@@ -3636,6 +4539,117 @@
                 ]
             }
         },
+        "/v1/places/featured": {
+            "get": {
+                "description": "Returns up to 14 places over a wide spread of climates, each with its climate.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.FeaturedPlacesResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "summary": "List featured places",
+                "tags": [
+                    "places"
+                ]
+            }
+        },
+        "/v1/places/{id}": {
+            "get": {
+                "description": "Returns a place with its climate, its US travel advisory, and 5 to 12 passages of its article. With `answer`, the passages that the answer cites are among them and `cites` marks them; an unknown or expired answer is ignored.",
+                "parameters": [
+                    {
+                        "description": "Place ID, which is its page address",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "ID of the answer the visitor came from",
+                        "in": "query",
+                        "name": "answer",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.PlacePage"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "summary": "Read a place",
+                "tags": [
+                    "places"
+                ]
+            }
+        },
         "/v1/profile/name": {
             "patch": {
                 "description": "Updates the authenticated user's display name with an RFC 7396 merge patch. Requires Content-Type: application/merge-patch+json.",
@@ -3742,6 +4756,690 @@
                 "summary": "Get current session",
                 "tags": [
                     "session"
+                ]
+            }
+        },
+        "/v1/trips": {
+            "get": {
+                "description": "Lists the user's saved trips, newest first.",
+                "parameters": [
+                    {
+                        "description": "Page size",
+                        "in": "query",
+                        "name": "limit",
+                        "schema": {
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "description": "Opaque pagination cursor",
+                        "in": "query",
+                        "name": "cursor",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.TripListResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "List saved trips",
+                "tags": [
+                    "trips"
+                ]
+            },
+            "post": {
+                "description": "Keeps a copy of a written answer exactly as it was shown. An answer that is saved already is returned with 200, so a repeated request is harmless.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.tripCreateRequest",
+                                "description": "The answer to save",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "The answer to save",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.TripSummary"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.TripSummary"
+                                }
+                            }
+                        },
+                        "description": "Created"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "Save a trip",
+                "tags": [
+                    "trips"
+                ]
+            }
+        },
+        "/v1/trips/{id}": {
+            "delete": {
+                "description": "Deletes the trip. It can be restored for ten minutes.",
+                "parameters": [
+                    {
+                        "description": "Trip ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "Delete a saved trip",
+                "tags": [
+                    "trips"
+                ]
+            },
+            "get": {
+                "description": "Returns the trip with the complete answer as it was on the day it was made.",
+                "parameters": [
+                    {
+                        "description": "Trip ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.Trip"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "Read a saved trip",
+                "tags": [
+                    "trips"
+                ]
+            },
+            "patch": {
+                "description": "Changes the trip's name with an RFC 7396 merge patch. The answer cannot be changed.",
+                "parameters": [
+                    {
+                        "description": "Trip ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.tripPatchRequest"
+                            }
+                        }
+                    },
+                    "description": "Trip merge patch",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.TripSummary"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "Rename a saved trip",
+                "tags": [
+                    "trips"
+                ]
+            }
+        },
+        "/v1/trips/{id}/restore": {
+            "post": {
+                "description": "Brings back a trip deleted in the last ten minutes, with its old name and time.",
+                "parameters": [
+                    {
+                        "description": "Trip ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.TripSummary"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Service Unavailable"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "Restore a deleted trip",
+                "tags": [
+                    "trips"
                 ]
             }
         }

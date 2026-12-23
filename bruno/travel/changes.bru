@@ -1,0 +1,21 @@
+meta {
+  name: List Changes
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{base_url}}/v1/changes?limit=5
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # List Changes
+
+  Lists the newest revisions we hold, newest first.
+}

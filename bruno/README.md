@@ -36,6 +36,8 @@ Access tokens last five minutes. When `session/get-current-session` returns
 repeat the request. Development servers without `ACCESS_TOKEN_SIGNING_KEY` use
 an ephemeral key, so a restart also requires a refresh.
 
+Requests under `travel/` need PostgreSQL with places loaded.
+
 Token discovery documents are under `discovery/`.
 
 Scalar API docs are served from `/docs/api/` and `/docs/api/doc.json`.

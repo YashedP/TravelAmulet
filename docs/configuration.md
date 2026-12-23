@@ -90,6 +90,22 @@ defaults to `http://localhost:8000`; production refuses to start without it. The
 service may be down when the API starts: only the requests that need it fail,
 with `502 ai_service_unavailable`.
 
+## Questions And Trips
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `ASK_RATE_LIMIT_REQUESTS` | `10` | Questions that one visitor may ask at once |
+| `ASK_RATE_LIMIT_WINDOW` | `10m` | How long until that allowance is full again |
+| `ASK_VISITOR_DAILY_WRITTEN_ANSWERS` | `20` | Written answers for each visitor and UTC day. More get search results |
+| `ASK_TIMEOUT` | `90s` | For one whole answer |
+| `ASK_CACHE_TTL` | `24h` | How long the same question gets the same answer |
+| `ASK_RETENTION` | `72h` | How long an answer can be read again. At least 24 hours longer than the cache |
+| `ASK_DEBUG_TRACE_QUESTIONS` | `false` | Put questions on trace spans. Production refuses to start with it |
+| `TRIPS_PER_USER` | `100` | Saved trips for each user |
+
+The number of written answers for everybody belongs to the AI service:
+[`ANSWER_DAILY_LIMIT`](model-interface.md#settings). [Public API](public-api.md) explains the limits.
+
 `APP_VERSION` is the version the API reports. The image build sets it to the
 commit SHA; it is `dev` otherwise.
 

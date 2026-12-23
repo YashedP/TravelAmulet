@@ -23,6 +23,10 @@ func SetupRoutes(app *app.App) http.Handler {
 	me := handler.NewMeHandler(app.IdentityService, app.ProfileService)
 	apiSession := handler.NewSessionHandler(app.IdentityService, app.ProfileService, app.IdentityService, app.AuthCookies)
 
+	places := handler.NewPlaceHandler(app.PlaceService, app.AnswerService)
+	answers := handler.NewAnswerHandler(app.AnswerService, app.ClientIPResolver)
+	trips := handler.NewTripHandler(app.TripService)
+
 	router := NewRouter()
 	router.UseAPI(middleware.EndedSessionGuard(app.IdentityService, app.AuthCookies))
 
@@ -58,6 +62,19 @@ func SetupRoutes(app *app.App) http.Handler {
 	router.HandleAPI("PATCH /v1/account/api-keys/{id}", apiKey.APIUpdate, requireRecentAuth)
 	router.HandleAPI("DELETE /v1/account/api-keys/{id}", apiKey.APIRevoke, requireRecentAuth)
 	router.HandleBearer("GET /v1/me", model.APIActionAccountRead, me.APIGet, middleware.RequireAPIAuth)
+
+	needsTravelData := middleware.RequireTravelData(app.HasTravelData())
+	router.HandleAPI("GET /v1/places/featured", places.APIFeatured, needsTravelData)
+	router.HandleAPI("GET /v1/places/{id}", places.APIGet, needsTravelData)
+	router.HandleAPI("GET /v1/changes", places.APIChanges, needsTravelData)
+	router.HandleAPI("POST /v1/answers", answers.APIAsk, needsTravelData)
+	router.HandleAPI("GET /v1/answers/{id}", answers.APIGet, needsTravelData)
+	router.HandleBearer("GET /v1/trips", model.APIActionTripsRead, trips.APIList, needsTravelData, middleware.RequireAPIAuth)
+	router.HandleBearer("POST /v1/trips", model.APIActionTripsWrite, trips.APICreate, needsTravelData, middleware.RequireAPIAuth)
+	router.HandleBearer("GET /v1/trips/{id}", model.APIActionTripsRead, trips.APIGet, needsTravelData, middleware.RequireAPIAuth)
+	router.HandleBearer("PATCH /v1/trips/{id}", model.APIActionTripsWrite, trips.APIRename, needsTravelData, middleware.RequireAPIAuth)
+	router.HandleBearer("DELETE /v1/trips/{id}", model.APIActionTripsWrite, trips.APIDelete, needsTravelData, middleware.RequireAPIAuth)
+	router.HandleBearer("POST /v1/trips/{id}/restore", model.APIActionTripsWrite, trips.APIRestore, needsTravelData, middleware.RequireAPIAuth)
 	router.HandleAPI("GET /v1/content/docs", docs.APIDocs)
 	router.HandleAPI("GET /v1/content/docs/{path...}", docs.APIDocsPage)
 	router.HandleAPI("GET /v1/content/legal/{page}", legal.APIShowPage)

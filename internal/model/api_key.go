@@ -33,6 +33,9 @@ const (
 
 const (
 	APIActionAccountRead APIAction = "account:read"
+	APIActionTripsRead   APIAction = "trips:read"
+	// APIActionTripsWrite includes reading.
+	APIActionTripsWrite APIAction = "trips:write"
 )
 
 const APIKeyHashVersionHMACSHA256 = 1
@@ -213,7 +216,8 @@ func (allowlist *APIKeyIPAllowlist) scanJSON(raw []byte) error {
 }
 
 func APIActionAllows(actions []APIAction, required APIAction) bool {
-	return slices.Contains(actions, required)
+	return slices.Contains(actions, required) ||
+		(required == APIActionTripsRead && slices.Contains(actions, APIActionTripsWrite))
 }
 
 func NormalizeAPIKeyActions(actions []string) (APIKeyActions, error) {
@@ -245,7 +249,7 @@ func NormalizeAPIKeyActions(actions []string) (APIKeyActions, error) {
 
 func IsAPIKeyAction(value string) bool {
 	switch APIAction(value) {
-	case APIActionAccountRead:
+	case APIActionAccountRead, APIActionTripsRead, APIActionTripsWrite:
 		return true
 	default:
 		return false

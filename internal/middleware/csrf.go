@@ -27,9 +27,9 @@ func CSRFProtection(resolver clientIPResolver, authCookies *httpcookie.AuthCooki
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			// Skip CSRF check for safe methods (GET, HEAD, OPTIONS)
 			if r.Method == http.MethodGet || r.Method == http.MethodHead || r.Method == http.MethodOptions {
-				// Publicly cacheable discovery documents must not carry a
+				// Publicly cacheable documents and places must not carry a
 				// per-browser Set-Cookie that a shared cache could replay.
-				if isWellKnownPath(r) {
+				if isWellKnownPath(r) || isPublicDataPath(r) {
 					next.ServeHTTP(w, r)
 
 					return

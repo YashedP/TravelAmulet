@@ -30,6 +30,14 @@ API keys are intentionally narrower than user sessions. They can access selected
 machine-safe capabilities, but they cannot manage account security, create other
 keys, perform browser-only flows, or bypass product authorization.
 
+## Actions
+
+| Action | Allows |
+| --- | --- |
+| `account:read` | `GET /v1/me` |
+| `trips:read` | Listing and reading saved trips |
+| `trips:write` | Saving, renaming, deleting, and restoring trips, and reading them |
+
 ## Rate Limits
 
 Machine access has separate abuse controls for per-key traffic, per-account

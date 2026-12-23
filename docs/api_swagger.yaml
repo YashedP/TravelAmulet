@@ -17,6 +17,20 @@ components:
         type:
           type: string
       type: object
+    handler.tripCreateRequest:
+      properties:
+        answer_id:
+          type: string
+      required:
+      - answer_id
+      type: object
+    handler.tripPatchRequest:
+      properties:
+        name:
+          description: Name is at most 120 characters. Null or an empty text takes
+            the name away.
+          type: string
+      type: object
     model.MeResponse:
       properties:
         profile:
@@ -37,6 +51,59 @@ components:
         updated_at:
           type: string
         user_id:
+          type: string
+      type: object
+    model.Trip:
+      properties:
+        answer:
+          description: Answer has the form of model.Answer.
+          type: object
+        id:
+          type: string
+        name:
+          type: string
+        saved_at:
+          type: string
+      type: object
+    model.TripListResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/model.TripSummary'
+          type: array
+          uniqueItems: false
+        next_cursor:
+          type: string
+      type: object
+    model.TripPlace:
+      properties:
+        high_c:
+          description: HighC is the daytime high of the month asked about, or null.
+          type: number
+        id:
+          type: string
+        name:
+          type: string
+      type: object
+    model.TripSummary:
+      properties:
+        answer_id:
+          type: string
+        id:
+          type: string
+        month:
+          type: integer
+        name:
+          description: Name is the visitor's own name for the trip, or null.
+          type: string
+        places:
+          items:
+            $ref: '#/components/schemas/model.TripPlace'
+          type: array
+          uniqueItems: false
+        question:
+          type: string
+        saved_at:
           type: string
       type: object
     model.UserResponse:
@@ -114,6 +181,419 @@ paths:
       summary: Get current account
       tags:
       - account
+  /v1/trips:
+    get:
+      description: Lists the user's saved trips, newest first.
+      parameters:
+      - description: Page size
+        in: query
+        name: limit
+        schema:
+          default: 25
+          maximum: 100
+          minimum: 1
+          type: integer
+      - description: Opaque pagination cursor
+        in: query
+        name: cursor
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.TripListResponse'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Forbidden
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unprocessable Entity
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      security:
+      - SessionCookie: []
+      - BearerAPIKey: []
+      summary: List saved trips
+      tags:
+      - trips
+    post:
+      description: Keeps a copy of a written answer exactly as it was shown. An answer
+        that is saved already is returned with 200, so a repeated request is harmless.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/handler.tripCreateRequest'
+              description: The answer to save
+              summary: request
+        description: The answer to save
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.TripSummary'
+          description: OK
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.TripSummary'
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Conflict
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unprocessable Entity
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      security:
+      - CSRFToken: []
+        SessionCookie: []
+      - BearerAPIKey: []
+      summary: Save a trip
+      tags:
+      - trips
+  /v1/trips/{id}:
+    delete:
+      description: Deletes the trip. It can be restored for ten minutes.
+      parameters:
+      - description: Trip ID
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: No Content
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Not Found
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      security:
+      - CSRFToken: []
+        SessionCookie: []
+      - BearerAPIKey: []
+      summary: Delete a saved trip
+      tags:
+      - trips
+    get:
+      description: Returns the trip with the complete answer as it was on the day
+        it was made.
+      parameters:
+      - description: Trip ID
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.Trip'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Not Found
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      security:
+      - SessionCookie: []
+      - BearerAPIKey: []
+      summary: Read a saved trip
+      tags:
+      - trips
+    patch:
+      description: Changes the trip's name with an RFC 7396 merge patch. The answer
+        cannot be changed.
+      parameters:
+      - description: Trip ID
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/handler.tripPatchRequest'
+        description: Trip merge patch
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.TripSummary'
+          description: OK
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Not Found
+        "422":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unprocessable Entity
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      security:
+      - CSRFToken: []
+        SessionCookie: []
+      - BearerAPIKey: []
+      summary: Rename a saved trip
+      tags:
+      - trips
+  /v1/trips/{id}/restore:
+    post:
+      description: Brings back a trip deleted in the last ten minutes, with its old
+        name and time.
+      parameters:
+      - description: Trip ID
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.TripSummary'
+          description: OK
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Unauthorized
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Forbidden
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Not Found
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Conflict
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      security:
+      - CSRFToken: []
+        SessionCookie: []
+      - BearerAPIKey: []
+      summary: Restore a deleted trip
+      tags:
+      - trips
 servers:
 - description: Local development server
   url: http://localhost:8090/

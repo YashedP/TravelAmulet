@@ -28,6 +28,8 @@
 | Wikivoyage loading, wikitext cleaning, passages, embeddings, or index versions | [`docs/search-data.md`](docs/search-data.md), [`ai/README.md`](ai/README.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
 | Language-model calls, prompts, the daily budget, or going live with OpenAI | [`docs/model-interface.md`](docs/model-interface.md), [`docs/launch-checklist.md`](docs/launch-checklist.md), [`ai/README.md`](ai/README.md) |
 | Climate, travel advisories, or the tools a model can call | [`docs/tools.md`](docs/tools.md), [`ai/README.md`](ai/README.md) |
+| Questions, answers, streaming, the answer cache, limits on asking, place pages, recent changes, or saved trips | [`docs/public-api.md`](docs/public-api.md), [`docs/architecture.md`](docs/architecture.md), [`docs/features/security.md`](docs/features/security.md) |
+| Anything between the Go API and the AI service | [`docs/internal-api.md`](docs/internal-api.md), [`ai/README.md`](ai/README.md) |
 | Search, ranking, the question set, or anything that changes what search returns | [`docs/search-quality.md`](docs/search-quality.md), [`evals/README.md`](evals/README.md), [`ai/README.md`](ai/README.md) |
 | The Python AI service | [`ai/README.md`](ai/README.md) |
 | Taking a fix from the Go boilerplate this API started from | [`docs/guides/updating.md`](docs/guides/updating.md) |
@@ -117,6 +119,7 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Identity (sign-in, sessions, refresh, recent auth) | `internal/identity/`, `internal/identity/store/`, `internal/authtoken/`, `internal/oidcverify/` |
 | Web session (cookies, CSRF, auth handlers) | `internal/httpcookie/`, `internal/middleware/`, `internal/handler/{auth,account,session}.go`, `internal/model/principal.go` |
 | Identity/product boundary | `internal/identity/identity.go` (`accountProducts`), `internal/service/account_hooks.go`, `internal/repository/account.go`, `.golangci.yml` (`depguard`), `internal/identity/boundary_test.go` |
+| Answers, places, trips | `internal/{handler,service,repository}/{answer,place,trip}*.go`, `internal/api/events.go`, `internal/app/travel_*_test.go` |
 | Content APIs | `internal/service/{docs,legal}.go`, `internal/handler/content.go` |
 | Migrations | `internal/db/migrations/` |
 | Search data: dump, cleaning, passages, vectors | `ai/src/travelamulet_ai/{load,corpus,embed,embedding,index_versions}.py`, `ai/src/travelamulet_ai/wikivoyage/` |
@@ -126,4 +129,4 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 
 ## Existing Backend Surface
 
-The API currently includes a hello endpoint that calls the AI service, auth with JWT access tokens and JWKS discovery, account/profile APIs, API keys, content APIs for docs/legal markdown, SEO endpoints, Scalar API reference pages backed by generated OpenAPI, structured logging with trace ids, OpenTelemetry traces and metrics, and optional Sentry error tracking.
+The API currently includes questions with streamed answers, an answer cache, place pages, recent changes, saved trips, a hello endpoint that calls the AI service, auth with JWT access tokens and JWKS discovery, account/profile APIs, API keys, content APIs for docs/legal markdown, SEO endpoints, Scalar API reference pages backed by generated OpenAPI, structured logging with trace ids, OpenTelemetry traces and metrics, and optional Sentry error tracking.

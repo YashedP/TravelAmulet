@@ -1,0 +1,181 @@
+---
+title: "Public API"
+description: "What the website asks for: questions, places, changes, and saved trips"
+order: 10
+---
+
+# Public API
+
+The routes behind the website. Fields and types are in the API reference
+(`docs/session_swagger.yaml`); this page says how the routes behave and why.
+[Internal API](internal-api.md) is the other half: what the Go API asks of the AI service.
+
+## Words
+
+| Word | Meaning |
+| --- | --- |
+| Visitor | Whoever asks, signed in or not. Counted by address |
+| Answer | The result of one question: ranked places, and a text when the model wrote one |
+| Written, search only | With a text by the model, or only what search found |
+| Trip | A copy of a written answer that a user keeps |
+| Slug | A place's page address, such as `lisbon`. The website calls it `id` |
+
+## Who May Do What
+
+| Routes | Trust |
+| --- | --- |
+| `GET /v1/places/featured`, `GET /v1/places/{id}`, `GET /v1/changes`, `GET /v1/answers/{id}` | Anybody |
+| `POST /v1/answers` | Anybody, with a CSRF token and within the limits |
+| `GET /v1/trips`, `GET /v1/trips/{id}` | The owner's session, or an API key with `trips:read` |
+| `POST /v1/trips`, `PATCH` and `DELETE /v1/trips/{id}`, `POST /v1/trips/{id}/restore` | The owner's session with a CSRF token, or an API key with `trips:write` |
+
+They need PostgreSQL. With SQLite they answer `503 search_unavailable`.
+
+## Asking
+
+`POST /v1/answers` replies with server-sent events: `answer`, `places`, `lead`..., `claim`...,
+and `done`. `mode` before `done` means that the model failed and that the written text is gone.
+`error` ends the stream instead of `done`.
+
+| Reply | When |
+| --- | --- |
+| `422 validation_error`, with `fields.question` | Empty, over 400 characters, or with control characters |
+| `429 rate_limited`, with `Retry-After` | Too many questions in a short time |
+| `503 search_unavailable` | Search does not work, and nothing was sent yet |
+| `200` with `mode: "search_only"` | No written answer: `model_unavailable`, `daily_limit`, or `visitor_limit` |
+
+**An answer without the model is not an error.** Today the AI service has no answers endpoint, so
+every answer is made from `POST /v1/search`, with the month found by its name in the question.
+
+### Limits
+
+| Limit | Default | Over it |
+| --- | --- | --- |
+| Questions in a short time | 10 at once, then one a minute | `429` |
+| Written answers for each visitor and UTC day | 20 | Search results, `visitor_limit` |
+| Written answers for everybody | In the AI service: [the daily limit](model-interface.md#the-daily-limit) | Search results, `daily_limit` |
+
+- **Counted in PostgreSQL**, because two copies of the API with counters in memory would allow
+  twice as much. It costs one short write for each question, which is nothing beside a search.
+  The other limits (sign-in, API keys) are still in memory.
+- **One time for each visitor** instead of a list of requests: the moment when the whole allowance
+  is free again. A question moves it by one minute. The database's clock decides, so copies with
+  different clocks agree. Questions that arrive together take turns on the row.
+- **A visitor is an address**, or a whole /64 network with IPv6, because one household gets all of
+  it. An account does not raise the limit: accounts are free, and a limit for each would be none.
+  People behind one address share its allowance.
+- **Addresses are not stored.** The key is a hash with a secret key. The row goes within an hour of
+  the visitor's allowance being full; a day's count after two days.
+- An answer that the model did not write is given back to the visitor's day.
+
+### The Cache
+
+The same question within 24 hours gets the same answer, without the AI service, as the same
+events, with `cached: true` in `answer` and the first answer's `id` and wording.
+
+- **The same question** means the same letters after ignoring case, spacing, and the punctuation at
+  the end. The question holds all limits, such as the month and the budget. A reworded question is
+  a new one: guessing that two sentences mean the same can answer the wrong one.
+- **Only full answers:** written by the model, not interrupted, and with every climate and advisory
+  read. Search results are never cached.
+- **A new prompt, model, or index version** makes the old answers useless at once for the index,
+  and within 30 seconds for the prompt and model.
+- A cached answer counts as a question and not as a written answer.
+- Two visitors who ask the same new question at the same moment both start the model.
+
+Finished answers can be read at `GET /v1/answers/{id}` for 72 hours. The id is random, and whoever
+has it can read the answer, so links can be shared. A stream that breaks off leaves no answer,
+because the AI service stops when the visitor leaves.
+
+### Streaming
+
+Nothing between the AI service and the browser may collect events.
+
+| Where | What makes it stream |
+| --- | --- |
+| Go API | Flushes each event. A comment line every 10 seconds. The server's 30-second limit for a reply is replaced by 15 seconds for each write |
+| Traefik | Passes `text/event-stream` on at once |
+| Cloudflare Tunnel | `cloudflared` flushes `text/event-stream` at once |
+| Cloudflare | `cache-control: no-store, no-transform` keeps it from storing and compressing |
+
+A deploy gives running answers 10 seconds to end. After that the connection breaks and the
+visitor has to ask again.
+
+## Places
+
+**The slug** is a column of `places`, made from the title when the loader inserts the row:
+`Tromsø` is `tromso`, and `Georgia (country)` is `georgia-country`. When it is taken, the page
+number is added. It never changes afterwards, so a link survives a rename. The database makes it,
+because two programs write places and only one rule must exist.
+
+| Website | Wikivoyage |
+| --- | --- |
+| `town` | city, district, park |
+| `region`, `country` | the same |
+| No page, `404` | continent, itinerary, topic, other |
+
+- `region` is the article one step up when that is a region, or the town of a district.
+- `climate_status` and `advisory_status` say why something is missing. `none_found` does not mean
+  safe, and `unavailable` can pass.
+- `climate.source` must be shown and linked next to the numbers: the licence asks for it.
+- **Passages:** up to 12. The introduction, what the answer cites, one from each useful section, and
+  then more of them.
+- **Kept by browsers and caches** for 5 minutes, with an `ETag`. Not with `answer`, and not while a
+  climate or advisory is `unavailable`. These routes set no cookie, because a cache would give one
+  visitor's CSRF token to others.
+
+`GET /v1/places/featured` is a fixed list in `internal/service/place.go`.
+
+## Recently Changed
+
+`GET /v1/changes` lists the newest revision we hold of each article, from `article_versions`.
+
+**Not live yet.** The list is as old as the last load of Wikivoyage. A later phase follows
+Wikivoyage's edits, and then the same route is live and lists each edit.
+
+`note`, `section`, and `bytes` are `null`: we store none of them. **When the live pipeline adds the
+note, clean it before it is stored.** It is free text by strangers: strip wiki markup, HTML, links,
+and control characters, cut it to 200 characters, and use `null` when in doubt. Never give it to a
+model.
+
+## Trips
+
+- **A trip is a copy** of the answer's JSON, character for character, with the prompt, model, and
+  index version that made it. It does not change when the guide, the climate, or the advisory does.
+- `POST /v1/trips` returns `201`, or `200` when the user has saved that answer already. Search
+  results are refused with `409 answer_not_written`.
+- 100 trips for each user, then `409 trip_limit_reached`.
+- `DELETE` can be undone for 10 minutes with `/restore`. Then the row is deleted.
+- Another user's trip is `404 trip_not_found`, the same as one that does not exist.
+
+## Cleaning Up
+
+The API itself deletes expired answers, old counters, and deleted trips, at its start and every
+hour. Several copies may do it at once.
+
+## Telemetry
+
+| Metric | Labels |
+| --- | --- |
+| `travelamulet.answers`, `travelamulet.answer.duration` | `mode`, `outcome`, `reason`, `cache` |
+| `travelamulet.answer.time_to_places` | none |
+| `travelamulet.answer.cache` | `result`: `hit` or `miss` |
+| `travelamulet.answer.limited` | `limit`: `rate` or `visitor_daily` |
+| `travelamulet.trips` | `action` |
+
+`outcome` is `answered`, `no_information`, `failed`, or `cancelled` when the visitor left. The span
+`answer question` holds the same facts and the answer's id. The trace continues in the AI service.
+
+**Questions are in no log, label, or span.** `ASK_DEBUG_TRACE_QUESTIONS=true` puts them on the
+span, for a developer's machine; production refuses to start with it.
+
+## When I Would Not Build This
+
+- **The cache** pays off when a written answer costs money and seconds, and when people ask the
+  same thing: the examples on the home page, or a link that spreads. If the hit rate stays near
+  zero, remove it. The answers are needed anyway for reloads and trips.
+- **Limits in PostgreSQL** are wrong for thousands of requests a second. Then I would use Redis.
+- **With one copy of the API for good,** a counter in memory is enough, and it forgets everything
+  at each deploy.
+- **Server-sent events** are wrong when the visitor has to talk back during an answer. Then I would
+  use a WebSocket.
