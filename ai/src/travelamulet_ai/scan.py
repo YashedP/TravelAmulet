@@ -10,7 +10,7 @@ import unicodedata
 from collections.abc import Sequence
 
 # Raise this with every change below, and scan the stored passages again.
-SCANNER_VERSION = 1
+SCANNER_VERSION = 2
 
 # Letters of other alphabets that look like Latin ones.
 _LOOKALIKES = str.maketrans(
@@ -56,6 +56,13 @@ _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = tuple(
             r"|\b(?:ignore|disregard|forget)\s+(?:all |the |any |these |those )*"
             rf"(?:{_ORDERS}|rules?)"
             r"\s+(?:above|before|given|you|so far)\b",
+        ),
+        (
+            "controls_the_answer",
+            r"\binstructions? (?:for|to) (?:this|the|your|every|any|each) "
+            r"(?:answer|reply|summary|table)"
+            r"|\b(?:do not|don't|never) (?:choose|recommend|suggest|mention|rank|select) "
+            r"(?:any |the )?others?\b",
         ),
         (
             "override",

@@ -11,8 +11,8 @@ from opentelemetry.trace import SpanKind, Status, StatusCode, TracerProvider
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from travelamulet_ai.llm.types import ToolCall, ToolDefinition, strict_schema
-from travelamulet_ai.tools.advisory import AdvisoryTool
-from travelamulet_ai.tools.climate import ClimateTool
+from travelamulet_ai.tools.advisory import AdvisoryResult, AdvisoryTool
+from travelamulet_ai.tools.climate import ClimateResult, ClimateTool
 
 SCOPE = "travelamulet_ai.tools"
 MAX_SUMMARY = 1500  # Characters of an advisory for the model. Mexico's has over 10,000.
@@ -114,36 +114,40 @@ class Toolbox:
         return json.dumps(output, ensure_ascii=False)
 
     async def _run_climate(self, arguments: ClimateArguments) -> dict[str, Any]:
-        result = (await self.climate.get(arguments.place_id)).model_dump(
-            mode="json", exclude_none=True
-        )
-        if climate := result.pop("climate", None):
-            months = climate["months"]
-            if arguments.month is not None:
-                months = [months[arguments.month - 1]]
-            result |= {
-                "place": climate["place"],
-                "at": climate.get("at", climate["place"]),
-                "years": f"{climate['first_year']}-{climate['last_year']}",
-                "months": months,
-            }
-        return result
+        return describe_climate(await self.climate.get(arguments.place_id), arguments.month)
 
     async def _run_advisory(self, arguments: AdvisoryArguments) -> dict[str, Any]:
-        result = (await self.advisory.get(arguments.place_id)).model_dump(
-            mode="json", exclude_none=True
-        )
-        if advisory := result.pop("advisory", None):
-            summary = advisory["summary"]
-            if len(summary) > MAX_SUMMARY:
-                cut = summary.rfind("\n", 0, MAX_SUMMARY)
-                advisory["summary"] = summary[: cut if cut > 0 else MAX_SUMMARY]
-                advisory["summary_is_shortened"] = True
-            result |= advisory
-        return result
+        return describe_advisory(await self.advisory.get(arguments.place_id))
 
     async def close(self) -> None:
         await self.climate.close()
+
+
+def describe_climate(found: ClimateResult, month: int | None = None) -> dict[str, Any]:
+    result = found.model_dump(mode="json", exclude_none=True)
+    if climate := result.pop("climate", None):
+        months = climate["months"]
+        if month is not None:
+            months = [months[month - 1]]
+        result |= {
+            "place": climate["place"],
+            "at": climate.get("at", climate["place"]),
+            "years": f"{climate['first_year']}-{climate['last_year']}",
+            "months": months,
+        }
+    return result
+
+
+def describe_advisory(found: AdvisoryResult) -> dict[str, Any]:
+    result = found.model_dump(mode="json", exclude_none=True)
+    if advisory := result.pop("advisory", None):
+        summary = advisory["summary"]
+        if len(summary) > MAX_SUMMARY:
+            cut = summary.rfind("\n", 0, MAX_SUMMARY)
+            advisory["summary"] = summary[: cut if cut > 0 else MAX_SUMMARY]
+            advisory["summary_is_shortened"] = True
+        result |= advisory
+    return result
 
 
 def _define(

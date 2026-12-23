@@ -1,8 +1,9 @@
 # TravelAmulet AI service
 
 The Python service behind the Go API. It answers only inside the cluster; the
-Go API is its one caller. It searches Wikivoyage and answers with places, and it has two
-tools: climate and travel advisories. Written answers come in a later phase.
+Go API is its one caller. It answers travel questions from Wikivoyage, with a source for every
+claim, and it has two tools: climate and travel advisories. Without a language model, which is
+how it runs until launch, an answer is the best places and their passages.
 
 | Path | Purpose |
 | --- | --- |
@@ -10,6 +11,8 @@ tools: climate and travel advisories. Written answers come in a later phase.
 | `GET /readyz` | Readiness: the models are loaded, the database answers, and its active index was made with the loaded model |
 | `GET /v1/hello` | The service's name and version |
 | `GET /v1/places/{id}/climate`, `/advisory` | A place's typical weather, and the US travel advisory for its country: [`docs/tools.md`](../docs/tools.md) |
+| `POST /v1/answers` | A question answered as a stream of events: [`docs/internal-api.md`](../docs/internal-api.md) is the contract, [`docs/answering.md`](../docs/answering.md) the explanation |
+| `GET /v1/answers/version` | The prompts and the model that would write the next answer |
 | `POST /v1/search` | Places for a question, with the passages that support each |
 
 ```bash
@@ -52,6 +55,8 @@ answer; it means something else in every version. `stage_seconds` says where the
 | 503 | No database, no active index, or an index of another model |
 | 504 | Longer than `SEARCH_TIMEOUT_SECONDS` |
 
+Passages in `passage_flags` are never found: [`docs/search-data.md`](../docs/search-data.md#text-that-speaks-to-a-model).
+
 Every stage (`limits`, `embed`, `words`, `vectors`, `merge`, `rerank`, `load`) is a span below the
 request's, and a point in the metrics `travelamulet.search.duration` and
 `travelamulet.search.stage.duration`. The question is in neither.
@@ -71,6 +76,13 @@ export DATABASE_URL=postgres://app:dev_password@localhost:5433/app   # Compose
 uv run python -I -m travelamulet_ai.load DUMP.xml.bz2 --apply
 uv run python -I -m travelamulet_ai.embed build                      # --coreml on a Mac
 uv run python -I -m travelamulet_ai.embed activate 1
+```
+
+## Answers
+
+```bash
+curl -sN localhost:8000/v1/answers -H 'Content-Type: application/json' \
+  -d '{"question": "Christmas markets in December, but not in Germany"}'
 ```
 
 ## Model and tools
@@ -93,6 +105,7 @@ The model's and the tools' settings are in those two documents.
 | `MODELS_DIR` | empty | Folder with the models; the image sets it. Empty uses the library's cache and downloads |
 | `MODEL_THREADS` | `4` | Threads per model |
 | `SEARCH_TIMEOUT_SECONDS` | `5` | Time limit of one search |
+| `ANSWER_TOTAL_TIMEOUT_SECONDS` | `75` | Time limit of a whole answer. The Go API gives up after 90 |
 | `OTEL_SERVICE_NAME` | `travelamulet-ai` | `service` in logs, `service.name` in telemetry |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | empty | Collector's OTLP/HTTP base URL, such as `http://collector.example:4318`. Empty keeps export off |
 

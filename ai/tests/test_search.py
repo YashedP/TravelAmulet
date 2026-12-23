@@ -3,6 +3,7 @@ Snow Village, and one travel topic belongs to no country."""
 
 import asyncio
 import hashlib
+import json
 import socket
 from collections.abc import Awaitable, Callable, Iterator, Sequence
 from dataclasses import replace
@@ -439,3 +440,75 @@ def test_without_a_database_only_search_is_off(local_network: None) -> None:  # 
 
 def test_the_database_password_is_not_printed() -> None:
     assert "secret" not in repr(Settings(database_url="postgres://app:secret@db/app"))
+
+
+@pytest.mark.parametrize("version", ["words", "vectors", "hybrid", "hybrid_rerank"])
+def test_a_flagged_passage_is_not_found(
+    indexed: psycopg.Connection, service: Service, version: str
+) -> None:
+    indexed.execute(
+        """INSERT INTO passage_flags
+           SELECT id, '{override}', 1, now() FROM passages WHERE text LIKE 'Snorkel on%'"""
+    )
+    answer = service.search(query="snorkel on a coral reef", version=version)
+    texts = [p["text"] for place in answer["places"] for p in place["passages"]]
+    assert texts
+    assert not any(text.startswith("Snorkel on") for text in texts)
+
+
+def events_of(text: str) -> list[tuple[str, dict]]:
+    blocks = [block for block in text.split("\n\n") if block and not block.startswith(":")]
+    pairs = [block.split("\n") for block in blocks]
+    return [(e.removeprefix("event: "), json.loads(d.removeprefix("data: "))) for e, d in pairs]
+
+
+def test_an_answer_without_a_model_over_http(service: Service) -> None:
+    trace = "4bf92f3577b34da6a3ce929d0e0e4736"
+    response = service.client.post(
+        "/v1/answers",
+        json={"question": "Snorkel on a coral reef, not in Hill Country", "new_field": 1},
+        headers={"traceparent": f"00-{trace}-00f067aa0ba902b7-01"},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    assert response.headers["x-accel-buffering"] == "no"
+    events = events_of(response.text)
+    assert [name for name, _ in events] == ["start", "places", "done"]
+    places = events[1][1]
+    assert "wv-2" in [p["place_id"] for p in places["places"]]
+    assert "wv-4" not in [p["place_id"] for p in places["places"]]
+    assert events[2][1]["versions"]["index_version"] == 1
+
+    names = {
+        span.name
+        for span in service.spans.get_finished_spans()
+        if f"{span.context.trace_id:032x}" == trace
+    }
+    assert {"POST /v1/answers", "answer", "answer read", "answer search", "search rerank"} <= names
+
+
+@pytest.mark.parametrize(
+    "question", ["", " spaces ", "x" * 401, "two\nlines", "a\u0000b", "a\u2028b", None]
+)
+def test_a_question_that_breaks_the_contract_is_refused(service: Service, question: str) -> None:
+    assert service.client.post("/v1/answers", json={"question": question}).status_code == 422
+
+
+def test_the_version_without_a_model(service: Service) -> None:
+    response = service.client.get("/v1/answers/version")
+    assert response.json() == {"prompt_version": None, "model": None, "index_version": None}
+
+
+def test_the_version_with_a_model(
+    local_network: None,  # noqa: ARG001
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ANSWER_MODEL_PROVIDER", "local")
+    monkeypatch.setenv("ANSWER_MODEL", "small:4b")
+    with TestClient(create_app(Settings(), Telemetry(TracerProvider(), MeterProvider()))) as client:
+        found = client.get("/v1/answers/version").json()
+        assert found["model"] == "small:4b"
+        assert found["prompt_version"].startswith("read-1-")
+        # Not even search works, so the page offers a retry.
+        assert client.post("/v1/answers", json={"question": "reef"}).status_code == 503

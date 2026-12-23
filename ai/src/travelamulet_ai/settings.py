@@ -23,4 +23,8 @@ class Settings(BaseSettings):
     models_dir: str = ""
     model_threads: int = Field(default=4, ge=1, le=64)
     search_timeout_seconds: float = Field(default=5, gt=0, le=60)
+    # For a whole answer. The Go API gives up after 90 seconds and has to hear the ending first.
+    answer_timeout_seconds: float = Field(
+        default=75, gt=0, le=85, validation_alias="ANSWER_TOTAL_TIMEOUT_SECONDS"
+    )
     otlp_endpoint: str = Field(default="", validation_alias="OTEL_EXPORTER_OTLP_ENDPOINT")

@@ -27,6 +27,7 @@
 | The cluster's platform: Argo CD, secrets, the database, the tunnel, DNS, telemetry, or anything else in `deploy/platform` or `deploy/argocd` | [`docs/platform.md`](docs/platform.md), [`docs/guides/deployment.md`](docs/guides/deployment.md) |
 | Wikivoyage loading, wikitext cleaning, passages, embeddings, or index versions | [`docs/search-data.md`](docs/search-data.md), [`ai/README.md`](ai/README.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
 | Language-model calls, prompts, the daily budget, or going live with OpenAI | [`docs/model-interface.md`](docs/model-interface.md), [`docs/launch-checklist.md`](docs/launch-checklist.md), [`ai/README.md`](ai/README.md) |
+| How a question is read, answered, cited, or declined; prompts of an answer; prompt injection; the answer tests | [`docs/answering.md`](docs/answering.md), [`docs/model-interface.md`](docs/model-interface.md), [`docs/internal-api.md`](docs/internal-api.md), [`evals/README.md`](evals/README.md) |
 | Climate, travel advisories, or the tools a model can call | [`docs/tools.md`](docs/tools.md), [`ai/README.md`](ai/README.md) |
 | Questions, answers, streaming, the answer cache, limits on asking, place pages, recent changes, or saved trips | [`docs/public-api.md`](docs/public-api.md), [`docs/architecture.md`](docs/architecture.md), [`docs/features/security.md`](docs/features/security.md) |
 | Anything between the Go API and the AI service | [`docs/internal-api.md`](docs/internal-api.md), [`ai/README.md`](ai/README.md) |
@@ -125,6 +126,8 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Search data: dump, cleaning, passages, vectors | `ai/src/travelamulet_ai/{load,corpus,embed,embedding,index_versions}.py`, `ai/src/travelamulet_ai/wikivoyage/` |
 | Model calls and prompts; climate and advisories | `ai/src/travelamulet_ai/llm/`, `ai/src/travelamulet_ai/tools/` |
 | Search: words, vectors, merging, re-ranking, limits, and the endpoint | `ai/src/travelamulet_ai/search/` |
+| Answers: reading the question, the graph, the citation check, the endpoint | `ai/src/travelamulet_ai/answers/`, `ai/src/travelamulet_ai/regions.py` |
+| Passages that speak to a model | `ai/src/travelamulet_ai/scan.py`, `ai/src/travelamulet_ai/rescan.py` |
 | Search quality: questions, judgments, and the scoring command | `evals/` |
 
 ## Existing Backend Surface

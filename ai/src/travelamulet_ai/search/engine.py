@@ -13,6 +13,7 @@ from opentelemetry.trace import Span, TracerProvider
 from psycopg_pool import AsyncConnectionPool
 
 from travelamulet_ai.embedding import Embedder, embed_query
+from travelamulet_ai.regions import Regions, read_regions
 from travelamulet_ai.search.filters import Filters, allowed_places
 from travelamulet_ai.search.ranking import ScoredPassage, ScoredPlace, fuse, group_by_place
 from travelamulet_ai.search.rerank import Reranker
@@ -99,6 +100,9 @@ class _Stages:
                     seconds, {"search.stage": name, "search.version": self._version.value}
                 )
 
+    def flagged(self, passages: int) -> None:
+        self._whole.set_attribute("search.passages.flagged", passages)
+
 
 class SearchEngine:
     def __init__(
@@ -114,6 +118,7 @@ class SearchEngine:
         self._reranker = reranker
         # The model already uses several cores for one question. Two at once only slow each other.
         self._rerank_turn = asyncio.Semaphore(1)
+        self._reranks = 0  # Running and waiting.
         self._statistics: Statistics | None = None
         self._statistics_read = 0.0
         self.tracer = tracer_provider.get_tracer(__name__)
@@ -131,6 +136,11 @@ class SearchEngine:
             explicit_bucket_boundaries_advisory=_SECONDS,
         )
 
+    @property
+    def busy(self) -> bool:
+        """Whether another re-ranking would wait for more than one before it."""
+        return self._reranks > 1
+
     async def check(self) -> ActiveIndex:
         """Raise unless a search could be answered now."""
         async with self._pool.connection() as connection:
@@ -140,6 +150,11 @@ class SearchEngine:
         if index.model != self._embedder.model.name:
             raise IndexNotReadyError(f"the active index needs {index.model}")
         return index
+
+    async def regions(self) -> Regions:
+        """The names of all places, for reading a question."""
+        async with self._pool.connection() as connection:
+            return await read_regions(connection)
 
     async def search(self, query: Query) -> Result:
         started = time.perf_counter()
@@ -180,6 +195,12 @@ class SearchEngine:
         else:
             with stages("merge"):
                 passages = fuse([by_words, by_vectors])
+
+        # Text that speaks to a model is neither read by one nor shown as a source.
+        async with self._pool.connection() as connection:
+            flagged = await _flagged(connection, [passage.id for passage in passages])
+        passages = [passage for passage in passages if passage.id not in flagged]
+        stages.flagged(len(flagged))
 
         if query.version is Version.HYBRID_RERANK:
             passages = await self._rerank(query, stages, passages)
@@ -235,10 +256,14 @@ class SearchEngine:
             async with self._pool.connection() as connection:
                 texts = await _texts(connection, [passage.id for passage in candidates])
             candidates = [passage for passage in candidates if passage.id in texts]
-            async with self._rerank_turn:
-                scores = await asyncio.to_thread(
-                    self._reranker.score, query.text, [texts[p.id] for p in candidates]
-                )
+            self._reranks += 1
+            try:
+                async with self._rerank_turn:
+                    scores = await asyncio.to_thread(
+                        self._reranker.score, query.text, [texts[p.id] for p in candidates]
+                    )
+            finally:
+                self._reranks -= 1
         ranked = [
             ScoredPassage(passage.id, passage.place_id, score)
             for passage, score in zip(candidates, scores, strict=True)
@@ -246,6 +271,14 @@ class SearchEngine:
         ranked.sort(key=lambda passage: (-passage.score, passage.id))
         rest = [ScoredPassage(p.id, p.place_id, 0.0) for p in passages[query.rerank :]]
         return ranked + rest
+
+
+async def _flagged(connection: psycopg.AsyncConnection, ids: Sequence[str]) -> set[str]:
+    cursor = await connection.execute(
+        "SELECT passage_id::text FROM passage_flags WHERE passage_id = ANY(%s::uuid[])",
+        (list(ids),),
+    )
+    return {row[0] for row in await cursor.fetchall()}
 
 
 async def _texts(connection: psycopg.AsyncConnection, ids: Sequence[str]) -> dict[str, str]:
