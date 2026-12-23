@@ -44,6 +44,37 @@ the `local-path` volumes of k3s do not enforce their size. All topics together c
 **One broker means no failover.** While it is down nothing moves, and afterwards everything
 continues where it was. Losing its disk loses what was not processed yet.
 
+## Reading The Feed
+
+`pipeline read` keeps one connection to
+[Wikimedia's EventStreams](https://wikitech.wikimedia.org/wiki/Event_Platform/EventStreams_HTTP_Service)
+and copies each event to `wiki.edits`. It leaves out the editor's name and address, and
+Wikimedia's artificial "canary" events.
+
+**Nothing is missed:**
+
+1. Every event carries an id. The feed continues after the id it gets as `Last-Event-ID`, and
+   it remembers at least a week.
+2. Every five seconds the reader waits until Kafka has acknowledged everything, and then saves
+   the id of five seconds before in the table `stream_positions`. So the saved place is never
+   ahead of Kafka, not even when a power cut takes what was not on the disk yet.
+3. After a crash the reader continues from the saved place. About ten seconds of events come
+   twice, which is harmless: the next step recognises them.
+4. A normal stop saves the exact place.
+
+**How we would notice:** each event also has its offset in Wikimedia's own Kafka, and those have
+no holes. The reader counts every hole in `travelamulet.feed.missed`, also across a restart.
+
+**Politeness.** One connection, with a User-Agent that links to this repository. The Deployment
+stops the old reader before it starts the new one. Wikimedia closes each connection after 15
+minutes, and the reader comes back after a second. When it cannot connect it waits longer each
+time, up to two minutes. After `429` or `403` it waits as long as the server says, or
+five minutes.
+
+The place is in PostgreSQL and not in Kafka. Kafka could store it in one transaction with the
+events, and repeats would disappear. But the next step has to survive repeats anyway, so that
+would only add a second mechanism.
+
 ## Messages
 
 `events/travelamulet/events/v1/events.proto` defines them as Protobuf, and `make events`

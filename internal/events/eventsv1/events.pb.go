@@ -172,7 +172,11 @@ type WikiEdit struct {
 	LogTarget string                 `protobuf:"bytes,17,opt,name=log_target,json=logTarget,proto3" json:"log_target,omitempty"`
 	EditedAt  *timestamppb.Timestamp `protobuf:"bytes,18,opt,name=edited_at,json=editedAt,proto3" json:"edited_at,omitempty"`
 	// When our reader received the event.
-	ReadAt        *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=read_at,json=readAt,proto3" json:"read_at,omitempty"`
+	ReadAt *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=read_at,json=readAt,proto3" json:"read_at,omitempty"`
+	// Where the event is in Wikimedia's own Kafka. Offsets there have no holes, so
+	// a hole in ours is an event we missed.
+	FeedTopic     string `protobuf:"bytes,20,opt,name=feed_topic,json=feedTopic,proto3" json:"feed_topic,omitempty"`
+	FeedOffset    int64  `protobuf:"varint,21,opt,name=feed_offset,json=feedOffset,proto3" json:"feed_offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -338,6 +342,20 @@ func (x *WikiEdit) GetReadAt() *timestamppb.Timestamp {
 		return x.ReadAt
 	}
 	return nil
+}
+
+func (x *WikiEdit) GetFeedTopic() string {
+	if x != nil {
+		return x.FeedTopic
+	}
+	return ""
+}
+
+func (x *WikiEdit) GetFeedOffset() int64 {
+	if x != nil {
+		return x.FeedOffset
+	}
+	return 0
 }
 
 // PageChange says that one Wikivoyage article needs to be looked at again.
@@ -677,7 +695,7 @@ var File_travelamulet_events_v1_events_proto protoreflect.FileDescriptor
 
 const file_travelamulet_events_v1_events_proto_rawDesc = "" +
 	"\n" +
-	"#travelamulet/events/v1/events.proto\x12\x16travelamulet.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfc\x04\n" +
+	"#travelamulet/events/v1/events.proto\x12\x16travelamulet.events.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbc\x05\n" +
 	"\bWikiEdit\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x12\n" +
 	"\x04wiki\x18\x02 \x01(\tR\x04wiki\x12\x12\n" +
@@ -701,7 +719,11 @@ const file_travelamulet_events_v1_events_proto_rawDesc = "" +
 	"\n" +
 	"log_target\x18\x11 \x01(\tR\tlogTarget\x127\n" +
 	"\tedited_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\beditedAt\x123\n" +
-	"\aread_at\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\x06readAtB\t\n" +
+	"\aread_at\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\x06readAt\x12\x1d\n" +
+	"\n" +
+	"feed_topic\x18\x14 \x01(\tR\tfeedTopic\x12\x1f\n" +
+	"\vfeed_offset\x18\x15 \x01(\x03R\n" +
+	"feedOffsetB\t\n" +
 	"\a_lengthB\x12\n" +
 	"\x10_previous_length\"\xc9\x04\n" +
 	"\n" +

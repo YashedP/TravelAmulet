@@ -13,10 +13,6 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/twmb/franz-go/pkg/kadm"
-	"github.com/twmb/franz-go/pkg/kgo"
-
-	"github.com/YashedP/TravelAmulet/internal/events"
 	"github.com/YashedP/TravelAmulet/internal/logger"
 	"github.com/YashedP/TravelAmulet/internal/telemetry"
 )
@@ -32,6 +28,7 @@ type command struct {
 
 func commands() []command {
 	return []command{
+		{"read", "copy Wikimedia's feed of changes to Kafka", runReader},
 		{"topics", "create the Kafka topics and correct their settings", runTopics},
 	}
 }
@@ -102,14 +99,4 @@ func runMain() error {
 	}
 
 	return nil
-}
-
-func runTopics(ctx context.Context, env environment, _ []string) error {
-	client, err := kgo.NewClient(kgo.SeedBrokers(env.brokers...))
-	if err != nil {
-		return fmt.Errorf("connect to Kafka: %w", err)
-	}
-	defer client.Close()
-
-	return events.EnsureTopics(ctx, kadm.NewClient(client)) //nolint:wrapcheck // Says what failed.
 }

@@ -1,0 +1,69 @@
+# The Go half of the live updates (docs/live-updates.md). Each process is one
+# subcommand of the same program, in the API's image. None of them answers
+# requests, so they have no Service and no probes: a process that cannot go on
+# exits, and one that stands still shows in its lag.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pipeline-reader
+  labels:
+    app.kubernetes.io/name: pipeline-reader
+spec:
+  replicas: 1
+  # Wikimedia gets one connection from us, also during a deploy.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pipeline-reader
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pipeline-reader
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      # Beside Kafka and the database, away from the laptop's Wi-Fi.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: travelamulet.dev/role
+                    operator: In
+                    values: [stateful]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: reader
+          image: ghcr.io/yashedp/travelamulet-api
+          command: [./pipeline, read]
+          envFrom:
+            - configMapRef:
+                name: telemetry
+            - configMapRef:
+                name: pipeline
+          env:
+            - name: DB_CONNECTION
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: DB_CONNECTION
+            - name: GOMEMLIMIT
+              value: 45MiB
+          resources:
+            requests:
+              cpu: 20m
+              memory: 30Mi
+            limits:
+              memory: 60Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]

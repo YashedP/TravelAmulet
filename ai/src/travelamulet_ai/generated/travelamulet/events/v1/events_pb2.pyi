@@ -11,7 +11,7 @@ from typing import Any as _Any, ClassVar as _ClassVar, Optional as _Optional, Un
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class WikiEdit(_message.Message):
-    __slots__ = ("event_id", "wiki", "type", "namespace", "title", "revision_id", "previous_revision_id", "length", "previous_length", "comment", "minor", "bot", "anonymous", "log_id", "log_type", "log_action", "log_target", "edited_at", "read_at")
+    __slots__ = ("event_id", "wiki", "type", "namespace", "title", "revision_id", "previous_revision_id", "length", "previous_length", "comment", "minor", "bot", "anonymous", "log_id", "log_type", "log_action", "log_target", "edited_at", "read_at", "feed_topic", "feed_offset")
     EVENT_ID_FIELD_NUMBER: _ClassVar[int]
     WIKI_FIELD_NUMBER: _ClassVar[int]
     TYPE_FIELD_NUMBER: _ClassVar[int]
@@ -31,6 +31,8 @@ class WikiEdit(_message.Message):
     LOG_TARGET_FIELD_NUMBER: _ClassVar[int]
     EDITED_AT_FIELD_NUMBER: _ClassVar[int]
     READ_AT_FIELD_NUMBER: _ClassVar[int]
+    FEED_TOPIC_FIELD_NUMBER: _ClassVar[int]
+    FEED_OFFSET_FIELD_NUMBER: _ClassVar[int]
     event_id: str
     wiki: str
     type: str
@@ -50,7 +52,9 @@ class WikiEdit(_message.Message):
     log_target: str
     edited_at: _timestamp_pb2.Timestamp
     read_at: _timestamp_pb2.Timestamp
-    def __init__(self, event_id: _Optional[str] = ..., wiki: _Optional[str] = ..., type: _Optional[str] = ..., namespace: _Optional[int] = ..., title: _Optional[str] = ..., revision_id: _Optional[int] = ..., previous_revision_id: _Optional[int] = ..., length: _Optional[int] = ..., previous_length: _Optional[int] = ..., comment: _Optional[str] = ..., minor: _Optional[bool] = ..., bot: _Optional[bool] = ..., anonymous: _Optional[bool] = ..., log_id: _Optional[int] = ..., log_type: _Optional[str] = ..., log_action: _Optional[str] = ..., log_target: _Optional[str] = ..., edited_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., read_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ...) -> None: ...
+    feed_topic: str
+    feed_offset: int
+    def __init__(self, event_id: _Optional[str] = ..., wiki: _Optional[str] = ..., type: _Optional[str] = ..., namespace: _Optional[int] = ..., title: _Optional[str] = ..., revision_id: _Optional[int] = ..., previous_revision_id: _Optional[int] = ..., length: _Optional[int] = ..., previous_length: _Optional[int] = ..., comment: _Optional[str] = ..., minor: _Optional[bool] = ..., bot: _Optional[bool] = ..., anonymous: _Optional[bool] = ..., log_id: _Optional[int] = ..., log_type: _Optional[str] = ..., log_action: _Optional[str] = ..., log_target: _Optional[str] = ..., edited_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., read_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., feed_topic: _Optional[str] = ..., feed_offset: _Optional[int] = ...) -> None: ...
 
 class PageChange(_message.Message):
     __slots__ = ("kind", "change_key", "title", "new_title", "page_id", "revision_id", "previous_revision_id", "bytes_changed", "section", "note", "edited_at", "read_at")

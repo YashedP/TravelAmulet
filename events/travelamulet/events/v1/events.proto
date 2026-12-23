@@ -41,6 +41,10 @@ message WikiEdit {
   google.protobuf.Timestamp edited_at = 18;
   // When our reader received the event.
   google.protobuf.Timestamp read_at = 19;
+  // Where the event is in Wikimedia's own Kafka. Offsets there have no holes, so
+  // a hole in ours is an event we missed.
+  string feed_topic = 20;
+  int64 feed_offset = 21;
 }
 
 // PageChange says that one Wikivoyage article needs to be looked at again.
