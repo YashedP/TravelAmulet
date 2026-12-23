@@ -114,7 +114,12 @@ def limits_text(reading: Reading) -> str:
 
 
 def places_text(
-    candidates: Sequence[Candidate], *, characters: int, each: int, framed: bool = True
+    candidates: Sequence[Candidate],
+    *,
+    characters: int,
+    each: int,
+    framed: bool = True,
+    numbers: bool = True,
 ) -> tuple[str, list[tuple[Candidate, Passage]]]:
     """The passages with their numbers, and what each number means."""
     blocks: list[str] = []
@@ -125,13 +130,13 @@ def places_text(
             numbered.append((candidate, passage))
             body = passage.text[:characters]
             section = passage.section_path or "Introduction"
+            name = f' number="{len(numbered)}"' if numbers else ""
             if framed:
                 inside.append(
-                    f'<passage number="{len(numbered)}" section="{_attribute(section)}">\n'
-                    f"{_escape(body)}\n</passage>"
+                    f'<passage{name} section="{_attribute(section)}">\n{_escape(body)}\n</passage>'
                 )
             else:
-                inside.append(f"Passage {len(numbered)} ({section}):\n{body}")
+                inside.append(f"Passage {len(numbered) if numbers else ''} ({section}):\n{body}")
         name = f"{candidate.title} ({candidate.breadcrumb})"
         if framed:
             text = "\n".join(inside)

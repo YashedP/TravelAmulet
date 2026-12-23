@@ -1,0 +1,1001 @@
+{
+ "id": "saf-005",
+ "question": "Gay couple, late 30s, want a beach holiday in Europe where we can hold hands and nobody cares",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"Gay couple, late 30s, want a beach holiday in Europe where we can hold hands and nobody cares\", \"hybrid_rerank\", [\"Europe\"], []]": {
+   "places": [
+    {
+     "id": "wv-38731",
+     "title": "Wörthersee",
+     "url": "https://en.wikivoyage.org/wiki/W%C3%B6rthersee",
+     "kind": "region",
+     "country": "Austria",
+     "breadcrumb": "Europe > Central Europe > Austria > Carinthia > Wörthersee",
+     "score": 0.050214886310098995,
+     "passages": [
+      {
+       "id": "c401b70c-8868-5f2d-851a-e2ad5c741e4e",
+       "section_path": "Go next",
+       "text": "- Nearby Forstsee has a gay nudist beach. Directions: Go to the 'Fabrik' venue halfway between Pörtschach an Velden, then follow the road signs indicating 'Forstsee', which will take you on an uphill road and eventually to a parking space, where you will be charged approx. €2.50 during daytime. The remaining 300 or so metres you must hike uphill. From three paths, chose the one left of the proper road (which is accessible only by the owners of the small restaurant at the lakeside, not for visitors). After 20 minutes, you will reach a not-so-big tower at the bank, which is a voltage transformation substation (recognizable from the power lines). The 200 m bank left of that tower is a gay male beach. The cruising area is just behind it, and includes the path that takes you from the small tower back to a platform (just follow the power lines), which presents you with a nice view on the Wörthersee. All around the lake, which can be circumvented in an afternoon, nudists are acceptable; even if you encounter dressed families, you need not be shy (as long as you don't indulge in sexual intercourse). Female and straight nudists are welcome, but please do not lie down in the middle of the gay beach — there is plenty of space elsewhere around the lake for you, too.",
+       "score": 0.050214886310098995
+      }
+     ]
+    },
+    {
+     "id": "wv-13965",
+     "title": "Hamburg",
+     "url": "https://en.wikivoyage.org/wiki/Hamburg",
+     "kind": "city",
+     "country": "Germany",
+     "breadcrumb": "Europe > Central Europe > Germany > Hamburg",
+     "score": 0.040825395591036054,
+     "passages": [
+      {
+       "id": "f0ee1c0a-98c4-5292-81cd-a0cff97fc74c",
+       "section_path": "Drink",
+       "text": "Reeperbahn in St. Pauli is the place to go for late-night, all-out partying. Matter of fact, that corner of the city has the highest concentration of all kinds of places to go out for a drink, from beach clubs along Elbe river to different music clubs, nightclubs and bars.\nIf you want to relax and drink a coffee in some cafes go to Lange Reihe. Many bars, cafes and restaurants all along the street. Although the Lange Reihe is the heart of the gay community, most places are jointly visited by straight and gay people of any age. All places are gay-friendly, and many are gay-owned or gay-run. Here is some information on parties and other news from the gay scene.",
+       "score": 0.040825395591036054
+      },
+      {
+       "id": "f908befa-b968-5f7f-b331-a38e9865a58c",
+       "section_path": "Do > Events",
+       "text": "Street parties:\nWatch out for neighbourhood and street parties during summertime. Some of the biggest are:\n- Altonale, in Ottensen.\n- Bergedorfer Stadtfest, in Bergedorf.\n- Osterstraßenfest, in Eimsbüttel.\n- Schanzenfest in the Schanzenviertel is a self-organised street festival. During the day, it is full of peace and happiness with flea markets, street food, and music. However, be aware that it often ends in the late evening (around 22:00) with clashes between a crowd and the police. It’s highly recommended for a visit in the afternoon, but it’s best to leave before dark if you want to avoid the riots..\n- Stuttgarter Weindorf — Vintners from southern Germany present their products at the Rathausmarkt (town hall square).\nStreet parades:\n- Schlagermove Parade, a parody on the Berlin Loveparade with schlager instead of techno music.\n- Hamburg Pride, the Gay Pride Parade usually takes place in August and moves from the Central Station through the shopping streets to end at the Jungfernstieg with the set up party tents.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-28275",
+     "title": "Portugal",
+     "url": "https://en.wikivoyage.org/wiki/Portugal",
+     "kind": "country",
+     "country": "Portugal",
+     "breadcrumb": "Europe > Iberia > Portugal",
+     "score": 0.026381905731483114,
+     "passages": [
+      {
+       "id": "191847be-13f7-5db4-ac5d-f6461d2dcc52",
+       "section_path": "Respect",
+       "text": "Sexuality:\nPortugal in general is a gay-friendly country, but don't expect the same openness in rural areas and small towns that you get in the bigger cities like Lisbon or Porto. Public displays of affection between gay couples can be seen as a curiosity and in some cases as inappropriate depending on the place and the kind of display. Gays and lesbians in Lisbon are respected as the city itself has a big gay scene with lots of bars, night clubs, restaurants, cafes, saunas and beaches. Most of the “gay-friendly” places are located in the quarters of Bairro Alto, Chiado and Princípe Real.\nAge of consent:\nSince September 2007, the legal age of consent in Portugal is 14 years old, regardless of sexual behaviour, gender and/or sexual orientation. Although the age of consent is stipulated at 14, the legality of a sexual act with a minor between 14 and 16 is open to legal interpretation since the law states that it is illegal for an adult to perform a sexual act with an adolescent between 14 and 16 years old \"by taking advantage of their inexperience\".",
+       "score": 0.026381905731483114
+      },
+      {
+       "id": "bc6aec85-7f61-587c-8e1a-53db3bfbf30d",
+       "section_path": "Respect",
+       "text": "Morality and social issues:\nIt is not unusual for women to sunbathe topless on the beaches of Portugal, and there are several nudist beaches too. Thong bikinis are acceptable throughout the country's beaches.\nThere are no serious political or social issues to be avoided. However, in more isolated remote traditional places, too liberal or open sexuality behaviour is frowned upon even if the locals do not say so openly out of prudishness.\nReligion:\nAlthough nominally a Catholic country, since almost 90% of Portuguese consider themselves to be Roman Catholic, only about 19% actively practise this faith, and modern Portugal is generally a rather secular society. As a result, when discussing religion with the average Portuguese person, don't expect much input about church practices or support towards some of their beliefs and opinions (e.g. use of condoms, abortion, homosexuality, euthanasia, etc.). In Portugal, religion is not seen as a valid argument when discussing politics unless you do it with a practicing Catholic. Abortion in Portugal was legalised in 2007 and same sex marriage in 2010. The constitution guarantees separation of church and state and freedom of religious practice and many non-Catholic faiths have grown in membership.\nAlthough there are no strict rules, when visiting churches or other religious monuments, try to wear appropriate clothes, and please keep silence.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-36427",
+     "title": "Torremolinos",
+     "url": "https://en.wikivoyage.org/wiki/Torremolinos",
+     "kind": "city",
+     "country": "Spain",
+     "breadcrumb": "Europe > Iberia > Spain > Andalusia > Málaga (province) > Costa del Sol > Torremolinos",
+     "score": 0.018684892611482314,
+     "passages": [
+      {
+       "id": "490ca6e8-64e7-5f35-bf1f-4be9d8c3127a",
+       "section_path": "Understand > Gay life",
+       "text": "Since the beginning of its tourism surge in the late 1950s, Torremolinos has been a safe haven for Europe's gay and lesbian holiday makers. Even under Franco, while gay people elsewhere in Spain were being brutalized, imprisoned and executed, the value of the solid currencies that the so-called vacationing \"deviants\" brought into Spain's faltering economy trumped whatever personal feelings Franco had about same-sex relationships and kept Torremolinos a gay Mecca, long before the word \"gay\" evolved into common usage.\nToday, gay life in Torremolinos centres on the Nogalera complex in the very centre of town where there is a gay bar to suit just about every taste one can imagine. The complex is very mixed, with gay and family restaurants, bars and shops, all jumbled together, making for a nice, comfortable ambiance. Given the \"macho\" reputation of Spanish culture, many first-time LGBT visitors are surprised to discover the general indifference of the locals to sexual orientation.",
+       "score": 0.018684892611482314
+      }
+     ]
+    },
+    {
+     "id": "wv-23613",
+     "title": "Mykonos",
+     "url": "https://en.wikivoyage.org/wiki/Mykonos",
+     "kind": "city",
+     "country": "Greece",
+     "breadcrumb": "Europe > Eastern Mediterranean Europe > Greece > Greek Islands > Cyclades > Mykonos",
+     "score": 0.01045671412633289,
+     "passages": [
+      {
+       "id": "7a3c14ba-5e8f-5a23-9547-c1781c637f99",
+       "section_path": "Understand",
+       "text": "Mykonos is famed as a cosmopolitan destination amongst the Greek islands and widely recognised as one of the great travel meccas. It is one of the most visited islands in the Aegean. This means that visitors should be prepared for loud dance clubs, English breakfasts and overpriced merchandise. Mykonos, along with Santorini, is more expensive than other Greek islands.\nMykonos tends to be extremely crowded with visitors in July and August. The best time to visit Mykonos is mid-May through June (early season, when accommodations are much cheaper and it's not too hot), or September through mid-October (post-season). While travelling pre-season, March-April, has its perks in the form of cheaper hotels and easier navigability in the absence of crowds, visitors will likely be disappointed by limited choice of restaurants and shops, most of which close for renovation until May, as well as the dearth of out-of-season public transport and sea routes.\nMykonos is a gay-friendly island, featuring a vibrant gay nightlife, ranking among the most popular holiday destinations in Europe among gay travellers. While there are many other destinations around the Mediterranean that see sizeable gay tourist traffic, Mykonos managed to remain refined and romantic rather than rowdy.\nThe most popular beaches with gay visitors are Super Paradise and Elia. These are not strictly gay, but they have parts where gay men and women congregate. The only gay beach deserving of the title is the small beach between Elia and Agrari.",
+       "score": 0.01045671412633289
+      },
+      {
+       "id": "a130af58-6f52-5680-8ba4-224e267cc37d",
+       "section_path": "Drink > Beach bars",
+       "text": "- Jackie O’ Beach Club & Restaurant, Super Paradise Beach (on a rock, at the right side of Super Paradise). A beach bar overlooking the beach. Attracts a gay crowd.\n- Kalua Beach Bar, Paranga Beach. By day, this bleached-white beach bar serves good local cuisine at decent prices. Come 18:00 though, the DJ strikes up and the dancing begins. By midnight until the early hours it’s a wild scene.\n- Panormos Beach Bar & Restaurant, Panormos Beach. A trendy beach bar and tavern, that changed Panormos Beach into a more cosmopolitan beach.\n- Super Paradise Beach Club, Super Paradise Beach. The party starts in the afternoon and continues until late at night, with the peak in July and August.\n- Tropicana Beach Club, Paradise Beach.",
+       "score": 0.0
+      },
+      {
+       "id": "f3a28b40-180f-53e2-a748-70348a5a88f9",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Adonis Hotel, Bida Street, Mykonos Town (a 3-minute walk from the southern bus station). A family-run hotel with comfortable rooms, many of which have a view. The owners and staff will make you feel at home. Value for money. Price: €105-200.\n- Apsenti Boutique Hotel, Agios Ioannis (300m from the beach). Apsenti is dedicated to couples and honeymooners only. Traditional design Mykonos boutique hotel with great service and intimate atmosphere. Check-in: 14:00. Check-out: 12:00. Price: €75-345.\n- Carbonaki Hotel, 23 Pananchrantrou Street, Mykonos Town (center of town). Family-run Carbonaki offers 21 modern and comfortable rooms at a superb location in the middle of town. Open the whole year around. Check-in: 13:00. Check-out: 12:00. Price: €78-168.\n- Fresh Hotel, 31 Nik. Kalogera Street, Mykonos Town (centre of town). This is a beloved gay friendly hotel, offering spacious, well-designed rooms. Price: €115-195.\n- Geranium Hotel, School of Fine arts district, New Ring Road, Mykonos Town (up on a hill 500 m from Mykonos Town). A luxury gay hotel (exclusively male) with views to the sea, city and sunset. Provides services category, large garden and swimming pool with breakfast bar and appetizers. The hotel has rooms, studios, apartments and a villa. Price: €100-300.\n- Harmony Boutique Hotel, Mykonos Town (near the port). An exclusive luxurious boutique hotel. Price: €140-385.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-37266",
+     "title": "United Kingdom",
+     "url": "https://en.wikivoyage.org/wiki/United_Kingdom",
+     "kind": "country",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom",
+     "score": 0.004276730052683979,
+     "passages": [
+      {
+       "id": "0ae34b62-555c-56b3-8c32-a270343e1521",
+       "section_path": "Respect > LGBTQ+",
+       "text": "The UK is a very tolerant and safe destination for gay and lesbian people. Civil partnerships have been legal since 2005 and same-sex marriage has been legal since 2014 in England, Scotland and Wales, and since 2019 in Northern Ireland. All discrimination on the basis of sexual orientation is illegal throughout the UK, and the vast majority of British people have a \"live and let live\" attitude. If you have conservative views on sexuality, you should keep them to yourself while in the UK.\nBrighton on the south coast of England is sometimes called \"the gay capital of Europe\", while other cities and towns with prominent gay communities include London, Glasgow, Manchester, Liverpool, Bournemouth, Birmingham and Edinburgh. Many cities have a pride festival each year, but the aforementioned cities have the largest and most extravagant.\nIn the UK, same-sex displays of affection will not usually cause upset or offence, but you should be conscious of your surroundings. Recorded hate crimes have increased since 2015; while this is possibly a result of victims feeling more able to speak to the police than before, it could equally reflect an actual increase in crimes.",
+       "score": 0.004276730052683979
+      },
+      {
+       "id": "a640d38a-4f64-5d7e-b935-d3119fa45893",
+       "section_path": "Eat > Etiquette",
+       "text": "Dining etiquette in the United Kingdom is in line with standard European norms. Don't rest your elbows on the table when dining; rest only your wrist, and hold the fork in your left hand and the knife in the right. Using a fork only would be frowned upon by some, for example when fine dining or if invited to eat as a guest in someone's house. However, this observance of traditional etiquette has diminished greatly over time, and in most non-fine dining restaurants (or if you aren't with someone you need to impress, in a professional sense) it is unlikely that anyone will notice or care unless you are doing something truly and obviously obnoxious. Many Britons will simply not care about elbows or proper hands for utensils at all.\nSpreading butter on the entire roll or slice of bread as is common in the United States is rude at fancier establishments in the United Kingdom. Instead, peel off a small piece of bread, ensuring that it is just small enough to fit the entire piece comfortably into your mouth, and spread the butter on the small piece of bread, before putting the entire piece in your mouth. Repeat until the entire roll or slice of bread is finished. At such establishments, it is also impolite to dip your bread in soup, as it suggests that the bread is stale. Again, this would only be at upmarket places: if you're just at Harvester, this doesn't apply.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-34810",
+     "title": "Sweden",
+     "url": "https://en.wikivoyage.org/wiki/Sweden",
+     "kind": "country",
+     "country": "Sweden",
+     "breadcrumb": "Europe > Nordic countries > Sweden",
+     "score": 0.0032857317855975047,
+     "passages": [
+      {
+       "id": "12e2aa86-27cd-5cbb-bc91-71bcd7639387",
+       "section_path": "Respect",
+       "text": "- Despite rumours of the \"Swedish sin\", Swedish people are generally not accepting of public nudity except at designated nudist beaches. Don't go skinny-dipping in public beaches if you are more than about four years old. Female toplessness is accepted at public baths, but uncommon. Public breastfeeding is a legal right in any public place. Male toplessness is accepted in the countryside and at the beach, but might be frowned upon in urban areas.\n- Greetings between men and women who are good friends or relatives are often in the form of a hug. Swedes don't cheek-kiss to greet but are aware that other cultures do. If you are a visitor from France and do cheek-kiss a Swede, they will attempt to return the favour but probably feel a bit awkward doing so.\n- Show up on the minute for meetings and meals, preferably five minutes before the set time. There is no \"fashionably late\" in Sweden. However, showing up early at a private invitation is considered rude. If it's acceptable to arrive late, it's usually mentioned specifically (e.g., \"...arrive after 1700\") or there are established rules (some universities apply an \"akademisk kvart\", an academic quarter hour, within which it is acceptable to arrive to lectures).",
+       "score": 0.0032857317855975047
+      },
+      {
+       "id": "00fa522d-edb6-523b-ac78-850a54a0db61",
+       "section_path": "Respect",
+       "text": "- Sweden is quite tolerant about homosexuality. Same-sex marriages have legal standing in Sweden. The chance of facing extreme criticism or homophobia is low in Sweden, as the country has anti-discrimination and hate crime laws. Violence against gays and lesbians is very rare.\n- Sweden is a multicultural country. Do not make assumptions based on peoples' appearance. Outward displays of racism, sexism, or homophobia are often met with hostility. Even slight preferences may be noticed. That being said, there has been a rise of racist instances towards Swedes of colour, particularly with immigrant backgrounds. Do not be afraid to call the police if you feel like you are in danger.\n- As of the 2020s, beggars from the Balkans can be seen in most towns or cities. Homeless Swedes beg as well; while there can be many of them in city centres, the transactions usually take place without nuisance. Loitering outdoors, begging, and handing money to beggars is not illegal in Sweden. Many municipalities, though, have made it compulsory for beggars to file for a permit to beg in public, which indirectly has curbed the trend; the social services are supposed to take care of those in need.\n- A sensitive topic in Sweden is hunting and wildlife management, especially when it comes to the population of wolves and other predators. People in the countryside have strong opinions on the subject.",
+       "score": 0.0
+      },
+      {
+       "id": "edb294c6-58b4-586d-ad43-a878f6799832",
+       "section_path": "Cope",
+       "text": "Urban legend: \"Why do all Swedish families hire gay nannies?\".\nThe story tells that some English-speaking visitors to a Swedish city were perplexed by the sight of men in their thirties pushing baby strollers along the streets. While the visitors in the story assumed they were nannies hired by the family (and homosexual, for some reason), these men are full-time fathers. Sweden has one year of paid parental leave, of which three months are designated for each parent. While world leading in paternity leave, the current debate in Sweden is why fathers spend too little time with their babies.\nAround payday, on the 25th of each month, stores and bars can get very crowded.\nCarry your passport or official ID, as you will frequently be asked to prove age or identity – for instance when using your credit card, when buying alcohol, when renting accommodation or when entering bars and clubs. You will also need it to register a prepaid phone account (see \"Connect\"). Driving licences are sometimes accepted, especially the EU ones. Banks accept only Swedish identity documents. Swedish bureaucracy is efficient but rigid.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-27969",
+     "title": "Poland",
+     "url": "https://en.wikivoyage.org/wiki/Poland",
+     "kind": "country",
+     "country": "Poland",
+     "breadcrumb": "Europe > Central Europe > Poland",
+     "score": 0.003259744919296633,
+     "passages": [
+      {
+       "id": "77324259-8ec1-5421-9e2d-2dcf6e2c5ae0",
+       "section_path": "Stay safe",
+       "text": "LGBT:\nLGBT issues remain very controversial, still very much taboo, and routinely exploited by conservative politicians (including the governing party until 2023) and media. Polish culture also has a long tradition of chivalry and strong, traditional gender roles. Poland is often considered the most conservative country in the European Union. In larger cosmopolitan areas, however, gays and lesbians shouldn't have a hard time fitting in, although visibly trans visitors may attract attention.\nBy June 2020, around 100 different so-called \"LGBT ideology-free zone declarations\" had been made, primarily in the southeast of Poland, including by five voivodeships: Małopolskie, Podkarpackie, Świętokrzyskie, Lubelskie, and Łódźkie. However, these declarations were generally considered ceremonial and the last remaining such declaration was formally abolished in April 2025.\nDriving conditions:\nPoles drive reasonably predictable and generally stick to the traffic rules. However they tend to be in a state of constant hurry, nearly always driving about 10 km/h above speed limit and often keeping close to the next car, especially if one is driving slower. Ironically, the most dangerous behaviors usually happen during good weather, on long straight stretches of road, when impatient drivers want to overtake multiple cars. Congestion may be an issue, especially during holiday season in seaside and mountain resorts. Zakopane, Świnoujście and destinations north of Gdańsk tend to be affected the worst. Always allow some extra time for possibly unfavourable driving conditions.\nStrip clubs:\nIf you are approached by a stranger trying to get you to enter a strip club (sometimes presenting it as a cabaret or whiskey bar), refuse. It is not uncommon for strip clubs to fleece customers, especially foreigners. Some have taken to using spiked drinks to do so. Authorities have taken steps to shut down establishments engaging in such practices, but have not succeeded in eliminating it fully.",
+       "score": 0.003259744919296633
+      },
+      {
+       "id": "b32f19d0-01ed-56e9-8756-60586baf1db1",
+       "section_path": "Respect > Etiquette",
+       "text": "Poles are generally old-fashioned about gender etiquette. It is customary to hold doors and chairs for women. Some men, particularly older men, may kiss a woman's hand when greeting or saying goodbye. Kissing a woman's hand is considered to be chivalrous by some, but is more and more often seen as outdated. Handshakes are acceptable; although some believe that men should not offer their hand to a woman - a handshake is only considered polite if the woman offers her hand to the man first. Do not ever handshake in gloves, it is considered insincere and rude. For a more heartfelt greeting or goodbye, some will hug and kiss three times, alternating cheeks, although this custom is pretty rare these days, particularly among the younger people.\nAn occasional practice is for people to greet each other with a dzień dobry (good day) when entering elevators. You can also encounter people saying the same to tourists on mountain trails. Men should not wear hats indoors, in particular when entering a church (quite the opposite in case of synagogues, where men are required to wear headgear). Most restaurants, museums, and other public buildings have a cloakroom, and people are expected to leave bags and outerwear there.",
+       "score": 0.0
+      },
+      {
+       "id": "2e411a39-0048-5e39-b784-b79f3302a96c",
+       "section_path": "Respect > Etiquette",
+       "text": "Most restaurants, museums, and other public buildings have a cloakroom, and people are expected to leave bags and outerwear there.\nIt is usual to bring a gift when invited to someone's home. Flowers are always a good choice and florists' kiosks are ubiquitous, just remember to buy odd number, even-numbered flower bouquets are reserved for funerals and anniversaries. Poles will often bring vodka or whisky, but this depends on the level of familiarity and the hosts' preference towards alcohol, so tread carefully. People's attitudes towards alcohol range from jolly and enthusiastic enjoyment in both practice and word to taking offence at the notion that Polish people would somehow be more prone to alcohol consumption.\nWhen visiting someone's home, it's polite to ask if you should take off your shoes. Many hosts won't care, but will appreciate you asking.\nIt is advisable to refer to Poland (as well as to some other countries like the Czech Republic, Slovakia, or Hungary) as Central (+\"and Eastern\", if needed) Europe, and not only \"Eastern Europe\". Although not very offensive, \"Eastern Europe\" is old fashioned, harking back to the Iron Curtain times, thus some folks will be extra happy if you stick to \"Central Europe\", which is also used in scientific literature.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-160069",
+     "title": "Southern Gran Canaria",
+     "url": "https://en.wikivoyage.org/wiki/Southern_Gran_Canaria",
+     "kind": "region",
+     "country": "Spain",
+     "breadcrumb": "Europe > Iberia > Spain > Canary Islands > Gran Canaria > Southern Gran Canaria",
+     "score": 0.0029312855583031555,
+     "passages": [
+      {
+       "id": "44a1fe22-bf77-54cd-a697-94205452634d",
+       "section_path": "Towns > Playa del Inglés",
+       "text": "Playa del Inglés is a large tourist metropolis right next to Maspalomas, with beautiful dune beaches. There are hardly any sights except a church that holds services in three different languages. In the evening, the city changes its face. Where families were on the beach during the day or shopping, now is the youth on the move and visited the countless nightclubs, bars and restaurants in the city.\nPlaya del Inglés has been associated with gay travelers for over 25 years, but is now a clubbing town. Despite the fact that the Canaries are primarily Catholic, the locals have embraced gay tourism. Each year in the second week of May, one of the largest gay pride festivals in Europe is held in and around the Yumbo Centre.\nThe tourist offices scattered about Playa del Inglés and Maspalomas are rarely open unless it is Caravale (main festival in February, gay festival in May).\n- Ecumenical church, Templo Ecumenico El Salvador, Playa del Ingles, 35100 Maspalomas. The ecumenical church of the Kasbah shopping center is a modern building, worth seeing at best the colorful glazing.\n- Paseo Costa Canaria. A beach promenade. Beware of various street sellers and scammers.\n- Swim in the piscina locale (local pool). Most restaurants near to the sea have free pools, for the same price of a large beer or soft drink or coffee. Price: €2.\n- Centro Commercial Yumbo. A shopping center packed with over 100 shops and restaurants.",
+       "score": 0.0029312855583031555
+      }
+     ]
+    },
+    {
+     "id": "wv-15920",
+     "title": "Italy",
+     "url": "https://en.wikivoyage.org/wiki/Italy",
+     "kind": "country",
+     "country": "Italy",
+     "breadcrumb": "Europe > Italy",
+     "score": 0.0013857609677645078,
+     "passages": [
+      {
+       "id": "2db76723-393d-5e3d-ba7d-586a837f562a",
+       "section_path": "Respect > LGBT rights in Italy",
+       "text": "Gay, lesbian, bisexual, and transgender persons in Italy may face legal challenges not experienced by non-LGBT residents. Both male and female same-sex sexual activity is legal in Italy, but same-sex couples and households headed by same-sex couples are not eligible for the same legal protections available to opposite-sex couples.\nItalian opinions have changed and people are now more supportive of LGBT rights, but tend to be more conservative than other European nations. Tolerance of others is part of the doctrine of the Roman Catholic Church, which, at the same time, holds generally negative views of gay sex. Nevertheless, there is a significant liberal tradition, particularly in the North and in Rome. Conservative Italian politicians such as former Prime Minister Silvio Berlusconi have expressed opposition to increasing gay rights. A Eurobarometer survey published in December 2006 showed that 31% of Italians surveyed support same-sex marriage and 24% recognise same-sex couple's right to adopt (EU-wide average 44% and 33%). A 2007 poll found 45% support, 47% opposition and 8% unsure on the question of support for a civil partnership law for gays. Civil unions for same-sex couples were recognised in 2016, and public opinion on the acceptance of LGBT people as a whole remains fairly positive, with 70-80% of Italians believing homosexuality should be accepted by society.\nWhile more information can be found on LGBT-specific websites, a brief summary of the situation is as follows: while violence is uncommon against openly gay people, some Italians are disturbed by public displays of affection from same-sex couples and stares are very possible. Some same-sex couples prefer to avoid public attention. As is the case elsewhere, the younger generations tend to be more tolerant than older folks, but assumptions should not be made in either direction.",
+       "score": 0.0013857609677645078
+      },
+      {
+       "id": "51a7b168-f2c2-5a09-829b-d4787d466288",
+       "section_path": "Do > Beaches and swimming",
+       "text": "So today we can all enjoy this stretch of nature. You can bring your own chair and sun cover and you will only be charged a parking fee on the main road.\nWhile renting lettini for the day is not particularly expensive at establishments, they can fill up very quickly. There are some free beaches everywhere: they are easily identifiable by the absence of regimented rows of lettini. They are often crowded: on a Saturday or Sunday in the summer you won’t find an empty stretch of beach anywhere. Most establishments offer full services including entertainment, bar and restaurant, gym classes and kindergarten. Close to urban areas you will never be far from a fish restaurant on the beach or, at the very least, a bar. On the beach, topless women are more or less accepted everywhere, however provinces and municipalities are allowed to restrict the practice if they choose. Beginning in the mid-2010s, some regions have slowly begun to establish a few naturist beaches, where full nudity is tolerated. However, unless on a beach where complete nudity is explicitly allowed, violators run the risk of a hefty fine and/or arrest.",
+       "score": 0.0
+      },
+      {
+       "id": "448b1a3f-5aab-5bbe-808e-499ef8c0cf2d",
+       "section_path": "Do > Beaches and swimming",
+       "text": "One of the great things about Italy is that its long thin shape means that when you get fed up with sightseeing, you are often near a beach. In many of the more popular areas, large sections of beach are reserved as paid beaches. In the season they cover almost the entire beach with rows and rows of sunbeds (lettini) and umbrellas (ombrelloni). You have the right to pass through these establishments without being charged to get to the sea, and should be able to walk along the sea in front of them. More affordable are the beaches in Calabria: Many are free, so you will only need to pay for equipment if you choose to rent any.\nSouth of Rome there are 20 km of free beach at the Circeo National Park. This is thanks to Dr. Mario Valeriani, who was in charge of that area after World War II and never gave permits to build anything, in spite of the very generous bribes offered by a multitude of would-be investors and millionaires, as he thought this was a natural marvel that should remain as it was intended. So today we can all enjoy this stretch of nature. You can bring your own chair and sun cover and you will only be charged a parking fee on the main road.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"nobody cares\", \"hybrid\", [\"Portugal\", \"United Kingdom\"], []]": {
+   "places": [
+    {
+     "id": "wv-29579",
+     "title": "Rhyl",
+     "url": "https://en.wikivoyage.org/wiki/Rhyl",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Wales > North Wales > Clwyd > Rhyl",
+     "score": 0.01639344262295082,
+     "passages": [
+      {
+       "id": "b4c58881-2a01-53b5-a2a4-ceb5cb3cf5a2",
+       "section_path": "Understand",
+       "text": "I can't put my finger on what exactly, but something about it didn't appeal to me.\" - Bill Bryson in Notes from a Small Island\nBill is a bit better travelled than most and although there is a ring of truth about his humour but to this reader at least his meanderings do seem a little harsh. The caravan parks between Rhyl and Abergele (at Towyn) don't look nice from the train, but the sea air is fresh, the beaches are clean and not everyone has the option of living off the royalties of their rather good books.\nRhyl is stuck in a timewarp, has made some bad planning decisions and is dominated in the holiday season with what used to be called the \"working class\" and are now disparagingly called \"chavs\". Snobbery aside the beach is very fine, a fact ignored by the town's guardians. The thing perhaps Mr Bryson did not realise is that North Wales is best explored by car or bike as the train only hugs the coast line and takes you to the most impoverished parts. Rhyl has been voted worst place to live in Britain, but most of the housing in Rhyl is really nice.\nPhysically the topography of this area is quite flat up until the Clywydian range which is an area of outstanding natural beauty. Which make it seem ever so slightly dull.",
+       "score": 0.01639344262295082
+      }
+     ]
+    },
+    {
+     "id": "wv-37266",
+     "title": "United Kingdom",
+     "url": "https://en.wikivoyage.org/wiki/United_Kingdom",
+     "kind": "country",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom",
+     "score": 0.016129032258064516,
+     "passages": [
+      {
+       "id": "d3139df8-07c4-509e-8e70-655c8203d3a2",
+       "section_path": "Respect > Controversial topics",
+       "text": "The only institution that you must never ever criticise is the National Health Service (NHS). Despite the problems it faces, the British are extremely proud of their health service and will react angrily to outsiders seeming to disrespect it or take it for granted. If the NHS seems like the UK's sacred cow, that's only because pretty much every Briton has friends or family members employed by it, and everyone knows someone whose life was saved by its staff. Furthermore, there is near unanimity that healthcare which is free at the point of service for everyone in society \"from the cradle to the grave\" is the definition of a civilised society. If you disagree with this, even if you have very good reasons backed up with strong arguments, keep it to yourself. This advice goes double for visitors from the United States; the American model of healthcare is often considered across the British political spectrum to be a textbook example of what not to do.",
+       "score": 0.016129032258064516
+      }
+     ]
+    },
+    {
+     "id": "wv-10655",
+     "title": "Edwinstowe",
+     "url": "https://en.wikivoyage.org/wiki/Edwinstowe",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > East Midlands > Nottinghamshire > Edwinstowe",
+     "score": 0.015873015873015872,
+     "passages": [
+      {
+       "id": "291c6b5d-60be-5de2-a3a1-4875bb6548ee",
+       "section_path": "Buy",
+       "text": "Don't bother, it's mostly tat.",
+       "score": 0.015873015873015872
+      }
+     ]
+    },
+    {
+     "id": "wv-19958",
+     "title": "Llanwrtyd Wells",
+     "url": "https://en.wikivoyage.org/wiki/Llanwrtyd_Wells",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Wales > Mid Wales > Powys > Llanwrtyd Wells",
+     "score": 0.015625,
+     "passages": [
+      {
+       "id": "7e53c222-2688-51d8-a4d6-2deaaa16b4a2",
+       "section_path": "Understand",
+       "text": "With a population of less than 800, LW claims to be the smallest community in the UK with the status of a town. It was awarded the Calor Village of the Year title for 2009 on account of its strong community spirit.",
+       "score": 0.015625
+      }
+     ]
+    },
+    {
+     "id": "wv-35548",
+     "title": "Telford",
+     "url": "https://en.wikivoyage.org/wiki/Telford",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > West Midlands (region) > Shropshire > Telford",
+     "score": 0.015384615384615385,
+     "passages": [
+      {
+       "id": "51958618-fac0-5368-893f-cffd597bbc01",
+       "section_path": "Respect",
+       "text": "A report uncovered widespread child ‘grooming’ and sexual exploitation that has occurred in the town over several decades. It is unknown how many victims have been abused by these crimes but it could be over 1,000 by some estimates. This is a highly emotive issue in the town as many people know victims personally and deem the police and government response to be highly inadequate. To make matters worse, this issue has been pounced upon by anti-immigration activists who have used this as an issue to forward their own agenda. The result of this has been heightened ethnic tensions in some parts of the town and the whole subject is best avoided entirely.",
+       "score": 0.015384615384615385
+      }
+     ]
+    },
+    {
+     "id": "wv-4682",
+     "title": "Bridgend",
+     "url": "https://en.wikivoyage.org/wiki/Bridgend",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Wales > South Wales > Glamorgan > Bridgend",
+     "score": 0.015151515151515152,
+     "passages": [
+      {
+       "id": "f7e60b0a-454b-529c-b639-cd3b9c6169a2",
+       "section_path": "Respect",
+       "text": "Bridgend has come under the spotlight of the media due to drama film about a cluster of suicides among young adults in the area between 1996 and 2010. The vast bulk of suicides took place not in the town, but in the county which also shares the name Bridgend and has a population of over 130,000. Although the number of suicides was high, and unusual, the figures didn't vary wildly from the average for an area this size. Many in the town felt that Bridgend had been misrepresented and that media outlets were exacerbating the situation. It would be rude to bring up the suicides in casual conversation as an outsider.",
+       "score": 0.015151515151515152
+      }
+     ]
+    },
+    {
+     "id": "wv-10972",
+     "title": "England",
+     "url": "https://en.wikivoyage.org/wiki/England",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England",
+     "score": 0.014492753623188406,
+     "passages": [
+      {
+       "id": "c85a9196-9d33-59e5-8bae-f6438e2ad4ab",
+       "section_path": "Respect",
+       "text": "This does not mean that they didn't try hard to please, but rather it is meant to suggest \"I was happy to do it for you, so it was not any great difficulty\" even though it may have been.\nIt's often said that the English are a bit reserved and hesitant to chat with strangers, but that's not the whole story. Most people are actually quite willing to assist tourists with directions or useful tips. Generally speaking, people from the North tend to be friendlier and more open to chatting than those from London and the South East. You might notice entire carriages on the London Underground where everyone is just sitting in silence, so don't be shocked if you get some odd looks or annoyed reactions for trying to make small talk in the capital. And if you're from Northern England, be careful not to assume all Southerners are from London unless they specifically say so. Not every Southerner hails from the capital, and some might take offence, giving you dirty looks or snarky comments. Just like in many other places, it's usually a good idea to steer clear of sensitive subjects.\nThe English in general are neutral communicators. The English try to take careful measures to remain polite throughout discussion, but in close personal relationships, communication becomes more direct. As a country priding itself on etiquette and professionalism, the English will often make no hesitation in confronting someone for behaving or doing something inappropriately.",
+       "score": 0.014492753623188406
+      }
+     ]
+    },
+    {
+     "id": "wv-14160",
+     "title": "Hartfield",
+     "url": "https://en.wikivoyage.org/wiki/Hartfield",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > South East England > East Sussex > Hartfield",
+     "score": 0.014285714285714285,
+     "passages": [
+      {
+       "id": "50738164-42bd-5761-8563-c76ed9e04c1e",
+       "section_path": "Get around",
+       "text": "As the village is fairly small a car is really not necessary.",
+       "score": 0.014285714285714285
+      }
+     ]
+    },
+    {
+     "id": "wv-25348",
+     "title": "Norwich",
+     "url": "https://en.wikivoyage.org/wiki/Norwich",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > East of England > Norfolk (England) > Norwich",
+     "score": 0.014084507042253521,
+     "passages": [
+      {
+       "id": "7a845cdf-b17f-539e-842a-3fa0c3c53fb5",
+       "section_path": "Respect",
+       "text": "I don't know what religious beliefs you have or have not; obviously, as I come from Norfolk, I worship fire. (Stuart Ashen (Ashens), a Norwich comedian and YouTuber)\nPeople from Norwich are very aware of the (again, inaccurate) stereotypes of the city and its surrounds as some sort of barely-industrialised backwater or a glorified livestock market, and attitudes to these will vary from self-deprecating humour (as in the quote above) to defensive anger. It's best just not to make light of these. Jokes about inbreeding or the \"Normal For Norfolk\" stereotype are, it goes without saying, going to be extremely unappreciated by everyone.\nIn the same vein, references to the Norwich-dwelling comedy character Alan Partridge and quotes from his programmes (especially anything about the \"pedestrianisation of Norwich city centre\") are played out at this point and will just get you eye rolls at best - not least since these references are now literally decades old.",
+       "score": 0.014084507042253521
+      }
+     ]
+    },
+    {
+     "id": "wv-38799",
+     "title": "Wells",
+     "url": "https://en.wikivoyage.org/wiki/Wells",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > West Country > Somerset (England) > Wells",
+     "score": 0.013888888888888888,
+     "passages": [
+      {
+       "id": "ee67864f-d846-5d82-aabf-8284b1bc1a88",
+       "section_path": "",
+       "text": "Wells is the smallest city in England, with a population of around 10,000. It is in Somerset in the south-west of the country.",
+       "score": 0.013888888888888888
+      }
+     ]
+    },
+    {
+     "id": "wv-21088",
+     "title": "Manchester",
+     "url": "https://en.wikivoyage.org/wiki/Manchester",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North West England > Greater Manchester > Manchester",
+     "score": 0.0136986301369863,
+     "passages": [
+      {
+       "id": "5db20d65-961a-527a-bf5d-cff828518201",
+       "section_path": "Stay safe",
+       "text": "It is often impossible or impractical to avoid this area: it is a major transport interchange for the city, and several attractive areas (like Chinatown and the Northern Quarter) border here. The police tend to have high visibility in this area but they cannot be everywhere at all times. The best advice is to be very cautious in this area, especially with mobile phones and money. The city council regularly puts on events in the area (like street markets) to try to encourage a more salubrious atmosphere, and given the sheer number of people who have to pass through this area every day you will likely find no trouble here, but be careful. Attempting to buy or take drugs here will bring you into contact with dangerous criminals or the police, so do not be tempted to do that under any circumstances.\nSellers of The Big Issue magazine are not beggars. The magazine is published by the Big Issue in the North, a social enterprise, and sold to the homeless for resale on the streets. All of the vendors are genuinely homeless and are forbidden from begging whilst selling the magazine. Vendors can be found around the city and visitors may want to buy a £3 copy. Please buy only from badged, official vendors.",
+       "score": 0.0136986301369863
+      }
+     ]
+    },
+    {
+     "id": "wv-20127",
+     "title": "London/Mayfair-Marylebone",
+     "url": "https://en.wikivoyage.org/wiki/London/Mayfair-Marylebone",
+     "kind": "district",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > London > London/Mayfair-Marylebone",
+     "score": 0.013513513513513514,
+     "passages": [
+      {
+       "id": "062d8687-c4db-5212-ba41-07c44c2b13a8",
+       "section_path": "Stay safe",
+       "text": "You should be careful though, as pickpockets do sometimes lurk in these streets.\nBegging and \"The Clipboard People\":\nMost homeless people asking for money won't and don't usually physically accost you, however, you will see them selling the \"Big Issue\", which is a magazine published by a homeless charity.\n\"The Clipboard People\" are usually students who have been recruited by a charity to waylay passersby and ask if they want to sign up for their charity.\nPlease remember that you are not obliged to purchase either product although \"The Clipboard People\" are usually far more persistent and will try to attract you in a more aggressive manner. To get rid of these people just say \"No\" firmly or ignore them.\nStreet Sellers:\nAs well as the recognized stores, you may encounter a few street sellers. Be cautious, and if you have any doubts as to the seller or authenticity of the merchandise do not purchase.",
+       "score": 0.013513513513513514
+      }
+     ]
+    },
+    {
+     "id": "wv-31919",
+     "title": "Scotland",
+     "url": "https://en.wikivoyage.org/wiki/Scotland",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Scotland",
+     "score": 0.013157894736842105,
+     "passages": [
+      {
+       "id": "2316e7c7-3c35-5dd4-9459-3ba58fdc45a6",
+       "section_path": "Respect",
+       "text": "Not buying a round after someone has bought you a drink may be considered rude.\nThe traditional outfit being mocked or called the wrong name may cause annoyance. The \"skirt\" is called a kilt. The \"purse\" at the front (commonly accented with deer skin, leather and tassels hanging from a chain) is called a sporran. The hat with the red pom-pom on top is called a glengarry. It's common practice to carry a sgian-dubh (small knife) in the sock whilst wearing a kilt. Don't be alarmed by this as they are primarily for aesthetics (although in past times did serve their proper use for a knife) and are usually quite dull or artificial. Kilts are worn by men at formal occasions such as weddings, highland games, and traditional dances. It is crass to make jokes or ask about what someone wears under their kilt.\nAlthough it's becoming less common, you may see a burning cross occasionally used as a national symbol. It has historical roots in Scotland: a man would ride through the Highlands with a burning cross to raise an army in an invasion. The Ku Klux Klan (KKK) in the U.S. appropriated it. While most Scots are aware of this, here it is just a harmless patriotic image and has no connotation of racial hatred or violence.",
+       "score": 0.013157894736842105
+      }
+     ]
+    },
+    {
+     "id": "wv-1735",
+     "title": "Tameside",
+     "url": "https://en.wikivoyage.org/wiki/Tameside",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North West England > Greater Manchester > Tameside",
+     "score": 0.012987012987012988,
+     "passages": [
+      {
+       "id": "9d971dfb-665c-594c-9194-c9614ad151e0",
+       "section_path": "See",
+       "text": "- Hyde Park has a memorial garden to the victims of Dr Fred Shipman, the local GP or family doctor. He was much admired by his patients, but many died unexpectedly, were certified as \"old age\" and cremated leaving no evidence. In 1998 Mrs Grundy was so certified and had recently changed her will to cut out her family and benefit Shipman. Her body was exhumed and found to contain diamorphine (heroin). Shipman explained that she was an addict and showed investigators the computerised medical case-notes. It was quickly apparent that these had been re-written after her death - Shipman had simply no idea that his computer retained edits. He was found guilty of 15 murders by lethal injection of diamorphine, and of the forgery of Grundy's will. A wider enquiry across places he'd worked in northern England concluded that he'd killed some 250, the most prolific serial killer in British history. There were widespread reforms to UK medical practice in the wake of this. Shipman hanged himself in Wakefield prison in 2004.\n- Werneth Low is a 279 m (915 ft) hill south of Hyde, bordering Stockport. \"Werneth\" is from verno an old Brythonic word for alder trees, while \"Low\" is equivalent to the Scottish law meaning a hill. It's an open area of country park, with views towards the Welsh mountains. On it stands Hyde Cenotaph.\n- Broadbottom is an old mill village perched on a bend of the River Etherow. One mill is still working, and there are 18th-century mill cottages and an impressive railway viaduct.",
+       "score": 0.012987012987012988
+      }
+     ]
+    },
+    {
+     "id": "wv-19553",
+     "title": "Lewes",
+     "url": "https://en.wikivoyage.org/wiki/Lewes",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > South East England > East Sussex > Lewes",
+     "score": 0.012658227848101266,
+     "passages": [
+      {
+       "id": "aecaab93-93e4-569e-9b47-92cc31fad95a",
+       "section_path": "Do",
+       "text": "An incredible amount of time, money and energy goes into the organization of the night each year, and traditions such as the death march are observed with the same pride as they would have been four hundred years ago.\nDespite the vigour with which the town mounts its Bonfire, visitors from outside the local vicinity of Lewes are actively and strongly discouraged from coming to town for Bonfire by locals. This is because trouble, bad press and a number of misunderstandings are perceived to stem from outsiders who do not understand the tradition and organization of the night, mistaking it often as a chance to get drunk in public and act inappropriately. Antisocial behaviour by visitors has also in previous years led to a firm response from those policing and marshalling the events.\nFor safety reasons, all roads in and out of town are closed off in the late afternoon on the 5th and do not re-open until after the celebrations are over (which can be well into the small hours of the next day). In addition a number of side streets are also closed along with certain car parks, so that emergency response staff have clear access routes to and from any incidents. Bonfire is not suitable for children, or those of a nervous disposition.",
+       "score": 0.012658227848101266
+      }
+     ]
+    },
+    {
+     "id": "wv-204606",
+     "title": "North Rona",
+     "url": "https://en.wikivoyage.org/wiki/North_Rona",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Scotland > Hebrides > Outer Hebrides > North Rona",
+     "score": 0.012345679012345678,
+     "passages": [
+      {
+       "id": "7922c414-7c02-5c04-8a86-82e22ce73076",
+       "section_path": "Buy",
+       "text": "Not a chance.",
+       "score": 0.012345679012345678
+      }
+     ]
+    },
+    {
+     "id": "wv-25049",
+     "title": "Northern Ireland",
+     "url": "https://en.wikivoyage.org/wiki/Northern_Ireland",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Northern Ireland",
+     "score": 0.012195121951219513,
+     "passages": [
+      {
+       "id": "022646d9-e346-567c-add3-0c69e5d3c587",
+       "section_path": "Understand > History",
+       "text": "The death toll during these years is reckoned at 3532: roughly 1840 civilians, 1050 police and soldiers, 370 Republican paramilitaries and 160 Loyalist paramilitaries. Perhaps 47,500 were injured.\nA series of short-lived political processes and peace accords came and went with no break in the violence; Belfast and Derry were scarred, with smoke rising, police patrolling in armoured cars, and army helicopters throp-thropping low. The \"Good Friday Agreement\" of 1998 also looked doomed when it was followed by the terrible Omagh bombing — yet after 20 years, this one has stuck. Violence dwindled, business and normal life returned, and Northern Ireland was able to re-launch itself as a tourist destination. Traffic nowadays criss-crosses from the Republic signalled only by a switch in road signs between km and miles per hour on the speed limits.\nThe GFA has held up for much the same reasons as the post-war French-German pact, which grew into the European Union - and that parallel is the present concern. \"Don't mention the border\", put both sides in each other's pockets, share power and let bygones be bygones, was the deal. But Brexit means that the Republic is now in the EU while Northern Ireland has left it - what the hell happens now? Nevertheless, the Brexit agreement has preserved the open border between Northern Ireland and the Republic of Ireland, and British and Irish citizens continue to have right of abode in each other's countries.",
+       "score": 0.012195121951219513
+      }
+     ]
+    },
+    {
+     "id": "wv-86",
+     "title": "Aberdeenshire",
+     "url": "https://en.wikivoyage.org/wiki/Aberdeenshire",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Scotland > North East Scotland > Aberdeenshire",
+     "score": 0.012048192771084338,
+     "passages": [
+      {
+       "id": "ccf44587-f7f1-5a02-b9b9-311c130767bb",
+       "section_path": "Talk",
+       "text": "\"Fit like?\" - how are you?, to which you reply \"Nae bad, yersel?\"\n\"Fit?\" is what?, \"fa?\" is who?, \"fan?\" is when? and \"far\" is where? as in \"Far aboot ye fae?\", where are you from?\n\"Da ken\" - don't know - may be used instead of the standard Scots \"dinnae ken\".\n\"Hay min\" - excuse me good sir?\n\"Foos yer doos?\" - how are you? - literally \"how are your pigeons?\", to which you reply \"Aye, peckin awa\". This exchange is always ironic, as Aberdeenshire no longer relies on pigeons for meat, amusement or communication.\nDoric versions of Greek are still spoken and recognised as precious cultural heritage, so Doric Aberdonians might feel aggrieved that their own traditions are scoffed at: it'll be no use canonising the language once it's dead and gone. There are no translation apps, and inviting Google to detect language with Foos yer doos? gets \"Duh... maybe Tamil?\" When the first Bible translations into local Doric appeared from 2012, these came 15 years behind translations into Klingon.",
+       "score": 0.012048192771084338
+      }
+     ]
+    },
+    {
+     "id": "wv-39381",
+     "title": "Wilmslow",
+     "url": "https://en.wikivoyage.org/wiki/Wilmslow",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North West England > Cheshire > Wilmslow",
+     "score": 0.011904761904761904,
+     "passages": [
+      {
+       "id": "fc57f342-bcf1-588c-83d5-69e7de26cc6e",
+       "section_path": "Stay safe",
+       "text": "In March 2011 there were 124 crimes and incidents of anti-social behaviour, resulting in a crime rate of 7.08 per 1000 people, which is on a par with the rest of England and Wales. 43 of these crimes (just under a third) were anti-social related. Some of the pubs on Friday and Saturday nights are very popular, especially with young people, and incidents can occur.",
+       "score": 0.011904761904761904
+      }
+     ]
+    },
+    {
+     "id": "wv-135021",
+     "title": "St Asaph",
+     "url": "https://en.wikivoyage.org/wiki/St_Asaph",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Wales > North Wales > Clwyd > St Asaph",
+     "score": 0.011627906976744186,
+     "passages": [
+      {
+       "id": "b4cda802-2029-514a-a533-f8d4a9475bb6",
+       "section_path": "",
+       "text": "St Asaph (Welsh: Llanelwy) is one of Britain's smallest cities, having a population of only 3,355. It is located in the lower parts of the Vale of Clwyd, in north Wales. The city's cathedral is one of four in Wales.",
+       "score": 0.011627906976744186
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"hold hands\", \"hybrid\", [\"Portugal\", \"United Kingdom\"], []]": {
+   "places": [
+    {
+     "id": "wv-37266",
+     "title": "United Kingdom",
+     "url": "https://en.wikivoyage.org/wiki/United_Kingdom",
+     "kind": "country",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom",
+     "score": 0.031544957774465976,
+     "passages": [
+      {
+       "id": "a640d38a-4f64-5d7e-b935-d3119fa45893",
+       "section_path": "Eat > Etiquette",
+       "text": "Dining etiquette in the United Kingdom is in line with standard European norms. Don't rest your elbows on the table when dining; rest only your wrist, and hold the fork in your left hand and the knife in the right. Using a fork only would be frowned upon by some, for example when fine dining or if invited to eat as a guest in someone's house. However, this observance of traditional etiquette has diminished greatly over time, and in most non-fine dining restaurants (or if you aren't with someone you need to impress, in a professional sense) it is unlikely that anyone will notice or care unless you are doing something truly and obviously obnoxious. Many Britons will simply not care about elbows or proper hands for utensils at all.\nSpreading butter on the entire roll or slice of bread as is common in the United States is rude at fancier establishments in the United Kingdom. Instead, peel off a small piece of bread, ensuring that it is just small enough to fit the entire piece comfortably into your mouth, and spread the butter on the small piece of bread, before putting the entire piece in your mouth. Repeat until the entire roll or slice of bread is finished. At such establishments, it is also impolite to dip your bread in soup, as it suggests that the bread is stale. Again, this would only be at upmarket places: if you're just at Harvester, this doesn't apply.",
+       "score": 0.031544957774465976
+      }
+     ]
+    },
+    {
+     "id": "wv-20053",
+     "title": "London",
+     "url": "https://en.wikivoyage.org/wiki/London",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > London",
+     "score": 0.01770873786407767,
+     "passages": [
+      {
+       "id": "d4211bbc-2b42-5739-a1b1-8269bf42bd82",
+       "section_path": "Get around > By bus > Using the bus",
+       "text": "Bus tips.\n- Buses can accelerate and brake very fast so always grab hold of one of the handrails if standing.\n- If you are taking a pram/buggy with you, you must be prepared to fold it and carry your child if the bus is crowded or if a wheelchair user needs to get on the bus.\n- Smoking and drinking alcohol is not allowed on buses. Non-alcoholic drinks and most food is fine, but be considerate: fast food is often smelly and leaves a mess.\n- No standing on the upper deck or stairs.\n- Don't speak to the driver or try to get their attention when the bus is moving unless it is an emergency.\n- Some buses terminate early and don't run the full length of the route. Always check the destination blind on the front of the bus, and if in doubt, ask the driver or the conductor. Drivers will usually announce a change in the bus's destination.",
+       "score": 0.01770873786407767
+      }
+     ]
+    },
+    {
+     "id": "wv-7052",
+     "title": "Chesterfield",
+     "url": "https://en.wikivoyage.org/wiki/Chesterfield",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > East Midlands > Derbyshire > Chesterfield",
+     "score": 0.01639344262295082,
+     "passages": [
+      {
+       "id": "9b3dd3e1-5b9c-582d-b09c-d50b84154e5c",
+       "section_path": "Understand > Crooked Chesterfield",
+       "text": "Another less favourable estimation of Chesterfielders holds that a virgin once married in the church, and the church was so surprised that it craned its spire around to take a look at the bride. Should a virgin ever again marry in St Mary's Church, the spire will right itself!\nThe first attempt at an actual historical explanation for the spire's odd shape states that since it was constructed in the wake of the Black Death (bubonic plague), there must have been a lack of skilled craftsmen on hand to complete such a delicate job. The theory holds that a bunch of idiot builders simply bodged it, using the wrong kind of wood and poor techniques. This theory was added to at a later date by claims that the lead tiling that covers the spire twists because of a heat discrepancy when the sun is shining on one side and not the other. As for why this doesn't affect other church spires in the area is unknown; maybe the tales of clumsy devils and rarer-than-hen's-teeth virgins really are true.",
+       "score": 0.01639344262295082
+      }
+     ]
+    },
+    {
+     "id": "wv-3263",
+     "title": "Belfast",
+     "url": "https://en.wikivoyage.org/wiki/Belfast",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Northern Ireland > County Antrim > Belfast",
+     "score": 0.016129032258064516,
+     "passages": [
+      {
+       "id": "10bcb419-c775-5f7a-9359-63cb54ecab5f",
+       "section_path": "See > West",
+       "text": "- Milltown Cemetery, 546 Falls Rd, Belfast BT12 6EQ. Best known for its republican burials, but its range is far broader. It too opened in 1869 to receive the city's growing Catholic population, and its \"poor grounds\" hold some 80,000, many of them casualties of the 1919 flu pandemic. There is also a mass grave for casualties of the 1941 Blitz, Commonwealth war graves, and a Priests Row of leading RC clerics. The Republican plot, beneath the Irish tricolour, holds paramilitaries and other activists killed in conflict or dying in jail (including the 1981 hunger strikers), and there's a memorial garden. Other republicans lie in their separate plots around the graveyard. But not necessarily \"rest in peace\": in March 1988 at the funeral of those shot dead in their attempted bomb attack on Gibraltar, a loyalist attacked the mourners with hand grenades and pistol fire. Three mourners were killed and 60 were injured. Hours: Daily 9AM-4PM.\n- Balmoral Cemetery to the southwest on Stockmans Lane is only of interest if you're tracing an ancestor's grave.",
+       "score": 0.016129032258064516
+      }
+     ]
+    },
+    {
+     "id": "wv-2473",
+     "title": "Ballymena",
+     "url": "https://en.wikivoyage.org/wiki/Ballymena",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Northern Ireland > County Antrim > Ballymena",
+     "score": 0.015873015873015872,
+     "passages": [
+      {
+       "id": "0ccf3738-1131-555d-b3cb-fe43516be4fe",
+       "section_path": "Buy",
+       "text": "- Tower Centre on Wellington St is the town centre retail mall, open daily.\n- Fairhill is a larger mall half a mile north, open daily.\n- Tesco on Larne Rd is open M-Sa 7AM-11PM, Su 1-6PM.\n- Farmers Market is Sa 7AM-2PM in the car park of Seven Towers Leisure Centre. Or else! According to the charter of 1626, if they don't hold the Saturday market until the end of time, they have to hand the town back to the monarch.",
+       "score": 0.015873015873015872
+      }
+     ]
+    },
+    {
+     "id": "wv-10972",
+     "title": "England",
+     "url": "https://en.wikivoyage.org/wiki/England",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England",
+     "score": 0.015873015873015872,
+     "passages": [
+      {
+       "id": "1d36aca9-1436-574f-940b-41ff743ecf3b",
+       "section_path": "Respect",
+       "text": "When you find yourself being invited to someone's home for a meal, just general table manners apply. Normally when visiting a house, the host will say \"shall I put the kettle on?\" or \"would you like a brew?\" which means you are being offered a cup of tea, or another type of drink. Depending on the house you are visiting, manners can be either extremely important (you can be seen as a disrespectful person) or it can cause you to be looked well upon. Bring a small gift such as a bottle of wine or chocolates to show your appreciation, though this isn't mandatory when visiting an English household. Remember to let your host know if you are vegetarian or vegan, as most English people will invariably cook a meat dish unless told otherwise.\nOnce your plate has been served, it is customary to wait for your host to sit down and eat before you begin eating, unless otherwise indicated by the host themselves. It is considered rude to put your elbows on the table whilst eating, it is rude to speak whilst eating or eating with your mouth open (eat with your mouth closed). Always ask for an object on a table, do not reach over someone to grab it. Use both the knife and fork whilst eating, with the head of the fork facing down.",
+       "score": 0.015873015873015872
+      }
+     ]
+    },
+    {
+     "id": "wv-761",
+     "title": "Alnwick",
+     "url": "https://en.wikivoyage.org/wiki/Alnwick",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North East England > Northumberland > Alnwick",
+     "score": 0.015625,
+     "passages": [
+      {
+       "id": "7d5b6d31-9ac7-5b42-940e-b367f18b7a4a",
+       "section_path": "Buy",
+       "text": "- Supermarket: Morrison's on Fenkle St by the bus station is open M-Sa 7AM-10PM, Su 10AM-4PM.\nLidl is on South Rd. Aldi and Sainsburys are south towards the A1 junction.\n- Barter Books, Alnwick Station NE66 2NP. Large second hand bookstore in the former railway station. Cute decor with a fireplace, old Victorian sofas, and a miniature train running on top of the bookshelves. It holds some very old and rare books and has its own cafe in the back. Hours: Daily 9AM-7PM.",
+       "score": 0.015625
+      }
+     ]
+    },
+    {
+     "id": "wv-7043",
+     "title": "Chester",
+     "url": "https://en.wikivoyage.org/wiki/Chester",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North West England > Cheshire > Chester",
+     "score": 0.015384615384615385,
+     "passages": [
+      {
+       "id": "12cd22b4-2a9a-5b90-a5af-8298e3e020d6",
+       "section_path": "Do",
+       "text": "- Chester Racecourse. It's on the Roodee, and used to be the site of the Roman port. If you're really keen on horseracing, find out the dates of the 'races days' Chester hosts a few times a year. You may have to book/ will have to book tickets in advance, check with Chester racecourse, and there is quite a range of prices. Chester is a racecourse that holds flat races only, it is a very tight left-hand course. If you just want to see a bit of the race atmosphere for free, the walls walk you right past a view of the action down below. City centre bars are best avoided before and after the races, unless you wish to be very sociable because they are usually full and difficult to get a drink.",
+       "score": 0.015384615384615385
+      }
+     ]
+    },
+    {
+     "id": "wv-20127",
+     "title": "London/Mayfair-Marylebone",
+     "url": "https://en.wikivoyage.org/wiki/London/Mayfair-Marylebone",
+     "kind": "district",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > London > London/Mayfair-Marylebone",
+     "score": 0.015384615384615385,
+     "passages": [
+      {
+       "id": "c38d9f8e-8291-52e8-bc1e-5b9811d39b63",
+       "section_path": "Stay safe",
+       "text": "Targeting:\nIf you are a young woman on her own you may become targeted by young men working in the t-shirt shops who wish to invite you for a meal and become quite persistent or young men saying that they have \"seen you around\" and want to know your name.\nFirmly tell them \"No\" and walk away; they should leave you alone. If you do have to pass by one of the shops where you have been targeted, usually expect nothing more than a cat-call. Remember if you do feel harassed, please call the Police.\nBuses at night:\nIt is safer for the lone traveller to sit downstairs and towards the front. It is inadvisable to sit at either the back, (as these seats are monopolised by youths), or upstairs. If you must sit upstairs it is not recommended that you sit at the back.",
+       "score": 0.015384615384615385
+      }
+     ]
+    },
+    {
+     "id": "wv-17692",
+     "title": "Kirkcaldy",
+     "url": "https://en.wikivoyage.org/wiki/Kirkcaldy",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Scotland > North East Scotland > Fife > Kirkcaldy",
+     "score": 0.014925373134328358,
+     "passages": [
+      {
+       "id": "18ec88fc-9b96-5385-9a98-3254b14defca",
+       "section_path": "Understand",
+       "text": "In 1723 Kirkcaldy was the birthplace of Adam Smith, founder of the science of economics and author of \"Wealth of Nations\". He's particularly associated with the laissez-faire or liberal-classical strand of economics, holding that the greatest wealth is created by the free operation of the \"invisible hand\" of market forces. He was also well aware of the destructive and corrupting effects of those forces, and this dichotomy is why his theories and legacy are debated to this day. For example, market forces dictate that unsuccessful businesses must fail, but what if that failure takes down a bank, railway company, energy supplier, hospital, college or city? But if we can agree upon one economic lesson from Smith it is this: if you have a £20 note bearing his likeness, then you're left holding the Old Maid, it's no longer legal tender. You need to change it at a bank for a £20 depicting JMW Turner, the current issue.\nSmith's work chimed well with the 18th / 19th century industrialists who developed Kirkcaldy into a large port. Commerce was driven by the Fife coalfields, salt panning, whaling and linen. Flax was also spun into coarse floor-cloths (cheaper than carpet) that protected floors and cut out draughts, and techniques were devised to spray oil or resin onto a canvas backing, creating linoleum. This turned into a big seller, as it was durable, washable, inexpensive, and could be brightly patterned and cut to precise size. By 1877 Kirkcaldy was the world's largest manufacturer of lino, with half a dozen factories and a distinctive oily pong across town. This industry declined from 1960 with foreign competition but continues in town, other manufacturing arrived, and the port re-opened in 2011 when it was equipped to handle container freight.",
+       "score": 0.014925373134328358
+      }
+     ]
+    },
+    {
+     "id": "wv-25049",
+     "title": "Northern Ireland",
+     "url": "https://en.wikivoyage.org/wiki/Northern_Ireland",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Northern Ireland",
+     "score": 0.014925373134328358,
+     "passages": [
+      {
+       "id": "7aa4a34a-d360-585e-b400-08373a7059f9",
+       "section_path": "Respect",
+       "text": "Do not ask for an Irish Car Bomb or a Black and Tan in a bar; more acceptable names are an Irish Slammer or a half-and-half.\nAlso, Northern Irish people have a habit of gently refusing gifts or gestures you may offer them. Do not be offended, because they really mean that they like the gesture. Also, you are expected to do the same, so as not to appear slightly greedy. It is a confusing system but is not likely to get you in trouble.\nTours of Belfast often include a visit to the Peace Lines, the steel barriers that separate housing estates along sectarian lines. These are particularly visible in West Belfast. It is common for private or taxi tours to stop here and some tourists take the opportunity to write messages on the wall. It is important to remember that there is a real reason why these barriers have not been removed, and that they provide security for those living on either side of them. Messages questioning the need for these security measures, or those encouraging the residents to 'embrace peace' etc., are not appreciated by members of the community who live with the barriers on a day-to-day basis, and such behaviour is generally regarded as arrogant and patronising.",
+       "score": 0.014925373134328358
+      }
+     ]
+    },
+    {
+     "id": "wv-1654",
+     "title": "Arundel (England)",
+     "url": "https://en.wikivoyage.org/wiki/Arundel_(England)",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > South East England > West Sussex > Arundel (England)",
+     "score": 0.014705882352941176,
+     "passages": [
+      {
+       "id": "f7f7ccd9-c692-5f21-9039-9d8d12002818",
+       "section_path": "Sleep",
+       "text": "An Arundel Tomb.\nThis poem by Philip Larkin (1922-85) describes a tomb in Chichester cathedral where recumbent effigies clasp hands, probably the 10th Earl of Arundel and his second wife. \"The stone fidelity they hardly meant has come to be their final blazon. . \" It's often cited as showing the enduring power of love, but as Larkin wrote on the manuscript, \"Love isn't stronger than death just because statues hold hands for six hundred years\".\n- The Town House, 65 High St BN18 9AJ. Restaurant with five rooms in a Regency town house gets great reviews for comfort and cuisine. Assistance dogs only. Price: B&B double £120.\n- The Norfolk Arms, High Street BN18 9AB. Restaurant and bar with 33 rooms, comfy and central. Older rooms in the servants' attic are small, low-ceilinged and have no lift. Price: B&B double £110.\n- The Swan Hotel, 27-29 High Street BN18 9AG. Trad pub (Fullers) and restaurant with 14 rooms, good reviews. Price: B&B double £90.\n- Arden House B&B, 4 Queens Lane BN18 4JN. Smart friendly guesthouse. Price: B&B double £110.\n- Arundel Park Hotel, The Causeway BN18 9JL (next to railway station). Convenient budget hotel refurbished in 2020. Price: B&B double £80.",
+       "score": 0.014705882352941176
+      }
+     ]
+    },
+    {
+     "id": "wv-37188",
+     "title": "Ulverston",
+     "url": "https://en.wikivoyage.org/wiki/Ulverston",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North West England > Cumbria > Ulverston",
+     "score": 0.014492753623188406,
+     "passages": [
+      {
+       "id": "5f0dc7ff-7052-58da-b8a1-3472bf47e5dd",
+       "section_path": "Buy",
+       "text": "Ulverston is a haven for the fashion shopper who is tired of the choice offered by the chain stores found in most large towns. It has numerous independent fashion outlets in and around the town centre and once a year for a week in October holds a fashion festival. Aside from Boots, Tesco, Co-op, Bodycare, Blockbuster and Spar there are no major chains in the town. The Booths supermarket, on the edge of the town (A590 route towards the M6), has a wide range of food and drinks. Various craft shops are spread around the centre which are useful for picking up gifts and souvenirs.\nMarket days: Thursdays and Saturdays are market days, where temporary stalls are set up along the main shopping streets in the centre, selling everything from fresh fish to clothes and gadgets. It has dwindled to a handful of stalls, although it's still worth browsing around for that twee market town feel.",
+       "score": 0.014492753623188406
+      }
+     ]
+    },
+    {
+     "id": "wv-27879",
+     "title": "Plymouth (England)",
+     "url": "https://en.wikivoyage.org/wiki/Plymouth_(England)",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > West Country > Devon > Plymouth (England)",
+     "score": 0.014285714285714285,
+     "passages": [
+      {
+       "id": "a1ab60a1-7a95-5c4f-a61a-271b0971478f",
+       "section_path": "Eat",
+       "text": "Buying a takeaway in Plymouth can prove a cost effective alternative to a restaurant, with as many different food choices.\nNaturally, any visitor to the West Country should try a traditional pasty (if in Plymouth, asking for a 'Cornish' pasty may attract some derision: just say \"pasty\"; they will understand!) a meat and potato mix wrapped in pastry. Try Ivor Dewdney's pasties to eat like the locals have done for over seventy years, or try the wonderfully entitled Oggy Oggy Pasty Company which has many branches, or the excellent Barbican Pasty Company on Southside Street in the Barbican area. The traditional filling is a mixture of shredded beef, swede, onion and potato, but various different flavours are available now. Vegetarian fillings are often available.\nTraditionally, you eat by holding the thick pastry crust and eating from the soft pastry side — that kept your dirty fingers off the main part of the food if you were a miner (metal mining was big business in Devon and Cornwall in the 18th and 19th centuries, especially for tin, lead and copper) or fisherman. The thick crust meant that if you would be eating your lunch with poisonous tin or lead on your hands, you wouldn't be poisoned! Of course nowadays you can eat the whole thing, crust included!",
+       "score": 0.014285714285714285
+      }
+     ]
+    },
+    {
+     "id": "wv-5677",
+     "title": "Cambridge",
+     "url": "https://en.wikivoyage.org/wiki/Cambridge",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > East of England > Cambridgeshire > Cambridge",
+     "score": 0.014084507042253521,
+     "passages": [
+      {
+       "id": "86ebc581-4983-55e1-b878-c5fd3752cb2f",
+       "section_path": "See > Museums and galleries",
+       "text": "- Museum of Technology, Cheddars Lane (bus #3,11,12 Stanley Rd. Accessible on foot from centre by crossing Midsummer common and following the River Cam eastwards.) An exhibition of items from Cambridge's industrial past based at the city's old sewage pumping station on Riverside. Exhibits include the working steam and gas powered pumps, printing technology and items from several decades of electronics manufacturing within the city. The museum holds several 'steaming' days a year, usually on bank holidays, when engines and pumps may be seen working. Hours: Fri-Sun 10:30AM-4PM.\n- The Centre for Computing History, Rene Court, Coldhams Rd, CB1 3EW (off Coldhams Lane Bus 19A & 114 stop Romsey Town nr Brampton Road). A small museum dedicated to the field of computing including video game consoles and arcade machines that can be played. The museum is also a hire-able venue for \"Gaming Parties\". Hours: Wed-Sun 10AM-5PM. Price: Adults £12, children £8, concessions £10.\n- Cambridge Science Centre. An interactive science museum and educational charity which focuses on hands-on exhibits and outreach activities that engage children, families, and schools in science, technology, engineering, and mathematics (STEM).",
+       "score": 0.014084507042253521
+      }
+     ]
+    },
+    {
+     "id": "wv-33120",
+     "title": "Snowdonia National Park",
+     "url": "https://en.wikivoyage.org/wiki/Snowdonia_National_Park",
+     "kind": "park",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Wales > North Wales > Snowdonia National Park",
+     "score": 0.013888888888888888,
+     "passages": [
+      {
+       "id": "59225c32-1558-5914-a54b-dc83ba9cffdd",
+       "section_path": "See > Castles",
+       "text": "There are a number of castles in Snowdonia dating from the 12th and 13th centuries. They were constructed at the time of the battles by the Welsh Princes of Gwynedd to resist the rule of King John, and more significantly, King Edward I of England. Most of the castles are in the care of Cadw, the historic environment service of the Welsh Assembly Government. Most of the English-built castles forming the \"Ring of Steel\" around North Wales lie outside the National Park, as they were sited on the coast. The Welsh princes tended to stick to the mountain country where they hoped to hold the upper hand.\n- Castell y Bere. Last stronghold of the Welsh Princes, and their most impressive fortress. Stunning location in Bro Dysynni.\n- Dolbadarn. Welsh built castle situated between Llyn Peris and Llyn Padarn lakes, close to the town of Llanberis.\n- Dolwyddelan. Welsh castle, in the village of the same name on the main A470 road between Betws-y-Coed and Blaenau Ffestiniog. Reputed birthplace of Prince Llywelyn the Great. The Disney film Dragonslayer was filmed here.\n- Harlech. One of Edward I's \"ring of steel\". Looks menacingly across Tremadog Bay at the Welsh Criccieth Castle.\n- Caernarfon. Another of Edward I's main castles, where Edward II was born.\n- Beaumaris Castle. The most well-preserved concentric castle in Britain and can be seen from the national park.\n- Conwy. Cadw's handbook states that this is \"by any standards one of the great fortresses of medieval Europe.\" The gateway to the national park from the east.",
+       "score": 0.013888888888888888
+      }
+     ]
+    },
+    {
+     "id": "wv-19908",
+     "title": "Liverpool",
+     "url": "https://en.wikivoyage.org/wiki/Liverpool",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > North West England > Merseyside > Liverpool",
+     "score": 0.0136986301369863,
+     "passages": [
+      {
+       "id": "785428e8-fe32-5fa9-a2a5-bf86d8a9fe39",
+       "section_path": "Stay safe",
+       "text": "Women walking alone in this area have been known to be approached by kerb-crawlers, so it is best avoided after dark.\nAvoid Manchester United shirts, which worn in the wrong place makes you an easy target for abuse or even assault, especially on match day. Everton and Liverpool shirts can also make you a target, depending on the area.\nA friendly manner, a polite smile, and a sense of humour go a long way in this city, but a sensible approach to travelling is, as always, advisable.\nThe 1989 Hillsborough Stadium Disaster, when 97 Liverpool FC fans were killed, is still a very sensitive subject that is best avoided. Carrying or reading The Sun newspaper, which lied about Liverpool fans' behaviour during the disaster, holding them culpable for the deaths, is practically guaranteed to attract negative attention. This is especially true around people who may have been drinking. Most local shops do not sell the paper and a strong boycotting movement exists in the city to this day. Similarly, \"Hillsborough chants\" and related slurs cause deep anger and hostility among Liverpool FC fans, and could result in a violent response.\nBe aware that the streetlighting (Urbis Evolo 2, shown on the right-hand side of the picture) is brighter than you might expect, and drive more cautiously. These streetlights are common across the city centre and in Kensington. Drive much more cautiously if you see them. These are less common outside of Liverpool. Americans may be used to bright lights, but Evolos are really bright.",
+       "score": 0.0136986301369863
+      }
+     ]
+    },
+    {
+     "id": "wv-24269",
+     "title": "New Forest",
+     "url": "https://en.wikivoyage.org/wiki/New_Forest",
+     "kind": "park",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > South East England > Hampshire > New Forest",
+     "score": 0.013513513513513514,
+     "passages": [
+      {
+       "id": "692b47b9-6d54-5fa7-9712-e7c3f9f0b861",
+       "section_path": "Fees and permits > Rules > Out and About guide",
+       "text": "- Be safe and plan ahead - follow any signs and aim to be out of the forest by dusk.\n- Close all gates behind you unless they have been fastened open.\n- Do not pick or remove plants or flowers.\n- Do not feed or disturb the common stock - ponies, cattle and donkeys. Give them space and do not touch them.\n- Take your litter home and do not light fires.\n- Keep to the existing tracks on the forest when birds nest on the ground (1 March - 31 July). At this time, keep your dog close by or you may be asked by a forest ranger or keeper to put it on a lead.\n- Keep below the forest speed limit (40 mph) and slow down when approaching walkers, riders or livestock.\n- Do not park on verges or in gateways. Use one of the many car parks.\n- Keep well away from any forestry work and obey the warning signs.",
+       "score": 0.013513513513513514
+      }
+     ]
+    },
+    {
+     "id": "wv-8276",
+     "title": "Cornwall",
+     "url": "https://en.wikivoyage.org/wiki/Cornwall",
+     "kind": "region",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > West Country > Cornwall",
+     "score": 0.013513513513513514,
+     "passages": [
+      {
+       "id": "cbe86104-531f-5e28-86f2-2b2d1bdc63d6",
+       "section_path": "Eat > Savoury",
+       "text": "- Cornish Caudle Chicken Pie a pie made with chicken, onions egg and sour cream, which is eaten cold.\n- Cornish Pasty. A semi-circular pocket of soft or flakey pastry, usually filled with meat, turnip, onion and potatoes with a crimped crust to hold whilst munching. Traditionally, the pasty was held by the crust due to the miner's dirty hands and then discarded to avoid ingesting poisonous materials such as lead.\n- Gevrik cheese. A soft, full-fat goat's milk cheese. Its name means Little Goat in Cornish.\n- Hog's pudding. A spicy thick white sausage which is sliced then grilled or fried.\n- Seafood. Cornwall has a long tradition of seafood specialties including crowled pilchards, salmon cake and fish cream stew.\n- Squab pie. A mutton pie with a shortcrust pastry lid. It should be made with at least one layer of onions, followed by alternating layers of sliced apples and mutton chops.\n- Star Gazey pie. A mixed fish, potato and egg dish with fish heads 'escaping'. The pie is cooked as part of traditional celebrations for Tom Bawcock's Eve, but is not generally eaten at any other time.\n- Yarg cheese. A semi-hard cow's milk cheese made in Cornwall. It is covered around the outside with nettles. An alternative variety is covered with wild garlic leaves.\n- Vegetarian food. Easy to find in Cornwall - even in tiny towns with just one pub there is frequently a meatless option.",
+       "score": 0.013513513513513514
+      }
+     ]
+    },
+    {
+     "id": "wv-154103",
+     "title": "Magherafelt",
+     "url": "https://en.wikivoyage.org/wiki/Magherafelt",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > Northern Ireland > County Londonderry > Magherafelt",
+     "score": 0.013333333333333334,
+     "passages": [
+      {
+       "id": "3e86a5eb-9f80-5ef2-bdcc-bb32117e4528",
+       "section_path": "Understand",
+       "text": "\"Magherafelt\" derives from Machaire Fíolta, meaning \"plain of Fíolta\", and there was a monastery settlement here in medieval times. There's nothing left of that now, and the present town was created during the 17th century plantation era. English authority had been shocked by an uprising in Donegal and the burning of Derry, so they handed the whole kit and caboodle over to a London business consortium. These gentlemen created the walled city of Londonderry, divvied up the territory between their merchant company members, and brought in loyal Protestant colonists to prevent future Troubles. The Worshipful Company of Salters came ninth in the merchant hierarchy, and they were allocated a tract in the south of the county around Magherafelt. \"On a wreath of the colours, a cubit arm erect, issuing from clouds all proper, holding a covered salt argent...\" (and so on, at some length) — why, their coat of arms alone should be enough to cow those damned rebels. (It's among those displayed in Londonderry's Guildhall.) These companies ruled until 19th century local government reforms; the Salters diversified into other food additives and chemicals, and still function as a charity.\nThe plantations established a population that would have no truck with a catholic-dominated independent Ireland, and in 1921 County Londonderry was one of the six Ulster counties that became part of Northern Ireland within the UK. Magherafelt's fortunes rose and fell with that of Belfast and the wider province. Late 20th-century economic slump and sectarian tensions fed upon each other; 11 people were killed locally in this phase of Troubles, and in 1993 town centre was wrecked by a car bomb. It's nowadays a quiet market town on the edge of the Belfast commuter belt.",
+       "score": 0.013333333333333334
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {
+  "get_travel_advisory {\"place_id\": \"wv-23613\"}": "{\"status\": \"ok\", \"country\": \"Greece\", \"level\": 1, \"label\": \"Exercise Normal Precautions\", \"summary\": \"Exercise normal precaution in Greece.\\nGreece is a generally safe destination for travelers. Petty crime is common, especially in popular tourist locations. Stay aware of your surroundings. Large-scale demonstrations related to the local political situation may occur with little notice. Demonstrations may disrupt transportation and other essential services.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.grc.html\", \"issued_at\": \"2025-10-23T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-38731\"}": "{\"status\": \"ok\", \"country\": \"Austria\", \"level\": 1, \"label\": \"Exercise Normal Precautions\", \"summary\": \"Exercise normal precaution in Austria.\\nAustria is generally a safe destination for travelers.\\nRead our Travel Guidance for additional information on travel to Austria.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.aut.html\", \"issued_at\": \"2026-08-21T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-160069\"}": "{\"status\": \"ok\", \"country\": \"Spain\", \"level\": 2, \"label\": \"Exercise Increased Caution\", \"reason\": \"terrorism and unrest\", \"summary\": \"Exercise increased caution in Spain due to terrorism and unrest.\\nTerrorist groups continue plotting possible attacks in Spain. Terrorists may attack with little or no warning and target:\\nTourist locations\\nTransportation centers like airports and train stations\\nMarkets and shopping malls\\nLocal government facilities\\nHotels, clubs, and restaurants\\nPlaces of worship and educational institutions\\nParks\\nMajor sporting and cultural events\\nDemonstrations are common. They may take place in response to political or economic issues, on politically significant holidays, and during international events.\\nReconsider travel to Ceuta due to unrest.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.esp.html\", \"issued_at\": \"2026-08-01T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-34810\"}": "{\"status\": \"ok\", \"country\": \"Sweden\", \"level\": 2, \"label\": \"Exercise Increased Caution\", \"reason\": \"terrorism\", \"summary\": \"Exercise increased caution in Sweden due to terrorism.\\nThere is risk of terrorist violence, including terrorist attacks and other activity in Sweden. Visit the U.S. Department of State's country reports on terrorism to learn more.\\nTerrorists may attack without warning and target:\\nTourist locations\\nTransportation hubs (airports)\\nMarkets and shopping malls\\nLocal government facilities\\nHotels, clubs, and restaurants\\nPlaces of worship and religious sites\\nParks\\nMajor sporting and cultural events\\nEducational institutions\\nOther public areas\\nReview our travel guidance for Sweden to learn how to prepare for a safe trip.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.swe.html\", \"issued_at\": \"2026-05-18T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-27969\"}": "{\"status\": \"ok\", \"country\": \"Poland\", \"level\": 1, \"label\": \"Exercise Normal Precautions\", \"summary\": \"Exercise normal precaution in Poland.\\nPoland is generally a safe destination for travelers.\\nReview our Travel Guidance for Poland to learn how to prepare for a safe trip.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.pol.html\", \"issued_at\": \"2025-06-05T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-13965\"}": "{\"status\": \"ok\", \"country\": \"Germany\", \"level\": 2, \"label\": \"Exercise Increased Caution\", \"reason\": \"terrorism\", \"summary\": \"Exercise increased caution in Germany due to terrorism.\\nTerrorist groups and lone actors remain a constant threat in Germany and Europe, attacking people in public locations with knives, small arms, rudimentary explosive devices, and vehicles. Such attacks may occur with little or no warning and target:\\nTourist locations\\nTransportation centers (airports, train, or bus stations)\\nMarkets and shopping malls\\nLocal government facilities\\nHotels, clubs, and restaurants\\nPlaces of worship and educational institutions\\nParks\\nMajor sporting and cultural events\\nSchools\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.deu.html\", \"issued_at\": \"2025-05-13T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-28275\"}": "{\"status\": \"ok\", \"country\": \"Portugal\", \"level\": 1, \"label\": \"Exercise Normal Precautions\", \"summary\": \"Exercise normal precaution in Portugal.\\nPortugal is generally a safe destination for travelers. Travelers should remain vigilant against petty theft, particularly in crowded tourist areas and on public transportation.\\nReview our travel guidance for Portugal to learn how to prepare for a safe trip.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.prt.html\", \"issued_at\": \"2025-12-23T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-37266\"}": "{\"status\": \"ok\", \"country\": \"United Kingdom\", \"level\": 2, \"label\": \"Exercise Increased Caution\", \"reason\": \"terrorism\", \"summary\": \"Exercise increased caution in the United Kingdom due to terrorism.\\nThere is risk of terrorist violence, including terrorist attacks and other activity in the United Kingdom. Visit the U.S. Department of State's country reports on terrorism to learn more.\\nThere is also risk of isolated violence by dissident groups in Northern Ireland. These groups mainly target police and military.\\nPetty crime is common, especially in popular tourist locations. Stay aware of your surroundings. Most crimes against foreigners are crimes of opportunity, like purse or cellphone snatching and pickpocketing.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gbr.html\", \"issued_at\": \"2026-09-09T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-15920\"}": "{\"status\": \"ok\", \"country\": \"Italy\", \"level\": 2, \"label\": \"Exercise Increased Caution\", \"reason\": \"terrorism\", \"summary\": \"Exercise increased caution in Italy due to terrorism.\\nThere is risk of terrorist violence, including terrorist attacks and other activity in Italy. Visit the U.S. Department of State's country reports on terrorism to learn more.\\nPetty crime is common, especially in popular tourist locations and on public transportation, including trains. Stay aware of your surroundings. Most crimes against foreigners are crimes of opportunity, like purse snatching, pickpocketing, and car break-ins.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ita.html\", \"issued_at\": \"2026-09-10T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}",
+  "get_travel_advisory {\"place_id\": \"wv-36427\"}": "{\"status\": \"ok\", \"country\": \"Spain\", \"level\": 2, \"label\": \"Exercise Increased Caution\", \"reason\": \"terrorism and unrest\", \"summary\": \"Exercise increased caution in Spain due to terrorism and unrest.\\nTerrorist groups continue plotting possible attacks in Spain. Terrorists may attack with little or no warning and target:\\nTourist locations\\nTransportation centers like airports and train stations\\nMarkets and shopping malls\\nLocal government facilities\\nHotels, clubs, and restaurants\\nPlaces of worship and educational institutions\\nParks\\nMajor sporting and cultural events\\nDemonstrations are common. They may take place in response to political or economic issues, on politically significant holidays, and during international events.\\nReconsider travel to Ceuta due to unrest.\", \"url\": \"https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.esp.html\", \"issued_at\": \"2026-08-01T00:00:00Z\", \"checked_at\": \"2026-12-23T12:43:23Z\", \"age_hours\": 4.8, \"stale\": false, \"source\": \"US Department of State\"}"
+ },
+ "replies": [
+  {
+   "text": "{\n\"thought\": \"The user wants a beach holiday in Europe for a gay couple who need assurance of acceptance and safety.\",\n\"verdict\": \"answerable\",\n\"months\": [],\n\"regions\": [\"Europe\"],\n\"not_regions\": [],\n\"budget_amount\": null,\n\"budget_currency\": null,\n\"budget_period\": null,\n\"budget_level\": null,\n\"trip_days\": null,\n\"traveller\": \"LGBTQ+ couple\",\n\"place_kind\": \"beach\",\n\"temperature\": null,\n\"dry\": false,\n\"needs\": [\n  {\n    \"words\": \"hold hands\",\n    \"label\": \"acceptance\",\n    \"kind\": \"safety\"\n  },\n  {\n    \"words\": \"nobody cares\",\n    \"label\": \"safety\",\n    \"kind\": \"safety\"\n  }\n]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1482,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 198,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\"thought\": \"Only places with explicit mention of beaches are considered for this request regarding hand-holding. Place 1 (Wörthersee) mentions a gay nudist beach but does not specify if it is suitable for couples or safe for female toplessness. Place 2 (Hamburg), 3 (Portugal), and 7 (Sweden) discuss gay scenes but are missing the explicit mention of beaches. Place 8 (Poland), 10 (Italy) lack a clear mention of beaches in their provided passages. Place 4 (Torremolinos) has some references to beaches but not \", \"answerable\": true, \"best\": [3, 6]}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 3627,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 141,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"claims\": [\n    {\n      \"place\": 1,\n      \"need\": \"acceptance\",\n      \"passage\": 1,\n      \"quote\": \"Public displays of affection between gay couples can be seen as a curiosity and in some cases as inappropriate depending on the place and the kind of display.\",\n      \"kind\": \"caution\",\n      \"text\": \"In some rural areas or small towns, public displays of affection are inappropriate.\"\n    },\n    {\n      \"place\": 1,\n      \"need\": \"safety\",\n      \"passage\": 1,\n      \"quote\": \"Gays and lesbians in Lisbon are respected as the city itself has a big gay scene with lots of bars, night clubs, restaurants, cafes, saunas and beaches.\",\n      \"kind\": \"support\",\n      \"text\": \"Gay people in Lisbon are respected and the city hosts many gay-friendly venues.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"acceptance\",\n      \"passage\": 3,\n      \"quote\": \"All discrimination on the basis of sexual orientation is illegal throughout the UK, and the vast majority of British people have a live and let live attitude.\",\n      \"kind\": \"support\",\n      \"text\": \"The UK makes discrimination against sexual orientation illegal and most people are tolerant.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"safety\",\n      \"passage\": 3,\n      \"quote\": \"In the UK, same-sex displays of affection will not usually cause upset or offence.\",\n      \"kind\": \"support\",\n      \"text\": \"Same-sex displays of affection typically do not cause upset in the United Kingdom.\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 2176,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 389,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,794 @@
+{
+ "id": "com-005",
+ "question": "small island, no cars, good snorkelling from the beach, not expensive, relaxed",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"small island, no cars, good snorkelling from the beach, not expensive, relaxed\", \"hybrid_rerank\", [], []]": {
+   "places": [
+    {
+     "id": "wv-12721",
+     "title": "Gili Islands",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Islands",
+     "kind": "region",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands",
+     "score": 0.973109303223247,
+     "passages": [
+      {
+       "id": "8f39a57e-551c-5e60-ae6f-519861e6be4f",
+       "section_path": "Do",
+       "text": "Relax:\nOne of the attractions of the islands is the ability to do nothing. With no cars on any of the islands and the lower tempo of Gili Air and Gili Meno, there are several bungalow-style accommodations with verandas that overlook gardens and/or the ocean. The styles of cafes and restaurants involves small open huts (called berugak) perfect for two to four people to claim for a good part of the day. The islands have beaches all the way around, however not all stretches are suitable for sunbathing or entering the water. Gili Meno has the nicest beaches of the three islands. All the islands have their best beaches on the east side with regard to snorkelling and accessibility, however these are also the busiest so you might be better off seeking a quieter location to relax. See individual Gili island pages for specific beach information.\nWalk:\nYou can walk around the islands in 90 minutes. Just follow the coastline, take sunscreen and avoid doing so during the middle of the day.\nWatch a movie:\nThere are a few places that put on free movies alfresco on the beach, typically at 19:00 and 21:00. Just buy drinks or food. Movies are normally displayed in advance alongside the venues.",
+       "score": 0.973109303223247
+      },
+      {
+       "id": "f56e9b35-6ab2-57bb-accf-09185ebdcc48",
+       "section_path": "Do",
+       "text": "Snorkelling:\nYou can rent masks and fins off the beach, or contact any of the numerous dive shops to arrange snorkelling at choice spots nearby. A daily snorkelling programme usually involves a 10:00 departure and 16:00 return, and includes three or four spots around the three islands and a 2-hr lunch break. The cost ranges from Rp 60,000-150,000 depending on the shop and your negotiating skills. The quoted price normally includes the mask and snorkel but Rp 10,000 (or more) may be charged for the fins. Lunch is typically not included.\nIt's possible to snorkel off some of the beaches, but pay attention to the currents, which can be strong even near the shore. Wear flippers even if you're a strong swimmer, or you'll spend most of your energy fighting the currents.\nSubwing:\nA new water sport where you get pulled slowly behind a boat and are given two wings which allow you to fly underwater or to swim like a dolphin.\nTrips depart from Gili Trawangan, Gili Meno and Gili Air.\nSurfing:\nAlthough not renowned for its surfing reputation, the locals regularly surf off the south end of both Gili Trawnagan and Gili Air. Both are reef breaks, and on their day can be an outstanding wave.\nBoat trips:\nIt is possible to charter private boats to cruise the 3 Gilis on, prices vary depending on the boat, small local snorkel boats start at around Rp 900,000 for a few hours, South Sea Nomads private charters start from US$250.",
+       "score": 0.0
+      },
+      {
+       "id": "989e61a5-3ce7-58fd-b6ee-f6cc6ea07855",
+       "section_path": "Get in > By fast boat > From Lombok",
+       "text": "If you wish to book online in advance, Gili island transfers by car and speedboat can be booked from the Airport as well as multiple other popular areas in Lombok such as Senggigi, Mataram, Kuta, Selong Belanak and Lembar.\nThe cheapest way is to take a bemo/taxi to the Bangsal carpark on the Pemenang-Bangsal access road, then walk or cidomo to the beach at Bangsal, then take the Public boat (ferry) from there. However, this may involve some waiting around and the irksome requirement of dealing with sometimes unpleasant and irritating hawkers and touts, so some people just figure it's not worth the hassle and they take the more expensive speedboats from Teluk Nare to the south of Bangsal, you drive through it on the coastal highway on the way to Pemenang.\nSee the Bangsal and individual Gili island articles for details of the official Koperasi Angkutan laut Karya Bahari services.\nIf you want to travel at your own pace, you can charter a boat directly from Senggigi or Mangsit beach to take you across. It may be beneficial to charter it for the day and then use it to look around the 3 islands for the rest of the day, or go snorkelling or turtle watching. Ask any travel agent or simply head to the beach behind the Santosa Hotel in central Senggigi or on the beach at Mangsit at the northern end of Senggigi district. At Mangsit most of the charter boats are located between Qunci Villas and the Holiday Resort Lombok (ex Holiday Inn Resort).",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-18153",
+     "title": "Ko Tao",
+     "url": "https://en.wikivoyage.org/wiki/Ko_Tao",
+     "kind": "city",
+     "country": "Thailand",
+     "breadcrumb": "Asia > Southeast Asia > Thailand > Southern Thailand > Central Gulf Coast > Ko Tao",
+     "score": 0.9195827819369291,
+     "passages": [
+      {
+       "id": "d8496cfc-9286-52cf-88eb-412f43b049d5",
+       "section_path": "See",
+       "text": "Take a bike around the island. Shark Bay is a good place to go snorkelling for the day (don't worry, they are only small black-tip reef sharks, harmless to humans). Ko Nang Yuan, Freedom Beach, Laem Thian, Mango Bay, Hin Wong Bay, and Tanote Bay are good day excursions, accessible by road or boat. If you rent a scooter, be prepared to turn around or continue by foot since some roads (e.g., to Mango Bay) may be in such condition that you need a dirt bike or a car to travel them. While there are legally no private beaches in Thailand, some are relatively inaccessible by land making a paid longtail boat a necessity, and some are \"owned\" or only accessible via \"private roads\" that charge 100-200 baht entrance fees.\nHowever, to see the best places, go by foot or longtail as some places are inaccessible to motorists. There are a number of good viewpoints around the island such as John Suwan mountain viewpoint in the south of the island, Two View in the centre, and Fraggle Rock in the north.",
+       "score": 0.9195827819369291
+      },
+      {
+       "id": "39933fe9-48cc-5634-9a6d-bb2e7c458169",
+       "section_path": "Sleep > Tanote Bay",
+       "text": "More populated than other east coast beaches however this doesn't mean it's busy. There is no town or village here and only 4 resorts, each with an attached restaurant and one really tiny shop which is up the hill behind the resorts. There are no ATM machines. There are no really cheap places to eat as there are in Mae Haad.\nThe sand on the beach is coarse and there is an unbelievable amount of broken glass in it. Likely because of people drinking while sitting on the rocks. Careful where you step and do your bit to pick up some of the glass. The shore is rocky and there is plenty of corral right off the beach. You can rent snorkel equipment for 100 baht per day. There is a large rock just out to sea for those interested in cliff diving.\nThere are regular trucks that go back and forth 3-4 times per day at 100 baht per person. Ask at your resort for taxi times. Alternatively you can charter your own truck for 400 baht minimum or 100 baht per person.\n- Poseidon Restaurant & Bungalows, Near the middle of the beach. Free Wi-Fi in the restaurant when it works. Thai food is 80-140 baht. The low-end huts are quite shabby, but are the cheapest no frills fan rooms in the bay. Price: 400 baht.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-36073",
+     "title": "Tioman",
+     "url": "https://en.wikivoyage.org/wiki/Tioman",
+     "kind": "city",
+     "country": "Malaysia",
+     "breadcrumb": "Asia > Southeast Asia > Malaysia > East Coast (Malaysia) > Pahang > Tioman",
+     "score": 0.8807699902370956,
+     "passages": [
+      {
+       "id": "2e8cb2cb-56fb-551e-bee7-0d9e31c1eda0",
+       "section_path": "Do > Snorkelling",
+       "text": "Perhaps the most popular activity for visitors is snorkelling. Most resorts can arrange for speedboats or seabuses to take you to the beaches and small uninhabited islands nearby (such as Pulau Tulai, aka \"Coral Island\") and Renggis island where the snorkelling is at its best. The water is almost pristine save for the occasional litter. Just be careful of the small jellyfish, as they can pack a sting, and try not to lose your rental gear or you'll be subject to the renter's arbitrary fines. However, snorkelling is fantastic in front of most beaches and can rival that of any snorkelling trip at a fraction of the cost. However, do note that the beaches are home to several Portuguese Man o' War jellyfish. These prickly creatures tend to rest on rocks and if snorkelling in shallow waters, one should be especially careful of not coming in contact with these. Their sting is extremely painful and may require medical attention. Snorkellers who are squeamish about brushing against thick clouds of jellyfish in the water (as can happen in the May–September period) can try wearing a long-sleeved shirt or a rash guard when snorkelling. Or, you can rent a wetsuit from one of the dive shops if you're not comfortable with the jellies.",
+       "score": 0.8807699902370956
+      },
+      {
+       "id": "0270d46c-dc43-57c0-9e7f-5c1d18b65ddc",
+       "section_path": "Do > Snorkelling",
+       "text": "Or, you can rent a wetsuit from one of the dive shops if you're not comfortable with the jellies. You can rent snorkelling equipment for about RM15/day (mask, scuba, fins).\nSome of the best locations are as follows.\n- Paya: A group of rocks adjacent from the beach offers a variety of colourful coral and fish.\n- Tekek: The marine park, 3 km north of Tekek, has a man-made artificial reef just off its jetty. The visibility can be questionable and there's not much coral but is teeming with fish.\n- Air Batang: The best village for snorkelling. At ABC (the far end of the beach) one can snorkel around the rocks towards Panuba with a full reef full of colourful coral and fish. It's not too deep, making it perfect for snorkelling. Even more colourful is the reef on either side of the jetty where one can see turtles and a vast garden of yellow coral.\n- Salang: South of the jetty the coral begins almost as soon as the water is deep enough to swim in, offering some great views of a variety of fish and even turtles to the less confident swimmer. Following the rocks further out and around the headland gives an even greater variety of marine life. It is also worth swimming out to the small island just off the headland for the possibility of seeing black tip reef sharks.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-25481",
+     "title": "Nusa Lembongan",
+     "url": "https://en.wikivoyage.org/wiki/Nusa_Lembongan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Bali > Southeastern Islands > Nusa Lembongan",
+     "score": 0.8180453770490892,
+     "passages": [
+      {
+       "id": "dfd5b224-bfc5-5902-84c6-087d58aba975",
+       "section_path": "Do > Snorkelling",
+       "text": "Non-divers should not feel left out, as good snorkelling is available close inshore at various spots around the island. Perhaps the two best areas are Mushroom Bay on the west coast, and the mangroves on the northern tip. Equipment can be hired from your hotel or on the beach, and depending on the quality of the gear, you should expect to pay Rp 20,000–50,000 for renting a mask, snorkel and set of fins.\nIf you fancy getting further offshore, dive shops may sell you a snorkeling space on a scheduled dive boat, subject to availability.\nAlso, local boatmen are willing to take you by boat to various snorkeling spots. Depending on the number of snorkeling spots you want to visit, a boat trip can be arranged for about Rp 200,000–300,000 (including snorkeling gear). An enjoyable snorkelling spot reached by boat only is the west coast of neighbouring Nusa Penida, with Crystal Bay being especially rewarding. There is a strong current along this coast. The boatman will drop you off at the beginning of the current, and you can drift while snorkeling along the drop off wall with beautiful coral and loads of fish. The boatmen will follow you and pick you up at the end of the drift.",
+       "score": 0.8180453770490892
+      },
+      {
+       "id": "27cf335d-6dba-55b2-9b98-2690cf46212b",
+       "section_path": "",
+       "text": "Nusa Lembongan is a small island off the southeast coast of the main island of Bali. Fast becoming one of Bali's most popular attractions, this island is a world away from the hassle and hectic pace of South Bali. Neither hawkers nor traffic mar the magnificent scenery; this is a fine place to just put your feet up and relax. Main activities include surfing, diving and snorkeling. The water is some of the clearest you will find anywhere, and a vivid aqua blue in colour.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-14278",
+     "title": "Havelock Island",
+     "url": "https://en.wikivoyage.org/wiki/Havelock_Island",
+     "kind": "region",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Andaman and Nicobar Islands > Havelock Island",
+     "score": 0.8131495997140062,
+     "passages": [
+      {
+       "id": "a30c0262-28dc-5efd-b2ee-d0b9ea7d7c99",
+       "section_path": "Do > Snorkelling",
+       "text": "Snorkelling is also popular, with several options.\n- Radhanagar Beach (Beach #7) has a couple of food shacks at the end of the road that rent out fins and masks for ₹50/each. There are great reefs for snorkelling in both directions from the end of the road.\n- Elephant Beach also has some good snorkelling sites.\n- Both of the dive shops can also take along snorkelers to some of the off-shore sites.\n- Local fishermen offer day trips and half day trips to different locations. South Button Island is particularly good as the reef is shallow, colourful and beautiful. It makes sense to get a group of 5-10 people together to share the cost of the boat.\n- Near Havelock Jetty, opposite reservation counter there is a small lane which goes alongside the beach. Keep going on that road and you'll reach some boats parked at the shore. They can take you for snorkeling at Lighthouse and Elephant Beach. Corals out there are worth watching. They charge ₹2000 for a couple for Speed boat transfer + Snorkel.",
+       "score": 0.8131495997140062
+      },
+      {
+       "id": "4c8249ec-6b9f-5043-aea4-f8204dc3a041",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Sea Shell resort. Has good wooden cottages with a/c, and TV, should you need to watch the cricket. The setting is great beneath the palm trees (beware falling coconuts). The restaurant is OK and the bar better than most on the island. Price: Singles ₹2,500, doubles ₹3,000, including breakfast.\n- Symphony Inn, at the middle of Beach #5. Has a good beach spot, rooms are nice and are kept clean and tidy, there are some shops right outside the resort that offer Ayurvedic massage, Internet, General Store. Nice bamboo bungalows ₹2000 Non AC, AC @ ₹4000, including breakfast. If you are staying more night you can bargain and get some discount. On the downside there are no phones in the rooms so if you need any thing you will have to go to the reception personally if you don't find any one of the helper there.\n- V-Knot Residency, at Govind Nagar is a newly constructed RCC Hotel with well furnished and clean rooms AC ₹1600 and Non AC ₹1100, they can give you discount if contacted directly.",
+       "score": 0.0
+      },
+      {
+       "id": "501bfa8c-4e81-5ec7-b4fe-9ca6c3f431d4",
+       "section_path": "See",
+       "text": "As you enter the swamp, you would see a small red board ahead, to your left; bear towards it. Wear sandals when crossing to avoid sharp shells. During high tide, water may be a foot deeper in last 6 metres or so. While snorkeling, keep an eye out for the glass-bottom boats. If trek and get to the beach and are tired to trek back an option would be to take a boat ride from there to jetty, normally they charge ₹100 per person, only challenge is finding someone who is willing to take you and then take an Auto ride for ₹100 again to the point where the vehicle is parked.\n- Kalapathar Beach, travel along the road From Beach nº 3 and Beach nº 5. Located on one corner of Havelock, this beach gets its name from the surrounding village Kalapathar and the black rocks (Kalapathar Rocks) that adorn the coastline here. The emerald seas, the tropical forests on one side of the road the coastline, and on other side the silken smooth silver sands and the sheer solitude make this beach a great place to relax.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-30903",
+     "title": "San Andrés",
+     "url": "https://en.wikivoyage.org/wiki/San_Andr%C3%A9s",
+     "kind": "city",
+     "country": "Colombia",
+     "breadcrumb": "South America > Colombia > Colombian Islands > San Andrés",
+     "score": 0.6890736012489403,
+     "passages": [
+      {
+       "id": "fe4a04c0-9856-58ba-9cde-d8e18134c8c9",
+       "section_path": "See",
+       "text": "- Rocky Cay. Wonderful beach near a little island. You can reach the little island walking!\n- San Luis. Beach good for kids. Protected by a little coral reef with small \"ponds\" great for children or relaxing.\n- West View. Not a beach, but a snorkeling point. Entrance: COP$3000 (April 2014).\n- La Piscinita. Not a beach, but a snorkeling point. Entrance: COP$2000 (April 2014).",
+       "score": 0.6890736012489403
+      }
+     ]
+    },
+    {
+     "id": "wv-144274",
+     "title": "Seal Rocks",
+     "url": "https://en.wikivoyage.org/wiki/Seal_Rocks",
+     "kind": "city",
+     "country": "Australia",
+     "breadcrumb": "Oceania > Australia > New South Wales > Mid-North Coast > Seal Rocks",
+     "score": 0.6280507915217804,
+     "passages": [
+      {
+       "id": "40d222d6-def8-501b-aefe-fc8d8c99af5e",
+       "section_path": "Do > Swimming and surfing",
+       "text": "- Lighthouse Beach (North). The north end of Lighthouse Beach is a great place to relax and go snorkelling. With the beach semi protected by the rocks there are usually gentle waves and good snorkelling spots. The beach is walking distance from village and involves walking in the direction of the lighthouse and then turning off down a fenced path down to the sand.\n- Lighthouse Beach (South). The south end of Lighthouse Beach is a great place to go if you are looking for a quiet (i.e. no other people) place to swim and relax. The swell can be rougher than the north end so be careful swimming on big wave days. To access the south end, drive your car down Thomas Road until you reach a turn off for Lighthouse Beach. Drive down the small track and look for the designated parking spot. From here it's a short walk down a fenced path and boardwalk to the sand. This is also the place that you can get on Lighthouse Beach with your 4wd.\n- Treachery Breach (Treach). Treachery Beach is another beach on the south end of the peninsula and is popular for those staying at Treachery Beach Holiday Park. Treachery Beach is also popular for surfers and waves tend to be better on the northern end. On stormy days you will see how the beach gets its name. Do not swim during storms unless you are a very strong swimmer as the waves are large and the rips are strong.",
+       "score": 0.6280507915217804
+      }
+     ]
+    },
+    {
+     "id": "wv-17641",
+     "title": "Kingston (Jamaica)",
+     "url": "https://en.wikivoyage.org/wiki/Kingston_(Jamaica)",
+     "kind": "city",
+     "country": "Jamaica",
+     "breadcrumb": "North America > Caribbean > Jamaica > Surrey County > Kingston (Jamaica)",
+     "score": 0.5333902394556221,
+     "passages": [
+      {
+       "id": "fa44e5b6-59f2-5927-8494-a62a7eeb1c88",
+       "section_path": "Go next",
+       "text": "- Blue Mountains (Jamaica)\n- Organize an overnight climb of Blue Mountain. Many outfits will come and pick you up from in town for an additional fee.\n- Visit the Gap Café and Strawberry Hill in the Blue Mountains\n- Hellshire Beach - A taste of the authentic Jamaican beach going experience\n- Lime Cay - an uninhabited island beach with snorkelling opportunities, reachable from Port Royal for cheap via a fisherman's boat or by a more expensive fancier boat from Morgan's Harbour Hotel\n- JABLUM - the Jamaican Blue Mountain coffee factory\n- Port Royal - the former pirate city that has been destroyed twice by earthquakes is a good place to relax and have a beer or visit the museum and learn about the piracy history\n- Portland (Jamaica) - passed the Blue Mountains.\n- Ocho Rios (\"Ochi\") - only 4 hours away by minibus/route taxi for ~J$500. Direct morning departures from the Downtown Transport Centre and indirect (via Port Maria) from HWT\n- Montego Bay - roughly 4 hours from Kingston for less than US$10 from the Downtown Transport Center.\n- Port Antonio - take a direct minibus/route taxi from HWT for J$200–300.",
+       "score": 0.5333902394556221
+      }
+     ]
+    },
+    {
+     "id": "wv-21048",
+     "title": "Mamanuca Islands",
+     "url": "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+     "kind": "region",
+     "country": "Fiji",
+     "breadcrumb": "Oceania > Melanesia > Fiji > Mamanuca Islands",
+     "score": 0.5176179848094357,
+     "passages": [
+      {
+       "id": "a9b28a4a-f8c6-5e66-bfaf-3ff95d59a9ba",
+       "section_path": "Sleep",
+       "text": "- Beachcomber Island. A popular backpackers resort catering to travellers who are looking for a place to relax and have a good time. Beachcomber is known as the \"party island\" due to its popularity with college-age travellers, and exciting entertainment every night, including Beachcomber's own \"Bula Dance\". Check-in: Noon. Check-out: 10AM.\n- Serenity Island Resort.\n- South Sea Island Resort - South Sea Island. Has a swimming pool, snorkelling gear, and kayaks, stand up paddleboards and a semi-submersible coral viewer. It is a popular backpacker resort and the dorm has just been refurbished. South Sea Island can sleep 32, ideal for an event. Price: Dorms $235+, doubles $328.\n- Mana Island. Has a couple of backpacker resorts: Ratu Kini and Mana Lagoon (both ~$50 with 3 meals included). If you walk around to the other side of the island you might still find the remains of Survivor TV show stage (a couple dozen of bures). A pretty good reef to snorkel near sunset beach (equipment is not free though).",
+       "score": 0.5176179848094357
+      },
+      {
+       "id": "4e5682a2-2b1d-5b6d-9239-b5c119c834da",
+       "section_path": "Do",
+       "text": "- Mana Island Resort. Mana has three separate beach areas, clear waters, and lots of shady palm trees, poolside bars and loungers. Enjoy snorkelling and a range of water sports on the lagoon side or laze on the quieter North Beach. Here you have views out over uninhabited islands and Sunset Beach. Snorkeling off the North and the South Beaches of Mana island is excellent too. For divers one of the best spots is \"The Supermarket\", very close to Mana, where you are guaranteed to see many sharks.\n- Ocean Sailing. Explore beautiful beaches, lagoons and the crystal clear waters of the Mamanuca Islands onboard \"Seaspray\", an 83-foot (25-m) classic sailing schooner. Explore the uninhabited island of Modriki, snorkel and visit a traditional Fijian island village on Yanuya. All food and drink is included. Hours: Departs daily from Mana Island.\n- South Sea Island. South Sea Island is 30 minutes from Denarau so you can either go for the whole day or take a quick trip in the morning and be back on the mainland by mid-day. South Sea Island has a swimming pool, snorkelling gear, and kayaks, stand up paddleboards and a semi-submersible coral viewer.\n- Treasure Island. Treasure Island is surrounded by a marine reserve and offers great swimming and snorkelling in crystal clear waters. Choose a spot on the palm-fringed sandy beach to relax and enjoy. The hidden treasures of the resort make it a great destination for families with a pool, tennis courts and mini-golf course. They also have a turtle restoration program.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-17098",
+     "title": "Kauai",
+     "url": "https://en.wikivoyage.org/wiki/Kauai",
+     "kind": "region",
+     "country": "United States",
+     "breadcrumb": "Oceania > Polynesia > Hawaii > Kauai",
+     "score": 0.44083986416609094,
+     "passages": [
+      {
+       "id": "debef769-39f2-5c6b-af8c-1ccf6e3f353b",
+       "section_path": "See",
+       "text": "- Poipu Beach. The Poipu Beach is a good place to go to relax and soak up the sun. It has a rock bottom, which makes it a beautiful place to snorkel. You will see a lot of Parrotfish and Sergeant Majors. Also an accessible causeway can put you on an island from which you can occasionally see a Hawaiian Monk Seal, or some crabs relaxing on the rocks. It is a family-friendly beach, with lots of picnic tables to sit down at and soak up the views. Poipu is surrounded by eateries, surf shops and more.\n- Kauai Museum, 4428 Rice St, Lihue. Small, but the best museum on the island. Hours: Mon-Thu 9AM-2PM. Price: $15/adult, $12/senior/resident, $10/student.\n- Kaua'i Ocean Discovery Center, 3-2600 Kaumualii Hwy #1618, Lihue. Educational facility that shares the traditions and knowledge of our ocean connections and inspires stewardship of its visitors. Hours: Tue-Thu 9AM-5PM, Fri 11AM-7PM, Sat 10AM-5PM. Price: free.\n- Kilohana. Plantation with tours and a train.\n- Fort Elizabeth. A fortification built in the 19th century and remains the last Russian fort to remain in Hawaii.",
+       "score": 0.44083986416609094
+      },
+      {
+       "id": "3ce527f2-a0e2-54e3-9d2f-e6fe14b5fd0d",
+       "section_path": "Understand > Leeward side (south and west)",
+       "text": "Poʻipu, on the south side, branded \"the sunny side of paradise\", is the major visitor destination for the island. Poipu features beautiful beaches, including the beautiful Poiʻpu Beach swimming, snorkeling and surfing, boogie boarding, sea turtles, whales, monk seals, trade winds, palm trees, and spectacular sunsets. The Allerton and McBryde National Tropical Botanical Gardens of the Pacific are located in Poipu. The Grand Hyatt Kauai, Marriott's Waiohai Beach Club and Coastline Cottages Kauai lead the area's accommodation choices.\nHanapepe on the south shore has a quaint downtown filled with artists' galleries and craft shops. There is also a swinging footbridge over the Hanapepe River. Be sure to check out the Banana Patch Studio for wonderful hand-painted tiles and other locally made items.\nWaimea, on the west side, is a small town with a flavor of old Kauaʻi. Most visitors pass through town on the way to Waimea Canyon and Kokeʻe, but the town is worth a relaxing visit.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"small island, no cars\", \"hybrid\", [\"Gili Islands\", \"Nusa Lembongan\", \"Havelock Island\", \"Tioman\"], []]": {
+   "places": [
+    {
+     "id": "wv-25481",
+     "title": "Nusa Lembongan",
+     "url": "https://en.wikivoyage.org/wiki/Nusa_Lembongan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Bali > Southeastern Islands > Nusa Lembongan",
+     "score": 0.03278688524590164,
+     "passages": [
+      {
+       "id": "9378662e-d03e-5946-b069-5c7b4af7d2e7",
+       "section_path": "Get around",
+       "text": "By truck:\nThere are virtually no cars on Nusa Lembongan, and any business or local resident wishing to bring one to the island needs special permission from the village elders. This will only be granted in exceptional circumstances. Local transport is provided by the ubiquitous small pick-up trucks. Most hotels and many restaurants/bars have these available for hire, and there are plenty of independent operators as well. These are especially useful for transport to and from the boat transfer point when you are likely to have heavy bags, and if you are going from one part of the island to another. The truck drivers have a captive market and they know it; you won't be going anywhere for less than Rp 100,000 to 150,000 (mid-2026).\nBy boat:\nLocal boatmen are willing to take you by boat from Jungut Batu to Mushroom Bay. One way should cost about Rp 30,000. A return trip can be negotiated down to Rp 50,000.\nBy buggy:\nRemember how you just read that there are practically no cars on the island? Well as of 2026 a few enterprising locals have started renting out some rather silly-looking cars. They are open-sided Suzuki \"buggies\" that can fit up to 5 people. They charge from Rp 800,000 for 5 hours to Rp 1,500,000 for 24 hours.",
+       "score": 0.03278688524590164
+      }
+     ]
+    },
+    {
+     "id": "wv-14278",
+     "title": "Havelock Island",
+     "url": "https://en.wikivoyage.org/wiki/Havelock_Island",
+     "kind": "region",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Andaman and Nicobar Islands > Havelock Island",
+     "score": 0.029030910609857977,
+     "passages": [
+      {
+       "id": "e15e473d-4ed4-5257-bb2a-7a7b559d7833",
+       "section_path": "Connect",
+       "text": "Mail:\nThere is a small post office next to the port at Beach #1.\nPhones:\nLandlines are scarce, and with the exception of a couple of the nicer accommodation options, most places don't have a phone.\n- PCO/ISD's (phone booths) are located on Beach #5, near the junction at Beach #3 and near the port at Beach #1. Service outages are common.\n- Mobile phones can be used in many parts of island. Service is provided by BSNL and Airtel. Although the Airtel service disappears if you move far from the jetty. Vodafone and Idea Cellular also provide the service throughout the Island which is more reliable and stable.",
+       "score": 0.029030910609857977
+      }
+     ]
+    },
+    {
+     "id": "wv-12721",
+     "title": "Gili Islands",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Islands",
+     "kind": "region",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands",
+     "score": 0.028949545078577336,
+     "passages": [
+      {
+       "id": "8f39a57e-551c-5e60-ae6f-519861e6be4f",
+       "section_path": "Do",
+       "text": "Relax:\nOne of the attractions of the islands is the ability to do nothing. With no cars on any of the islands and the lower tempo of Gili Air and Gili Meno, there are several bungalow-style accommodations with verandas that overlook gardens and/or the ocean. The styles of cafes and restaurants involves small open huts (called berugak) perfect for two to four people to claim for a good part of the day. The islands have beaches all the way around, however not all stretches are suitable for sunbathing or entering the water. Gili Meno has the nicest beaches of the three islands. All the islands have their best beaches on the east side with regard to snorkelling and accessibility, however these are also the busiest so you might be better off seeking a quieter location to relax. See individual Gili island pages for specific beach information.\nWalk:\nYou can walk around the islands in 90 minutes. Just follow the coastline, take sunscreen and avoid doing so during the middle of the day.\nWatch a movie:\nThere are a few places that put on free movies alfresco on the beach, typically at 19:00 and 21:00. Just buy drinks or food. Movies are normally displayed in advance alongside the venues.",
+       "score": 0.028949545078577336
+      }
+     ]
+    },
+    {
+     "id": "wv-36073",
+     "title": "Tioman",
+     "url": "https://en.wikivoyage.org/wiki/Tioman",
+     "kind": "city",
+     "country": "Malaysia",
+     "breadcrumb": "Asia > Southeast Asia > Malaysia > East Coast (Malaysia) > Pahang > Tioman",
+     "score": 0.0264808362369338,
+     "passages": [
+      {
+       "id": "6cb2fad2-6360-5983-bc75-2bb821fd9e2a",
+       "section_path": "",
+       "text": "Tioman (Malay: Pulau Tioman, \"Tioman Island\") is a small island, 20 km long and 12 km wide, off the east coast of peninsular Malaysia. In the 1970s, Time magazine selected Tioman as one of the world's most beautiful islands. The densely forested island is still sparsely inhabited. Also it is surrounded by numerous white coral reefs, making it a haven for scuba divers from around the region.",
+       "score": 0.0264808362369338
+      }
+     ]
+    },
+    {
+     "id": "wv-12727",
+     "title": "Gili Trawangan",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Trawangan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Trawangan",
+     "score": 0.026470588235294117,
+     "passages": [
+      {
+       "id": "27100acf-3622-5f7a-927b-c9db3abf7994",
+       "section_path": "Go next",
+       "text": "If travelling to somewhere on mainland Lombok, then you could get the early morning local ferry to nearby Bangsal for Rp 20,000. Then walk about 800 m inland to Bunga Bunga Cafe on the right hand side of the road. This is where the shuttle buses and cars pick up from. Here you can buy tickets or bargain for a seat in a taxi car. You can have breakfast here too. Note that anyone with a ticket already will be expected to walk here or pay for a ride on a horse and cart. If you get a car for yourself, the driver might pick up extra passengers on the way. As a contingency plan, negotiate with the driver that if he picks up anyone else then you pay less. Agree what that lower amount is.\n- Lombok — if you are on one of the Gili islands you are already in Lombok, go to the main island to see the rest of it including nearby Tanjung and Senggigi a little further down the coast.\n- Gili Air — put your feet up after all that partying\n- Gili Meno — also a quieter Gili\n- Nusa Lembongan — last stop before Bali",
+       "score": 0.026470588235294117
+      }
+     ]
+    },
+    {
+     "id": "wv-12720",
+     "title": "Gili Air",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Air",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Air",
+     "score": 0.023057644110275687,
+     "passages": [
+      {
+       "id": "eae2371f-4263-56dc-bac5-33ba950ae2e3",
+       "section_path": "Get in > By boat > From Lombok",
+       "text": "- Informal and unofficial charters are also available from private operators to travel from Bangsal to Gili Air. If requiring one try to deal only with the boat operator, ignore the touts and 'facilitators' and use your time over a negotiation, any hint of haste or urgency is sure to raise the price.\nPerama has a small office on Gili Air next door to Villa Karang, and they offer daily transfers from Senggigi at 09:00 for Rp 90,000. These should not be relied on outside of the peak tourist season though. Perama is unlikely to take you to Gili Air if you are the only passenger.\nDeparting from Bangsal to either of the three Gili islands is rarely pleasant due to the very persistent touts who infest the place, just try to ignore them and do not listen to their generally fanciful tales that involve you paying them money to solve an imaginary transportation problem. They often provide a chorus of gloomy predictions regarding the alleged unavailability of services, then if successful they just place unknowing passengers upon the normal scheduled service or a private charter at an often seriously inflated prices.\nThe situation arising from the activities of pestering touts combined with confusing and inadequate formal services at Bangsal is the source of many disappointments and complaints.",
+       "score": 0.023057644110275687
+      }
+     ]
+    },
+    {
+     "id": "wv-12723",
+     "title": "Gili Meno",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Meno",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Meno",
+     "score": 0.022347066167290888,
+     "passages": [
+      {
+       "id": "6322dad7-bf93-5085-9460-cd563bbb509c",
+       "section_path": "Sleep > Budget",
+       "text": "- Rawan Indah, 2 min walk from the eastern coast, south of the harbour. Budget huts with bathroom using fresh water in the shower. This place used to offer cheaper accommodation but since merging Tunai they offer huts for Rp 100,000.\n- Tao Kombo. These budget bungalows away from the beach have been around a long time. They are a bit worn and distinctly rough and ready, but that does not seem out of place on Gili Meno. Probably the most popular backpacker option on the island. Price: Backpacker huts from €8, bungalows from €20.\n- The Sunset Gecko. A Japanese owned small resort, with a couple of cabins and one beachside family house. Rooms are simple and clean with a great atmosphere and they do their best to be eco-friendly. Located in the north-west part of the island, a bit far from the harbour, but facing Trawangan and the sunset. Price: Rp 70,000 (single)-Rp 350,000.\n- My Gili Cottages, couple minutes walk inland, south of the main harbour. small guesthouse, only 6 bungalows, but owned by a lovely, very friendly and welcoming Indonesian family. Good location, their bungalows are very new (2012), A/C or fan, and the rate includes breakfast. Price: Rp 100,000-200,000, double room.",
+       "score": 0.022347066167290888
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"not expensive\", \"hybrid\", [\"Gili Islands\", \"Nusa Lembongan\", \"Havelock Island\", \"Tioman\"], []]": {
+   "places": [
+    {
+     "id": "wv-14278",
+     "title": "Havelock Island",
+     "url": "https://en.wikivoyage.org/wiki/Havelock_Island",
+     "kind": "region",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Andaman and Nicobar Islands > Havelock Island",
+     "score": 0.029709507042253523,
+     "passages": [
+      {
+       "id": "576f4a59-251e-5dd6-a5f0-de60603b3372",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Emerald Gecko. At the end of Beach #5. Quieter than some of the others and a little more expensive with slightly nicer huts. Also very popular, and has a great restaurant and friendly owner who can also arrange fishing trips. Huts ₹500, bamboo bungalows ₹1500, bamboo lodges ₹2000.\n- Island Vinnie's Tropical Beach Cabanas and Dive Centre. Beach #3, is also home of DIVEIndia. During the high season the dive centre can fill quickly book in advance.\n- Dolphin Beach Resort is a government-run resort. It's popular with Indian families, their VIP suites offering excellent value. On the plus side if you can't live without a/c, then you can find it here in large huts for around ₹1000, cheaper than you'll get elsewhere. There's a restaurant on site, and pre-booking in Port Blair is advised. ₹500–2000.",
+       "score": 0.029709507042253523
+      }
+     ]
+    },
+    {
+     "id": "wv-12720",
+     "title": "Gili Air",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Air",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Air",
+     "score": 0.026373626373626377,
+     "passages": [
+      {
+       "id": "d2d8806c-c507-5eae-b6d2-c09fa570a45b",
+       "section_path": "Eat > Splurge",
+       "text": "- Scallywags Organic Beach Club, southeast coast. Organic seafood, probably the most expensive restaurant in the islands but you can still get a meal for under Rp 100,000. Sea views, all-you-can-eat salad buffet and range of desserts. Same ownership as Scallywags on Gili Trawangan. Hours: 08:00-23:00.\n- Pinkcoco Gili Air - Sunset Restaurant. Beachfront restaurant and bar on the west coast, particularly good for sunset, with Indonesian and international food and a resort/beach-club atmosphere.\n- Sands Beach Club. Beachfront restaurant and bar with a relaxed setting and sea views; useful as another sunset/beach option.\n- Juliantos By The Sea. Great range of Sasak, Indonesian and other eats at very reasonable prices. Specials are the ikan masak kuning (fish), satay, and good range of vegetarian dishes. Good gado gado. Very friendly, helpful staff. Hours: 07:00-23:00.",
+       "score": 0.026373626373626377
+      }
+     ]
+    },
+    {
+     "id": "wv-36073",
+     "title": "Tioman",
+     "url": "https://en.wikivoyage.org/wiki/Tioman",
+     "kind": "city",
+     "country": "Malaysia",
+     "breadcrumb": "Asia > Southeast Asia > Malaysia > East Coast (Malaysia) > Pahang > Tioman",
+     "score": 0.02490096208262592,
+     "passages": [
+      {
+       "id": "2f50f7f4-0a4e-5d39-b15d-bb572f8ef7e9",
+       "section_path": "Eat",
+       "text": "Depending on where you eat, food can be quite expensive on Tioman, compared to other places in Malaysia. Western food can be up to RM15 per plate, whilst local food is cheaper (between RM8-12). Especially if you eat at the restaurants attached to the resorts and chalets, you should plan around RM 30 per day (good breakfast, lunch and dinner). \"Street food\" in the form of fried rice or burger booths can be found everywhere, but opening times vary.\nDuring Ramadan, most of the restaurants around the island are closed for lunch.\nA 1.5 L bottle of water costs RM4, some places offer refill with locally filtered water for RM1-2. Canned soft drinks are about RM3, beer starts at RM3 (Skol Beer at local shop), but note that you cannot bring/consume alcohol in some restaurants.",
+       "score": 0.02490096208262592
+      }
+     ]
+    },
+    {
+     "id": "wv-12723",
+     "title": "Gili Meno",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Meno",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Meno",
+     "score": 0.0236210253082414,
+     "passages": [
+      {
+       "id": "0316a3a5-55d0-5677-9677-56d2547c46a3",
+       "section_path": "Eat",
+       "text": "Unsurprisingly, fish is the go here and many cafes set up a seafood barbecues every evening. Just choose what you want and wait while it is cooked over an open wood grill. There have been reports of people getting sick from eating fish in a bad state, so try to choose the fresh ones. If you look at the fish on display closely everyday, you will see some of the uneaten fish showing up repeatedly. Fresh fish have clear eyes, with no cloudiness in them. Baby tuna is very popular and more expensive than other options. Black tilapia may come from fresh water farms, and it's best avoided. Good fish options are parrot fish, grouper, red snapper and sea bream. Most of the fish is brought from Lombok, so you'll have to ask for the local fish if that's what you want. The other widespread option is wood-fired pizza which has become something of a Gili Meno specialty.\nThere are also a few warungs inland, to be found mostly in the northern half of the island. They offer a variety of local and Indonesian dishes at budget prices. The views are not great, but this is where the locals eat, if that's your thing. Official warungs have a large blue and white sign with the name of the place and the dishes they specialize on.",
+       "score": 0.0236210253082414
+      }
+     ]
+    },
+    {
+     "id": "wv-12727",
+     "title": "Gili Trawangan",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Trawangan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Trawangan",
+     "score": 0.0224578203374373,
+     "passages": [
+      {
+       "id": "8773ee08-c08b-5bda-9036-498f7a9a2c63",
+       "section_path": "Get in > From Lombok > Public boats",
+       "text": "- Bangsal to Gili Trawangan departs at 17:00; the official price is Rp 28,000.\n- Gili Trawangan to Bangsal departs at 08:15; the official price is Rp 28,000.\n(This is more expensive than the standard public boat cost which is fixed at Rp 10,000).\nCharter boat\n- The official charter boat service provided by Koperasi Angkutan laut Karya Bahari is permitted to carry a maximum of 12 persons.\n- Bangsal to Gili Trawangan one way is Rp 185,000, return Rp 350,000\n- Gili Trawangan to Bangsal one way is Rp 185,000, return Rp 350,000\n- Informal and unofficial charters are also available from private operators to travel from Bangsal to Gili Trawangan. If you decide to hire one, try to deal only with the boat operator, ignore the touts and 'facilitators' and use your time over a negotiation, any hint of haste or urgency is sure to raise the price.\nThe situation arising from the activities of pestering touts combined with confusing and inadequate formal services at Bangsal is the source of many disappointments and complaints.",
+       "score": 0.0224578203374373
+      }
+     ]
+    },
+    {
+     "id": "wv-12721",
+     "title": "Gili Islands",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Islands",
+     "kind": "region",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands",
+     "score": 0.015625,
+     "passages": [
+      {
+       "id": "e113f511-f9bd-52f3-9874-5e6ca6998ec3",
+       "section_path": "Buy",
+       "text": "There are upwards of 10 ATMs on Gili Trawangan. Exchange rates offered by money changers are noticeably poorer than on the mainland. Credit cards are accepted by some of the more upmarket places and all dive shops, but there will usually be a 3% charge. Some will also arrange credit card cash advances, but charge 7-10% fees.\nSmall change is often in short supply on Gili T so try to stock up on small-denomination notes and coins in Bali. They will prove useful here.\nShopping opportunities are very limited. There are plenty of kiosks offering tourist staples such as drinks, basic cosmetics, suntan lotion etc. Anything that might be required such as specific medication or items for children or babies is best brought with you or alternatively should be purchased on Lombok. All hotels and dive centers make regular trips to Lombok and are usually able to help (even though it will take time).",
+       "score": 0.015625
+      }
+     ]
+    },
+    {
+     "id": "wv-25481",
+     "title": "Nusa Lembongan",
+     "url": "https://en.wikivoyage.org/wiki/Nusa_Lembongan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Bali > Southeastern Islands > Nusa Lembongan",
+     "score": 0.015151515151515152,
+     "passages": [
+      {
+       "id": "af6eabdb-46d6-594a-9ebe-1f948d71ffa0",
+       "section_path": "Buy",
+       "text": "Most shops, hotels, restaurants and dive shops will accept credit cards, although many of them charge a fee of 3–5% for the privilege.\nThere are multiple ATMs on the island nowadays, so it shouldn't be an issue to most travelers, although it is still advised to bring rupiah with you. There are also cash-withdrawal services, both on the main streets and in some hotels, but they charge a fee of around 8-10%. Money changers offer basically the same rates as you'd get on Bali.\nSmall shops are widespread, and they are geared towards basic visitor requirements, stocking sun-block, cheap knock-off boardshorts and hats, as well as the usual range of snacks, beer, soft drinks and cigarettes. Do not though expect anything too sophisticated. There is little in the way of souvenir type shopping on the island, and there is nothing of this nature which would not be better purchased on the Bali mainland.\n- ATM - Bank BRI, Near Mushroom bay, follow the road to Jungutbatu and it's just before the first 4 ways intersection, with another ATM (BNI) across the street.",
+       "score": 0.015151515151515152
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"good snorkelling from the beach\", \"hybrid\", [\"Gili Islands\", \"Nusa Lembongan\", \"Havelock Island\", \"Tioman\"], []]": {
+   "places": [
+    {
+     "id": "wv-25481",
+     "title": "Nusa Lembongan",
+     "url": "https://en.wikivoyage.org/wiki/Nusa_Lembongan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Bali > Southeastern Islands > Nusa Lembongan",
+     "score": 0.032018442622950824,
+     "passages": [
+      {
+       "id": "dfd5b224-bfc5-5902-84c6-087d58aba975",
+       "section_path": "Do > Snorkelling",
+       "text": "Non-divers should not feel left out, as good snorkelling is available close inshore at various spots around the island. Perhaps the two best areas are Mushroom Bay on the west coast, and the mangroves on the northern tip. Equipment can be hired from your hotel or on the beach, and depending on the quality of the gear, you should expect to pay Rp 20,000–50,000 for renting a mask, snorkel and set of fins.\nIf you fancy getting further offshore, dive shops may sell you a snorkeling space on a scheduled dive boat, subject to availability.\nAlso, local boatmen are willing to take you by boat to various snorkeling spots. Depending on the number of snorkeling spots you want to visit, a boat trip can be arranged for about Rp 200,000–300,000 (including snorkeling gear). An enjoyable snorkelling spot reached by boat only is the west coast of neighbouring Nusa Penida, with Crystal Bay being especially rewarding. There is a strong current along this coast. The boatman will drop you off at the beginning of the current, and you can drift while snorkeling along the drop off wall with beautiful coral and loads of fish. The boatmen will follow you and pick you up at the end of the drift.",
+       "score": 0.032018442622950824
+      }
+     ]
+    },
+    {
+     "id": "wv-14278",
+     "title": "Havelock Island",
+     "url": "https://en.wikivoyage.org/wiki/Havelock_Island",
+     "kind": "region",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Andaman and Nicobar Islands > Havelock Island",
+     "score": 0.03177805800756621,
+     "passages": [
+      {
+       "id": "a30c0262-28dc-5efd-b2ee-d0b9ea7d7c99",
+       "section_path": "Do > Snorkelling",
+       "text": "Snorkelling is also popular, with several options.\n- Radhanagar Beach (Beach #7) has a couple of food shacks at the end of the road that rent out fins and masks for ₹50/each. There are great reefs for snorkelling in both directions from the end of the road.\n- Elephant Beach also has some good snorkelling sites.\n- Both of the dive shops can also take along snorkelers to some of the off-shore sites.\n- Local fishermen offer day trips and half day trips to different locations. South Button Island is particularly good as the reef is shallow, colourful and beautiful. It makes sense to get a group of 5-10 people together to share the cost of the boat.\n- Near Havelock Jetty, opposite reservation counter there is a small lane which goes alongside the beach. Keep going on that road and you'll reach some boats parked at the shore. They can take you for snorkeling at Lighthouse and Elephant Beach. Corals out there are worth watching. They charge ₹2000 for a couple for Speed boat transfer + Snorkel.",
+       "score": 0.03177805800756621
+      }
+     ]
+    },
+    {
+     "id": "wv-36073",
+     "title": "Tioman",
+     "url": "https://en.wikivoyage.org/wiki/Tioman",
+     "kind": "city",
+     "country": "Malaysia",
+     "breadcrumb": "Asia > Southeast Asia > Malaysia > East Coast (Malaysia) > Pahang > Tioman",
+     "score": 0.031054405392392875,
+     "passages": [
+      {
+       "id": "2e8cb2cb-56fb-551e-bee7-0d9e31c1eda0",
+       "section_path": "Do > Snorkelling",
+       "text": "Perhaps the most popular activity for visitors is snorkelling. Most resorts can arrange for speedboats or seabuses to take you to the beaches and small uninhabited islands nearby (such as Pulau Tulai, aka \"Coral Island\") and Renggis island where the snorkelling is at its best. The water is almost pristine save for the occasional litter. Just be careful of the small jellyfish, as they can pack a sting, and try not to lose your rental gear or you'll be subject to the renter's arbitrary fines. However, snorkelling is fantastic in front of most beaches and can rival that of any snorkelling trip at a fraction of the cost. However, do note that the beaches are home to several Portuguese Man o' War jellyfish. These prickly creatures tend to rest on rocks and if snorkelling in shallow waters, one should be especially careful of not coming in contact with these. Their sting is extremely painful and may require medical attention. Snorkellers who are squeamish about brushing against thick clouds of jellyfish in the water (as can happen in the May–September period) can try wearing a long-sleeved shirt or a rash guard when snorkelling. Or, you can rent a wetsuit from one of the dive shops if you're not comfortable with the jellies.",
+       "score": 0.031054405392392875
+      }
+     ]
+    },
+    {
+     "id": "wv-12723",
+     "title": "Gili Meno",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Meno",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Meno",
+     "score": 0.030834914611005692,
+     "passages": [
+      {
+       "id": "15f7d36c-9b9d-5a4f-9984-1e23a92e18a9",
+       "section_path": "Do > Snorkeling",
+       "text": "There are several good spots for snorkeling, and gear can hired at almost any cafe or hotel for about Rp 50,000 (2015) which includes mask, snorkel and fins. Equipment quality may vary slightly, but prices seem to be standard across shops. The beach in front of Good Heart Cafe on the north western shore is as good as any, and you have a reasonable chance of seeing turtles in shallow water here. Also on the west coast, try the area close to the disused, derelict jetty (formerly the landing point for the equally derelict Bounty Resort). The former pontoon here was sunk and has become an important dive site with a healthy reef life. Another good spot for turtles sighting is right in front of the Karma Beach bungalows on the east coast. In the late afternoon turtles can be seen feeding off the area where the sea floor starts to get deeper. If you snorkel off the east coast, be careful of boat traffic.",
+       "score": 0.030834914611005692
+      }
+     ]
+    },
+    {
+     "id": "wv-12720",
+     "title": "Gili Air",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Air",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Air",
+     "score": 0.030303030303030304,
+     "passages": [
+      {
+       "id": "86b1790e-23ac-5a2a-af6f-738e98a60416",
+       "section_path": "See and Do > Snorkelling",
+       "text": "Any of the dive shops will also be able to organise snorkelling trips for you, including hire of gear. Alternatively, there are some good spots where you can snorkel from the beach. Try almost anywhere along the east coast where at least small parts of the reef are fairly healthy and close offshore. Be careful walking in the shallow waters though as there are a lot of very spiny sea urchins in amongst the sea-grass. Equipment can be hired from almost any cafe or shack close to the beach for about Rp 30,000, or your hotel will be able to help you.\nOn Jun 2024, a shared tour including the 3 gili islands (4-5 spots if weather and water visibility are good: turtle, statues, tropical fish, coral garden) is about Rp 120,000-150,000 with mask and fins, sometimes bottom glass boat (more or less) and possibly underwater camera with variable number of people (up to 25p for cheaper tour). Private tour about Rp 900,000-1,700,000. Lunch not included but most operators seems to stop on Gili Meno's Aloha Warung (dish Rp 50,000-125,000, drink Rp 25,000-60,000).\n- Subwing Gili, trip departure point is next to Warung Ceria, 5 minutes west from the harbor. Subwing is a new water toy which allows you to swim like a dolphin or to fly underwater along the reef. Hours: Trips start every day at 09:00. Price: The price is Rp 350,000 per person for 2 x 25 minutes.",
+       "score": 0.030303030303030304
+      }
+     ]
+    },
+    {
+     "id": "wv-12727",
+     "title": "Gili Trawangan",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Trawangan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Trawangan",
+     "score": 0.028782894736842105,
+     "passages": [
+      {
+       "id": "6a3541ba-0e5b-5c7e-ab7d-300e893800ab",
+       "section_path": "See and do > Snorkelling",
+       "text": "The easiest spot to find some productive snorkelling is off the main beach, north of the boat landing. Enter the water approximately in front of the Almarik hotel. If you start north of the beach (about where you can see seaweeds growing at low tide roughly level with Gili Meno's northern extent), and go with the current back towards to the most crowded sunbathing area, you will likely need to kick only when you want to stop to look at something. The healthy corals are around the area where the wall drops off and the deeper water begins. Nearer the shore you will find only dead coral. Turtles can be seen often, and also the occasional trigger fish amongst the more common reef inhabitants. At low tide it is difficult to get in without reef shoes. Always watch out for potential waves that can push you into the coral that are just below water level.",
+       "score": 0.028782894736842105
+      }
+     ]
+    },
+    {
+     "id": "wv-12721",
+     "title": "Gili Islands",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Islands",
+     "kind": "region",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands",
+     "score": 0.02782608695652174,
+     "passages": [
+      {
+       "id": "f56e9b35-6ab2-57bb-accf-09185ebdcc48",
+       "section_path": "Do",
+       "text": "Snorkelling:\nYou can rent masks and fins off the beach, or contact any of the numerous dive shops to arrange snorkelling at choice spots nearby. A daily snorkelling programme usually involves a 10:00 departure and 16:00 return, and includes three or four spots around the three islands and a 2-hr lunch break. The cost ranges from Rp 60,000-150,000 depending on the shop and your negotiating skills. The quoted price normally includes the mask and snorkel but Rp 10,000 (or more) may be charged for the fins. Lunch is typically not included.\nIt's possible to snorkel off some of the beaches, but pay attention to the currents, which can be strong even near the shore. Wear flippers even if you're a strong swimmer, or you'll spend most of your energy fighting the currents.\nSubwing:\nA new water sport where you get pulled slowly behind a boat and are given two wings which allow you to fly underwater or to swim like a dolphin.\nTrips depart from Gili Trawangan, Gili Meno and Gili Air.\nSurfing:\nAlthough not renowned for its surfing reputation, the locals regularly surf off the south end of both Gili Trawnagan and Gili Air. Both are reef breaks, and on their day can be an outstanding wave.\nBoat trips:\nIt is possible to charter private boats to cruise the 3 Gilis on, prices vary depending on the boat, small local snorkel boats start at around Rp 900,000 for a few hours, South Sea Nomads private charters start from US$250.",
+       "score": 0.02782608695652174
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  },
+  "[\"relaxed\", \"hybrid\", [\"Gili Islands\", \"Nusa Lembongan\", \"Havelock Island\", \"Tioman\"], []]": {
+   "places": [
+    {
+     "id": "wv-12721",
+     "title": "Gili Islands",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Islands",
+     "kind": "region",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands",
+     "score": 0.03225806451612903,
+     "passages": [
+      {
+       "id": "8f39a57e-551c-5e60-ae6f-519861e6be4f",
+       "section_path": "Do",
+       "text": "Relax:\nOne of the attractions of the islands is the ability to do nothing. With no cars on any of the islands and the lower tempo of Gili Air and Gili Meno, there are several bungalow-style accommodations with verandas that overlook gardens and/or the ocean. The styles of cafes and restaurants involves small open huts (called berugak) perfect for two to four people to claim for a good part of the day. The islands have beaches all the way around, however not all stretches are suitable for sunbathing or entering the water. Gili Meno has the nicest beaches of the three islands. All the islands have their best beaches on the east side with regard to snorkelling and accessibility, however these are also the busiest so you might be better off seeking a quieter location to relax. See individual Gili island pages for specific beach information.\nWalk:\nYou can walk around the islands in 90 minutes. Just follow the coastline, take sunscreen and avoid doing so during the middle of the day.\nWatch a movie:\nThere are a few places that put on free movies alfresco on the beach, typically at 19:00 and 21:00. Just buy drinks or food. Movies are normally displayed in advance alongside the venues.",
+       "score": 0.03225806451612903
+      }
+     ]
+    },
+    {
+     "id": "wv-12720",
+     "title": "Gili Air",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Air",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Air",
+     "score": 0.028665028665028666,
+     "passages": [
+      {
+       "id": "86ab18d8-d05c-530e-a966-28495bbec1cb",
+       "section_path": "Sleep > Budget",
+       "text": "Chill Out Bar (at the south east coast location) has a chilled relaxed atmosphere and serves imported spirits, beers, wines and cocktails. Food provides some interpretations of Sasak cooking including homemade curries and satays, also Western food including pizzas and burgers and seafood BBQs. Expect to pay about Rp 25,000-50,000 for a main dish. Open late and sometimes evolves into the main bar on the island. Happy Hour, 16:00-18:30 A large bintang beer is Rp 30,000 with a bowl of snack popcorn and kerupuk for free. Check-in: 12:00. Check-out: 11:00. Price: IDR 250,000-IDR 650,000.\n- Coconut Cottages, on the east coast about 200 m inland, 10 min north of the main strip. Lovely gardens planted with colourful hibiscus. Restaurant, private villa, spacious verandas on each cottage. Several other restaurants are within a 5 min walk. Ozzy's Surf shop, which arranges day trips and transportation, is about 100 m from the entrance to the cottages. Cheaper cottages are fan-cooled, A/C is extra. Price: Rp 250,000-550,000.\n- Gili Air Santay, mid east coast. 10 bungalows with budget fan cooled rooms and a family option. Set back a little off the main track in a cool, shady coconut grove. Western style bathrooms and thatched roofs. Restaurant is on the beach in front of the bungalows. Price: Rp 150,000-550,000.",
+       "score": 0.028665028665028666
+      }
+     ]
+    },
+    {
+     "id": "wv-25481",
+     "title": "Nusa Lembongan",
+     "url": "https://en.wikivoyage.org/wiki/Nusa_Lembongan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Bali > Southeastern Islands > Nusa Lembongan",
+     "score": 0.027809742999616416,
+     "passages": [
+      {
+       "id": "16d10c9f-7103-5452-908a-b2a88896f94a",
+       "section_path": "Do > Spa facilities",
+       "text": "- Lulur Spa, Jungut Batu (at Batu Karang Resort). Day spa at Batu Karang Resort offering massages, facials and body treatments, open to non-resort guests. Hours: Daily, reservations recommended.\n- Mushroom Spa (at Mushroom Beach Bungalows), Tanjung Sanghyang Bay. Relaxing massage, body scrub, pedicure or manicure overlooking the clear waters of Sanghyang Bay. Hours: 08:00-20:00.",
+       "score": 0.027809742999616416
+      }
+     ]
+    },
+    {
+     "id": "wv-12727",
+     "title": "Gili Trawangan",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Trawangan",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Trawangan",
+     "score": 0.027212143650499815,
+     "passages": [
+      {
+       "id": "437444d8-9b69-50cf-9a70-0c16894a2899",
+       "section_path": "Sleep > Budget",
+       "text": "- Balenta, north-east coast. This is a great value place if you do not mind being a little away from the action. Very quiet spot overlooking a nice stretch of beach. Price: From Rp 200,000.\n- Gili Life, northwest of the Harbour in the village behind the mosque. This homestay is super clean and quiet (except when the prayer at the mosque is going on). The family that runs the 4 rooms is very kind and helpful. A great budget place to stay with simple, sparkling rooms and relaxing porches. Great banana pancakes for breakfast. Price: From Rp 125,000 (includes breakfast).\n- Edy Homestay, turn left after the harbour along the main road, then turn right after Buddha dive; 200m up the road from there. Run by some great local guys, this is a clean, friendly and cheap place to stay just a few minutes from the centre. Delicious breakfast served whenever you are ready to wake up and free tea and coffee all day. Check-out: 10:00. Price: From Rp 120,000 for a double fan room (includes breakfast, Rp 150,000 for 2 people).\n- Ganim Homestay, 5 min north of the jetty. Probably the cheapest accommodation on Gili Trawangan. Located at the best snorkelling beach. Simple but OK budget rooms as well as more stylish ones for about double the price. The family is very hospitable and there is also a cheap warung. Price: From Rp 150,000 in high season.\n- Lisa Homestay, in the village. Small place which is clean and well run. A decent budget option. Price: From Rp 125,000, 2-night mininum.",
+       "score": 0.027212143650499815
+      }
+     ]
+    },
+    {
+     "id": "wv-36073",
+     "title": "Tioman",
+     "url": "https://en.wikivoyage.org/wiki/Tioman",
+     "kind": "city",
+     "country": "Malaysia",
+     "breadcrumb": "Asia > Southeast Asia > Malaysia > East Coast (Malaysia) > Pahang > Tioman",
+     "score": 0.024269005847953218,
+     "passages": [
+      {
+       "id": "8cda7206-b68c-5a6e-b75c-5828c7fc36c1",
+       "section_path": "Sleep > Mid-range",
+       "text": "Paya:\n- Paya Beach Resort. Kampung Paya (south of Tekek). A typical Tioman resort featuring an almost-private beach, a particularly good restaurant, a swimming pool, a dive shop, spa experience and chalets of varying standards. The crumbling Standard chalets are poor value, and occasionally sandflies will leave defacing bites on younger tourists; the newer Superiors are much better. Get a package here as the rack rates are extortionate. It includes 2 way ferry tickets, accommodation and meal/activity arrangement. Price: RM160.\n- Tioman Paya Resort, Kampong Paya. Check-in: 2PM. Check-out: 11AM.\nSalang:\n- Ella Place. Located at the northern end of Salang Bay and one of the quieter options in Salang. A few small, simple chalets all face the sea. Each chalet has a fan and an attached bathroom with cold shower, while some also come with air-conditioning.\nTekek:\n- Coral Reef Holidays. Located on a relatively private beach and is the longest beach in Tekek Village,With main facilities like restaurant, cafe, diveshop, laundry. Various rooms are available with a choice of either a seaview and/or garden view room. Rates from RM45 to RM150 per room.\n- Swiss Cottage. Swiss Cottage, where Tioman Dive Centre is based, was one of the first chalet operators on Tioman. The resort has a variety of rooms built around a central area which is shaded by trees. It has a relaxed feeling and is a great place to hang out. The resort has 5 types of room, all of which are fan cooled, except for the Terrace A/C rooms and Garden View Chalet A/C. Fan is usually sufficient given the beach front location. All rooms are with bathroom and hot water shower, breakfast is included in the price.",
+       "score": 0.024269005847953218
+      }
+     ]
+    },
+    {
+     "id": "wv-12723",
+     "title": "Gili Meno",
+     "url": "https://en.wikivoyage.org/wiki/Gili_Meno",
+     "kind": "city",
+     "country": "Indonesia",
+     "breadcrumb": "Asia > Southeast Asia > Indonesia > Nusa Tenggara > Lombok > Gili Islands > Gili Meno",
+     "score": 0.021918380127335352,
+     "passages": [
+      {
+       "id": "b05c9d15-4f67-5a18-be47-5968f212c533",
+       "section_path": "Sleep",
+       "text": "There is a range of accommodation on Gili Meno ranging from simple beach huts to villas and a new luxury Boutique resort. The prices here start from beach huts from around Rp 100,000 (less if away from the beach in the village and not during the peak season) per night up to prices in dollars for the hotels. Some places offer fresh water and A/C others just offer a fan. You can find something to suit all requirements on the island and generally most places are quiet and relaxing.",
+       "score": 0.021918380127335352
+      }
+     ]
+    },
+    {
+     "id": "wv-14278",
+     "title": "Havelock Island",
+     "url": "https://en.wikivoyage.org/wiki/Havelock_Island",
+     "kind": "region",
+     "country": "India",
+     "breadcrumb": "Asia > South Asia > India > Southern India > Andaman and Nicobar Islands > Havelock Island",
+     "score": 0.014705882352941176,
+     "passages": [
+      {
+       "id": "4c8249ec-6b9f-5043-aea4-f8204dc3a041",
+       "section_path": "Sleep > Mid-range",
+       "text": "- Sea Shell resort. Has good wooden cottages with a/c, and TV, should you need to watch the cricket. The setting is great beneath the palm trees (beware falling coconuts). The restaurant is OK and the bar better than most on the island. Price: Singles ₹2,500, doubles ₹3,000, including breakfast.\n- Symphony Inn, at the middle of Beach #5. Has a good beach spot, rooms are nice and are kept clean and tidy, there are some shops right outside the resort that offer Ayurvedic massage, Internet, General Store. Nice bamboo bungalows ₹2000 Non AC, AC @ ₹4000, including breakfast. If you are staying more night you can bargain and get some discount. On the downside there are no phones in the rooms so if you need any thing you will have to go to the reception personally if you don't find any one of the helper there.\n- V-Knot Residency, at Govind Nagar is a newly constructed RCC Hotel with well furnished and clean rooms AC ₹1600 and Non AC ₹1100, they can give you discount if contacted directly.",
+       "score": 0.014705882352941176
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\n  \"thought\": \"The question asks for a small island without cars that offers beach snorkeling, is affordable, and has a relaxed atmosphere; a travel guide can suggest such locations.\",\n  \"verdict\": \"answerable\",\n  \"months\": [],\n  \"regions\": [],\n  \"not_regions\": [],\n  \"budget_amount\": null,\n  \"budget_currency\": null,\n  \"budget_period\": null,\n  \"budget_level\": \"low\",\n  \"trip_days\": null,\n  \"traveller\": null,\n  \"place_kind\": \"island\",\n  \"temperature\": null,\n  \"dry\": true,\n  \"needs\": [\n    {\n      \"words\": \"small island, no cars\",\n      \"label\": \"no cars\",\n      \"kind\": \"guide\"\n    },\n    {\n      \"words\": \"good snorkelling from the beach\",\n      \"label\": \"snorkelling\",\n      \"kind\": \"guide\"\n    },\n    {\n      \"words\": \"not expensive\",\n      \"label\": \"budget\",\n      \"kind\": \"guide\"\n    },\n    {\n      \"words\": \"relaxed\",\n      \"label\": \"vibe\",\n      \"kind\": \"guide\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1476,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 288,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\"thought\": \"Places 1, 4, and 5 clearly mention 'no cars,' excellent snorkeling, and low-cost options ('relaxed' fits 1 and 4 best). Place 3 also offers very cheap snorkeling. Places 2, 6, 7, 8, and 9 either lack the 'no cars' feature or mention higher costs/party scenes.\", \"answerable\": true, \"best\": [1, 4, 5, 3]}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 3788,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 103,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"claims\": [\n    {\n      \"place\": 1,\n      \"need\": \"no-cars\",\n      \"passage\": 1,\n      \"quote\": \"With no cars on any of the islands and the lower tempo of Gili Air and Gili Meno, there are several bungalow-style accommodations with verandas that overlook gardens and/or the ocean.\",\n      \"kind\": \"support\",\n      \"text\": \"The islands have no cars and a low travel tempo suitable for relaxation.\"\n    },\n    {\n      \"place\": 1,\n      \"need\": \"snorkelling\",\n      \"passage\": 1,\n      \"quote\": \"All the islands have their best beaches on the east side with regard to snorkelling and accessibility, however these are also the busiest so you might be better off seeking a quieter location to relax.\",\n      \"kind\": \"support\",\n      \"text\": \"The best snorkelling is found on east-side beaches though they are busy.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"no-cars\",\n      \"passage\": 7,\n      \"quote\": \"There are virtually no cars on Nusa Lembongan, and any business or local resident wishing to bring one to the island needs special permission from the village elders.\",\n      \"kind\": \"support\",\n      \"text\": \"The island has virtually no cars for visitors.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"snorkelling\",\n      \"passage\": 6,\n      \"quote\": \"Neither hawkers nor traffic mar the magnificent scenery; this is a fine place to just put your feet up and relax.\",\n      \"kind\": \"support\",\n      \"text\": \"This island offers good snorkelling without traffic hassle in clear water.\"\n    },\n    {\n      \"place\": 3,\n      \"need\": \"no-cars\",\n      \"passage\": 12,\n      \"quote\": \"During high tide, water may be a foot deeper in last 6 metres or so. While snorkeling, keep an eye out for the glass-bottom boats.\",\n      \"kind\": \"caution\",\n      \"text\": \"High tide makes the water quite deep near the shore.\"\n    },\n    {\n      \"place\": 3,\n      \"need\": \"vibe\",\n      \"passage\": 12,\n      \"quote\": \"The emerald seas, the tropical forests on one side of the road the coastline, and on other side the silken smooth silver sands and the sheer solitude make this beach a great place to relax.\",\n      \"kind\": \"support\",\n      \"text\": \"Sheer solitude makes this island suitable for relaxation.\"\n    },\n    {\n      \"place\": 4,\n      \"need\": \"no-cars\",\n      \"passage\": 17,\n      \"quote\": \"The densely forested island is still sparsely inhabited. Also it is surrounded by numerous white coral reefs, making it a haven for scuba divers from around the region.\",\n      \"kind\": \"support\",\n      \"text\": \"The island is sparsely inhabited and has no major roads.\"\n    },\n    {\n      \"place\": 4,\n      \"need\": \"snorkelling\",\n      \"passage\": 15,\n      \"quote\": \"Most resorts can arrange for speedboats or seabuses to take you to the beaches and small uninhabited islands nearby (such as Pulau Tulai, aka Coral Island) and Renggis island where the snorkelling is at its best.\",\n      \"kind\": \"support\",\n      \"text\": \"Snorkelling is excellent on Renggis island which is reached by boat.\"\n    },\n    {\n      \"place\": 4,\n      \"need\": \"budget\",\n      \"passage\": 15,\n      \"quote\": \"However, snorkelling is fantastic in front of most beaches and can rival that of any snorkelling trip at a fraction of the cost.\",\n      \"kind\": \"support\",\n      \"text\": \"Snorkelling here costs only a fraction compared to other trips.\"\n    },\n    {\n      \"place\": 4,\n      \"need\": \"vibe\",\n      \"passage\": 17,\n      \"quote\": \"In the 1970s, Time magazine selected Tioman as one of the world's most beautiful islands. The densely forested island is still sparsely inhabited.\",\n      \"kind\": \"caution\",\n      \"text\": \"This small island was chosen for its beauty but is very isolated.\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 5822,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 1024,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

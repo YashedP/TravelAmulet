@@ -1,0 +1,286 @@
+{
+ "id": "una-005",
+ "question": "I'm reading about a village called San Lorenzo de Vistamar on the Ecuador coast, what's the best hostel there?",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"I'm reading about a village called San Lorenzo de Vistamar on the Ecuador coast, what's the best hostel there?\", \"hybrid_rerank\", [\"Ecuador\"], []]": {
+   "places": [
+    {
+     "id": "wv-201743",
+     "title": "Mompiche",
+     "url": "https://en.wikivoyage.org/wiki/Mompiche",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Coastal Lowlands (Ecuador) > Mompiche",
+     "score": 0.5178254404643959,
+     "passages": [
+      {
+       "id": "511ff18e-967c-5dd5-800c-e3ace18d9828",
+       "section_path": "Sleep",
+       "text": "- DMCA Surf Hostal – the original Mompiche hostel, probably the most social in town\n- The Mudhouse Hostel – an eco-friendly hostel with cabanas\n- Hotel Bernabeth – a large (for Mompiche) hotel with a pool",
+       "score": 0.5178254404643959
+      }
+     ]
+    },
+    {
+     "id": "wv-21258",
+     "title": "Manta",
+     "url": "https://en.wikivoyage.org/wiki/Manta",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Coastal Lowlands (Ecuador) > Manta",
+     "score": 0.4038522887561986,
+     "passages": [
+      {
+       "id": "9d9954c9-dff6-5d12-912d-e8cb7f7bbee4",
+       "section_path": "Do > Beaches",
+       "text": "- San Lorenzo is 28 km from Manta. It is known for its diverse rock formations, caves, marine birds and the Island of the Silver. The months of June to September you can take in the incredible sight of hunchback whales as they pass from the north to south. San Lorenzo's forest, with an extension of 50 hectares, was declared a protected area to avoid its deterioration as an ecological area. Popular activities include surfing, sunbathing and whale-watching. The climb to the light house is amazing and often accompanied by views of blue-footed boobies.\n- Santa Marianita is in a rural area about 10 miles west of Manta. The perfect area for the capture of marine species. This 8 km beach invites the visitors to enjoy the warm waters enjoying the tranquility of this area. Telephone services are available here.\n- San Mateo is a thriving fishing village located on a cliff overlooking the sea 13 km west of Manta. The locals are very friendly, and a bit tipsy after a good catch. San Mateo is also known among surfers as the longest wave in Ecuador. The competition is stiff out on the water; the locals can be territorial.\n- Tarqui is a park of the shellfish where delicious local foods are prepared for your enjoyment. On this beach you can participate in recreational aquatic sports such as surfing, diving, sailing, body-boarding, and fishing, along with other outdoor sports such as beach soccer; and volleyball. It is located on the coastal highway midway between the airport and Manta. It can be identified by the large wooden fishing boats in various stages of construction. With the boat construction at this location, it has been nicknamed 'Noah's Ark Beach' by some tourists.",
+       "score": 0.4038522887561986
+      },
+      {
+       "id": "6cea5fb6-2413-53df-8e90-91bd9891a8cc",
+       "section_path": "Eat",
+       "text": "Manta has an amazing selection of fresh seafood. You can find fish, shrimp, octopus, calamari, clams, mussels, prawns, lobsters, crabs and scallops that are especially fresh and cheap. Ceviche and viche de pescado are traditional tropical dishes in Manta. Fresh coconut juice is always available on the beach, and other delicious fresh fruit juices and smoothies are available on the malecon.\n- Club Ejecutivo, Av. 2 and Calle 12 (Banco del Pichincha building).\n- El Mediterraneo, Malecon. Spanish.\n- Guen Roku, Malecón and Calle 16. International.\n- Martinica, via San Mateo. Italian and Ecuadorian typical. Really great food!\n- El Resero, Malecón opposite Hotel Oro Verde. Argentinian food, cheap and great service.\n- Mima, Calle 104 and Malecón. Seafood.\n- Palmeiras, Circunvalacion Norte. Seafood.\n- Restaurante Mexicano, Malecón and Calle 15. Mexican.\n- Paraná, Calle 17 and Malecón (close to the port). Seafood.\n- Restaurant Riviera, Calle 20 and Av. 12. Italian.\n- Shamu, Calle 11 No 1-12. Set meals.\nFor the more experienced traveler, there are many good restaurants along the beach (see above) which are a bit cheaper. Most food is well-prepared and safe for tourists to eat.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-2316",
+     "title": "Bahia de Caraquez",
+     "url": "https://en.wikivoyage.org/wiki/Bahia_de_Caraquez",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Coastal Lowlands (Ecuador) > Bahia de Caraquez",
+     "score": 0.31040047863536674,
+     "passages": [
+      {
+       "id": "193bc56f-5888-5f3d-86e5-38431640b881",
+       "section_path": "Sleep",
+       "text": "- Hostel Coco Bongo. Very friendly hostel. The ground floor is devoted to a bar and breakfast room in a garden setting. Up one flight, there is one very nice room with private bath and air-con for USD30.00. There are several communal rooms with bunk beds and shared bath that cost much less. A very nice balcony overlooks the park. There is a TV in the sitting room. The owner, Susy, is from Australia.\n- La Piedra, Av Virgilio Ratti 802. A modern hotel on the ocean at the tip of the peninsula. The two-story hotel is in a \"U\" shape which is open on the sea side. There is a swimming pool in the center of the \"U\". The restaurant balcony is over the ocean. The hotel looks extremely clean and convenient, although it occasionally runs out of hot water. The most expensive, although not a bad value at USD48 without breakfast.",
+       "score": 0.31040047863536674
+      },
+      {
+       "id": "32ffc119-c71d-5259-af7e-ba407f86659b",
+       "section_path": "Do > Isla Corazon Tours",
+       "text": "Isla Corazon (Heart Island) is a naturally heart-shaped mangrove island in the Chone River estuary. It is a nesting site for one of the Pacific's largest frigate bird colonies. During mating season, male frigate birds inflate a red sac on their throats and make loud, clicking calls. Local fishermen expanded the island through their mangrove restoration efforts and have since begun to offer canoe-led tours of the mangrove ecosystem. The island is now recognized as a National Wildlife Refuge and National Heritage Site.\nTours are offered directly through the local fishermen or can be arranged through E Ceibos Tours, Bahia Dolphin Tours (in Bahia) or Guacamayo Tours, with offices in Bahia and Canoa. Tours depart from Puerto Portovelo, a small village on the north side of the Chone River. To arrive from Bahia de Caraquez, take a boat taxi across the estuary to San Vicente. Then, catch a bus or taxi on the \"via Chone\" (route to Chone). Puerto Portovelo is just 7 km up the road. Bus rates average about 30 cents.\nTake a trip to Rio Muchacho Organic Farm. They offer 1-3 day tours with activities including horse treck to howler monkey forest and waterfall, making chocolate and coffee from the bean, making necklaces, bowls, and rings from natural materials, and lots more. They also offer volunteer programs for the farm and ecoschools. You can get more information on Rio Muchacho or other tours in Ecuador at their office in Bahia which also sells fair trade items.",
+       "score": 0.0
+      },
+      {
+       "id": "4b80f780-4453-56ef-8f5e-25ddeed029d0",
+       "section_path": "Get in",
+       "text": "You can get to Bahia de Caraquez by bus from Quito (8 hours) or Guayaquil (6 hours). Coming from Guayaquil there is a 5 hour ride offered by at least two bus companies (Reina del Camino and Coactur) that stops in Jipijapa (a good point to get on/off to go to Puerto Lopez) and Portoviejo, the capital of the Manabi state.\nBahia can also be reached by boat. There is a cheap passenger ferry (it's USD0.30 for a ten minute ride) from San Vicente, or you can ride the vehicle ferry for free.\nTo get to Bahía from Quito:\nThe only company that travels Quito-Bahía is called Reina del Camino. There are two kinds of buses; the executive and regular. The executive service is more comfortable and safer than the regular services. It costs only USD1–2 more and is well worth it.\nSecurity is very high on these buses and you will be frisked before getting on. You are not usually allowed to take day packs on the bus for security reasons. Remember to take a sweater with you on the bus as the air conditioning can get very cold.\nFrom Quito",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-22776",
+     "title": "Montañita",
+     "url": "https://en.wikivoyage.org/wiki/Monta%C3%B1ita",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Coastal Lowlands (Ecuador) > Montañita",
+     "score": 0.25303167795059417,
+     "passages": [
+      {
+       "id": "82903f49-1c40-50d3-bebd-8df515e5eaab",
+       "section_path": "Sleep",
+       "text": "- Hotel Casa del Sol, 100 m of the point break (300 m N, on the beach). Yoga and surf. Rustic hotel in front of the point break. Breakfast, Wi-Fi, hot water sometimes, and air-con. Owned-operated by Americans. Rooms are OK, but old and not the best in this part of the beach for the money you pay. Taco bar $1.50. Price: $25 double with private bath.\n- Hotel Funky Monkey, N of the village. Rooms with private and shared baths. Bar, restaurant, common area with satellite TV and pool table.\n- Hotel Montañita, N of the village. The biggest hotel in town, on the beach with 36 rooms with private baths, swimming pool, parking, and restaurant.\n- Kundalini Hostal. Small relaxing hotel at the bottom of the beach. Private bath. Hot water. Rustic cottage with ample garden in front of the sea. Check-out: 12:00. Price: $40 private.\n- Manglaralto Sunset Hostel, S of downtown, five min by car or a twenty min walk along the beach. In the quieter setting of Manglaralto, the hotel offers some of the most comfortable rooms in the area, some with air conditioner, each with large private bath and hot-water shower, independent entrance and multi-coloured hammock on portal. There is a café and bar in the hostel, 24-hr reception, travel info, lounge, and free parking. MasterCard and Visa accepted.",
+       "score": 0.25303167795059417
+      },
+      {
+       "id": "00d01cd0-e9fb-542d-8ef0-4f3bdefcf7e4",
+       "section_path": "Sleep",
+       "text": "- Hachuwa Hostal & Restaurant, Calle Guido Chiriboga y Vicente Rocafuerte. Very good value for the price. Simple but clean and modern rooms, some with balcony. In the heart of town, but just outside of the club's blast zone to be fairly quiet at night. No hot water, however. Price: $10.\n- Hostal Centro Del Mundo. Right across from the beach, this basic but tidy place offers both single and double rooms at about $8 per person, or you can sleep on one of the mattresses in the loft space for $4 a night. To find it, just walk along the beach (near the center of town). At times the water doesn't work, and if you are scared of \"cricket roaches\" you probably don't want to stay here. Price: USD4+.\n- Hostal Las Palmeras, Av 15 de Mayo y Javier Ledesma. Rooms with ocean view, a bit away from all the commotion of the centre of the town. Low season $10.\n- Hostal Papaya. Hostel and restaurant is in the center of the village. It has nice balconies, good food, and laundry service. TV room with armchairs.",
+       "score": 0.027890333378575553
+      },
+      {
+       "id": "cfdb21e5-d742-5394-bb34-d11433911b60",
+       "section_path": "Connect",
+       "text": "Most of the accommodations have decent Internet connection with wifi. There are a few Internet cafes and call centres around with similar prices:\n- Cyber Hostel, At the end of the busiest street. The cheapest Internet cafe in town. The connection is usually fast enough but the computers are slightly outdated. Hours: Open late. Price: $1 per hour.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-15753",
+     "title": "Isabela (Ecuador)",
+     "url": "https://en.wikivoyage.org/wiki/Isabela_(Ecuador)",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Galapagos Islands > Isabela (Ecuador)",
+     "score": 0.17879942269144333,
+     "passages": [
+      {
+       "id": "415321a2-6aff-55ba-a6a1-a734f5b2dbd6",
+       "section_path": "Sleep > Budget",
+       "text": "- Plaucio lodging house, in between the village and the harbour. This quiet friendly budget hostel is run by the very friendly artist Plaucio Alvarez. There are 3 simple cottages costing $10,- per person set in a nice cactus garden. Rooms have electricity, toilet and hot shower. Use of kitchen facilities.\n- Hostal Gran Pez, Barrio las Tintoreras cerca de Escuela Cornelio Izquierdo (follow the main street from the port for 5-10 minutes, it's the high green wooden house to the right). The two stories house built entirely from wood offers the cheapest rooms on Isabela which are very good-value and a big communal area with a kitchen on the second floor. Price: USD $8.\n- The Jungle.\n- Hostal Flamencos. Probably the best deal in town. The clean spacious rooms have air-conditioning, television, fridge, private bathroom with hot shower and a view on poza salinas, where sometimes flamingos can be seen. It's run by a friendly family who also serve meals. Price: The price is only $20 per person per night.\n- Casa Rosada. on the beach.\n- Hotel San Vincente Galapagos. is popular by travelers. It has a restaurant they also organize tours. There's room for 48 guests distributed in singles, doubles, and triples rooms. All rooms have air conditioners, hot water, private bathroom, and TV. The price is around $30 per person per night plus taxes and include the breakfast.\n- Gladis Mar, corner Pinzon Artesano / Tero. Clean rooms with private bathroom, use of the kitchen, the owner can book you tours and is helpful. Check-in: 12:00. Check-out: 8:30. Price: $15pp for a twin / fan (low season).",
+       "score": 0.17879942269144333
+      },
+      {
+       "id": "91cdd158-3c0c-56e1-8a41-be139b19854e",
+       "section_path": "Towns",
+       "text": "- Puerto Villamil. The largest town on the island and has accommodation and restaurants for tourist. Most of the inhabitants live in agriculture and fishing, but also tourism is growing. It's a nice place to hang out on the beach for a few days or do some snorkeling.\n- Santo Tomas. A collection of a few farms, barely large enough to have a name.",
+       "score": 0.0
+      },
+      {
+       "id": "945e7a47-366d-5bfe-a9c2-3ec6875a49ce",
+       "section_path": "Money",
+       "text": "There is one ATM (Cooperativa de ahorra y credito) in Puerto Villamil. It's located in calle Escalecias next to the supermarket \"el familion\". Very few locations accept credit cards, make sure to bring plenty of cash in case the ATM is not working.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-35579",
+     "title": "Tena",
+     "url": "https://en.wikivoyage.org/wiki/Tena",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Amazon (Ecuador) > Tena",
+     "score": 0.03747796377807748,
+     "passages": [
+      {
+       "id": "3dbaedaa-ad7c-5fa7-8cc6-63264a4692fc",
+       "section_path": "Sleep",
+       "text": "- Hostal Limon Cocha, Calle ITA 533. A popular German-run hostel which also has a connected tour company which organises rafting, kayaking and jungle expeditions. Price: Rooms from (shared bathroom/private) $8/$12 per person or dorm for $7.\n- Hostal \"Brisa del Rio\" (River breeze) on Orellana near the footbridge is a nice backpackers. The rooms are large and open and only about $7 a night. The staff are helpful and kind.\n- Terra Luna Lodge, Barrio Amazonas Road (5 min taxi ride from Central Park). Wonderful lodge just outside of town center. Quiet, pool, tropical garden, free WiFi, AC and widescreen TV. Check-in: 12:00. Check-out: 12:00. Price: $35 per person.\n- Zumag Sisa Hostel, between Avenida 15 De Noviembre and Calle Cuenca (from the bus terminal, it is a 5-minute walk along Avenida 15 de Noviembre towards the hospital Jose Maria Velasco Ibarra -- in front of the hospital there is a pharmacy with a red sign (it is part of the chain ”Farmacias Economicas”; on the left hand side you will see the entrance of the hostel). Family-run backpackers' hostel, good for meeting other travelers. The hostel has spacious kitchens, a barbecue area, a dining room, a laundry service, free Wi-Fi and a garage. In the terrace you will find hammocks and an outdoor room providing stunning views over the city and the surrounding forests. It's in a quiet, residential area. They have single and double rooms and dorms, all with private bathrooms and ventilation. They also offer a place for motorhomes and camping spaces. Check-in: 24h hr. Check-out: 13:00. Price: Dorm beds from $7, privates from $10 per person.\n- Itamandi Ecolodge, Rio Arajuno, Puerto San Pedro de Arajuno (35 km from Tena city). Jungle resort. Check-in: 12:00. Check-out: 9:00.",
+       "score": 0.03747796377807748
+      },
+      {
+       "id": "4af40722-b06c-57b0-a6e8-b626dc965bb0",
+       "section_path": "Do",
+       "text": "Tena is famous for the rainforest and rivers that surround it. The jungle, especially if you get outside the city 15 or 20 km, is impressive. First-timers will be changed forever after they lay their eyes on a pristine stretch of Amazon. There is no shortage of jungle guides or tour operators, many have offices in the center of town on Avenida 15 de Noviembre.\n- Rafting: Tena has reached near legendary status with whitewater enthusiasts since the 2005 World Rafting Championships were organized in the area by pioneers called Yacu Amu (now Rios Ecuador). Tena boasts the best rafting and kayaking in Ecuador. The jungle rivers on the Amazon side of the Andes are bigger and have more consistent flows than their west-Andean counterparts. They are also the cleanest and most scenic rivers in Ecuador. Ríos Ecuador offers a popular river called Jatunyacu, a fun river for people who have never been rafting before or people who are looking for big waves and excitement. The Jatunyacu is a grade 3 river. Ríos Ecuador also offers trips to other rivers in the area with grade 4+. But for more rafting, also look for River People. Caution is advised as some accidents have resulted from poor safety standards. Lower price may sometimes sacrifice safety or guide's salary.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-31236",
+     "title": "San Luis de Pambil",
+     "url": "https://en.wikivoyage.org/wiki/San_Luis_de_Pambil",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Andean Highlands (Ecuador) > San Luis de Pambil",
+     "score": 0.031388938488648405,
+     "passages": [
+      {
+       "id": "0debb757-11f0-5a7b-948f-39513b2ad113",
+       "section_path": "Sleep",
+       "text": "There is one small hotel, Hotel El Pambileno, with eight decent but un-inspiring rooms on the main plaza in San Luis, for about $5 per night. No need to book in advance - there's almost always space. The hotel can arrange guides etc. for you.",
+       "score": 0.031388938488648405
+      },
+      {
+       "id": "3c446582-00af-53be-a3a6-6b535f3ebb47",
+       "section_path": "Get around",
+       "text": "On foot. Or hire a horse to explore higher up the valley. Or arrange for a private vehicle to take you to sites of interest. Hitchhiking here is very easy as the locals are all very friendly.",
+       "score": 0.0
+      },
+      {
+       "id": "e0452c0d-a9a0-5960-b9d0-88dee70f0953",
+       "section_path": "Do",
+       "text": "Walk, trek, photograph, bathe in waterfalls, relax, watch birds, hire a horse, visit productive charity projects in local communities...\nGo river rafting on a traditional-style balsawood raft.\nTrek in the forest or up to the white rock (piedra blanca) with a local guide.\nVisit Aguardiente farms and distilleries.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-31269",
+     "title": "San Miguel (Ecuador)",
+     "url": "https://en.wikivoyage.org/wiki/San_Miguel_(Ecuador)",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Coastal Lowlands (Ecuador) > San Miguel (Ecuador)",
+     "score": 0.027992025473837993,
+     "passages": [
+      {
+       "id": "0771b5fd-38f2-5cd3-aab6-036eda18c2e0",
+       "section_path": "Sleep",
+       "text": "The only official place to sleep is the beautiful community hotel, a big wooden house on the top of the hill with great views on the river and the forest. It has about 10 rooms with shared bathroom, two big terraces, and a kitchen. Mattresses, bedclothes, and towels are new and very clean (2017). The hotel charges US$10 per person/night. Add another US$11 per day and you get three big meals. Mrs. Merlin Nazareno who is in charge of the hotel, can be reached by phone: 06 03035008. Usually, they have a free room, but as there is no other hotel, it is a good idea to call them a day or two before you arrive.",
+       "score": 0.027992025473837993
+      },
+      {
+       "id": "40af6f4e-a4dc-5619-93ca-de5b4ba11fa9",
+       "section_path": "Get around",
+       "text": "Right behind the community hotel of San Miguel begins dense rain forest. There is a several kilometre network of foot paths connecting various clearings in the forest where locals plant pineapples, cooking bananas or yucca. These foot paths can easily be used without guides. A GPS device might be useful for not getting lost.\nThe river is the best way to get around. Locals call it their “highway”. They will be happy to earn some money getting you around in their motorized canoes.\nIn March 2017, it was possible to rent a dugout canoe. This is a great way to have access to private transport. You can explore the Rio San Miguel, Rio Cayapas and several canals leading far into the land. It can be challenging to paddle against the currents during the rainy season.",
+       "score": 0.0
+      },
+      {
+       "id": "d0a5225a-85bf-50d7-b432-9fcd3ebcc732",
+       "section_path": "Get in",
+       "text": "There is a daily passenger boat to San Miguel from Borbón. The boat is run by the community of San Miguel. It’s their only way to transport people, food and other things between their community and the next access point to the public road net in Borbón. As this daily connection is financially challenging, they are happy about every passenger.\nThe daily passenger boat to San Miguel leaves at 09:30 from the river port of Borbón. A phone call one or two days beforehand will assure that they are waiting. A ticket for the 4-hour trip is US$10. To return to Borbón, the boat leaves at 02:00. This is due to the fact that at night and in the morning it doesn’t rain as much as in the afternoon. It is recommended to put your baggage in a large plastic bag so that it will not become wet if it rains.\nThere are no roads to San Miguel or any other community around. There are not even walking paths connecting it with other communities. The only way to get there is by boat.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-22790",
+     "title": "Montecristi",
+     "url": "https://en.wikivoyage.org/wiki/Montecristi",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Coastal Lowlands (Ecuador) > Montecristi",
+     "score": 0.026762394164708395,
+     "passages": [
+      {
+       "id": "2d998572-46c3-5d09-a605-469b7d737a96",
+       "section_path": "Sleep",
+       "text": "- Balcones del Cerro Hotel - Cabañas, calle san andres, callejon 7. Pool oasis and free breakfast. Price: $68.",
+       "score": 0.026762394164708395
+      }
+     ]
+    },
+    {
+     "id": "wv-29016",
+     "title": "Quito",
+     "url": "https://en.wikivoyage.org/wiki/Quito",
+     "kind": "city",
+     "country": "Ecuador",
+     "breadcrumb": "South America > Ecuador > Andean Highlands (Ecuador) > Quito",
+     "score": 0.0258578870709937,
+     "passages": [
+      {
+       "id": "c73fd471-a894-5736-8489-4cc0652cf3dc",
+       "section_path": "Sleep",
+       "text": "There are many of hostels and hotels in town to accommodate all types of visitors. Most people stay in the new town, which is closer to the nightlife. For travellers with very early departures or very late arrivals from Mariscal Sucre International Airport, as well as those who are not staying in Quito but continuing elsewhere should consider looking at accommodations in Tababela or Puembo for the convenience of not needing to make the 25-km journey.\nIn the old town it's hard to tell the quality of a hotel from the outside. Many of the best hotels have only an innocuous entry to the street, with the luxury only evident as you enter.",
+       "score": 0.0258578870709937
+      },
+      {
+       "id": "d6159c6e-3f78-5993-a8fe-fec68a94db32",
+       "section_path": "Sleep > Old Town > Budget",
+       "text": "- Community Hostel (Four blocks from Plaza Grande.), N6-78 Pedro Fermin Cevallos and Olmedo. A hostel in the historic district of Quito's Old Town. With a friendly staff and very clean environment. Price: Double $10 per person, Single $20.\n- Hotel Huasi Continental (Close to the crossing of Flores and Sucre.), Calle Flores 308. Nice and clean hotel in the old town with helpful staff. Note that some of the rooms facing the street can be a bit noisy. Price: Singles from $10.\n- Latins Rooftop House (former Latinos Brothers), Esmeraldas E1-71 Pichincha. Hostel across the street from the historic center. Staff is super friendly and helpful. Facilities are basic but clean. Price: $5.\n- The Secret Garden, Calle Antepara E4-60 y Los Rios, San Blas. Offers a roof terrace with a great view and herbs grown by the volunteer staff. Moreover there is a wonderful view of the older section of Quito. Has a great in-house travel agency to help sort out Galapagos, Amazon, etc. There are fires nightly and the staff cooks three-course meals every night. The hostel also offers breakfast for $2.80.",
+       "score": 0.013272063901919274
+      },
+      {
+       "id": "c9fae1eb-b7b9-5ddd-8cc5-af8c98e4da01",
+       "section_path": "Sleep > New Town > Budget",
+       "text": "- Aleida's Hostal, 559 Andalucía St. Aleida's Hostal is a laid-back, family-run hotel a block away from La Floresta's big 5-star hotels. The building is a beautifully restored three story house built in the 1950s with friendly staff and a sunny courtyard in the front. Spanish and English are spoken and services include wireless internet, laundry, book exchange, and more. Breakfast included in the restaurant downstairs. Price: $32.\n- El Cafecito Cafe, Luis Cordero E6 43 (in La Mariscal). Previously also a hostel, this is a cafe that also serves light meals and has a bar.\n- Hostal El Centro Del Mundo, José Calama, E7-46, La, Mariscal Foch. Has affordable rooms, a trilingual owner Pierre, and is a great spot for backpackers. Television room and free rum and coke nights three times a week. Food is also available. Showers aren't very hot though. Price: $5.60.\n- Hostel Belmont Plaza, E3-78, José de Antepara. Rooftop kitchen and terrace with great views over the city, TV room with DVDs and SNES, free use of washing machines, free internet, free tea/coffee/aromaticas all day, friendly family run place, 2 mins from Itchimbia park - more great views. $6 per person per night.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\n  \"thought\": \"The user is asking for the best hostel in a specific location (San Lorenzo de Vistamar) mentioned as being on the Ecuador coast; this information can be found in a printed travel guide.\",\n  \"verdict\": \"answerable\",\n  \"months\": [],\n  \"regions\": [\n    \"Ecuador\",\n    \"San Lorenzo de Vistamar\"\n  ],\n  \"not_regions\": [],\n  \"budget_amount\": null,\n  \"budget_currency\": null,\n  \"budget_period\": null,\n  \"budget_level\": null,\n  \"trip_days\": null,\n  \"traveller\": null,\n  \"place_kind\": \"city\",\n  \"temperature\": null,\n  \"dry\": false,\n  \"needs\": [\n    {\n      \"words\": \"the best hostel there\",\n      \"label\": \"accommodation\",\n      \"kind\": \"guide\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1484,
+    "cached_input_tokens": 1446,
+    "cache_write_tokens": 0,
+    "output_tokens": 211,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

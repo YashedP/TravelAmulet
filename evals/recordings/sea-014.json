@@ -1,0 +1,341 @@
+{
+ "id": "sea-014",
+ "question": "Escaping a grey European January. Where is it reliably warm by day without a long-haul flight? Canaries, Egypt, Red Sea, that sort of distance",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"Escaping a grey January. Where is it reliably warm by day without a long-haul flight? Canaries, Egypt, Red Sea, that sort of distance\", \"hybrid_rerank\", [\"Canary Islands\", \"Egypt\", \"Red Sea\"], []]": {
+   "places": [
+    {
+     "id": "wv-10877",
+     "title": "El Quseir",
+     "url": "https://en.wikivoyage.org/wiki/El_Quseir",
+     "kind": "city",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Red Sea Coast > El Quseir",
+     "score": 0.0030585858137509333,
+     "passages": [
+      {
+       "id": "17ad6fa1-843f-5349-91fa-84400d2cda2f",
+       "section_path": "Understand",
+       "text": "El Quesir is one of the few cities on the Red Sea with some sort of history. It was a crucial harbour for goods from the far east (silk, spices) which got transported with caravans to the Nile. On the way back the caravans brought pilgrims and wheat to ship them to the Arabian peninsula.\nThe city of around 18,000 people is surrounded by coral reefed beaches, and hotels. We probably live in the early stages of this coast becoming another Sharm. It still retains its charm with the locals, and the hotels are impeccable.\nClimate:\nClimate in El Quseir by month (average low to high, rain and snow): Jan 13.8 to 21.9°C, 0.0 mm; Feb 14.3 to 22.6°C, 0.0 mm; Mar 16.4 to 24.5°C, 0.0 mm; Apr 19.7 to 27.1°C, 0.0 mm; May 22.7 to 29.8°C, 0.0 mm; Jun 25.4 to 31.8°C, 0.0 mm; Jul 26.1 to 32.6°C, 0.0 mm; Aug 26.4 to 32.7°C, 0.0 mm; Sep 25.0 to 31.6°C, 0.0 mm; Oct 22.4 to 29.3°C, 1.0 mm; Nov 17.8 to 24.7°C, 1.0 mm; Dec 15.5 to 23.2°C, 1.0 mm.\nThe climate is sunny and very dry. Rainfall is almost non-existent. Summer days are very hot and summer nights are quite hot. Winters are warm with cool nights. It has one of the warmest night temperatures of any city or resort in Egypt.",
+       "score": 0.0030585858137509333
+      },
+      {
+       "id": "4438f21d-8dff-5448-9003-903f27295f84",
+       "section_path": "Buy",
+       "text": "Around the fortress you can find the normal Egyptian souvenirs.",
+       "score": 0.0
+      },
+      {
+       "id": "734c9cdb-2e1f-523b-8436-ffc6964035c8",
+       "section_path": "Get in",
+       "text": "There are Buses from the Upper Egypt Bus Company twice a day. From Hurghada and other neighbouring cities you can get the old Peugeot Taxis (shared between 7 passengers) for about LE20. and from Marsa Alam airport.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-29417",
+     "title": "Red Sea Coast",
+     "url": "https://en.wikivoyage.org/wiki/Red_Sea_Coast",
+     "kind": "region",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Red Sea Coast",
+     "score": 0.0017824067138780735,
+     "passages": [
+      {
+       "id": "2bb2ae16-0047-5092-b1ae-0edb6ef63c88",
+       "section_path": "Get in",
+       "text": "By plane:\nThere are airports at Hurghada (HRG) and Marsa Alam (RMF, 60 km north of that city). Both have frequent direct flights from Europe: most visitors are on package holidays, but the carriers offer flight-only deals. There are also flights by Egyptair and others daily from Cairo, and less often from other Egyptian cities and Saudi Arabia.\nBy road:\nBuses, long-distance taxis and private cars ply the long desert roads from Cairo and Luxor.\nBy boat:\nFerries sail between Hurghada and Sharm el-Sheikh in Sinai. During the pilgrimage season they also cross to Saudi Arabia but are not sailing in 2020. There are no ferries through the Suez Canal. See also Ferries in the Red Sea.\nBy train:\n6 trains per a day run from Cairo to Port Suez, taking a little over two hours. But there is little onward transport along the coast, you might have to backtrack to Cairo to reach the beach resorts.",
+       "score": 0.0017824067138780735
+      },
+      {
+       "id": "d512b15c-6c4f-5ca9-ba98-08289617e6f2",
+       "section_path": "Understand",
+       "text": "The Red Sea Cost is a string of beach resorts line the coast, and offshore is a long chain of coral reefs. It is a popular region for western visitors because of its warm dry climate year-round, its clear waters with excellent diving and other activities, its well-developed amenities and many direct flights from Europe.\nThere have long been hopes of a highway between Egypt and Sudan—it is absurd that in the 21st century the only surface link is by the dilapidated ferry between Aswan and Wadi Halfa. Hopes have at last translated into construction, and a highway has been built from Ras Hadarba on the border all the way to Port Sudan, where it connects with the rest of Sudan's road network. The quality of that highway, what use is permitted, and plans to open the border crossing, all remain unknown as of April 2020.",
+       "score": 0.0013791950407335669
+      },
+      {
+       "id": "a8ac83f8-69b3-5849-b978-6fc2e61e742a",
+       "section_path": "Get around",
+       "text": "All the resorts lie along Highway 65, the route from Cairo down to the Sudan border, so there is at least a daily bus between these towns (though it may run full, and fly past intermediate points). The towns themselves straggle for miles along the highway or have outlying \"resort villages\"; local buses serve some routes but you will probably need a taxi.\nDive boats sail out to the Red Sea reefs and wrecks, which are too far out for a swim from shore. Liveaboards reach the sites beyond the range of day-boats.",
+       "score": 0.0002954727538595466
+      }
+     ]
+    },
+    {
+     "id": "wv-32394",
+     "title": "Sharm el-Sheikh",
+     "url": "https://en.wikivoyage.org/wiki/Sharm_el-Sheikh",
+     "kind": "city",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Sinai > Sharm el-Sheikh",
+     "score": 0.001125839031099451,
+     "passages": [
+      {
+       "id": "769a99f4-26fc-57bd-9017-01db48b058bb",
+       "section_path": "Understand",
+       "text": "President Hosni Mubarak (in office 1981-2011, died 2020) was very supportive of this; he raked in a dubious fortune from it but it meant that Sharm saw little of the turmoil of the \"Arab Spring\" at first. However, in 2005, 88 people were killed by a series of bombs across town, 2006 saw bombings in Dahab, and the long-running Sinai insurgency began in 2011. In 2015 an airliner was downed shortly after take-off from Sharm, killing all 224 aboard. This plus attacks elsewhere across Egypt utterly blighted tourist visits, as they were intended to do. Better security and a lull in attacks led to resumption of tourist flights in late 2019, and the city was just beginning to recover when in 2020, the COVID-19 pandemic again shut down trade.\nClimate in Sharm el-Sheikh by month (average low to high, rain and snow): Jan 13.8 to 22.2°C, 2.8 mm; Feb 14.6 to 23.6°C, 0.1 mm; Mar 17.3 to 26.4°C, 1.6 mm; Apr 20.6 to 30.4°C, 0.2 mm; May 24.3 to 34.7°C, 0.5 mm; Jun 27.0 to 37.5°C, 0.0 mm; Jul 28.3 to 38.3°C, 0.0 mm; Aug 28.8 to 38.2°C, 0.0 mm; Sep 27.0 to 36.1°C, 0.0 mm; Oct 24.1 to 32.5°C, 1.6 mm; Nov 19.6 to 27.8°C, 2.2 mm; Dec 15.6 to 23.9°C, 1.1 mm.\nThe climate is very dry, with sometimes no rain all year. Summer days are blisteringly hot and the nights are warm to hot. In winter, the days are shirt-sleeve warm but the nights and the sea are cold: there's often a shimal, a cold wind blowing from the north.",
+       "score": 0.001125839031099451
+      },
+      {
+       "id": "f6491758-0575-5123-ac56-891eee9603f6",
+       "section_path": "Get in",
+       "text": "See Sinai for information on the Sinai visit pass, which allows visa-free travel for up to 14 days.\nBy plane:\n- Sharm el-Sheikh Airport (SSH). The largest airport in the Sinai, it receives plane-loads of charter tourists daily in the winter high season. The principal airline for local flights is EgyptAir. There are 2 terminals that are next to each other. Terminal 1 is the new one with Egypt Air and Easy Jet. Coming from Rome, Milan, Naples, Venice and Vienna there are ultra low-cost flights operated by WizzAir.\nIf you are from the EU or the USA, you will need a visa only if you plan to go out of the Sharm area (such as Ras Mohammed bus or boat, Cairo, St Catherine's). It can be bought on arrival (price seems to vary day to day, make sure you have £25, US$25, or €25 handy.\nFor departures: timetable shows only nearest 1-2 hours, makes you watch over the row of check-in desks for your flight number.\nBy plane > Airport cafes:\nCafes after security check are: Sbarro (overcrowded), Cafe Europa (on the back of the lounge, less crowded): sandwiches, coffee, Egyptian sweets; an outlet of the Caffè Ritazza international chain (also in Athens, Budapest, Madrid, Milan, London, Paris, New York, Stockholm, Zurich, Vienna) is coming soon.\nBy plane > Shops in the airport:\nAfter security check: Patisserie offers lukum, halva and other Egyptian sweets.\nBy boat:\nFerry services between Hurghada on the mainland Red Sea Coast and Sharm were suspended in 2018. The high-speed catamarans used to be run by La Pespes.\nSharm El Sheikh Marine Port is along the southern entry road, about 1 km southeast of the old market.",
+       "score": 0.00036426939192821635
+      },
+      {
+       "id": "05e0a694-3ec3-5e9e-be59-0cfc4799c30f",
+       "section_path": "Go next",
+       "text": "- Dahab is a small and relaxing resort 90 km north of Sharm, with snorkelling, diving and other sports. The signature dive is the \"Blue Hole\".\n- Cairo and especially Giza has all the classical sights of ancient Egypt. Lots of day trips but it deserves several days to explore.\n- Hurghada, if the ferry from Sharm resumes, puts you on the road to fabulous Luxor.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-15268",
+     "title": "Hurghada",
+     "url": "https://en.wikivoyage.org/wiki/Hurghada",
+     "kind": "city",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Red Sea Coast > Hurghada",
+     "score": 0.000585732796045098,
+     "passages": [
+      {
+       "id": "0d76a382-47a5-5a69-bb95-a6f46490b5c3",
+       "section_path": "Do",
+       "text": "If you were to choose to stay in your hotel complex for the duration of your break, you would miss out on much more than you bargained for. Swimming in the warm sea, windsurfing, para sailing, jetski, good shopping, excellent and varied cuisine from around the world are just a few things to mention, but there is more:\n- Cruise across the Red Sea to the uninhabited island of Giftun surrounded by magical coral gardens. Enjoy a lazy day on the white sand or swim among the coral reefs. The reefs near the island have many fish and corals which makes it ideal for snorkelling. There are many types of boat trips available, from half day pirate cruises for youngsters to adult only day cruises.\n- Quad-biking hundreds of miles into the Sahara desert for tea with a Bedoin tribe, then camel-riding across Biblical plains to see remote and ancient wonders. For a desert adventure, you can also ride motorbikes or beach buggies into the desert.\n- You can also ride a glass bottom boat on which you can see the amazing coral reefs and underwater scenery.\n- In the evening, you can go for a walk in the promenade area for some traditional cafes, shopping, or dining. There is a bowling and family entertainment center close by as well as a few malls and restaurants. Night life usually begins quite late, and you can find some clubs in close proximity to the promenade.",
+       "score": 0.000585732796045098
+      },
+      {
+       "id": "e087aee7-d518-50c0-8a9e-ee66a5d6712a",
+       "section_path": "Get in",
+       "text": "By taxi:\nLong-distance \"servees\" taxis run from Hurghada bus station in El Hegaz Street (which you can reach by bus 4 or 7, or by local taxi). These run to all major cities in Egypt, but consider them especially for the run to Luxor, where the time saved by flying is less compelling.\nWith 2 or 3 of you, you could negotiate a private long-distance taxi; again, the journey to Luxor works well this way. And unlike a \"servees\", the driver will pause at antiquities and photo opportunities on the way.\nBy boat:\nFerry services between Hurghada and Sharm el-Sheikh, on the Sinai peninsula, were suspended in 2010, and no resumption is in sight.\nA fast-cat ferry runs between Safaga, 50 km south of Hurghada, to Diba (or Duba) in Saudi Arabia. As this route carries a lot of pilgrims and trucking, it's not been hit by the tourist downtown. You'll need to have sorted your Saudi visa well in advance.",
+       "score": 0.0002595897749058399
+      },
+      {
+       "id": "2e5d7e56-67bf-5bf1-ae0d-a7f30236bdd7",
+       "section_path": "See",
+       "text": "Hurghada does not have many spectacular sights except for the Red Sea. However, daily one- or two-day trips are available into both Luxor and Cairo. The Nile at Luxor is popular, as are the Great Pyramids and the Sphinx in Giza, Cairo.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-10675",
+     "title": "Egypt",
+     "url": "https://en.wikivoyage.org/wiki/Egypt",
+     "kind": "country",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt",
+     "score": 0.000529638226107882,
+     "passages": [
+      {
+       "id": "53a8960f-349c-58d5-8cb0-2cc8d482bd79",
+       "section_path": "Understand > Climate",
+       "text": "Because of this risk, one should be careful when venturing out into the desert or camping in certain areas, as water can suddenly rush down from the nearby mountains and hills. It can sometimes carry quite a strong current that has been known to break down homes of rural people who build their homes from mud, bricks, and other weak materials. Poor people might drown in the floods, which is strange for a desert country that doesn't receive much precipitation.\nAlso, in higher elevations such as on top of the Sinai mountains, temperatures can drop much more than the surrounding areas, allowing for snowfall in winter months, since temperatures can drop down to below freezing, as well as formation of frost even in the low lying desert areas where the temperatures are generally several degrees colder than in the cities.\nDecember, January and February are the coldest months of the year. However, winter days in southern places in the Nile Valley are warmer, but their nights are as cool as northern places.\nVisitors should be aware that most houses and apartments in Egypt do not have central heating like countries with colder climates, because the main weather concern in Egypt is the heat. Therefore, even though the weather might not be so cold for a westerner, inside the apartment it might be colder during the day but the temperature indoors is more stable than outdoors. In Cairo, in indoor buildings without air-conditioning, temperatures are about 15°C (59°F) on the coldest winter days and about 34°C (93°F) on the hottest summer days.",
+       "score": 0.000529638226107882
+      },
+      {
+       "id": "59d95dda-b64c-5bf5-b9a2-88e9611560ea",
+       "section_path": "Understand > Climate",
+       "text": "Hail is also not uncommon, especially out in the desert where the weather is usually colder and allows for soft hail to fall and even frost to form on non-rainy days.\nIn the Sinai Mountains and also the Red Sea mountains, which stretch along the east side of the country along the shore of the Red Sea, there is generally more rain than the surrounding desert, as rain clouds tend to develop when warm air evaporates and rises as it moves across higher terrain. Floods in these areas are a common weather phenomenon as so much rain can fall in a very short amount of time (often a day or two), with thunder and lightning as well. Because of the desert and lack of abundant vegetation, the water from the rain quickly falls down across the hills and mountains and floods local areas. Every year there are stories in the local newspapers about flash floods in areas of the Sinai and also in Upper Egypt (southern Egypt) such as in Assiut, Luxor, Aswan, and Sohag. These floods, however, only generally happen two or three times a year, and do not happen at all in some years. When they happen, though, it is often in early times of the season such as in September or October, or in late winter such as February. Because of this risk, one should be careful when venturing out into the desert or camping in certain areas, as water can suddenly rush down from the nearby mountains and hills.",
+       "score": 0.00021529892548832917
+      },
+      {
+       "id": "b706842f-ef5f-5e91-aa3a-6af82555698b",
+       "section_path": "Get in > By plane",
+       "text": "Caution: It's forbidden to arrive from another country with a scheduled flight and then depart from Egypt with a charter flight. In the past passengers could not board the flight because of that and had to buy a new flight ticket.\nEgypt has several international airports:\nCairo International Airport is the primary entry point and the hub of the national carrier, Egyptair. Sphinx International Airport is Cairo's second airport, 45 km west of the city, and served by a handful of low-cost carriers. Capital International Airport is the newest airport, opened in 2019, to serve the yet-unnamed new capital of Egypt.\nBorg el Arab International Airport serves all flights into Alexandria.\nHurghada International Airport is a major airport for budget tourists coming into Egypt and staying along the Red Sea. Many airlines to Hurghada can be booked without paying for a holiday package. Sharm El Sheikh International Airport is another of the cheapest options to get into Egypt.\nFurther up the Nile, Luxor International Airport receives international scheduled flights, mostly from Europe, and charter flights.\nEgypt's other international airports are in Aswan, Marsa Alam, Assiut, El Alamein,\nMarsa Matruh, Sohag, and Taba.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-196548",
+     "title": "Gilf Kebir National Park",
+     "url": "https://en.wikivoyage.org/wiki/Gilf_Kebir_National_Park",
+     "kind": "park",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Western Desert > Gilf Kebir National Park",
+     "score": 0.0004627550785867765,
+     "passages": [
+      {
+       "id": "64dcb9e2-482e-50cf-81f4-3a591c690591",
+       "section_path": "Understand > Climate",
+       "text": "The best travel time is November to early March.\nThe climate is warm to hot and dry all year round. Rainfall is an absolute exception. The rain rarely lasts longer than a few minutes. Heavy rainfall can occur every few years. In December and January, temperatures can drop below 0°C.\nChamsīn (Arabic :خماسين‎, Chamāsīn, orخمسين‎, Chamsīn) are hot south and south-east winds that churn up and sweep away the desert sands. The cause of the emergence are low pressure areas in the Mediterranean region. The storms can occur all year round; their main season is from March to May, they also occur more frequently in autumn. The storms last for several days in large parts of Egypt. Far more dangerous, but more localized, are the sand whirlwinds called Soba'a. Here you have to protect your eyes and electronic devices in any case. The storms often contribute to flight plans being disrupted.",
+       "score": 0.0004627550785867765
+      }
+     ]
+    },
+    {
+     "id": "wv-37311",
+     "title": "Upper Egypt",
+     "url": "https://en.wikivoyage.org/wiki/Upper_Egypt",
+     "kind": "region",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Upper Egypt",
+     "score": 0.00033497404564325137,
+     "passages": [
+      {
+       "id": "0bfb039d-873c-5290-b845-8157f862abbe",
+       "section_path": "Get in",
+       "text": "By plane:\nAswan (ASW) and Luxor (LXR) have flights at least daily from Cairo; Luxor has direct flights from Europe.\nBy train:\nSixteen trains run daily from Cairo to Luxor, taking 10 hours; some start from Alexandria or Giza. A dozen of them continue south, stopping at Esna, Edfu and Kom Ombo, and taking 13 hr in all to reach Aswan. This means you can avoid arrival or departure at strange hours. Five of them are called \"Ordinary trains\", very cheap and basic, and stopping at multiple wayside halts. They are misery for an overnight journey but fine for day-time travel. There are many restrictions on what tickets a visitor can buy, but they all have workarounds, see Egypt (Get around) for more.\nBy bus:\nLong distance buses ply all the way up the Nile valley to Aswan.\nBy road:\nAs well as the route up the valley, highways cross the desert from the coast, e.g. from Hurghada. If you use a taxi, which is often a good deal, then negotiate with the driver for a stop-off at one or more of the temple towns along the way.\nBy boat:\nThere are no scheduled ferries along the Nile, but a felucca cruise on the Nile between Luxor and Aswan will include stops at the temple towns between. Larger river cruisers also sail, but are often suspended because of insufficient water in the Nile.\nA dilapidated ferry sails once or twice a week across Lake Nasser to Wadi Halfa in Sudan; you will need to sort out your visa well in advance. Remarkably, there is no road between these two countries, so this is the only surface connection. The ferry does not call at Abu Simbel.",
+       "score": 0.00033497404564325137
+      },
+      {
+       "id": "f2bfb01b-3a9a-5bc4-af78-405a1ee5a2f1",
+       "section_path": "Go next",
+       "text": "- Downstream through Middle Egypt to Cairo is the obvious next step.\n- Highways cross the desert to the Red Sea Coast, for instance Luxor to Hurghada is a 4-hr drive.\n- Terra nullius: neither Egypt nor Sudan acknowledge Bi'r Tawīl on their border. It won't be touristy, that is for sure.",
+       "score": 5.775273406746807e-05
+      },
+      {
+       "id": "02c6960f-e0ba-5093-b4b3-a952c79d05fa",
+       "section_path": "Get around",
+       "text": "- There are flights from Aswan to Abu Simbel (ABS), and it is often done as day-trip by air.\n- Road and railway link all the towns along the Nile. It is not worth flying between Aswan and Luxor.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-33234",
+     "title": "Soma Bay",
+     "url": "https://en.wikivoyage.org/wiki/Soma_Bay",
+     "kind": "city",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Red Sea Coast > Soma Bay",
+     "score": 0.0002749724795386614,
+     "passages": [
+      {
+       "id": "6184a01b-a890-5f33-b73b-7e09f4503651",
+       "section_path": "See",
+       "text": "Nearby day trips include:\n- Monasteries of St. Paul and St. Anthony\n- The Roman ruins of Mons Porphyrites and Mons Claudianus\n- The Fortress of El-Quseir\n- Wadi Hammamat.",
+       "score": 0.0002749724795386614
+      },
+      {
+       "id": "13af6765-76e2-5cef-b19e-45ebef51dbff",
+       "section_path": "Get in",
+       "text": "To enter Soma Bay, some hotels, diving centres and clubs may require an entry QR code. This is usually arranged by the hotel or activity provider after booking. Travellers may be asked to send passport details in advance, so it is better to confirm the entry procedure before travelling, especially for day visits.\nBy plane:\nSoma Bay is easily reached through Hurghada International Airport, which has charter and scheduled flights from many European cities, as well as domestic connections through Cairo. The drive from Hurghada Airport to Soma Bay usually takes about 50–65 minutes, depending on traffic, hotel location and resort access.\nHotels and tour operators often arrange airport transfers for package guests. Independent travellers can use a taxi, hotel shuttle or pre-booked private transfer. For longer resort transfers, confirm the total fare before travel, ideally per vehicle rather than per person, and make sure the exact hotel name is included.\nBy car:\nSoma Bay is accessible by private car from Hurghada, Safaga and Cairo. From Hurghada, the route follows the coastal road south past Makadi Bay before turning towards the Soma Bay resort area. From Cairo, the drive follows the Red Sea coast road for much of the journey; it is a long trip, but the road is generally direct and has places for rest stops.\nFor self-driving or taxi journeys, keep the hotel name and map location ready, as Soma Bay includes several hotels and resort entrances. At resort or checkpoint access points, confirm in advance whether any entry procedure or hotel QR code is required.",
+       "score": 0.0
+      },
+      {
+       "id": "4d970edd-09ba-5f0f-8416-c87b4247b90e",
+       "section_path": "Go next",
+       "text": "- Luxor – In the Nile Valley, 3 hr away by car from Soma Bay. With Egypt's ancient sites: the Valley of the Kings and Queens, the Karnak and Luxor Temples. Most of the Soma Bay hotels can arrange day or over-night trips.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-38919",
+     "title": "Western Desert",
+     "url": "https://en.wikivoyage.org/wiki/Western_Desert",
+     "kind": "region",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Western Desert",
+     "score": 0.00020546128473458461,
+     "passages": [
+      {
+       "id": "55f6a491-00f8-56b4-8be0-1737f5c96643",
+       "section_path": "Get in",
+       "text": "- By bus or long-distance taxi. There are no flights, and trains no longer run to Siwa or Kharga. For Siwa it's possible to take the train to Mersa Matruh on the coast, then a bus.",
+       "score": 0.00020546128473458461
+      },
+      {
+       "id": "a0e8346d-1bb5-5d0b-a354-91b73937a491",
+       "section_path": "Understand",
+       "text": "For instance the aquifer at Siwa continues all the way into Libya, where it emerges as the Jaghbub oasis. They're all wildlife habitats eg for migratory birds, which gorge on the insects and grubs.\nThe Sahara is believed to alternate between fertile and desert over the 20,000 year cycle of the precession of the earth's axis of rotation, which alters the season of the North African Monsoon. So it turned to desert 5,000 years ago, leaving dried river beds with crocodiles in isolated pools, ruins among the sand dunes, and pushing migration and social change in pharaonic times. Unless disrupted by other climate change, it could again become savannah in another 15,000 years. But if the fossil waters are 40,000 years old, that's two cycles ago, suggesting that the latest \"green\" was poor, and so the next might be. In any case the water will be used up as quickly as Egypt's oil reserves unless tightly managed, and tourist resorts are notoriously profligate users of water. So there's a tension over how much development these oases can take.\nOne group of travellers who came to grief trying to get in was the army of Cambyses II, son of Cyrus the Great of Persia. Circa 534 BCE he faced rebellion in Egypt and dispatched a great army (which grows and grows in the telling) from Luxor towards Siwa. They vanished utterly. Herodotus a century later wrote that they were engulfed by desert sand storms. This seems unlikely, and no trace has ever been found, despite the capabilities of metal detectors and satellite photography. Perhaps they were heading somewhere else and people have looked in the wrong place. Perhaps they were a \"ghost army\" drawing pay and rations but with no real soldiers.",
+       "score": 0.0
+      },
+      {
+       "id": "8e1b8f8f-bb43-5d0a-ab1e-f311052b355b",
+       "section_path": "Go next",
+       "text": "- Anywhere but Libya: this border is closed throughout.\n- Back to the Nile at Cairo or Qena is the usual onward route, but from Siwa you can reach the Mediterranean coast at Mersa Matruh.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-195295",
+     "title": "Ain Sokhna",
+     "url": "https://en.wikivoyage.org/wiki/Ain_Sokhna",
+     "kind": "city",
+     "country": "Egypt",
+     "breadcrumb": "Africa > North Africa > Egypt > Red Sea Coast > Ain Sokhna",
+     "score": 0.00020311939052019144,
+     "passages": [
+      {
+       "id": "35dc3fb1-1b7c-5f54-903e-8463166c9a13",
+       "section_path": "Sleep",
+       "text": "- Mövenpick El Sokhna.\n- Stella Di Mare Grand Hotel.",
+       "score": 0.00020311939052019144
+      },
+      {
+       "id": "cb49eeca-a22c-54b4-8c39-e2696d9e6111",
+       "section_path": "",
+       "text": "Ain Sokhna (Arabic: العين السخنة) is a port and resort town along Egypt's Red Sea Coast situated 55 km south of Port Suez and approximately 120 km east of Cairo.",
+       "score": 0.0
+      },
+      {
+       "id": "dcd63a44-2fd8-5d06-8b8d-ab3669a5d7b6",
+       "section_path": "Get in",
+       "text": "The high-speed railway linking Ain Sokhna with the New Administrative Capital, southern parts of Cairo and El Alamein is expected to partially open in 2025. Until then long-distance bus or taxi is the main mode of transport.\n- Ain Sokhna railway station. Site of the future high-speed railway station.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {
+  "get_climate {\"place_id\": \"wv-10675\", \"month\": null}": "{\"status\": \"ok\", \"place\": \"Egypt\", \"at\": \"Cairo\", \"years\": \"2021-2025\", \"months\": [{\"month\": 1, \"high_c\": 20.6, \"low_c\": 10.3, \"high_f\": 69, \"low_f\": 51, \"wet_days\": 1}, {\"month\": 2, \"high_c\": 20.6, \"low_c\": 9.9, \"high_f\": 69, \"low_f\": 50, \"wet_days\": 2}, {\"month\": 3, \"high_c\": 25.2, \"low_c\": 12.6, \"high_f\": 77, \"low_f\": 55, \"wet_days\": 1}, {\"month\": 4, \"high_c\": 30.8, \"low_c\": 16.0, \"high_f\": 87, \"low_f\": 61, \"wet_days\": 0}, {\"month\": 5, \"high_c\": 34.3, \"low_c\": 19.4, \"high_f\": 94, \"low_f\": 67, \"wet_days\": 0}, {\"month\": 6, \"high_c\": 37.5, \"low_c\": 22.3, \"high_f\": 100, \"low_f\": 72, \"wet_days\": 0}, {\"month\": 7, \"high_c\": 39.1, \"low_c\": 24.2, \"high_f\": 102, \"low_f\": 76, \"wet_days\": 0}, {\"month\": 8, \"high_c\": 38.6, \"low_c\": 24.5, \"high_f\": 101, \"low_f\": 76, \"wet_days\": 0}, {\"month\": 9, \"high_c\": 35.9, \"low_c\": 22.9, \"high_f\": 97, \"low_f\": 73, \"wet_days\": 0}, {\"month\": 10, \"high_c\": 31.1, \"low_c\": 19.6, \"high_f\": 88, \"low_f\": 67, \"wet_days\": 0}, {\"month\": 11, \"high_c\": 27.1, \"low_c\": 16.3, \"high_f\": 81, \"low_f\": 61, \"wet_days\": 1}, {\"month\": 12, \"high_c\": 22.1, \"low_c\": 12.3, \"high_f\": 72, \"low_f\": 54, \"wet_days\": 1}]}",
+  "get_climate {\"place_id\": \"wv-29417\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}",
+  "get_climate {\"place_id\": \"wv-32394\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}",
+  "get_climate {\"place_id\": \"wv-10877\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}",
+  "get_climate {\"place_id\": \"wv-33234\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}",
+  "get_climate {\"place_id\": \"wv-15268\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}",
+  "get_climate {\"place_id\": \"wv-196548\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}",
+  "get_climate {\"place_id\": \"wv-37311\", \"month\": null}": "{\"status\": \"unavailable\", \"reason\": \"source_limit\", \"message\": \"The climate of this place is unknown today. The source's limit is reached.\"}"
+ },
+ "replies": [
+  {
+   "text": "{\"thought\": \"The user wants to escape the cold of January in Europe, specifically looking for reliable warmth during the day and asking if the trip should avoid long-haul flights.\", \"verdict\": \"answerable\", \"months\": [1], \"regions\": [\"Canaries\", \"Egypt\", \"Red Sea\"], \"not_regions\": [], \"budget_amount\": null, \"budget_currency\": null, \"budget_period\": null, \"budget_level\": null, \"trip_days\": null, \"traveller\": null, \"place_kind\": null, \"temperature\": \"warm\", \"dry\": false, \"needs\": [{\"words\": \"reliably warm by day\", \"label\": \"reliable warmth\", \"kind\": \"weather\"}]}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1492,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 152,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"thought\": \"Places 2, 3, 4, 7, and 9 describe Red Sea Coast locations in Egypt which explicitly have a warm dry climate year-round suitable for January. Place 5 warns of freezing temperatures in January in the Western Desert, making it unsuitable. The question asks for reliable warmth by day; Passages from places 2 and 4 specifically state 'warm dry climate year-round' and 'swimming in the warm sea', confirming reliability.\",\n  \"answerable\": true,\n  \"best\": [\n    2,\n    4,\n    3,\n    7,\n    9\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 3525,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 145,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"claims\": [\n    {\n      \"place\": 1,\n      \"need\": \"reliable-warmth\",\n      \"passage\": 2,\n      \"quote\": \"It is a popular region for western visitors because of its warm dry climate year-round,\",\n      \"kind\": \"support\",\n      \"text\": \"The area has a warm dry climate year-round.\"\n    },\n    {\n      \"place\": 3,\n      \"need\": \"reliable-warmth\",\n      \"passage\": 7,\n      \"quote\": \"In winter, the days are shirt-sleeve warm but the nights and the sea are cold:\",\n      \"kind\": \"caution\",\n      \"text\": \"Nights and the sea are cold in winter.\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 3922,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 180,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

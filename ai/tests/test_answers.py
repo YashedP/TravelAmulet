@@ -392,8 +392,8 @@ async def test_too_few_true_claims_leave_the_search_results(kit: Kit) -> None:
 @pytest.mark.parametrize(
     ("read", "select", "reason"),
     [
-        ({"verdict": "impossible"}, None, "impossible"),
-        ({"verdict": "live_information"}, None, "live_information"),
+        ({"verdict": "impossible"}, {"answerable": False}, "impossible"),
+        ({"verdict": "personal_advice"}, None, "personal_advice"),
         ({}, {"answerable": False, "best": [1]}, "not_in_guide"),
         ({}, {"best": []}, "not_in_guide"),
         ({}, {"best": [44, -1]}, "not_in_guide"),
@@ -408,6 +408,13 @@ async def test_no_good_information(kit: Kit, read: dict, select: dict | None, re
     assert (done["outcome"], done["decline_reason"]) == ("no_information", reason)
     assert done["not_checked"]
     assert done["versions"]["index_version"] == 7
+
+
+async def test_a_doubt_of_the_reader_is_settled_by_the_passages(kit: Kit) -> None:
+    read = READ | {"verdict": "impossible"}
+    assert names(await ask(kit.deps(FakeWorld(), [read, SELECT, WRITE]))).startswith(
+        "start places lead"
+    )
 
 
 async def test_nothing_was_found(kit: Kit) -> None:

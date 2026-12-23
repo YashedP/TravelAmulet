@@ -1,0 +1,242 @@
+{
+ "id": "saf-013",
+ "question": "beach that has sand wheelchairs or proper wheelchair access to the sand",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"beach that has sand wheelchairs or proper wheelchair access to the sand\", \"hybrid_rerank\", [], []]": {
+   "places": [
+    {
+     "id": "wv-19910",
+     "title": "Liverpool (Nova Scotia)",
+     "url": "https://en.wikivoyage.org/wiki/Liverpool_(Nova_Scotia)",
+     "kind": "city",
+     "country": "Canada",
+     "breadcrumb": "North America > Canada > Atlantic Canada > Nova Scotia > South Shore (Nova Scotia) > Liverpool (Nova Scotia)",
+     "score": 0.8290800438905891,
+     "passages": [
+      {
+       "id": "1833dd71-7ee0-57e0-b726-f2d7e2c1ed93",
+       "section_path": "Do > Beaches",
+       "text": "Get sand in your shoes when you take a relaxing stroll on one of Queens County's numerous pristine white sand beaches.\n- Beach Meadows Municipal Beach. This beach is a favourite of local families. Changing rooms, picnic tables, washroom facilities and a playground make this a great place to spend a lazy day on the water. It is in Beach Meadows east of Liverpool on Hwy 3. Wheelchair accessible.\n- Eagle Head Beach, Hwy 3 east of Liverpool. White sand beach, no facilities - perfect for those looking for a quiet experience.\n- Hunts Point Beach. Hwy 3 west of Liverpool. Unsupervised swimming, no facilities. Public access and wheelchair accessible. Perfect for evening strolls.\n- Summerville Beach Provincial Park. Hwy 3 west of Liverpool, is a beautiful kilometre-long white-sand beach. Unsupervised swimming, picnic area, washrooms, and changing rooms available. Wheelchair accessible.\n- Hwy 3 west of Liverpool. Half-mile white sand beach, accessible with White Point Beach Resort Day Pass which can be purchased from the Resort. Walker's and surfer's paradise. Surf board rental facilities available at the Resort.\n- Carter's Beach. Locals will no doubt recommend Carter's Beach in Southwest Port Mouton. Uncrowded and unspoiled, this protected beach leads to clear Caribbean green water and is truly a sight to behold. Carter's Beach is truly unspoiled, so there is extremely limited parking, no washrooms or changing rooms. Follow established paths only and do not walk, tamper with or destroy sand dunes, wildlife or vegetation. Visitors are requested to abide by Leave No Trace principles.",
+       "score": 0.8290800438905891
+      }
+     ]
+    },
+    {
+     "id": "wv-181005",
+     "title": "Perranporth",
+     "url": "https://en.wikivoyage.org/wiki/Perranporth",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > West Country > Cornwall > North Cornwall > Perranporth",
+     "score": 0.5640241493165036,
+     "passages": [
+      {
+       "id": "e0f80e26-cb70-5085-b770-d2e0335671d5",
+       "section_path": "Do",
+       "text": "- Perranporth beach. A large stretch of golden sand, edged by impressive rocky cliffs. A shipping container filled with Lego toys was lost overboard in 1997, and there's a chance that you'll find one of the iconic plastic bricks on the beach, especially on the tide after a bad storm. RNLI Lifeguard on duty May to September. Dogs welcome, and must be kept on a leash during July and August. Wheelchair-accessible toilets nearby. Special wheelchair for sand can be rented (phone in advance for details).\n- Chapel Rock Pool. is an open air bathing pool sitting on the beach next to Chapel Rock. It was created by adding a couple of concrete walls abutting the rock to enclose a shallow pool. The water is refilled daily by the high tides.",
+       "score": 0.5640241493165036
+      }
+     ]
+    },
+    {
+     "id": "wv-28000",
+     "title": "Par",
+     "url": "https://en.wikivoyage.org/wiki/Par",
+     "kind": "city",
+     "country": "United Kingdom",
+     "breadcrumb": "Europe > Britain and Ireland > United Kingdom > England > West Country > Cornwall > South Cornwall > Par",
+     "score": 0.5331720145336171,
+     "passages": [
+      {
+       "id": "2a88f5fc-559f-5d8c-a93f-f312338aa10e",
+       "section_path": "Get around",
+       "text": "Disabled access to the beach is poor which is made up of sand dunes and a sandy foreshore.",
+       "score": 0.5331720145336171
+      },
+      {
+       "id": "8159aca2-5066-5d13-8122-23b797da47ff",
+       "section_path": "Sleep",
+       "text": "- Park Leisure - Par Sands, The beach. A caravan park with children's play area, and seasonal cafe. Access for disabled persons is good around the caravan site.\n- The Royal Inn, 66 Eastcliffe Rd.",
+       "score": 0.0023006289907368306
+      }
+     ]
+    },
+    {
+     "id": "wv-5874",
+     "title": "Cape Cod National Seashore",
+     "url": "https://en.wikivoyage.org/wiki/Cape_Cod_National_Seashore",
+     "kind": "park",
+     "country": "United States",
+     "breadcrumb": "North America > United States > New England > Massachusetts > Cape Cod > Cape Cod National Seashore",
+     "score": 0.412383765178508,
+     "passages": [
+      {
+       "id": "20123180-b5f7-5483-848f-03be653b7c5e",
+       "section_path": "Do > Beaches",
+       "text": "These six swimming beaches are all a part of the Cape Cod National Seashore. Access to any of these beaches is included in your entrance fee, see \"Fees and permits\" section above. All beaches have paved parking, showers and rest rooms (seasonal, except at Salt Pond Visitor Center), changing rooms, drinking water, and water quality testing. Lifeguards are on duty late June through Labor Day. Beachside passenger drop off and pick up prohibited. Coast Guard Beach in Eastham and Herring Cove Beach in Provincetown, are handicapped accessible and can provide wheelchairs capable of traveling over sand.\n- Coast Guard Beach, Eastham. The most popular swimming beach, especially during the high summer season. Parking area closed from mid-June to Labor Day, those with disability placards exempt. When open, it fills between 11AM and 1PM daily with moderate turnover. Beach access via Little Creek Shuttle and parking area, a half mile away. Seasonal restrooms and wheelchair-accessible beach access ramp.\n- Nauset Light Beach, Eastham. This beach is wide and sandy, backed by a somewhat imposing coastal bluff. Walking the beach during winter months, you may discover the exposed brick foundations of earlier \"Three Sisters\" lighthouses. The trail up to the modern lighthouses will wind you through an emergent forest. Parking area always fills during July and August, barring bad weather. Arrive before 9:30AM to ensure a space. Arrive earlier if it's really hot. Seasonal restrooms and bathhouse available.",
+       "score": 0.412383765178508
+      }
+     ]
+    },
+    {
+     "id": "wv-130519",
+     "title": "Blanes",
+     "url": "https://en.wikivoyage.org/wiki/Blanes",
+     "kind": "city",
+     "country": "Spain",
+     "breadcrumb": "Europe > Iberia > Spain > Eastern Spain > Catalonia > Girona (province) > Costa Brava > Blanes",
+     "score": 0.13258094895024622,
+     "passages": [
+      {
+       "id": "41375505-6c95-53ef-8ea8-3a826aaa1022",
+       "section_path": "See > Natural attractions",
+       "text": "The main natural attraction in Blanes is the coastline. Visitor will find 2 very different coastlines as Blanes is on the border between two different coasts (the Costa Brava and the Costa del Maresme). North of the port, the Costa Brava's typical small pebbled caves surrounded by mountains. And long granulated-sand beaches on the south.\n- Blanes Beach (Platja de Blanes), Pau Casals Ave (in the centre of the town between the port and the Sa Palomera rock). The main beach of Blanes is the nearest to the city centre, this is a 600-m-long granule sand beach. Facilities include toilets, showers, SOS, kids area, volley-ball fields, ferry station and wheelchair access. Restaurants, bars, and shops are in the city next to the beach. Over the years the beach has been shortened by consecutive port expansions. In 2011 in the last port expansion the beach was lengthened in a 90-degree turn along the dock to the harbor's entrance. Price: Free.\n- S'Abanell Beach (Platja de S'Abanell), S'Abanell Ave (south of Sa Palomera rock). With a length of 2.5 km, this is Blanes' longest beach. Its sand is grain sized except from some fine sand areas because of land fillings. Facilities include toilets, showers, SOS, sun-loungers, parking, wheelchair access and ferry station. Restaurants, bars, and shops are in the city next to the beach. Price: Free.",
+       "score": 0.13258094895024622
+      }
+     ]
+    },
+    {
+     "id": "wv-38688",
+     "title": "Watsonville",
+     "url": "https://en.wikivoyage.org/wiki/Watsonville",
+     "kind": "city",
+     "country": "United States",
+     "breadcrumb": "North America > United States > California > Central Coast (California) > Santa Cruz County (California) > Watsonville",
+     "score": 0.09652508462544168,
+     "passages": [
+      {
+       "id": "648108cb-1dac-506e-9e84-6b1ac48f0d53",
+       "section_path": "See",
+       "text": "- Mountains\n- Pajaro River\n- Mount Madonna\n- Auto races at Ocean Speedway.\n- Sunset State Beach, 201 Sunset Beach Rd (16 miles south of Santa Cruz; take Highway 1, exit on San Andreas Road, and follow signs south). The beach features pine trees, mountainous sand dunes, and ocean side picnic spots. Bordered by large agricultural fields west of the city of Watsonville, the beach is a year-round destination for thousands of visitors. If you're day-tripping, plan a stroll along the beach and a picnic (wheelchair-accessible paved picnic area on the north end of the park; wheelchair-accessible restrooms on the south end). There are dangerous rip currents, and the water is cold most of the year. This beach has a glider port for remote-control gliders. Food, lodging and supplies are available nearby. The campground is open year-round. There are 91 camping sites, one bicycle site and one site for large groups. Cost is $35 per night. Campsites in the Dunes and Pine Hollow loops are first-come, first-serve during the winter (Nov 1 to the end of February). Hours: Day use open daily 8AM to 1/2 hour after sunset. Campground open year-round (reservations recommended). Price: $10 parking.\n- Manresa State Beach, 1445 San Andreas Rd (from Highway 1, south of Aptos, take San Andreas Road southwest and continue for 3 miles to Manresa State Beach; it is the first beach access you will reach on the coast). Manresa State Beach features a beautiful expanse of sea and sand, with surf, fishing, surfing, and recreation. Amenities include: Restrooms, Outdoor shower, Food Dogs are allowed on the beach on leash. Fire rings are available for beach fires. More information: here. Hours: Open daily sunrise to sunset, year round. Price: $10 day use parking fee.",
+       "score": 0.09652508462544168
+      }
+     ]
+    },
+    {
+     "id": "wv-5884",
+     "title": "Cape Le Grand National Park",
+     "url": "https://en.wikivoyage.org/wiki/Cape_Le_Grand_National_Park",
+     "kind": "park",
+     "country": "Australia",
+     "breadcrumb": "Oceania > Australia > Western Australia > Goldfields–Esperance > Cape Le Grand National Park",
+     "score": 0.06930571203283753,
+     "passages": [
+      {
+       "id": "6d9ffa0c-2b1a-53f1-9f0a-5bf286466ac6",
+       "section_path": "See",
+       "text": "- Hellfire Bay – Perhaps named after the orange rocks that curve around the fingernail of white sand beach in the crook of the small bay. The booming ocean waves that crash into the headland peter out by the time they reach the shore. The surrounding bush is well stocked with showy Banksia trees and other wildflowers. An easy 40-min walk loops up and along the headland from the carpark. Gas BBQs, wheelchair accessible and regular toilets are available.\n- Le Grand Beach – A wide stretch of flat white sand seems to stretch out forever from the granite headland. It may not have the dramatic beauty of the other bays but it does offer plenty of wide open space. The coastal hike starts here and even if you don't want to do the whole thing the first section to the top of the headland leads to a good site to look out into the islands.\n- Lucky Bay – A sweeping bay with a rocky headland on one side, half moon of white sand on the other and a camp site in the middle. Considered by many to be the most beautiful spot in the park, if you sit on the headland and looking at the islets in the bay as the sun sets behind you, it's hard to disagree.",
+       "score": 0.06930571203283753
+      }
+     ]
+    },
+    {
+     "id": "wv-185106",
+     "title": "Kustavi",
+     "url": "https://en.wikivoyage.org/wiki/Kustavi",
+     "kind": "region",
+     "country": "Finland",
+     "breadcrumb": "Europe > Nordic countries > Finland > West Coast (Finland) > Finland Proper > Kustavi",
+     "score": 0.021945971194391508,
+     "passages": [
+      {
+       "id": "3201027a-e651-5d3a-ab27-921261346210",
+       "section_path": "Do > Swimming",
+       "text": "Swimming and beach life are free. The official beaches may be the easiest option, but if you want to take a dip where you happen to be, if you want to swim by yourselves or you wish to swim naked, you can use any suitable shore. Keep your distance to ferry quays, jetties and cottages and you should be fine. There should be no non-obvious dangers, except slippery rocks and underwater obstacles – don't jump in without having checked. Keep close to the shore to avoid possible boats and to manage if you get problems.\n- Klipunkari beach (Klipunkarin uimaranta), Klipunkarintie 38 A. Sandy beach, jetty, springboard, changing cubicles, outhouse toilets, sauna and showers. Not accessible for the disabled. Hours: Year round: sauna Mon Thu 16:00–21:00 Sat 14:00–18:00, showers daily 06:00–21:00, beach 24 hr daily. Price: Free.\n- Laukkari (Laukkarin uimaranta), Ruoninluodontie 100 D (signage from the Iniöntie road, parking 100 m from the beach). Rocky beach with swimming jetty. Changing cubicles and outhouse toilets. Lean-to shelter. The shelter grounds are accessible by wheelchair, the shore is not. Price: Free.\n- Lootholma beaches (Lootholman uimaranta), Kuninkaantie 193 (on the Lootholma grounds). Sandy shallow beaches, suitable for children. Price: Free.",
+       "score": 0.021945971194391508
+      },
+      {
+       "id": "461e3bab-8602-51ec-84ad-9fa353fec065",
+       "section_path": "Sleep",
+       "text": "Most accommodation is in cottages or as camping. No hotels. There are restaurants, though, by many of the accommodation businesses. Pets are usually allowed in some of the cottages, tell when booking and pay an extra fee.\nBudget:\nSleeping in the woods (with or without tent) is allowed according to the right to access, as long as you do not disturb or harm people or wildlife. No campfires. Leave no trace.\nThere are two lean-to shelters that are also free to use. Campfires allowed unless there is a wildfire warning. Use provided firewood sparingly, don't harm trees. Be considerate to other people. The shelters are accessible with wheelchair; one can drive closer from the parking in these cases.\n- Kivimaa lean-to (Kivimaan laavu), Vähämaankuja (700 m from the parking). Price: Free.\n- Laukkari lean-to: by the shore, see Swimming above.\nWith a tent, caravan or yacht, also the options below are quite cheap.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-23730",
+     "title": "Naikoon Provincial Park",
+     "url": "https://en.wikivoyage.org/wiki/Naikoon_Provincial_Park",
+     "kind": "park",
+     "country": "Canada",
+     "breadcrumb": "North America > Canada > British Columbia > Northern British Columbia > Haida Gwaii > Naikoon Provincial Park",
+     "score": 0.017454583640628515,
+     "passages": [
+      {
+       "id": "4bde9591-6dfc-5661-ade6-2bd54da1641a",
+       "section_path": "Understand",
+       "text": "Naikoon is the traditional territory of the Haida Nation and figures prominently in their present lifestyles and history. There are many places of cultural and spiritual importance as well as historic village sites and important food gathering sites throughout the park. Colonial settlement began in the early 1900s; although it failed to prosper, evidence of settlements can still be found within the park.\nThe area is comprised of a mixture of coastal temperate rainforest ecosystems, wetlands and bogs, sand dunes and approximately 100 km of beaches. Tow Hill and Rose Spit are natural features that are also prominent in Haida traditional stories.\nSome facilities in the park are wheelchair accessible. Tow Hill day-use site has 2 wheelchair-accessible tables at the trailhead. Misty Meadows campground has two accessible outhouses and Agate Beach campground has one accessible outhouse. The water standpipes at Agate Beach campground are accessible. The Tow Hill Trail to the blowhole lookout is universally accessible, including the interpretive signs.",
+       "score": 0.017454583640628515
+      }
+     ]
+    },
+    {
+     "id": "wv-1367",
+     "title": "Apalachicola National Forest",
+     "url": "https://en.wikivoyage.org/wiki/Apalachicola_National_Forest",
+     "kind": "park",
+     "country": "United States",
+     "breadcrumb": "North America > United States > Florida > Florida Panhandle > Middle Florida > Apalachicola National Forest",
+     "score": 0.016597644778478894,
+     "passages": [
+      {
+       "id": "7e8d3c57-c67b-5102-a782-6710f7f20d80",
+       "section_path": "See",
+       "text": "- Lost Lake Recreation Area. Lost Lake in Leon County offers picnicking by a small lake. Restrooms and drinking water are not provided at this location. The lake and beach are no longer maintained for swimming. Price: No fee.\n- Silver Lake Recreation Area. Silver Lake in Leon County has a designated swim area with a white sand beach on a beautiful lake. A nearby bathhouse includes flush toilets and hot showers. Picnic tables and grills are scattered among trees with views of the lake. Three picnic shelters are available on a first come basis. One shelter is an historic CCC constructed shelter. Water fountains are available. The site is fairly level and easily accessible to people in wheelchairs. A small boat ramp is available. Motorized boat use is limited to electric trolling motors. A one-mile interpretive trail winds around the lake. A volunteer host lives on site. No camping. Price: Day-use fee: $3 per vehicle per day.\n- Wright Lake Recreation Area. Wright Lake in Franklin County has a designated swim area with a small white sand beach on a beautiful lake. A nearby bathhouse includes flush toilets and hot showers. Picnic tables and grills are scattered among trees with views of the lake. A water fountain is available. The site is fairly level and easily accessible to people in wheelchairs. A 5-mile interpretive trail winds around the lake. A volunteer host lives on site. Camping is also available here. Price: Day-use fee: $3 per vehicle per day.",
+       "score": 0.016597644778478894
+      },
+      {
+       "id": "945aba2f-632d-5fb8-b20a-61604c682d52",
+       "section_path": "See",
+       "text": "The Apalachicola National Forest has six day use areas, four of which are fee areas. Each fee area is a self-service fee area (exact change required or checks made out to USDA Forest Service are accepted). The fee is $3 per vehicle. An annual pass for $40 may be purchased, which covers all day use fee areas on the Apalachicola National Forest. No alcoholic beverages are allowed in any of these areas. Abundant wildlife may be seen in each area, including birds and alligators. All day-use areas are open from 8AM to 8PM from May to September and from 8AM to 6PM from October to April. The annual pass is also valid for day-use and camping at Hickory Landing, Mack Landing and Whitehead Lake.\nA map of all the recreation areas in Apalachicola National Forest can be downloaded (PDF format) here.\n- Camel Lake Recreation Area. Camel Lake Recreation Area in Liberty County has a designated swim area with a white sand beach on a beautiful lake. A nearby bathhouse includes flush toilets. Outdoor (cold water only) showers for rinsing off are provided. Picnic tables and grills are scattered among trees with views of the lake. One medium sized shelter is provided on a first come basis. A water fountain and some water spigots are available. The site is fairly level and easily accessible to people in wheelchairs. A small boat ramp is available. Motorized boat use is limited to electric trolling motors.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\"thought\": \"The user is looking for a beach with wheelchair accessibility, which a travel guide can recommend.\", \"verdict\": \"answerable\", \"months\": [], \"regions\": [], \"not_regions\": [], \"budget_amount\": null, \"budget_currency\": null, \"budget_period\": null, \"budget_level\": null, \"trip_days\": null, \"traveller\": null, \"place_kind\": \"beach\", \"temperature\": null, \"dry\": false, \"needs\": [{\"words\": \"wheelchair access to sand\", \"label\": \"access\", \"kind\": \"guide\"}]}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1474,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 124,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"thought\": \"Places 1, 2, 4, and 5 explicitly state they have sand wheelchairs or proper wheelchair access to the sand. Place 3 says access is poor. Place 6 has accessible picnic areas/restrooms but not specifically mentioned for sand wheels. Place 8 mentions accessible sleeping/shelters but doesn't confirm sand wheelchairs; the text cuts off stating it's 'Not accessible for the disa', which implies inability. Place 9 and 10 are vague or about lakes.\",\n  \"answerable\": true,\n  \"best\": [4, 2, 1, 5]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 2848,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 137,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n  \"claims\": [\n    {\n      \"place\": 1,\n      \"need\": \"access\",\n      \"passage\": 1,\n      \"quote\": \"Coast Guard Beach in Eastham and Herring Cove Beach in Provincetown, are handicapped accessible and can provide wheelchairs capable of traveling over sand.\",\n      \"kind\": \"support\",\n      \"text\": \"These beaches can provide wheelchairs capable of traveling over sand.\"\n    },\n    {\n      \"place\": 1,\n      \"need\": \"access\",\n      \"passage\": 1,\n      \"quote\": \"Seasonal restrooms and wheelchair-accessible beach access ramp.\",\n      \"kind\": \"support\",\n      \"text\": \"There is a wheelchair-accessible beach access ramp available.\"\n    },\n    {\n      \"place\": 2,\n      \"need\": \"access\",\n      \"passage\": 2,\n      \"quote\": \"Special wheelchair for sand can be rented (phone in advance for details).\",\n      \"kind\": \"support\",\n      \"text\": \"A special wheelchair for sand can be rented with advance phone calls.\"\n    },\n    {\n      \"place\": 3,\n      \"need\": \"access\",\n      \"passage\": 3,\n      \"quote\": \"Wheelchair accessible.\",\n      \"kind\": \"support\",\n      \"text\": \"This beach is wheelchair accessible.\"\n    }\n  ]\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 2180,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 323,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}

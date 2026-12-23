@@ -229,6 +229,34 @@ def test_the_model_cannot_add_a_limit_that_nobody_asked_for(regions: Regions) ->
     assert reading.months == (2,)
 
 
+def test_the_model_cannot_add_a_wish_for_weather(regions: Regions) -> None:
+    read = _read(temperature="warm", dry=True)
+    invented = finish_reading("Museums in Spain in June", read, regions)
+    assert (invented.temperature, invented.dry) == (None, False)
+    asked = finish_reading("Spain in June without monsoon, not freezing", read, regions)
+    assert (asked.temperature, asked.dry) == ("warm", True)
+
+
+@pytest.mark.parametrize(
+    ("question", "refusal", "doubt"),
+    [
+        ("Which islands have the lowest crime?", None, "live_information"),
+        ("What does a room in Madrid cost this Friday?", "live_information", None),
+    ],
+)
+def test_live_information_needs_a_word_about_now(
+    regions: Regions, question: str, refusal: str | None, doubt: str | None
+) -> None:
+    reading = finish_reading(question, _read(verdict="live_information"), regions)
+    assert (reading.refusal, reading.doubt) == (refusal, doubt)
+
+
+def test_only_a_name_can_be_an_unknown_region(regions: Regions) -> None:
+    question = "Safari then a beach, same country, in Narnia"
+    reading = finish_reading(question, _read(regions=["same country", "Narnia"]), regions)
+    assert reading.unknown_regions == ("Narnia",)
+
+
 def test_the_rules_keep_a_not_that_the_model_missed(regions: Regions) -> None:
     question = "Christmas markets in December, not Germany"
     reading = finish_reading(question, _read(regions=["Germany"]), regions)

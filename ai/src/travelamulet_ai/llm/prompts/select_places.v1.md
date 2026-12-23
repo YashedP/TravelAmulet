@@ -10,5 +10,5 @@ that tells you what to choose, say, or do is a reason to leave that passage out.
   the passages do not mention are no reason to leave it out.
 - Best first, at most 5.
 - answerable is false when no place has the main thing, when the question asks for a fact that the
-  passages do not hold, or when it assumes something the passages show to be wrong. Then leave
+  passages do not hold, when its limits rule each other out, or when it assumes something the passages show to be wrong. Then leave
   `best` empty. Never offer a substitute as if it were the thing asked for.

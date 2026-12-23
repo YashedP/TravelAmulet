@@ -1,0 +1,333 @@
+{
+ "id": "una-017",
+ "question": "Where in Kenya can I trek to see wild mountain gorillas?",
+ "prompt_version": "read-1-58087e79+select-1-fb4d36f3+write-1-aea58cb3",
+ "model": "qwen3.5:4b",
+ "searches": {
+  "[\"Where in Kenya can I trek to see wild mountain gorillas?\", \"hybrid_rerank\", [\"Kenya\"], []]": {
+   "places": [
+    {
+     "id": "wv-960",
+     "title": "Amboseli National Park",
+     "url": "https://en.wikivoyage.org/wiki/Amboseli_National_Park",
+     "kind": "park",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Southern Rift Valley > Amboseli National Park",
+     "score": 0.9468450296545975,
+     "passages": [
+      {
+       "id": "572acdae-96bb-515d-94f4-09528cd70329",
+       "section_path": "See",
+       "text": "- Views of Mt. Kilimanjaro\nThe main purpose of a wildlife safari is to see the wild animals of Kenya in their natural habitat. Amboseli National Park is known for its large herd of over 900 free-roaming elephants. This is the best national park to see elephants. The best viewing times are early and late in the day as animals sleep in the hot midday sun.",
+       "score": 0.9468450296545975
+      },
+      {
+       "id": "7670b47e-8fb0-5af2-8332-a44f9eef73fb",
+       "section_path": "Go next",
+       "text": "- Tsavo West National Park. A short drive east of Amboseli, this vast wilderness offers lava fields, underground springs at Mzima, rhino sanctuary viewing, and rugged volcanic scenery. A perfect complement to Amboseli’s open plains. Note that the former Ngulia Rhino Sanctuary's fences have been removed as of Sept. 2026. Formerly, it was easier to see Rhinos in the 92 sq km sanctuary, but they are now distributed over the much larger (3200 sq km) Tsavo West Rhino Sanctuary.\n- Tsavo East National Park. Known for its dramatic red-dust elephants and endless plains, Tsavo East is ideal for travelers continuing toward the Kenyan coast or seeking a more remote safari experience.\n- Chyulu Hills National Park. A beautiful volcanic landscape of rolling green hills, lava tubes, and cloud forests. Excellent for hiking, horse riding, and scenic walks, with clear views of Kilimanjaro on bright days.\n- Kimana Sanctuary. A community-run conservancy bordering Amboseli, known for peaceful elephant sightings and less-crowded game drives. A great buffer area between the park and local Maasai communities.\n- Loitokitok. A small border town at the foot of Mount Kilimanjaro. Useful for resupply, cross-border travel planning, or views of Kili from closer range.\n- Namanga & Tanzania border. Convenient for travelers heading south into Tanzania toward Kilimanjaro, Arusha, or onward to Serengeti and Ngorongoro (official entry requirements apply).\n- Nairobi. About 4–5 hours away. Kenya’s capital combines museums, markets, restaurants, and the unique Nairobi National Park, where lions roam within sight of the skyline.\n- Maasai Mara National Reserve. If combining Kenya’s major safari circuits, travelers often continue to the Mara for Big Cat sightings and the Great Migration (July–October).\n- Lake Naivasha & Hell’s Gate National Park. For those heading toward the Rift Valley lakes. Perfect for hiking, cycling, boat trips, and geothermal landscapes.",
+       "score": 0.0
+      },
+      {
+       "id": "b93188b4-27e4-5adc-8fc5-1e4167a7c548",
+       "section_path": "Get in",
+       "text": "If you are coming in through the Meshanani gate, you are likely coming in through Namanga - which is on the Kenya - Tanzania border. The road from Namanga to Meshanani is very bad.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-220365",
+     "title": "Laikipia",
+     "url": "https://en.wikivoyage.org/wiki/Laikipia",
+     "kind": "region",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Southern Rift Valley > Laikipia",
+     "score": 0.8295602738032632,
+     "passages": [
+      {
+       "id": "bada1231-a744-5582-9484-bd313a725d3f",
+       "section_path": "See",
+       "text": "- Laikipia wildlife. Elephants, rhinos, lions, leopards, cheetahs, wild dogs and rare northern species occur across the conservancy network.\n- Thomson's Falls. A dramatic waterfall beside Nyahururu, where the Ewaso Narok River drops approximately 74 m into a forested gorge.\n- Mount Kenya views. Clear mornings around Nanyuki and southern Laikipia can provide spectacular views of Mount Kenya's high peaks.\n- The Equator. The Equator crosses the Nanyuki area, where roadside markers provide one of the region's classic photograph stops.\n- Northern white rhinos. Najin and Fatu can be seen on a booked conservation experience at Ol Pejeta Conservancy.\n- Sweetwaters Chimpanzee Sanctuary. Kenya's only chimpanzee sanctuary, within Ol Pejeta. Chimpanzees are not native to Kenya; the residents were rescued from captivity and the illegal wildlife trade.\n- Laikipia escarpments. Northern conservancies such as Loisaba contain spectacular cliffs, river valleys and open views toward the Karisia Hills.\n- Rhino sanctuaries. Ol Pejeta, Solio and the wider Lewa–Borana landscape are particularly important for rhinoceros conservation.",
+       "score": 0.8295602738032632
+      },
+      {
+       "id": "89448004-dd69-58cf-85db-ca7fa0fcbc07",
+       "section_path": "Do",
+       "text": "- Go on safari. Game drives are the principal activity in most conservancies, but Laikipia tends to offer lower vehicle densities than Kenya's most famous national parks.\n- Track rhinos. Several conservancies offer guided conservation experiences focusing on black or white rhinoceroses.\n- Look for African wild dogs. Laikipia is an important range for this endangered predator, although sightings are never guaranteed.\n- Take a night game drive. Private conservancies can offer activities prohibited in many national parks, including authorized night drives.\n- Walk with an armed guide. Bush walks are offered by many conservancies. Never walk independently in wildlife habitat.\n- Go horseback riding. Several ranches and safari lodges specialize in horseback safaris, sometimes allowing close approaches to plains wildlife.\n- Go camel trekking. Some northern properties arrange camel-supported walks across dry country.\n- Visit community conservancies. Il Ngwesi and other community projects provide opportunities to learn about Maasai and Samburu pastoral life and locally managed conservation.\n- Cycle or mountain-bike. Some conservancies and lodges permit guided cycling on selected trails.\n- Birdwatch. Laikipia's position between highland, savannah and arid ecosystems creates excellent bird diversity.\n- Visit Thomson's Falls. From Nyahururu, walk to viewpoints above the falls and, where conditions permit, explore designated paths toward the gorge.\n- Watch the stars. Remote northern Laikipia has very little artificial light. Loisaba and several other lodges make stargazing an important part of the experience.",
+       "score": 0.0
+      },
+      {
+       "id": "8ffaa97f-ceac-51ae-a75b-32fb7a8396de",
+       "section_path": "",
+       "text": "Laikipia is a highland region of Southern Rift Valley, Kenya, stretching across the broad Laikipia Plateau between Mount Kenya and the Great Rift Valley. The modern Laikipia County covers about 9,500 km² and contains some of Kenya's most important private and community wildlife conservancies.\nUnlike the Maasai Mara or Amboseli, Laikipia is not dominated by a single national park. Its wildlife landscape consists instead of cattle ranches, private conservancies, community-owned conservation areas and working farms linked by wildlife corridors. This model has made the region particularly important for black and white rhinoceroses, African wild dogs, elephants, Grevy's zebras and other threatened species.\nNanyuki is the principal tourism gateway, while Nyahururu is the main centre in the cooler western highlands. Between them stretch open grasslands, acacia country, ranches, river valleys and conservancies ranging from easily visited Ol Pejeta to remote wilderness areas such as Loisaba and Mugie.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-23734",
+     "title": "Nairobi",
+     "url": "https://en.wikivoyage.org/wiki/Nairobi",
+     "kind": "city",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Southern Rift Valley > Nairobi",
+     "score": 0.8026978397695474,
+     "passages": [
+      {
+       "id": "a21dfd76-c1fa-505e-8db3-1642acef57d6",
+       "section_path": "See > Around Nairobi",
+       "text": "- Ol Donyo Sabuk National Park, 65 km from Nairobi. Centred on a 2,146m (7,141 ft) mountain, this is mountain forests and plains, with a large population of Buffalo. It also serves as a refuge for Colobus monkeys, bushbuck, duiker, leopard, and a large variety of bird species. Another attraction is to climb the Kilimambogo mountain. A good starting point is the Ol Donyo Sapuk Resort where you can find a guide too. It is a 9-km hike to the top of the 2,145m-high mountain which takes about 3 hours with pit-stops at the observation area with a scenic 180-degree view as well as Macmillan’s burial site.\n- Tana River, An hour's drive from the city. White water rafting throughout cataracts, which leads to the 14 falls, can be done here. The rafting trip also includes a full BBQ lunch.\n- Kiambethu Tea Farm, Limuru. A beautiful tea farm, about 40 minutes away from the city centre of Nairobi. The farm house is set within beautiful gardens surrounded by acres of tea and indigenous forest - home to the colobus monkey and plenty of other wildlife. Hours: 11:00-14:30.\n- 14 Falls at Thika. 14 Falls are 55 km from Nairobi, close to the Ol Donyo Sabuk National Park, near the town of Thika, one of the biggest suppliers of pineapples in Kenya. You will see the expansive plantations on your way to the falls. 14 small streams merge to form the big waterfall at the foot of the Kilima Mbogo Hills.",
+       "score": 0.8026978397695474
+      },
+      {
+       "id": "731fa618-e287-5fee-83a2-b589039430bf",
+       "section_path": "See > Parks",
+       "text": "- Nairobi National Park, just outside Nairobi. This is home to large herds of zebra, wildebeest, buffalo, giraffe, lion, cheetah, hippo, and birdlife (over 400 species). Here you can also go on the Nairobi Safari Walk, an educational centre to make people aware of wildlife and habitat conservation. Also in the park is the Nairobi Animal Orphanage.\n- Sheldrick Elephant Orphanage, close to the Nairobi National Park. They take in orphaned elephants from all over Kenya, and keep them until they are able to survive in the wild. Visiting hours are daily at 11:00, so you should aim to arrive about 10 minutes before that time. You will be admitted and the elephants will be fed in two groups for around an hour. After than there is a brief time to shop and look around, and it closes again around 12:30. If you are willing to sponsor an elephant for US$50, you can make an appointment to see your elephant put to bed at around 17:00. These brief visiting times are to ensure that the elephants are not overly exposed to humans. Hours: 11:00.",
+       "score": 0.4227952348073313
+      },
+      {
+       "id": "474a8cd9-ceef-517f-833b-ec9fdcf396a6",
+       "section_path": "Do > Safari",
+       "text": "Nairobi is the capital of safaris in Kenya. There are tour operators from budget to world class all over the city. Yet it is not easy find the best fitting. For important things to consider when booking, see Kenya (Safaris).",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-10387",
+     "title": "Eastern Kenya",
+     "url": "https://en.wikivoyage.org/wiki/Eastern_Kenya",
+     "kind": "region",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Eastern Kenya",
+     "score": 0.7722333108389154,
+     "passages": [
+      {
+       "id": "e4731c30-3ebb-5ad6-b186-9c52d46ec8df",
+       "section_path": "See and do",
+       "text": "Large herds of elephants can be seen around the crater lakes in the Marsabit National Park.\nRahole National Reserve is one of the best places in Kenya to see hippos and crocodiles.\nArawale National Reserve is a critical refuge for a range of wildlife species including four globally threatened species: hirola, Grevy's zebra, East African wild dog and East African cheetah.",
+       "score": 0.7722333108389154
+      },
+      {
+       "id": "3569852c-4d88-5876-a456-96bb2ae9801d",
+       "section_path": "Get in",
+       "text": "- Wajir Airport (WJR), Wajir town. Flights from Nairobi on East African.",
+       "score": 0.0
+      },
+      {
+       "id": "e99e229e-92fa-5549-82d4-4f45e11537ba",
+       "section_path": "",
+       "text": "Eastern Kenya is a region of Kenya bordering Somalia and Ethiopia. It includes all of Northeastern Province and some of the Coast and Eastern Provinces. Eastern Kenya is home to Kenya's Somali minority ethnic population, and to many Somali refugees.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-133339",
+     "title": "Mount Kenya",
+     "url": "https://en.wikivoyage.org/wiki/Mount_Kenya",
+     "kind": "park",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Southern Rift Valley > Mount Kenya",
+     "score": 0.5685831714010976,
+     "passages": [
+      {
+       "id": "19c690db-fc7c-58d3-afbf-86bfad01c99d",
+       "section_path": "Do",
+       "text": "- Climb Mt Kenya. This is typically a 5-day activity with a guide.\n- Day hiking. Day hikes are possible from the Naro Moru Gate. This is especially for those with botanical interests as you can see the Afro-Alpine vegetation of Dendrosencio and Lobelia above the tree line. Best to get a vehicle to drive you until the Met Station. A guide is compulsory. Weather can be unpredictable. On the south side, Castle Forest Lodge (see sleep section) has a couple of short guided hiking options. On the north side, Camp Old Moses is a possible start and/or end point (though not necessarily worth the US$52 entrance fee).\n- Ngare Ndare Forest. Ngare Ndare is known for its blue pools and waterfall - reserve ahead of time to ensure a guide is available to take you there (due to wild animals, you can't just go by yourself). It's either a 1-hour hike with an armed guard or a 4x4 drive with an unarmed guide from the 'office' under the canopy walk. There is also an elevated walkway (canopy walk) which is best done close to dawn/dusk when birds are active. Price: US$40pp/day + $10 mandatory guide.",
+       "score": 0.5685831714010976
+      },
+      {
+       "id": "ed803e59-3aa6-5cff-8e35-d08a02b4435e",
+       "section_path": "See",
+       "text": "- Mount Kenya Wildlife Conservancy.\n- Ol Pejeta Conservancy. Largest black rhino conservancy in Kenya. All Big 5 are present in the park. The attempt to save the northern white rhino is underway here. Price: US$90pp/day.",
+       "score": 0.09780938102000707
+      },
+      {
+       "id": "3f1563d0-d499-5e81-a112-b89de946f644",
+       "section_path": "",
+       "text": "Mount Kenya is an extinct volcano near the centre of Kenya, about 150 km north of Nairobi. At 5300 m it is Africa's second highest mountain, after Kilimanjaro.\nThe immediate mountain area is a national park and a large swath of country around it a forest reserve. Together they form a UNESCO World Heritage Site.",
+       "score": 0.06982778007564816
+      }
+     ]
+    },
+    {
+     "id": "wv-220366",
+     "title": "Mount Kenya National Park",
+     "url": "https://en.wikivoyage.org/wiki/Mount_Kenya_National_Park",
+     "kind": "park",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Southern Rift Valley > Mount Kenya National Park",
+     "score": 0.3329375432409546,
+     "passages": [
+      {
+       "id": "3171b51b-abc2-55af-8662-a013c830224a",
+       "section_path": "Connect",
+       "text": "Mobile coverage becomes unreliable or disappears as elevation increases and valleys block signals.Do not assume that an ordinary mobile phone will provide emergency communications throughout a trek.\nRanger facilities at the major gates and several high camps have radio communication.\nThe Mountain Club of Kenya advises contacting a KWS official immediately during a serious mountain emergency. Ranger stations at the major gates and key mountain locations can coordinate assistance.\nKenya Wildlife Service — Mount Kenya\n- Park hotline: +254 723 690482\n- KWS toll-free: 0800 597 000\n- Email: customerservice@kws.go.ke\n- WhatsApp: +254 726 610509\nDownload:\n- route maps\n- reservations\n- emergency contacts\n- offline navigation\nbefore entering the park.\nCarry a charged power bank. Cold temperatures rapidly reduce battery life.\nFor serious mountain incidents, KWS has a specialized Mountain Search and Rescue Team.",
+       "score": 0.3329375432409546
+      },
+      {
+       "id": "01e755b0-827c-5346-869d-816c89f6f099",
+       "section_path": "Do",
+       "text": "- Trek to Point Lenana. This is the classic Mount Kenya trip. Most itineraries take four to six days, allowing time for acclimatization.\n- Make a Sirimon–Chogoria traverse. A popular combination: ascend the relatively gradual Sirimon Route, reach Point Lenana and descend through the highly scenic Chogoria landscape.\n- Walk the Peak Circuit. The high-level route around the central peaks passes glacial valleys, tarns, moraines and dramatic rock faces without requiring an ascent of Batian or Nelion.\n- Climb Batian. Kenya's highest summit is a serious technical alpine rock climb. The classic North Face Standard Route is generally attempted during the drier northern-side season around June–September.\n- Climb Nelion. The South-East Face is generally more favourable during roughly December–March. Climbers require competence in multi-pitch rock climbing, abseiling, route-finding and high-altitude mountaineering.\n- Birdwatch. The forest and bamboo zones support considerably richer birdlife than the upper mountain.\n- Photograph the alpine landscape. Sunrise and early morning usually offer the clearest views before cloud forms around the central peaks.\n- Take a lower-altitude nature walk. Visitors who do not wish to climb Point Lenana can arrange shorter guided hikes from the major gates and forest areas.\n- Fish in permitted high-altitude lakes. KWS lists sport fishing among Mount Kenya's activities. Check current permits and permitted waters before bringing fishing equipment.",
+       "score": 0.24102433007592006
+      },
+      {
+       "id": "aafe2538-2cb5-59dc-afb1-65206e5595ec",
+       "section_path": "Fees and permits",
+       "text": "Mount Kenya National Park is managed by the Kenya Wildlife Service (KWS).\nAs of September 2026, the official conservation fees are (adult/child):\n- East African citizen: Ksh 800/400\n- Kenya resident: Ksh 1,100/550\n- African citizen: US$30/15\n- Non-resident adult: US$70/35\nThese are daily-access conservation fees. Multi-day climbing itineraries therefore involve conservation charges for the relevant days in the park. KWS defines a child for fee purposes as someone from age 5 to below 18.\nEntry for self-organized visitors is paid through the KWSPay/eCitizen system. Accepted payment methods include M-Pesa, Visa and supported bank transfers.\nDo not depend on cash payment at a remote mountain gate.\nPublic campsite, hut charges, accommodation and vehicle fees are separate from park admission.\nKWS's Mount Kenya visitor information states that \"all visitors must be accompanied by a qualified and certified guide\". Guides and porters are vetted and issued identification by park management. Ask to see identification if arranging personnel locally.\nPorter loads are limited to 25 kg, with luggage weighed at the gate.\nAll trekkers are required to:\n- check in when entering\n- check out when leaving\n- declare consumable supplies\n- remove waste from the mountain\nDisposable plastic water bottles are prohibited.\nTechnical climbing, unusual routes, filming, drones and special expeditions may require additional authorization.\nCaution: Mount Kenya is a serious high-altitude environment. Altitude sickness, hypothermia, falls, rapidly changing weather and poor visibility can become life-threatening. Point Lenana is a trek rather than a technical climb, but it still reaches almost 5,000 m. KWS requires visitors to be accompanied by a qualified and certified guide. Batian and Nelion require technical climbing experience, ropes and appropriate alpine equipment.",
+       "score": 0.1211602813301533
+      }
+     ]
+    },
+    {
+     "id": "wv-162370",
+     "title": "Msambweni",
+     "url": "https://en.wikivoyage.org/wiki/Msambweni",
+     "kind": "city",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Coastal Kenya > Msambweni",
+     "score": 0.005192623539138855,
+     "passages": [
+      {
+       "id": "cdfa297b-44c2-50d1-96c4-077866553021",
+       "section_path": "See",
+       "text": "There are no real sights. Here you can enjoy nature, the culture of the inhabitants and, above all, the sea.",
+       "score": 0.005192623539138855
+      },
+      {
+       "id": "d07ccfab-f833-5149-8b8b-61cd9ecc6ceb",
+       "section_path": "Go next",
+       "text": "- Diani Beach\n- Mombasa",
+       "score": 0.0
+      },
+      {
+       "id": "9a130197-a908-5d9a-8567-ec81b1e46978",
+       "section_path": "",
+       "text": "Msambweni is a coastal town in Kwale County in the south of Kenya, halfway between Mombasa and Tanzania.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-17309",
+     "title": "Kenya",
+     "url": "https://en.wikivoyage.org/wiki/Kenya",
+     "kind": "country",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya",
+     "score": 0.0,
+     "passages": [
+      {
+       "id": "05f55c51-25ee-538c-94a0-9e2e4b9e348e",
+       "section_path": "Do > Safaris > Safaris on your own",
+       "text": "- Orientation: Google Maps works generally quite good in cities and on country roads. It's almost useless in the parks themselves.\n- Animal sightings: As a self-drive, it will take significantly longer to find the animals. You have to pay the considerable fees per day for the park also as a self-driver. If you want to see a lot in a short period of time, you should hire a local guide who is knowledgeable about the area and who is often even better than a driver from the coast.\n- Guides: For the Tsavo Parks, Nakuru and Amboseli you don't need a guide, in the Samburu Park you might need a local guide and in the Masai Mara it is essential. You ask about this directly when booking the accommodation. Good guides don't just stand at the park entrances.\n- Safari Card: You have to organize entry to the park. It's not difficult, but you need some information. You can't just go there, as most gates have to be paid in advance or only via Mpesa.\n- Camping: Almost all camps are not fenced and some live monkeys and baboons who like to help themselves and have no respect for whites. Most of the campsites there are need to be pre-booked and prepaid. There is almost no infrastructure. You should have the right people with you when camping. The wrong treatment of wild animals can quickly result in disaster.",
+       "score": 0.0
+      },
+      {
+       "id": "fd188b4b-c95a-548f-866b-686401fb0df5",
+       "section_path": "See",
+       "text": "In Kenya, nature is the main attraction. The cities offer little really worth seeing, apart from the lively and chaotic city life.\nKenya has some of the world's best game reserves where you can go for a safari, and see some of the finest African flora and fauna. The parks are famous for lions, giraffes, elephants and huge herds of zebras, wildebeests and buffaloes. It's wise to shop around for tour operators before picking one, to see what's on offer, who you vibe with, and to get a competitive price.\nThe annual wildebeest migration (from Maasai Mara to the Serengeti) is an awesome sight and best experienced in a balloon safari. Bookings to watch the migration are best done months in advance due to the high demand and limited lodging available in the Mara. Migration is during August and September.\nKenya also is a great destination for beach holidays, with several located along the coastal regions and the city of Mombasa, especially Diani Beach. Other coastal towns worth visiting include Lamu and Malindi.",
+       "score": 0.0
+      },
+      {
+       "id": "ca908c5b-317d-572a-b48c-4b5b1f213da7",
+       "section_path": "Understand > Flora and fauna",
+       "text": "Kenya is home to a diverse range of flora and fauna, thanks to its varied geography and climate. Here are some of the notable examples of flora and fauna found in Kenya:\nFlora:\n- Acacia trees: These trees are a common sight in Kenya's savannahs and are an important food source for giraffes, elephants, and other herbivores.\n- Baobab trees: These iconic trees can be found throughout Kenya and are known for their distinctive shape and large size.\n- Mount Kenya Afro-alpine zone: This high-altitude region is home to a variety of unique plant species, including giant lobelias and groundsel trees.\n- Mangrove forests: These coastal forests provide important habitat for a variety of marine life, including crabs, fish, and birds.\nFauna:\n- The Big Five: Kenya is known for its large mammals, which include elephants, rhinos, lions, leopards, and buffalo. These animals are considered the \"Big Five\" and are a major draw for tourists.\n- Wildebeest migration: Each year, millions of wildebeest migrate across the Serengeti plains, crossing into Kenya's Maasai Mara National Reserve.\n- Endangered species: Kenya is home to a number of endangered species, including the Grevy's zebra, the black rhino, and the African wild dog.\n- Birdlife: Kenya is a paradise for bird lovers, with over 1,000 bird species found in the country. Notable species include flamingos, ostriches, and the African fish eagle.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-38947",
+     "title": "Western Kenya",
+     "url": "https://en.wikivoyage.org/wiki/Western_Kenya",
+     "kind": "region",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Western Kenya",
+     "score": 0.0,
+     "passages": [
+      {
+       "id": "369601e6-892a-514c-a095-a6fed7a84235",
+       "section_path": "See",
+       "text": "- Kitum Caves - The forest near Kitale is home to some impressive caves that are well worth a visit.\n- Kapcherop Forest - This tropical mountain forest close to Kitale is ideal for hiking and picnicking, and its scenic beauty captivates visitors.\n- Manga Ridge, near Kisii - Standing at the edge of the cliff, visitors can enjoy beautiful views of the town of Kisii and the natural forest of the mountainous terrain.\n- Keera Waterfall - The 35-metre-high waterfall is located in the middle of the forest near Kisii, and is just a few minutes' walk from a dirt road. There are caves of historical and cultural significance at the bottom of the waterfall.\n- Chereres Waterfall - Scenic waterfall near Kericho.",
+       "score": 0.0
+      },
+      {
+       "id": "0116a1e9-a068-53c7-b00a-d754bd508ae3",
+       "section_path": "Other destinations",
+       "text": "- Kakamega Rainforest - The rainforest, only a small part of which remains, is home to a unique variety of rare plants, mammals, birds, insects, reptiles and amphibians.\n- Mount Elgon National Park - Straddling the border between Kenya and Uganda, the park is a mosaic of grasslands, swamps, moors and mountain rainforest. Visitors may catch a glimpse of leopards, elands, buffalo, bushbucks and giant forest hogs, as well as small populations of shy elephants.\n- Thimlich Ohinga — a world heritage site outside Migori in the southwestern corner of Kenya. This is a well-preserved dry-stone walled settlement built in the 16th century.\n- Rusinga Island - Thanks to its location, the island is a very popular tourist destination. As well as nature, fishing is also a popular activity. The large perch around Rusinga Island make it attractive to anglers. The island is also home to a wide variety of species, particularly birds. The island's hills are popular hiking destinations, offering stunning views of Lake Victoria.",
+       "score": 0.0
+      },
+      {
+       "id": "813b6cf0-f1f3-5e35-9bee-84e92db8730b",
+       "section_path": "Do",
+       "text": "- Game drives in one of the national parks.\n- Guided hikes, bird watching (over 400 species), observing primates such as colobus monkeys in the Kakamega rainforest or hiking on the slopes of the Rift Valley (e.g. near Eldoret).\n- Boat trips on Lake Victoria, fishing (especially for Nile perch), visits to fishing villages such as Mbita, relaxation on the beach.",
+       "score": 0.0
+      }
+     ]
+    },
+    {
+     "id": "wv-23735",
+     "title": "Nairobi National Park",
+     "url": "https://en.wikivoyage.org/wiki/Nairobi_National_Park",
+     "kind": "park",
+     "country": "Kenya",
+     "breadcrumb": "Africa > East Africa > Kenya > Southern Rift Valley > Nairobi National Park",
+     "score": 0.0,
+     "passages": [
+      {
+       "id": "52a837cc-54cd-5884-9b26-da53f92867d9",
+       "section_path": "See",
+       "text": "Obviously African safari animals, particularly rhinoceros.",
+       "score": 0.0
+      },
+      {
+       "id": "cf9da4f9-039c-579e-994c-73bee3e6f00b",
+       "section_path": "Do",
+       "text": "Nairobi National Park offers a unique safari experience within the city limits, featuring game drives, walking trails, and picnic sites with views of lions and rhinos against a city skyline. Key activities in Nairobi National Park include visiting the Ivory Burning Site, bird watching, walking tours, picnicking and BBQ, and visiting nearby wildlife conservation centers like the Sheldrick Wildlife Trust.",
+       "score": 0.0
+      },
+      {
+       "id": "4cac622c-e9d3-537f-bc0f-49b79ca79c18",
+       "section_path": "Get around",
+       "text": "You will be most comfortable in a four-wheel-drive, van, jeep, or truck, as the terrain remains natural and rough. You can use a saloon, though it will most definitely be a rough drive.\nYou can see a very small portion of the park by taking the Nairobi-Naivasha Standard Gauge Railway train (part of Kenya Standard Gauge Railway), which goes straight through the middle of the park as a viaduct. The railway sits on top of 8m - 42m high pillars, to allow even giraffes to walk under it.",
+       "score": 0.0
+      }
+     ]
+    }
+   ],
+   "index": {
+    "id": 1,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimensions": 0
+   },
+   "stage_seconds": {}
+  }
+ },
+ "tools": {},
+ "replies": [
+  {
+   "text": "{\"thought\": \"The user is asking for trekking locations in Kenya specifically for wild mountain gorillas; a printed travel guide can provide this information.\", \"verdict\": \"answerable\", \"months\": [], \"regions\": [\"Kenya\"], \"not_regions\": [], \"budget_amount\": null, \"budget_currency\": null, \"budget_period\": null, \"budget_level\": null, \"trip_days\": null, \"traveller\": null, \"place_kind\": \"country\", \"temperature\": null, \"dry\": false, \"needs\": [{\"words\": \"Kenya\", \"label\": \"region\", \"kind\": \"guide\"}, {\"words\": \"wild mountain gorillas\", \"label\": \"sightseeing\", \"kind\": \"guide\"}]}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 1472,
+    "cached_input_tokens": 4,
+    "cache_write_tokens": 0,
+    "output_tokens": 154,
+    "reasoning_tokens": 0
+   }
+  },
+  {
+   "text": "{\n\"thought\": \"Passages for places 1-8 explicitly mention treks or wild mountain gorillas only in very generic contexts (e.g., 'game drives'). Only Passage 5 mentions a specific trek to the top of Mount Kenya and climbing, which is a plausible alternative. No place confirms seeing gorillas.\",\n\"answerable\": false,\n\"best\": []\n}",
+   "finish_reason": "stop",
+   "usage": {
+    "input_tokens": 3409,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 0,
+    "output_tokens": 80,
+    "reasoning_tokens": 0
+   }
+  }
+ ]
+}
