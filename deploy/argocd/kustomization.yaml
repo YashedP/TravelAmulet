@@ -9,6 +9,7 @@ resources:
   - argocd.yaml
   - sealed-secrets.yaml
   - postgres.yaml
+  - kafka.yaml
   - telemetry.yaml
   - cloudflared.yaml
   - travelamulet.yaml

@@ -67,6 +67,10 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
+      - name: Start Kafka
+        run: |
+          kafka="$(scripts/test-kafka.sh start)"
+          echo "TRAVELAMULET_KAFKA_TEST_BROKERS=${kafka#* }" >> "$GITHUB_ENV"
       - name: Tests with race detector and coverage
         run: go test -race -covermode=atomic -coverprofile=coverage.out ./...
       - name: Coverage summary
@@ -115,6 +119,29 @@ jobs:
             exit 1
           fi
 
+  events:
+    name: Kafka messages (no breaking change)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The messages on main, or on a push to main those of the commit before.
+          fetch-depth: 2
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      # A pull request is checked out as its merge into main, so the first parent
+      # is main in both cases.
+      - name: Lint, and compare with what is on main
+        run: make events-check EVENTS_BASE=HEAD^1
+      - name: Generated code is up to date
+        run: |
+          make events
+          git add --intent-to-add .
+          git diff --exit-code
+
   build:
     name: Go binaries, Compose, and Kubernetes files
     runs-on: ubuntu-latest
@@ -161,6 +188,10 @@ jobs:
           version: 0.14.0
           enable-cache: true
           cache-dependency-glob: ai/uv.lock
+      - name: Start Kafka
+        run: |
+          kafka="$(scripts/test-kafka.sh start)"
+          echo "TRAVELAMULET_KAFKA_TEST_BROKERS=${kafka#* }" >> "$GITHUB_ENV"
       - name: Lint, format, and tests
         run: make ai-verify
 

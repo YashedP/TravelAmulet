@@ -11,7 +11,7 @@ RUN go mod download
 COPY . .
 
 # Build static application and maintenance binaries.
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/ ./cmd/server ./cmd/dbcleanup
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags='-s -w' -o /out/ ./cmd/server ./cmd/dbcleanup ./cmd/pipeline
 
 # Deploy stage
 FROM alpine:3.25.1
@@ -29,6 +29,7 @@ ENV APP_ENV=production \
 # Copy binaries and runtime assets.
 COPY --from=build /out/server ./server
 COPY --from=build /out/dbcleanup ./dbcleanup
+COPY --from=build /out/pipeline ./pipeline
 COPY --from=build /app/content ./content
 COPY --from=build /app/docs/api_swagger.json /app/docs/session_swagger.json ./docs/
 

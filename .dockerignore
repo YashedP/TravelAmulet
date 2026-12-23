@@ -4,6 +4,7 @@
 
 server
 dbcleanup
+pipeline
 coverage.out
 .cache/
 

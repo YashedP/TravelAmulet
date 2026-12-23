@@ -7,6 +7,7 @@ SWAG ?= $(shell $(GO) env GOPATH)/bin/swag
 GOLANGCI_LINT ?= $(shell $(GO) env GOPATH)/bin/golangci-lint
 APP_BIN ?= server
 DB_CLEANUP_BIN ?= dbcleanup
+PIPELINE_BIN ?= pipeline
 BATCH_SIZE ?= 500
 MAX_BATCHES ?= 10
 COMPOSE_BASE ?= docker compose -f compose.yaml
@@ -26,6 +27,10 @@ KUBERNETES_VERSION ?= 1.34.0
 # Kinds that Kubernetes itself has no schema for.
 CUSTOM_KINDS ?= Application,CustomResourceDefinition,HelmChartConfig,SealedSecret
 ACCESS_TOKEN_ALG ?= ML-DSA-44
+BUF_VERSION ?= v1.76.0
+BUF ?= $(GO) run github.com/bufbuild/buf/cmd/buf@$(BUF_VERSION)
+# What `make events-check` compares the messages with.
+EVENTS_BASE ?= origin/main
 
 # A cache of this repository's own: verify empties it, and the default one is
 # shared with every other project on the machine.
@@ -33,7 +38,7 @@ export GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump ai-container-build deploy-check with-test-db test-db-suites
+.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump ai-container-build deploy-check with-test-db test-db-suites events events-check
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -98,13 +103,15 @@ db-cleanup: ## Delete expired database resources in bounded batches
 test: ## Run all Go tests
 	$(GO) test ./...
 
-with-test-db: ## Run a target against a temporary PostgreSQL: make with-test-db TARGET=ai-test
+with-test-db: ## Run a target against a temporary PostgreSQL and Kafka: make with-test-db TARGET=ai-test
 	@command -v docker >/dev/null || { echo "docker is required"; exit 1; }
 	@set -eu; \
 	container="$$(docker run --detach --rm --tmpfs /var/lib/postgresql \
 		--env POSTGRES_PASSWORD=test --publish "127.0.0.1:$(TEST_DB_PORT):5432" $(POSTGRES_IMAGE))"; \
-	trap 'docker stop --time 1 "$$container" >/dev/null' EXIT; \
+	kafka=""; \
+	trap 'docker stop --time 1 "$$container" $${kafka%% *} >/dev/null' EXIT; \
 	trap 'exit 1' HUP INT TERM; \
+	kafka="$$(scripts/test-kafka.sh start)"; \
 	attempts=0; \
 	until docker exec "$$container" pg_isready --quiet --host 127.0.0.1; do \
 		attempts=$$((attempts + 1)); \
@@ -113,9 +120,10 @@ with-test-db: ## Run a target against a temporary PostgreSQL: make with-test-db 
 	done; \
 	port="$$(docker port "$$container" 5432/tcp | head -n 1 | sed 's/.*://')"; \
 	TRAVELAMULET_POSTGRES_TEST_DSN="postgres://postgres:test@127.0.0.1:$$port/postgres?sslmode=disable" \
+	TRAVELAMULET_KAFKA_TEST_BROKERS="$${kafka#* }" \
 		$(MAKE) $(TARGET)
 
-test-db-suites: ai-verify ## Run the checks of both services that use PostgreSQL when it is there
+test-db-suites: ai-verify ## Run the checks of both services that use PostgreSQL and Kafka when they are there
 	$(GO) test -race -covermode=atomic -coverprofile=coverage.out ./...
 
 race: ## Run all Go tests with the race detector
@@ -128,6 +136,7 @@ coverage: ## Generate and print Go coverage summary
 build: ## Build every shipped binary
 	$(GO) build -o $(APP_BIN) ./cmd/server
 	$(GO) build -o $(DB_CLEANUP_BIN) ./cmd/dbcleanup
+	$(GO) build -o $(PIPELINE_BIN) ./cmd/pipeline
 
 compose-check: ## Validate the Compose configurations
 	@command -v docker >/dev/null || { echo "docker is required"; exit 1; }
@@ -194,12 +203,27 @@ lint: lint-interfaces ## Run linters
 lint-interfaces: ## Run consumer-owned interface analyzer
 	$(GO) run ./cmd/consumeriface ./...
 
+events: ## Generate the Go and Python code of the Kafka messages
+	cd events && $(BUF) format -w && $(BUF) generate
+
+events-check: ## Check the Kafka messages, and that messages written before can still be read
+	cd events && $(BUF) format -d --exit-code && $(BUF) lint
+	@if git cat-file -e "$(EVENTS_BASE):events/buf.yaml" 2>/dev/null; then \
+		old="$$(mktemp -d)"; \
+		trap 'rm -rf "$$old"' EXIT; \
+		git archive "$(EVENTS_BASE)" events | tar -x -C "$$old"; \
+		cd events && $(BUF) breaking --against "$$old/events"; \
+	else \
+		echo "$(EVENTS_BASE) has no messages to compare with"; \
+	fi
+
 govuln: ## Scan reachable Go code for known vulnerabilities
 	GOTOOLCHAIN=$(GO_TOOLCHAIN) $(GO) run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
 verify: ## Run every check for both services
 	git diff --check
 	$(MAKE) deploy-check
+	$(MAKE) events-check
 	$(MAKE) govuln
 	$(MAKE) with-test-db TARGET=test-db-suites
 	$(MAKE) build

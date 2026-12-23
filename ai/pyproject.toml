@@ -32,6 +32,7 @@ build-backend = "uv_build"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+extend-exclude = ["src/travelamulet_ai/generated"]
 
 [tool.ruff.lint]
 select = ["A", "ARG", "ASYNC", "B", "C4", "E", "F", "G", "I", "LOG", "N", "PT", "RET", "RUF", "S", "SIM", "T20", "UP", "W"]

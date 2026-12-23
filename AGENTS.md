@@ -26,6 +26,7 @@
 | Deployment, Kubernetes files, GitHub Actions, containers, proxies, cleanup, runtime dependencies, or timezones | [`docs/guides/deployment.md`](docs/guides/deployment.md), [`docs/configuration.md`](docs/configuration.md), [`docs/features/security.md`](docs/features/security.md) |
 | The cluster's platform: Argo CD, secrets, the database, the tunnel, DNS, telemetry, or anything else in `deploy/platform` or `deploy/argocd` | [`docs/platform.md`](docs/platform.md), [`docs/guides/deployment.md`](docs/guides/deployment.md) |
 | Wikivoyage loading, wikitext cleaning, passages, embeddings, or index versions | [`docs/search-data.md`](docs/search-data.md), [`ai/README.md`](ai/README.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
+| Kafka, its topics and messages, the edit stream, the outbox, the embedding worker, or how a page update reaches search | [`docs/live-updates.md`](docs/live-updates.md), [`docs/search-data.md`](docs/search-data.md), [`docs/platform.md`](docs/platform.md) |
 | Language-model calls, prompts, the daily budget, or going live with OpenAI | [`docs/model-interface.md`](docs/model-interface.md), [`docs/launch-checklist.md`](docs/launch-checklist.md), [`ai/README.md`](ai/README.md) |
 | How a question is read, answered, cited, or declined; prompts of an answer; prompt injection; the answer tests | [`docs/answering.md`](docs/answering.md), [`docs/model-interface.md`](docs/model-interface.md), [`docs/internal-api.md`](docs/internal-api.md), [`evals/README.md`](evals/README.md) |
 | Climate, travel advisories, or the tools a model can call | [`docs/tools.md`](docs/tools.md), [`ai/README.md`](ai/README.md) |
@@ -128,6 +129,7 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Search: words, vectors, merging, re-ranking, limits, and the endpoint | `ai/src/travelamulet_ai/search/` |
 | Answers: reading the question, the graph, the citation check, the endpoint | `ai/src/travelamulet_ai/answers/`, `ai/src/travelamulet_ai/regions.py` |
 | Passages that speak to a model | `ai/src/travelamulet_ai/scan.py`, `ai/src/travelamulet_ai/rescan.py` |
+| Live updates: Kafka topics, messages, and the Go processes | `events/`, `internal/events/`, `cmd/pipeline/` |
 | Search quality: questions, judgments, and the scoring command | `evals/` |
 
 ## Existing Backend Surface
