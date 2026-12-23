@@ -9,9 +9,9 @@ resources:
 # look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "0000000000000000000000000000000000000000"
+    newTag: "11cec6d188953b0a49502cc8d83d33aaa1138e65"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "0000000000000000000000000000000000000000"
+    newTag: "11cec6d188953b0a49502cc8d83d33aaa1138e65"
 
 configMapGenerator:
   - name: api
