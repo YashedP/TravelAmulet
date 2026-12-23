@@ -27,8 +27,14 @@ For each month: the average daytime high, the average night low, and the number 
 
 **Why five years.** Ten would steady the averages a little: with random years, the error
 shrinks by about 30%. They also cost twice as much of the free allowance. For choosing
-between destinations, a degree does not matter. The usual climate normal is thirty years,
+between destinations, a degree does not matter: for Kalymnos, no month differed by more than
+1.0 °C or 2 wet days between five and ten years. The usual climate normal is thirty years,
 which would describe a cooler world than the visitor will meet.
+
+**Known weakness: too many wet days in the wet tropics.** The numbers come from a weather
+model, and such models spread rain over more days than a rain gauge counts. Bangkok gets
+29 wet days in July here; published counts range from 13 to 23, depending on the source. The
+order of the months is right, and temperatures are not affected. Read "29" as "most days".
 
 **When a month has under 95% of its days,** the whole reply is refused.
 

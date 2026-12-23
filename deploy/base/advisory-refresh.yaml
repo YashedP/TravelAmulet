@@ -9,6 +9,8 @@ metadata:
     app.kubernetes.io/name: advisory-refresh
 spec:
   schedule: "17 */6 * * *"
+  # Without this it follows the clock of the machine that runs the control plane.
+  timeZone: Etc/UTC
   concurrencyPolicy: Forbid
   # A node that was off for an hour can still catch up on its run.
   startingDeadlineSeconds: 3600
