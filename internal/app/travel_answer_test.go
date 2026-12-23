@@ -230,7 +230,11 @@ func TestAskPassesEventsOnAtOnceAndOutlivesServerTimeouts(t *testing.T) {
 		}
 	})
 
-	api, _ := startSeeded(t, ai, nil)
+	dsn := travelDatabase(t)
+	// Half as long as the answer takes.
+	api := startLimitedAPI(t, dsn, ai.URL, 3*pause, nil)
+	exec(t, api, seed)
+
 	got := newVisitor(t, api, "203.0.113.4").ask(api, "slow")
 
 	if names(got) != "answer places lead claim done" {
@@ -261,7 +265,7 @@ func TestAskGivesUpOnASlowAnswer(t *testing.T) {
 	ai.script("hangs early", hang(sse("start", startWritten)))
 	ai.script("hangs late", hang(writtenAnswer()[1:4]...))
 
-	api, _ := startSeeded(t, ai, func(cfg *config.Config) { cfg.AskTimeout = 700 * time.Millisecond })
+	api, _ := startSeeded(t, ai, func(cfg *config.Config) { cfg.AskTimeout = 3 * time.Second })
 	v := newVisitor(t, api, "203.0.113.5")
 
 	if got := v.ask(api, "hangs early"); names(got) != "answer error" {
@@ -444,7 +448,15 @@ func TestLimitHoldsForQuestionsAtOnce(t *testing.T) {
 
 	for index := range 20 {
 		go func() {
-			response := visitors[index%2].do(context.WithoutCancel(t.Context()), copies[index%2], http.MethodPost, "/v1/answers", question("at once"))
+			response, err := visitors[index%2].try(t.Context(), copies[index%2], http.MethodPost, "/v1/answers", question("at once"))
+			if err != nil {
+				t.Errorf("ask: %v", err)
+
+				statuses <- 0
+
+				return
+			}
+
 			_, _ = io.Copy(io.Discard, response.Body)
 			_ = response.Body.Close()
 

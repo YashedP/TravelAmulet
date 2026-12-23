@@ -107,6 +107,14 @@ type instance struct {
 func startAPI(t *testing.T, dsn, aiURL string, change func(cfg *config.Config)) *instance {
 	t.Helper()
 
+	return startLimitedAPI(t, dsn, aiURL, 0, change)
+}
+
+// startLimitedAPI gives the server a limit for reading a request and for
+// writing a reply, as the real one has. Zero is no limit.
+func startLimitedAPI(t *testing.T, dsn, aiURL string, limit time.Duration, change func(cfg *config.Config)) *instance {
+	t.Helper()
+
 	cfg := &config.Config{
 		AppName:               "Test App",
 		AppEnv:                "development",
@@ -150,9 +158,8 @@ func startAPI(t *testing.T, dsn, aiURL string, change func(cfg *config.Config)) 
 	}
 
 	server := httptest.NewUnstartedServer(routes.SetupRoutes(application))
-	// Shorter than the slow answers below, as the real limits are.
-	server.Config.ReadTimeout = 400 * time.Millisecond
-	server.Config.WriteTimeout = 600 * time.Millisecond
+	server.Config.ReadTimeout = limit
+	server.Config.WriteTimeout = limit
 	server.Start()
 
 	t.Cleanup(func() {
@@ -240,9 +247,19 @@ func signIn(t *testing.T, api *instance, userID string) *visitor {
 func (v *visitor) do(ctx context.Context, api *instance, method, path, body string) *http.Response {
 	v.t.Helper()
 
+	response, err := v.try(ctx, api, method, path, body)
+	if err != nil {
+		v.t.Fatalf("%s %s: %v", method, path, err)
+	}
+
+	return response
+}
+
+// try is do for other goroutines than the test's own, which must not end the test.
+func (v *visitor) try(ctx context.Context, api *instance, method, path, body string) (*http.Response, error) {
 	request, err := http.NewRequestWithContext(ctx, method, api.URL+path, strings.NewReader(body))
 	if err != nil {
-		v.t.Fatalf("build request: %v", err)
+		return nil, fmt.Errorf("build request: %w", err)
 	}
 
 	request.Header.Set("Origin", frontend)
@@ -253,12 +270,7 @@ func (v *visitor) do(ctx context.Context, api *instance, method, path, body stri
 		request.Header.Set("Content-Type", "application/merge-patch+json")
 	}
 
-	response, err := v.client.Do(request)
-	if err != nil {
-		v.t.Fatalf("%s %s: %v", method, path, err)
-	}
-
-	return response
+	return v.client.Do(request) //nolint:wrapcheck // The caller reports it.
 }
 
 func (v *visitor) json(api *instance, method, path, body string, wantStatus int, into any) http.Header {

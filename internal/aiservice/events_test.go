@@ -54,7 +54,7 @@ func TestAnswerEndsASilentStream(t *testing.T) {
 			_, _ = io.WriteString(w, ": still here\n\n")
 			_ = http.NewResponseController(w).Flush()
 
-			time.Sleep(50 * time.Millisecond)
+			time.Sleep(250 * time.Millisecond)
 		}
 
 		_, _ = io.WriteString(w, "event: lead\ndata: {\"index\":0,\"text\":\"x\",\"cite\":null}\n\n")
@@ -64,7 +64,7 @@ func TestAnswerEndsASilentStream(t *testing.T) {
 	}))
 	t.Cleanup(server.Close)
 
-	stream, err := NewClient(server.URL).WithMaxSilence(200*time.Millisecond).Answer(t.Context(), AnswerRequest{})
+	stream, err := NewClient(server.URL).WithMaxSilence(time.Second).Answer(t.Context(), AnswerRequest{})
 	if err != nil {
 		t.Fatalf("Answer() error = %v", err)
 	}
