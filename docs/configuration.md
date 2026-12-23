@@ -124,4 +124,5 @@ container. Compose and the cluster use PostgreSQL (`DB_DRIVER=pgx`); Compose set
 both database variables itself.
 
 The Python commands that load and embed [search data](search-data.md) read the same
-kind of URL from `DATABASE_URL`.
+kind of URL from `DATABASE_URL`. So do the AI service's
+[model interface](model-interface.md#settings) and [tools](tools.md#commands).

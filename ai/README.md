@@ -9,6 +9,7 @@ Search and answers come in later phases.
 | `GET /healthz` | Liveness: the process answers |
 | `GET /readyz` | Readiness: the service can take traffic |
 | `GET /v1/hello` | The service's name and version |
+| `GET /v1/places/{id}/climate`, `/advisory` | A place's typical weather, and the US travel advisory for its country: [`docs/tools.md`](../docs/tools.md) |
 
 ```bash
 uv sync
@@ -35,7 +36,15 @@ uv run python -I -m travelamulet_ai.embed build                      # --coreml 
 uv run python -I -m travelamulet_ai.embed activate 1
 ```
 
+## Model and tools
+
+[`docs/model-interface.md`](../docs/model-interface.md) explains how to call a language model
+and how to run a local one. [`docs/tools.md`](../docs/tools.md) explains the climate and
+advisory tools and their commands.
+
 ## Settings
+
+The model's and the tools' settings are in those two documents.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |

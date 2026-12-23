@@ -37,6 +37,7 @@ services:
       APP_ENV: ${APP_ENV:-development}
       OTEL_SERVICE_NAME: travelamulet-ai
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      DATABASE_URL: postgres://app:dev_password@postgres:5432/app
     expose:
       - "8000"
     mem_limit: 400m

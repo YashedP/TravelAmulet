@@ -7,6 +7,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
+from travelamulet_ai.daily_usage import Connect, connector
 from travelamulet_ai.wikivoyage.dump import Page, read_pages
 
 OUTSIDE_SETTINGS = (
@@ -17,6 +18,11 @@ OUTSIDE_SETTINGS = (
     "LOG_LEVEL",
     "OTEL_SERVICE_NAME",
     "OTEL_EXPORTER_OTLP_ENDPOINT",
+    "DATABASE_URL",
+    "OPENAI_API_KEY",
+    "ANSWER_MODEL_PROVIDER",
+    "ANSWER_MODEL",
+    "ANSWER_REASONING_EFFORT",
 )
 
 
@@ -34,7 +40,10 @@ def isolated(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
-MIGRATION = Path(__file__).parents[2] / "internal/db/migrations/postgres/009_search_data.sql"
+MIGRATIONS = [
+    Path(__file__).parents[2] / "internal/db/migrations/postgres" / name
+    for name in ("009_search_data.sql", "010_model_and_tools.sql")
+]
 
 
 @pytest.fixture(scope="session")
@@ -65,7 +74,21 @@ def database() -> Iterator[psycopg.Connection]:
         connection.execute(f'CREATE SCHEMA "{schema}"')
         try:
             with connection.transaction():
-                connection.execute(MIGRATION.read_text().split("-- +goose Down")[0])
+                for migration in MIGRATIONS:
+                    connection.execute(migration.read_text().split("-- +goose Down")[0])
             yield connection
         finally:
             connection.execute(f'DROP SCHEMA "{schema}" CASCADE')
+
+
+@pytest.fixture
+def connect(database: psycopg.Connection) -> Connect:
+    """What the service uses to reach the same schema as `database`."""
+    schema = database.execute("SELECT current_schema()").fetchone()[0]
+    dsn = os.environ["TRAVELAMULET_POSTGRES_TEST_DSN"]
+    return connector(dsn, options=f"-c search_path={schema},public")
+
+
+@pytest.fixture
+def anyio_backend() -> str:
+    return "asyncio"

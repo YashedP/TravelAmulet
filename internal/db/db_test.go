@@ -291,9 +291,11 @@ func TestMigrateDownSQLiteLatestMigrationAndBackUp(t *testing.T) {
 		t.Fatal("users.onboarded_at survived migration 007")
 	}
 
-	// 009 changes nothing in SQLite.
-	if err := MigrateDown(database, "sqlite"); err != nil {
-		t.Fatalf("MigrateDown(009) error = %v", err)
+	// 010 and 009 change nothing in SQLite.
+	for _, version := range []string{"010", "009"} {
+		if err := MigrateDown(database, "sqlite"); err != nil {
+			t.Fatalf("MigrateDown(%s) error = %v", version, err)
+		}
 	}
 
 	if err := MigrateDown(database, "sqlite"); err != nil {
@@ -857,7 +859,7 @@ func TestMigrateDownSQLiteInitialSchemaWithChallengeAndSession(t *testing.T) {
 		t.Fatalf("seed challenge and session: %v", err)
 	}
 
-	for version := 9; version >= 1; version-- {
+	for version := 10; version >= 1; version-- {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown() version %d error = %v", version, err)
 		}
@@ -1019,7 +1021,8 @@ func TestSearchDataMigrationPostgresDownAndUp(t *testing.T) {
 		t.Fatalf("RunMigrations(postgres) error = %v", err)
 	}
 	tables := []string{"places", "article_versions", "passages", "index_versions"}
-	for _, table := range tables {
+	toolTables := []string{"daily_usage", "place_climates", "travel_advisories"}
+	for _, table := range append(toolTables, tables...) {
 		assertPostgresTableExists(t, database, schema, table)
 	}
 	assertPostgresIndexExists(t, database, schema, "idx_passages_search_text")
@@ -1037,6 +1040,17 @@ func TestSearchDataMigrationPostgresDownAndUp(t *testing.T) {
 	`); err != nil {
 		t.Fatalf("seed search data: %v", err)
 	}
+
+	// 010 leaves the search data alone.
+	if err := MigrateDown(database, "pgx"); err != nil {
+		t.Fatalf("MigrateDown(postgres 010) error = %v", err)
+	}
+	for _, table := range toolTables {
+		if count := postgresTableCount(t, database, schema, table); count != 0 {
+			t.Fatalf("table %s survived rolling back migration 010", table)
+		}
+	}
+	assertPostgresTableExists(t, database, schema, "passages")
 
 	if err := MigrateDown(database, "pgx"); err != nil {
 		t.Fatalf("MigrateDown(postgres 009) error = %v", err)

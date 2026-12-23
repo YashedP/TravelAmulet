@@ -83,7 +83,8 @@ These settings are not secret and live in the `api` ConfigMap:
 | `TRUSTED_PROXY_CIDRS`, `CLIENT_IP_HEADER_STRATEGY` | `deploy/overlays/home`; [The visitor's address](../platform.md#the-visitors-address) explains them |
 | `EMAIL_FROM`, `SUPPORT_EMAIL` | Not set yet. Set them with the email domain |
 
-The AI service needs no secret and no database.
+The AI service and the CronJob `advisory-refresh`, which uses its image, take the database's
+address from `DB_CONNECTION`: see [Tools](../tools.md#us-travel-advisory).
 
 Keep one `api` copy for now: the rate limits are held in memory, and the
 migrations take no lock.
@@ -92,7 +93,7 @@ migrations take no lock.
 
 The API image also holds `./dbcleanup`, which deletes expired sign-in data. It
 needs the API's environment and should run hourly with its own
-`OTEL_SERVICE_NAME`, such as `travelamulet-cleanup`. No CronJob exists yet.
+`OTEL_SERVICE_NAME`, such as `travelamulet-cleanup`. No CronJob runs it yet.
 
 ## Monitoring
 
