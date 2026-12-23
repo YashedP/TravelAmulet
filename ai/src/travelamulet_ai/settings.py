@@ -16,4 +16,11 @@ class Settings(BaseSettings):
     app_version: str = "dev"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     service_name: str = Field(default="travelamulet-ai", validation_alias="OTEL_SERVICE_NAME")
+    # Without a database, only search is off.
+    database_url: str = Field(default="", repr=False)
+    # Where `python -m travelamulet_ai.models` put the models. Empty: the library's own cache,
+    # which downloads what is missing.
+    models_dir: str = ""
+    model_threads: int = Field(default=4, ge=1, le=64)
+    search_timeout_seconds: float = Field(default=5, gt=0, le=60)
     otlp_endpoint: str = Field(default="", validation_alias="OTEL_EXPORTER_OTLP_ENDPOINT")

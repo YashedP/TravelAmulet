@@ -40,10 +40,11 @@ services:
       DATABASE_URL: postgres://app:dev_password@postgres:5432/app
     expose:
       - "8000"
-    mem_limit: 400m
+    mem_limit: 1g
     stop_grace_period: 15s
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      # Not /readyz: that needs a search index, and the API, which creates the tables, waits for this.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
       interval: 10s
       timeout: 5s
       retries: 5
