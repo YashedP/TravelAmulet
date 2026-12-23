@@ -36,9 +36,11 @@ COPY --from=build /models /app/models
 COPY --from=build /app/.venv /app/.venv
 
 ARG VERSION=dev
+# ONNX Runtime reports to Microsoft unless it is told not to.
 ENV APP_ENV=production \
     APP_VERSION=$VERSION \
     HF_HUB_OFFLINE=1 \
+    ORT_DISABLE_TELEMETRY=1 \
     MODELS_DIR=/app/models \
     PATH=/app/.venv/bin:$PATH \
     PORT=8000 \

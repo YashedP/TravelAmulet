@@ -39,7 +39,7 @@ curl -s localhost:8000/v1/search -H 'Content-Type: application/json' -d '{
 | `version` | `hybrid_rerank` | `words`, `vectors`, `hybrid` (both, merged), or `hybrid_rerank` (merged, then ordered by a second model) |
 | `limit` | 10 | Places to return, up to 50 |
 | `passages_per_place` | 3 | Up to 10 |
-| `rerank` | 30 | Passages the second model reads, up to 100. With few, there can be fewer places than `limit` |
+| `rerank` | 20 | Passages the second model reads, up to 100. The other passages keep their order behind them, with score 0 |
 | `filters.region_in`, `filters.region_not_in` | none | Article titles. A place is in a region when the region is above it in Wikivoyage's tree |
 | `filters.kinds` | places to go to | `country`, `region`, `city`, `district`, `park`, `itinerary`, and on request `continent`, `topic`, `other` |
 
