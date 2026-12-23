@@ -30,7 +30,7 @@ export GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
 
 .DEFAULT_GOAL := help
 
-.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify ai-container-build deploy-check
+.PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify evals-check evals-check-dump ai-container-build deploy-check
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make <target>\n\nTargets:\n"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -129,7 +129,16 @@ ai-lint: ai-sync ## Check the AI service's lint and format
 ai-test: ai-sync ## Run the AI service's tests
 	cd ai && $(UV) run --no-sync pytest
 
-ai-verify: ai-lint ai-test ## Run every AI service check except the image build
+ai-verify: ai-lint ai-test evals-check ## Run every AI service check except the image build
+
+evals-check: ai-sync ## Check the evaluation questions without the Wikivoyage dump
+	cd ai && $(UV) run --no-sync ruff check ../evals
+	cd ai && $(UV) run --no-sync ruff format --check ../evals
+	cd ai && $(UV) run --no-sync pytest -p no:cacheprovider ../evals/tests
+	cd ai && $(UV) run --no-sync python -I ../evals/validate.py
+
+evals-check-dump: ai-sync ## Check every quote: make evals-check-dump TITLES=titles.txt DUMP=dump.xml.bz2
+	cd ai && $(UV) run --no-sync python -I ../evals/validate.py --titles "$(abspath $(TITLES))" --dump "$(abspath $(DUMP))"
 
 ai-container-build: ## Build the AI service container image
 	@command -v docker >/dev/null || { echo "docker is required"; exit 1; }

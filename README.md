@@ -36,6 +36,7 @@ live updates, and most of the diagram below are planned, not built.
 | [`ai/`](ai) | The Python AI service (FastAPI) |
 | [`deploy/`](deploy) | Kubernetes files (kustomize), followed by Argo CD |
 | [`docs/`](docs) | Architecture, configuration, and operation |
+| [`evals/`](evals) | 150 questions with known good places, to measure search and answers |
 
 ## Run
 
