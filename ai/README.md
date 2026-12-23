@@ -1,15 +1,16 @@
 # TravelAmulet AI service
 
 The Python service behind the Go API. It answers only inside the cluster; the
-Go API is its one caller. For now it has health checks and a hello endpoint.
-Search and answers come in later phases.
+Go API is its one caller. It searches Wikivoyage and answers with places, and it has two
+tools: climate and travel advisories. Written answers come in a later phase.
 
 | Path | Purpose |
 | --- | --- |
 | `GET /healthz` | Liveness: the process answers |
-| `GET /readyz` | Readiness: the service can take traffic |
+| `GET /readyz` | Readiness: the models are loaded, the database answers, and its active index was made with the loaded model |
 | `GET /v1/hello` | The service's name and version |
 | `GET /v1/places/{id}/climate`, `/advisory` | A place's typical weather, and the US travel advisory for its country: [`docs/tools.md`](../docs/tools.md) |
+| `POST /v1/search` | Places for a question, with the passages that support each |
 
 ```bash
 uv sync
@@ -22,6 +23,42 @@ Tests never use the network or a model API. Those that need PostgreSQL are skipp
 without one: `make with-test-db TARGET=ai-test` runs them all.
 `uv run pytest -m real_model` downloads the embedding model and checks that both ways
 to run it agree; its CoreML half needs a Mac.
+
+## Search
+
+```bash
+curl -s localhost:8000/v1/search -H 'Content-Type: application/json' -d '{
+  "query": "quiet island with good snorkelling, no cars",
+  "filters": {"region_in": ["Southeast Asia"], "region_not_in": ["Bali"]}
+}'
+```
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `query` | | 1 to 500 characters |
+| `version` | `hybrid_rerank` | `words`, `vectors`, `hybrid` (both, merged), or `hybrid_rerank` (merged, then ordered by a second model) |
+| `limit` | 10 | Places to return, up to 50 |
+| `passages_per_place` | 3 | Up to 10 |
+| `rerank` | 30 | Passages the second model reads, up to 100. With few, there can be fewer places than `limit` |
+| `filters.region_in`, `filters.region_not_in` | none | Article titles. A place is in a region when the region is above it in Wikivoyage's tree |
+| `filters.kinds` | places to go to | `country`, `region`, `city`, `district`, `park`, `itinerary`, and on request `continent`, `topic`, `other` |
+
+Each place has its passages, best first, with id, section, text, and score. A score orders one
+answer; it means something else in every version. `stage_seconds` says where the time went.
+
+| Status | When |
+| --- | --- |
+| 422 | The request is malformed, or names regions without an article (`unknown_regions`) |
+| 503 | No database, no active index, or an index of another model |
+| 504 | Longer than `SEARCH_TIMEOUT_SECONDS` |
+
+Every stage (`limits`, `embed`, `words`, `vectors`, `merge`, `rerank`, `load`) is a span below the
+request's, and a point in the metrics `travelamulet.search.duration` and
+`travelamulet.search.stage.duration`. The question is in neither.
+
+The image holds both models at pinned revisions (`python -m travelamulet_ai.models FOLDER`
+fetches them), so a pod starts without the internet. [`docs/search-quality.md`](../docs/search-quality.md)
+has the measurements behind the choices, and [`evals/`](../evals) the command that makes them.
 
 ## Search data
 
@@ -52,6 +89,10 @@ The model's and the tools' settings are in those two documents.
 | `APP_ENV` | `development` | `env` in logs, `deployment.environment.name` in telemetry |
 | `APP_VERSION` | `dev` | Set to the commit SHA by the image build |
 | `LOG_LEVEL` | `INFO` | Lowest level printed |
+| `DATABASE_URL` | empty | PostgreSQL with the search tables. Empty keeps search off, and the tools store nothing |
+| `MODELS_DIR` | empty | Folder with the models; the image sets it. Empty uses the library's cache and downloads |
+| `MODEL_THREADS` | `4` | Threads per model |
+| `SEARCH_TIMEOUT_SECONDS` | `5` | Time limit of one search |
 | `OTEL_SERVICE_NAME` | `travelamulet-ai` | `service` in logs, `service.name` in telemetry |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | empty | Collector's OTLP/HTTP base URL, such as `http://collector.example:4318`. Empty keeps export off |
 

@@ -13,7 +13,8 @@ repository.
 
 ## What It Provides
 
-- A path from the API to the AI service (`GET /v1/hello`). Search and answers come next.
+- Search over Wikivoyage in the AI service, which answers with places and the passages behind them. The API does not offer it yet.
+- A path from the API to the AI service (`GET /v1/hello`).
 - Account authentication with sessions, email, password, and OAuth.
 - Recent-auth checks for sensitive account changes.
 - Account-owned API credentials for machine access.

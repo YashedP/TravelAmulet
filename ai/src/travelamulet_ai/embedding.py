@@ -2,6 +2,7 @@
 
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Protocol
 
 import numpy as np
@@ -47,13 +48,25 @@ class OnnxEmbedder:
     With coreml=True an Apple GPU does the work. It suits a long run on a Mac, not a server.
     """
 
-    def __init__(self, model: Model, *, coreml: bool = False) -> None:
+    def __init__(
+        self,
+        model: Model,
+        *,
+        coreml: bool = False,
+        path: Path | None = None,
+        threads: int | None = None,
+    ) -> None:
         # Loading ONNX Runtime takes a moment, and only this class needs it.
         from fastembed import TextEmbedding
 
         self.model = model
         self._runtime = TextEmbedding(
-            model.name, providers=["CoreMLExecutionProvider"] if coreml else None
+            model.name,
+            providers=["CoreMLExecutionProvider"] if coreml else None,
+            threads=threads,
+            specific_model_path=str(path) if path else None,
+            # Not used then, but the library insists on a folder it can find.
+            cache_dir=str(path) if path else None,
         )
 
     def embed(self, texts: Sequence[str]) -> Iterator[np.ndarray]:

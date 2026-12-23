@@ -85,6 +85,8 @@ These settings are not secret and live in the `api` ConfigMap:
 
 The AI service and the CronJob `advisory-refresh`, which uses its image, take the database's
 address from `DB_CONNECTION`: see [Tools](../tools.md#us-travel-advisory).
+Search reads the database over read-only connections. The AI service is not ready until an [index version](../search-data.md#commands) is active, so in a new cluster
+load the search data once. The API starts without it.
 
 Keep one `api` copy for now: the rate limits are held in memory, and the
 migrations take no lock.

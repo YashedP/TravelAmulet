@@ -80,6 +80,11 @@ A product requirement's silence is not authorization to remove reusable platform
 
 - Loads Wikivoyage's articles into places and passages, keeps each unchanged passage and its vectors when an article changes, and builds vectors for a new model beside the active ones ([`search-data.md`](search-data.md)).
 
+## Search
+
+- Finds places for a question in four ways: full text search, vector search, both merged, and re-ranked by a second model, with regions and kinds of place as hard limits ([`../ai/README.md`](../ai/README.md#search)).
+- Scores each way on a labelled question set with one command ([`search-quality.md`](search-quality.md)).
+
 ## Database And Transactions
 
 - Splits migrations by dialect: SQLite stores normalized timestamps as `TEXT`; PostgreSQL uses `TIMESTAMPTZ(0)`.

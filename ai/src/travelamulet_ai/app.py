@@ -1,15 +1,23 @@
 """The HTTP application."""
 
+import asyncio
 import logging
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+import psycopg
+from fastapi import FastAPI, Request, Response
 from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from travelamulet_ai.embedding import DEFAULT_MODEL, MODELS, Embedder, OnnxEmbedder
+from travelamulet_ai.models import folder_of
+from travelamulet_ai.search.api import search_router
+from travelamulet_ai.search.engine import IndexNotReadyError, SearchEngine
+from travelamulet_ai.search.rerank import RERANKER, CrossEncoder, Reranker
 from travelamulet_ai.settings import Settings
 from travelamulet_ai.telemetry import Telemetry
 from travelamulet_ai.tools import ToolSettings, build_toolbox
@@ -64,13 +72,79 @@ class RequestLogMiddleware:
             )
 
 
-def create_app(settings: Settings, telemetry: Telemetry) -> FastAPI:
+def load_models(settings: Settings) -> tuple[Embedder, Reranker]:
+    embedder = OnnxEmbedder(
+        MODELS[DEFAULT_MODEL],
+        path=folder_of(settings.models_dir, DEFAULT_MODEL),
+        threads=settings.model_threads,
+    )
+    reranker = CrossEncoder(
+        folder_of(settings.models_dir, RERANKER), threads=settings.model_threads
+    )
+    return embedder, reranker
+
+
+@asynccontextmanager
+async def open_search(
+    settings: Settings,
+    telemetry: Telemetry,
+    models: Callable[[Settings], tuple[Embedder, Reranker]],
+) -> AsyncIterator[SearchEngine | None]:
+    """Load the models and open the connections, once for the life of the process."""
+    if not settings.database_url:
+        logger.warning("DATABASE_URL is empty, so search is off")
+        yield None
+        return
+    embedder, reranker = await asyncio.to_thread(models, settings)
+
+    async def prepare_connection(connection: psycopg.AsyncConnection) -> None:
+        # Search never writes, and gives up when nobody waits for the answer any more.
+        timeout = round(settings.search_timeout_seconds * 1000)
+        await connection.execute("SET default_transaction_read_only = on")
+        await connection.execute(
+            "SELECT set_config('statement_timeout', %s, false)", (str(timeout),)
+        )
+
+    # A word search and a vector search run at once, so a search uses two connections.
+    pool = AsyncConnectionPool(
+        settings.database_url,
+        min_size=2,
+        max_size=8,
+        timeout=2,
+        open=False,
+        check=AsyncConnectionPool.check_connection,
+        configure=prepare_connection,
+        kwargs={
+            "autocommit": True,
+            # A plan for "any region" would be wrong for one region, so plan every time.
+            "prepare_threshold": None,
+            "application_name": settings.service_name,
+            "connect_timeout": 3,
+        },
+    )
+    # It does not wait for the database: readiness says when that is there.
+    await pool.open()
+    try:
+        yield SearchEngine(
+            pool, embedder, reranker, telemetry.tracer_provider, telemetry.meter_provider
+        )
+    finally:
+        await pool.close()
+
+
+def create_app(
+    settings: Settings,
+    telemetry: Telemetry,
+    models: Callable[[Settings], tuple[Embedder, Reranker]] = load_models,
+) -> FastAPI:
     toolbox = build_toolbox(ToolSettings(), telemetry.tracer_provider, telemetry.meter_provider)
 
     @asynccontextmanager
-    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         logger.info("server starting", extra={"version": settings.app_version})
-        yield
+        async with open_search(settings, telemetry, models) as search:
+            app.state.search = search
+            yield
         await toolbox.close()
         telemetry.shutdown()
 
@@ -83,8 +157,18 @@ def create_app(settings: Settings, telemetry: Telemetry) -> FastAPI:
         return Status()
 
     @app.get("/readyz")
-    async def readyz() -> Status:
-        """Report that the service can take traffic. It depends on nothing yet."""
+    async def readyz(request: Request, response: Response) -> Status:
+        """Report that a search would work: the models are loaded, the database answers, and its
+        active index fits the model."""
+        engine: SearchEngine | None = request.app.state.search
+        if engine is not None:
+            try:
+                async with asyncio.timeout(2):
+                    await engine.check()
+            except (IndexNotReadyError, PoolTimeout, psycopg.Error, TimeoutError) as error:
+                logger.warning("not ready", extra={"reason": type(error).__name__})
+                response.status_code = 503
+                return Status(status="not ready")
         return Status()
 
     @app.get("/v1/hello")
@@ -92,6 +176,7 @@ def create_app(settings: Settings, telemetry: Telemetry) -> FastAPI:
         return ServiceInfo(name=settings.service_name, version=settings.app_version)
 
     app.include_router(tools_router(toolbox))
+    app.include_router(search_router(settings.search_timeout_seconds))
 
     FastAPIInstrumentor.instrument_app(
         app,

@@ -1,0 +1,285 @@
+"""One search, stage by stage."""
+
+import asyncio
+import time
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from enum import StrEnum
+
+import psycopg
+from opentelemetry.metrics import MeterProvider
+from opentelemetry.trace import Span, TracerProvider
+from psycopg_pool import AsyncConnectionPool
+
+from travelamulet_ai.embedding import Embedder, embed_query
+from travelamulet_ai.search.filters import Filters, allowed_places
+from travelamulet_ai.search.ranking import ScoredPassage, ScoredPlace, fuse, group_by_place
+from travelamulet_ai.search.rerank import Reranker
+from travelamulet_ai.search.vectors import ActiveIndex, active_index, search_vectors
+from travelamulet_ai.search.words import Statistics, read_statistics, search_words
+from travelamulet_ai.wikivoyage.split import embedding_text
+
+# Passages taken from each list. A place needs one good passage, so this gives far more than
+# 20 places.
+PASSAGES_PER_LIST = 100
+STATISTICS_SECONDS = 600
+_SECONDS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5)
+
+
+class Version(StrEnum):
+    WORDS = "words"
+    VECTORS = "vectors"
+    HYBRID = "hybrid"
+    HYBRID_RERANK = "hybrid_rerank"
+
+
+class IndexNotReadyError(Exception):
+    """There is no active index version, or it was made with another model."""
+
+
+@dataclass(frozen=True, slots=True)
+class Query:
+    text: str
+    version: Version = Version.HYBRID_RERANK
+    filters: Filters = field(default_factory=Filters)
+    places: int = 10
+    passages_per_place: int = 3
+    rerank: int = 30
+
+
+@dataclass(frozen=True, slots=True)
+class FoundPassage:
+    id: str
+    section_path: str
+    text: str
+    score: float
+
+
+@dataclass(frozen=True, slots=True)
+class FoundPlace:
+    id: str
+    title: str
+    url: str
+    kind: str
+    country: str | None
+    breadcrumb: str
+    score: float
+    passages: list[FoundPassage]
+
+
+@dataclass(frozen=True, slots=True)
+class Result:
+    places: list[FoundPlace]
+    index: ActiveIndex | None
+    stage_seconds: dict[str, float]
+
+
+class _Stages:
+    """Times each stage once: as a span, as a metric, and in the result."""
+
+    def __init__(self, engine: "SearchEngine", version: Version, whole: Span) -> None:
+        self.seconds: dict[str, float] = {}
+        self._engine = engine
+        self._version = version
+        self._whole = whole
+
+    @contextmanager
+    def __call__(self, name: str) -> Iterator[Span]:
+        started = time.perf_counter()
+        with self._engine.tracer.start_as_current_span(f"search {name}") as span:
+            try:
+                yield span
+            finally:
+                seconds = time.perf_counter() - started
+                self.seconds[name] = seconds
+                span.set_attribute("search.stage.duration", seconds)
+                self._whole.set_attribute(f"search.{name}.duration", seconds)
+                self._engine.stage_duration.record(
+                    seconds, {"search.stage": name, "search.version": self._version.value}
+                )
+
+
+class SearchEngine:
+    def __init__(
+        self,
+        pool: AsyncConnectionPool,
+        embedder: Embedder,
+        reranker: Reranker,
+        tracer_provider: TracerProvider,
+        meter_provider: MeterProvider,
+    ) -> None:
+        self._pool = pool
+        self._embedder = embedder
+        self._reranker = reranker
+        # The model already uses several cores for one question. Two at once only slow each other.
+        self._rerank_turn = asyncio.Semaphore(1)
+        self._statistics: Statistics | None = None
+        self._statistics_read = 0.0
+        self.tracer = tracer_provider.get_tracer(__name__)
+        meter = meter_provider.get_meter(__name__)
+        self.duration = meter.create_histogram(
+            "travelamulet.search.duration",
+            unit="s",
+            description="Time of one search",
+            explicit_bucket_boundaries_advisory=_SECONDS,
+        )
+        self.stage_duration = meter.create_histogram(
+            "travelamulet.search.stage.duration",
+            unit="s",
+            description="Time of one stage of a search",
+            explicit_bucket_boundaries_advisory=_SECONDS,
+        )
+
+    async def check(self) -> ActiveIndex:
+        """Raise unless a search could be answered now."""
+        async with self._pool.connection() as connection:
+            index = await active_index(connection)
+        if index is None:
+            raise IndexNotReadyError("no index version is active")
+        if index.model != self._embedder.model.name:
+            raise IndexNotReadyError(f"the active index needs {index.model}")
+        return index
+
+    async def search(self, query: Query) -> Result:
+        started = time.perf_counter()
+        with self.tracer.start_as_current_span("search") as span:
+            span.set_attribute("search.version", query.version.value)
+            stages = _Stages(self, query.version, span)
+            result = await self._search(query, stages)
+            span.set_attribute("search.places", len(result.places))
+        self.duration.record(time.perf_counter() - started, {"search.version": query.version.value})
+        return result
+
+    async def _search(self, query: Query, stages: _Stages) -> Result:
+        with stages("limits"):
+            async with self._pool.connection() as connection:
+                allowed = await allowed_places(connection, query.filters)
+                statistics = await self._current_statistics(connection)
+
+        index = None
+        by_words: list[ScoredPassage] = []
+        by_vectors: list[ScoredPassage] = []
+        if query.version is Version.WORDS:
+            by_words = await self._words(query, stages, statistics, allowed)
+        elif query.version is Version.VECTORS:
+            index, by_vectors = await self._vectors(query, stages, allowed)
+        else:
+            try:
+                async with asyncio.TaskGroup() as tasks:
+                    words = tasks.create_task(self._words(query, stages, statistics, allowed))
+                    vectors = tasks.create_task(self._vectors(query, stages, allowed))
+            except ExceptionGroup as group:
+                # One failure is enough to end the search, and callers know the plain errors.
+                raise group.exceptions[0] from None
+            by_words = words.result()
+            index, by_vectors = vectors.result()
+
+        if query.version in (Version.WORDS, Version.VECTORS):
+            passages = by_words or by_vectors
+        else:
+            with stages("merge"):
+                passages = fuse([by_words, by_vectors])
+
+        if query.version is Version.HYBRID_RERANK:
+            passages = await self._rerank(query, stages, passages)
+        with stages("load"):
+            async with self._pool.connection() as connection:
+                places = group_by_place(passages)[: query.places]
+                found = await _load(connection, places, query.passages_per_place)
+        return Result(found, index, stages.seconds)
+
+    async def _current_statistics(self, connection: psycopg.AsyncConnection) -> Statistics:
+        now = time.monotonic()
+        if self._statistics is None or now - self._statistics_read > STATISTICS_SECONDS:
+            self._statistics = await read_statistics(connection)
+            self._statistics_read = now
+        return self._statistics
+
+    async def _words(
+        self,
+        query: Query,
+        stages: _Stages,
+        statistics: Statistics,
+        allowed: Sequence[str] | None,
+    ) -> list[ScoredPassage]:
+        with stages("words"):
+            async with self._pool.connection() as connection:
+                rows = await search_words(
+                    connection, query.text, statistics, query.filters, allowed, PASSAGES_PER_LIST
+                )
+        return [ScoredPassage(*row) for row in rows]
+
+    async def _vectors(
+        self, query: Query, stages: _Stages, allowed: Sequence[str] | None
+    ) -> tuple[ActiveIndex, list[ScoredPassage]]:
+        with stages("embed"):
+            vector = await asyncio.to_thread(embed_query, self._embedder, query.text)
+        with stages("vectors"):
+            async with self._pool.connection() as connection:
+                index = await active_index(connection)
+                if index is None or index.model != self._embedder.model.name:
+                    raise IndexNotReadyError("the active index does not match the loaded model")
+                rows = await search_vectors(
+                    connection, index, vector, query.filters, allowed, PASSAGES_PER_LIST
+                )
+        return index, [ScoredPassage(*row) for row in rows]
+
+    async def _rerank(
+        self, query: Query, stages: _Stages, passages: Sequence[ScoredPassage]
+    ) -> list[ScoredPassage]:
+        """Order the best passages again. The others do not come back."""
+        candidates = passages[: query.rerank]
+        with stages("rerank") as span:
+            span.set_attribute("search.rerank.passages", len(candidates))
+            async with self._pool.connection() as connection:
+                texts = await _texts(connection, [passage.id for passage in candidates])
+            candidates = [passage for passage in candidates if passage.id in texts]
+            async with self._rerank_turn:
+                scores = await asyncio.to_thread(
+                    self._reranker.score, query.text, [texts[p.id] for p in candidates]
+                )
+        ranked = [
+            ScoredPassage(passage.id, passage.place_id, score)
+            for passage, score in zip(candidates, scores, strict=True)
+        ]
+        return sorted(ranked, key=lambda passage: (-passage.score, passage.id))
+
+
+async def _texts(connection: psycopg.AsyncConnection, ids: Sequence[str]) -> dict[str, str]:
+    cursor = await connection.execute(
+        """SELECT id::text, breadcrumb, section_path, text FROM passages
+           WHERE id = ANY(%s::uuid[])""",
+        (list(ids),),
+    )
+    return {row[0]: embedding_text(*row[1:]) for row in await cursor.fetchall()}
+
+
+async def _load(
+    connection: psycopg.AsyncConnection, places: Sequence[ScoredPlace], passages_per_place: int
+) -> list[FoundPlace]:
+    """Fetch what the answer shows. Something deleted since the search is left out."""
+    cursor = await connection.execute(
+        "SELECT id, title, url, kind, country, breadcrumb FROM places WHERE id = ANY(%s)",
+        ([place.id for place in places],),
+    )
+    facts = {row[0]: row for row in await cursor.fetchall()}
+    chosen = {place.id: place.passages[:passages_per_place] for place in places}
+    cursor = await connection.execute(
+        "SELECT id::text, section_path, text FROM passages WHERE id = ANY(%s::uuid[])",
+        ([passage.id for found in chosen.values() for passage in found],),
+    )
+    texts = {row[0]: row[1:] for row in await cursor.fetchall()}
+    return [
+        FoundPlace(
+            *facts[place.id],
+            score=place.score,
+            passages=[
+                FoundPassage(passage.id, *texts[passage.id], score=passage.score)
+                for passage in chosen[place.id]
+                if passage.id in texts
+            ],
+        )
+        for place in places
+        if place.id in facts
+    ]

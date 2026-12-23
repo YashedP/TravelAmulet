@@ -28,6 +28,7 @@
 | Wikivoyage loading, wikitext cleaning, passages, embeddings, or index versions | [`docs/search-data.md`](docs/search-data.md), [`ai/README.md`](ai/README.md), [`docs/guides/postgresql.md`](docs/guides/postgresql.md) |
 | Language-model calls, prompts, the daily budget, or going live with OpenAI | [`docs/model-interface.md`](docs/model-interface.md), [`docs/launch-checklist.md`](docs/launch-checklist.md), [`ai/README.md`](ai/README.md) |
 | Climate, travel advisories, or the tools a model can call | [`docs/tools.md`](docs/tools.md), [`ai/README.md`](ai/README.md) |
+| Search, ranking, the question set, or anything that changes what search returns | [`docs/search-quality.md`](docs/search-quality.md), [`evals/README.md`](evals/README.md), [`ai/README.md`](ai/README.md) |
 | The Python AI service | [`ai/README.md`](ai/README.md) |
 | Taking a fix from the Go boilerplate this API started from | [`docs/guides/updating.md`](docs/guides/updating.md) |
 | Tests, fixtures, provider fakes, migration verification, or coverage decisions | [`docs/test-coverage-audit.md`](docs/test-coverage-audit.md) |
@@ -120,6 +121,8 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Migrations | `internal/db/migrations/` |
 | Search data: dump, cleaning, passages, vectors | `ai/src/travelamulet_ai/{load,corpus,embed,embedding,index_versions}.py`, `ai/src/travelamulet_ai/wikivoyage/` |
 | Model calls and prompts; climate and advisories | `ai/src/travelamulet_ai/llm/`, `ai/src/travelamulet_ai/tools/` |
+| Search: words, vectors, merging, re-ranking, limits, and the endpoint | `ai/src/travelamulet_ai/search/` |
+| Search quality: questions, judgments, and the scoring command | `evals/` |
 
 ## Existing Backend Surface
 

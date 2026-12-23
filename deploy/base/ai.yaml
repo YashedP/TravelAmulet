@@ -55,6 +55,7 @@ spec:
             # The current metric names, the same ones the API sends.
             - name: OTEL_SEMCONV_STABILITY_OPT_IN
               value: http
+          # The models are in the image, so the start needs no download.
           startupProbe:
             httpGet:
               path: /healthz
@@ -76,9 +77,9 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 200Mi
+              memory: 500Mi
             limits:
-              memory: 400Mi
+              memory: 1Gi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
