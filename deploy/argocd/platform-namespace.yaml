@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "-4"
+    # Deleting the namespace would delete the database's volume. Never let a
+    # change in Git do that.
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false

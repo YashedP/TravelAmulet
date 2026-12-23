@@ -1,0 +1,21 @@
+# Sealed Secrets controller v0.41.2: turns the encrypted SealedSecrets in this
+# repository into ordinary Secrets. controller.yaml is the release file,
+# unchanged; every difference is a patch below.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - controller.yaml
+patches:
+  - target: {kind: Deployment, name: sealed-secrets-controller}
+    patch: |
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value: {travelamulet.dev/role: stateless}
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 10m, memory: 30Mi}, limits: {memory: 100Mi}}
+      # Never make a new key by itself. By default it adds one every 30 days,
+      # and the backup of the key would silently stop covering new secrets.
+      - op: add
+        path: /spec/template/spec/containers/0/args
+        value: ["--key-renew-period=0"]

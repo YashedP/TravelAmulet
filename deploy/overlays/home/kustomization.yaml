@@ -1,8 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+namespace: travelamulet
+
 resources:
   - ../../base
+  - api-secrets.sealed.yaml
+  - ingress.yaml
+  - network-policy.yaml
 
 # .github/workflows/images.yml writes both tags after each merge. All zeros
 # means that no image has been built yet. Keep the quotes: a commit SHA can
@@ -14,11 +19,18 @@ images:
     newTag: "11cec6d188953b0a49502cc8d83d33aaa1138e65"
 
 configMapGenerator:
+  - name: telemetry
+    behavior: merge
+    literals:
+      # The collector on the pod's own node (deploy/platform/telemetry).
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-agent.platform:4318
   - name: api
     behavior: merge
     literals:
-      # Placeholders: replace them with the public addresses before launch.
-      # Production requires https origins with no path.
-      - APP_URL=https://api.travelamulet.example
-      - FRONTEND_URL=https://travelamulet.example
-      - CORS_ALLOWED_ORIGINS=https://travelamulet.example
+      - APP_URL=https://travelamulet-api.yashjani.com
+      - FRONTEND_URL=https://travelamulet.yashjani.com
+      - CORS_ALLOWED_ORIGINS=https://travelamulet.yashjani.com
+      # Who the visitor is, for rate limits: docs/platform.md, "The visitor's
+      # address". The range is k3s's pod network.
+      - TRUSTED_PROXY_CIDRS=10.42.0.0/16
+      - CLIENT_IP_HEADER_STRATEGY=cloudflare

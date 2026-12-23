@@ -67,8 +67,9 @@ images. Tests never call a paid or external API.
 ## Deploy
 
 A merge to `main` publishes both images and commits their tag to
-`deploy/overlays/home`. See [`docs/guides/deployment.md`](docs/guides/deployment.md)
-for that path and for what the API needs to start.
+`deploy/overlays/home`, and Argo CD applies it. See
+[`docs/guides/deployment.md`](docs/guides/deployment.md) for what the services
+need, and [`docs/platform.md`](docs/platform.md) for everything around them.
 
 ## Credits
 

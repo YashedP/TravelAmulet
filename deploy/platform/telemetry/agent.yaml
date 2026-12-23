@@ -1,0 +1,117 @@
+# A DaemonSet because pod logs and kubelet numbers can only be read on their
+# own node. The same pod then also receives traces and metrics, so an app talks
+# to its own node and nothing extra runs.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: otel-agent
+  labels:
+    app.kubernetes.io/name: otel-agent
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: otel-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: otel-agent
+    spec:
+      serviceAccountName: otel-agent
+      enableServiceLinks: false
+      securityContext:
+        # Container log files belong to root and nobody else may read them.
+        # Every capability is dropped, so this root owns files and no more.
+        runAsUser: 0
+        runAsGroup: 0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: otel-agent
+          image: otel/opentelemetry-collector-contrib:0.167.0
+          args: [--config=/etc/otelcol/config.yaml]
+          env:
+            - name: K8S_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: K8S_NODE_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            # host:port of the monitoring stack. Encrypted: this repository is public.
+            - name: OTLP_GATEWAY_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: otel-gateway
+                  key: endpoint
+            - name: GOMEMLIMIT
+              value: 110MiB
+          ports:
+            - name: otlp-grpc
+              containerPort: 4317
+            - name: otlp-http
+              containerPort: 4318
+            - name: health
+              containerPort: 13133
+          readinessProbe:
+            httpGet:
+              path: /
+              port: health
+          livenessProbe:
+            httpGet:
+              path: /
+              port: health
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 30m
+              memory: 80Mi
+            limits:
+              memory: 150Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/otelcol
+              readOnly: true
+            - name: pod-logs
+              mountPath: /var/log/pods
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/otelcol
+      volumes:
+        - name: config
+          configMap:
+            name: otel-agent
+        - name: pod-logs
+          hostPath:
+            path: /var/log/pods
+        # On the node, so a restart or a new version of this pod loses nothing:
+        # how far each log was read, and what is still waiting to be sent.
+        - name: state
+          hostPath:
+            path: /var/lib/travelamulet-otel-agent
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-agent
+  labels:
+    app.kubernetes.io/name: otel-agent
+spec:
+  selector:
+    app.kubernetes.io/name: otel-agent
+  # Always the agent on the caller's own node.
+  internalTrafficPolicy: Local
+  ports:
+    - name: otlp-http
+      port: 4318
+      targetPort: otlp-http
+    - name: otlp-grpc
+      port: 4317
+      targetPort: otlp-grpc

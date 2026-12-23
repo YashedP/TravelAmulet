@@ -1,0 +1,14 @@
+# Everything Argo CD runs. root.yaml points at this folder, so adding a file
+# here and merging is all it takes to add an Application.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - root.yaml
+  - platform-namespace.yaml
+  - k3s.yaml
+  - argocd.yaml
+  - sealed-secrets.yaml
+  - postgres.yaml
+  - telemetry.yaml
+  - cloudflared.yaml
+  - travelamulet.yaml

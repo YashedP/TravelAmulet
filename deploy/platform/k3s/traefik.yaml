@@ -1,0 +1,25 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+spec:
+  valuesContent: |-
+    service:
+      spec:
+        # Never LoadBalancer or NodePort: either opens a port on every node,
+        # past the tunnel. Requests come in through the cloudflared pod only.
+        type: ClusterIP
+    nodeSelector:
+      travelamulet.dev/role: stateful
+    ports:
+      web:
+        forwardedHeaders:
+          # k3s's pod network. X-Forwarded-* is kept only when a pod sent it;
+          # the network policy narrows that to cloudflared.
+          trustedIPs: ["10.42.0.0/16"]
+    resources:
+      requests:
+        cpu: 20m
+        memory: 50Mi
+      limits:
+        memory: 150Mi

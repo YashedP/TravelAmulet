@@ -1,0 +1,14 @@
+# k3s's CoreDNS reads this ConfigMap by its name. It is imported before the
+# default "forward . /etc/resolv.conf", and the first forward wins.
+#
+# Without it, outside names go to the node's resolvers. The home router answers
+# names it has cached with a reply that Go programs refuse (no "recursion
+# available" flag), so cloudflared found no address to connect to, and the
+# other two resolvers of that node do not answer at all.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+data:
+  upstream.override: |
+    forward . 1.1.1.1 1.0.0.1

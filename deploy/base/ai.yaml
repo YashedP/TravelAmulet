@@ -46,6 +46,9 @@ spec:
               value: production
             - name: OTEL_SERVICE_NAME
               value: travelamulet-ai
+            # The current metric names, the same ones the API sends.
+            - name: OTEL_SEMCONV_STABILITY_OPT_IN
+              value: http
           startupProbe:
             httpGet:
               path: /healthz

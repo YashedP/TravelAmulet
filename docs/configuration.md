@@ -109,7 +109,7 @@ Both variables are optional and use OpenTelemetry's standard names; see
   other value, such as `collector.example:4318` with no scheme, logs one warning at
   start-up and keeps export off.
 
-In the cluster both come from the ConfigMaps in `deploy/base`; see
+In the cluster both come from the ConfigMaps in `deploy/`; see
 [Deployment](guides/deployment.md#monitoring).
 
 `APP_ENV` is reported as `deployment.environment.name`. The exporters also

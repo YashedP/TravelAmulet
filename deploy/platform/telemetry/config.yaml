@@ -1,0 +1,247 @@
+# OpenTelemetry Collector on every node.
+#
+#   logs     every pod's log files on this node
+#   traces   OTLP from the pods on this node
+#   metrics  OTLP from the pods, and the kubelet's numbers per pod
+#
+# Naming follows the monitoring stack it feeds:
+#   host               the node
+#   service.name       the "service" field of an app's JSON line, else the pod's
+#                      app.kubernetes.io/name label, else the container's name
+#   service.namespace  the Kubernetes namespace
+# Pod ids and pod addresses are dropped. A metric label comes from a short
+# list; anything else belongs in logs and traces.
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  file_storage:
+    directory: /var/lib/otelcol
+    create_directory: true
+    timeout: 2s
+    compaction:
+      on_rebound: true
+      directory: /var/lib/otelcol
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+  kubelet_stats:
+    collection_interval: 30s
+    endpoint: https://${env:K8S_NODE_IP}:10250
+    # The pod's own token and the cluster's certificate authority.
+    auth_type: serviceAccount
+    metric_groups: [node, pod, container]
+
+  file_log/pods:
+    # <namespace>_<pod>_<pod id>/<container>/<restarts>.log. The kubelet
+    # compresses all but the newest rotated file; those cannot be continued.
+    include: [/var/log/pods/*/*/*.log*]
+    exclude:
+      - /var/log/pods/*/*/*.gz
+      - /var/log/pods/*/*/*.tmp
+      # Its own output, or one failed send would feed the next.
+      - /var/log/pods/platform_otel-agent-*/*/*
+    # Used only when a node has no saved positions yet.
+    start_at: end
+    include_file_path: true
+    include_file_name: false
+    poll_interval: 1s
+    max_log_size: 1MiB
+    max_concurrent_files: 64
+    storage: file_storage
+    # When the send queue is full, wait instead of dropping lines.
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 30s
+      max_elapsed_time: 0
+    operators:
+      # The runtime's envelope: time, stream, and lines split at 16 KB. Also
+      # reads the namespace, pod, and container from the file's path.
+      - id: container
+        type: container
+      # Only the shared fields are lifted out of an app's JSON line. The body
+      # stays whole.
+      - id: app_json
+        type: json_parser
+        if: body matches "^\\s*\\{"
+        parse_from: body
+        parse_to: attributes.app
+        on_error: send_quiet
+      - id: app_time
+        type: time_parser
+        if: attributes.app != nil and type(attributes.app.time) == "string"
+        parse_from: attributes.app.time
+        layout_type: gotime
+        layout: "2006-01-02T15:04:05.999999999Z07:00"
+        on_error: send_quiet
+      - id: app_level
+        type: severity_parser
+        if: attributes.app != nil and type(attributes.app.level) == "string"
+        parse_from: attributes.app.level
+        on_error: send_quiet
+      - id: app_trace
+        type: trace_parser
+        if: attributes.app != nil and type(attributes.app.trace_id) == "string"
+        trace_id:
+          parse_from: attributes.app.trace_id
+        span_id:
+          parse_from: attributes.app.span_id
+        on_error: send_quiet
+      - id: app_service
+        type: copy
+        if: attributes.app != nil and type(attributes.app.service) == "string" and attributes.app.service != ""
+        from: attributes.app.service
+        to: resource["service.name"]
+      - id: app_env
+        type: copy
+        if: attributes.app != nil and type(attributes.app.env) == "string" and attributes.app.env != ""
+        from: attributes.app.env
+        to: resource["deployment.environment.name"]
+      - type: remove
+        if: attributes.app != nil
+        field: attributes.app
+      - type: remove
+        if: attributes["log.file.path"] != nil
+        field: attributes["log.file.path"]
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+
+  # Looks up the pod in the Kubernetes API: by its id for logs and kubelet
+  # numbers, by the caller's address for OTLP.
+  k8s_attributes:
+    auth_type: serviceAccount
+    filter:
+      node_from_env_var: K8S_NODE_NAME
+    extract:
+      metadata:
+        - k8s.namespace.name
+        - k8s.pod.name
+        - k8s.pod.uid
+        - k8s.node.name
+      labels:
+        - tag_name: app
+          key: app.kubernetes.io/name
+          from: pod
+    pod_association:
+      - sources:
+          - from: resource_attribute
+            name: k8s.pod.uid
+      - sources:
+          - from: connection
+
+  resource/host:
+    attributes:
+      - key: host
+        value: ${env:K8S_NODE_NAME}
+        action: upsert
+
+  transform/names:
+    error_mode: ignore
+    log_statements:
+      # Loki makes k8s.pod.name an index label, and a pod's name changes with
+      # every release. As "pod" it stays searchable without being one.
+      - context: resource
+        statements:
+          - set(attributes["pod"], attributes["k8s.pod.name"])
+          - delete_key(attributes, "k8s.pod.name")
+          - delete_key(attributes, "k8s.node.name")
+      - context: log
+        statements:
+          - delete_key(attributes, "logtag")
+      - context: resource
+        statements: &names
+          - set(attributes["service.name"], attributes["app"]) where attributes["service.name"] == nil
+          - set(attributes["service.name"], attributes["k8s.container.name"]) where attributes["service.name"] == nil
+          - set(attributes["service.namespace"], attributes["k8s.namespace.name"]) where attributes["service.namespace"] == nil
+          - delete_key(attributes, "k8s.pod.uid")
+          - delete_key(attributes, "k8s.pod.ip")
+          - delete_key(attributes, "k8s.container.restart_count")
+    trace_statements:
+      - context: resource
+        statements: *names
+    metric_statements:
+      - context: resource
+        statements: *names
+      # Two copies of one app must not write to one series. The pod's name also
+      # replaces the random id that the Python library makes at every start.
+      - context: resource
+        statements:
+          - set(attributes["service.instance.id"], attributes["k8s.pod.name"]) where attributes["k8s.pod.name"] != nil
+
+  # Prometheus turns only a few resource attributes into labels, and these are
+  # not among them. Without this every pod would write to the same series.
+  transform/kubelet:
+    error_mode: ignore
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(attributes["k8s.namespace.name"], resource.attributes["k8s.namespace.name"]) where resource.attributes["k8s.namespace.name"] != nil
+          - set(attributes["k8s.pod.name"], resource.attributes["k8s.pod.name"]) where resource.attributes["k8s.pod.name"] != nil
+          - set(attributes["k8s.container.name"], resource.attributes["k8s.container.name"]) where resource.attributes["k8s.container.name"] != nil
+          - set(attributes["app"], resource.attributes["app"]) where resource.attributes["app"] != nil
+      - context: resource
+        statements:
+          - keep_keys(attributes, ["host"])
+          - set(attributes["service.name"], "kubelet")
+
+exporters:
+  otlp_grpc/gateway:
+    endpoint: ${env:OTLP_GATEWAY_ENDPOINT}
+    tls:
+      # The nodes reach it over an encrypted private network.
+      insecure: true
+    compression: gzip
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 30s
+      max_elapsed_time: 0
+    # On disk, so an outage or a restart loses nothing already read. When it is
+    # full, log reading pauses, and the apps' own traces and metrics are dropped:
+    # monitoring never blocks an app.
+    sending_queue:
+      enabled: true
+      storage: file_storage
+      sizer: requests
+      queue_size: 2000
+      num_consumers: 2
+      batch:
+        flush_timeout: 1s
+        min_size: 200
+        max_size: 1000
+        sizer: items
+
+service:
+  extensions: [health_check, file_storage]
+  pipelines:
+    logs:
+      receivers: [file_log/pods]
+      processors: [memory_limiter, k8s_attributes, resource/host, transform/names]
+      exporters: [otlp_grpc/gateway]
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, k8s_attributes, resource/host, transform/names]
+      exporters: [otlp_grpc/gateway]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, k8s_attributes, resource/host, transform/names]
+      exporters: [otlp_grpc/gateway]
+    metrics/kubelet:
+      receivers: [kubelet_stats]
+      processors: [memory_limiter, k8s_attributes, resource/host, transform/kubelet]
+      exporters: [otlp_grpc/gateway]
+  telemetry:
+    logs:
+      level: info
+      encoding: json

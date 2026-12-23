@@ -1,0 +1,90 @@
+# Argo CD v3.6.7, trimmed for a small cluster: no Dex (single admin login),
+# no notifications controller, no ApplicationSet controller.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - namespace.yaml
+  # The commit of the tag v3.6.7: a tag can be moved, a commit cannot.
+  - https://raw.githubusercontent.com/argoproj/argo-cd/803c55c4f03d8800ec228b9c24dd302c23df2ec1/manifests/install.yaml
+patches:
+  - target: {kind: Deployment, name: argocd-dex-server}
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: {name: argocd-dex-server}
+  - target: {kind: Deployment, name: argocd-notifications-controller}
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: {name: argocd-notifications-controller}
+  - target: {kind: Deployment, name: argocd-applicationset-controller}
+    patch: |
+      $patch: delete
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: {name: argocd-applicationset-controller}
+  - target: {kind: Deployment|StatefulSet, name: "argocd-.*"}
+    patch: |
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value: {travelamulet.dev/role: stateless}
+  - target: {kind: StatefulSet, name: argocd-application-controller}
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 50m, memory: 200Mi}, limits: {memory: 400Mi}}
+  - target: {kind: Deployment, name: argocd-repo-server}
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 20m, memory: 100Mi}, limits: {memory: 300Mi}}
+      - op: add
+        path: /spec/template/spec/initContainers/0/resources
+        value: {requests: {cpu: 10m, memory: 20Mi}, limits: {memory: 100Mi}}
+  - target: {kind: Deployment, name: argocd-server}
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 20m, memory: 80Mi}, limits: {memory: 200Mi}}
+  - target: {kind: Deployment, name: argocd-redis}
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 10m, memory: 20Mi}, limits: {memory: 80Mi}}
+      - op: add
+        path: /spec/template/spec/initContainers/0/resources
+        value: {requests: {cpu: 10m, memory: 20Mi}, limits: {memory: 100Mi}}
+  - target: {kind: ConfigMap, name: argocd-cm}
+    patch: |
+      apiVersion: v1
+      kind: ConfigMap
+      metadata: {name: argocd-cm}
+      data:
+        # How often Git is read. GitHub cannot reach this cluster to announce
+        # a push, so this is the longest wait (plus the jitter).
+        timeout.reconciliation: 60s
+        timeout.reconciliation.jitter: 10s
+        # Argo CD does not judge the health of an Application by default. The
+        # root Application needs it to finish one sync wave before the next.
+        resource.customizations.health.argoproj.io_Application: |
+          hs = {status = "Progressing", message = ""}
+          if obj.status ~= nil and obj.status.health ~= nil then
+            hs.status = obj.status.health.status
+            if obj.status.health.message ~= nil then
+              hs.message = obj.status.health.message
+            end
+          end
+          return hs
+  - target: {kind: ConfigMap, name: argocd-cmd-params-cm}
+    patch: |
+      apiVersion: v1
+      kind: ConfigMap
+      metadata: {name: argocd-cmd-params-cm}
+      data:
+        # Few applications: fewer workers keep the memory peaks low.
+        controller.status.processors: "4"
+        controller.operation.processors: "2"
+        reposerver.parallelism.limit: "2"

@@ -1,0 +1,30 @@
+# DNS inside the cluster and the ingress: values for what k3s installs. Everything
+# after it needs working DNS.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: k3s
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YashedP/TravelAmulet.git
+    targetRevision: main
+    path: deploy/platform/k3s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 5m

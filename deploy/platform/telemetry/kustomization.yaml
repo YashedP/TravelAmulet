@@ -1,0 +1,13 @@
+# One OpenTelemetry Collector per node. It sends logs, metrics, and traces to
+# the home monitoring stack.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: platform
+resources:
+  - gateway.sealed.yaml
+  - rbac.yaml
+  - agent.yaml
+configMapGenerator:
+  - name: otel-agent
+    files:
+      - config.yaml
