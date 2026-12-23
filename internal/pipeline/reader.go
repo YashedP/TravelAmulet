@@ -2,11 +2,13 @@ package pipeline
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -40,6 +42,10 @@ const (
 	// "forbidden", when the answer names no time.
 	refusedReconnect = 5 * time.Minute
 	shutdownGrace    = 10 * time.Second
+	// resumeOverlap is how far before the last event a new connection starts. The
+	// feed resumes by time, and events can share a millisecond or be a little out
+	// of order: without this one event in half a million was skipped.
+	resumeOverlap = 5 * time.Second
 )
 
 var (
@@ -191,7 +197,7 @@ func (r *Reader) readConnection(ctx context.Context) (received bool, retryAfter 
 	request.Header.Set("User-Agent", UserAgent)
 
 	if r.current.EventID != "" {
-		request.Header.Set("Last-Event-ID", r.current.EventID)
+		request.Header.Set("Last-Event-ID", rewind(r.current.EventID, resumeOverlap))
 	}
 
 	response, err := r.client.Do(request)
@@ -295,7 +301,7 @@ func (r *Reader) notice(ctx context.Context, edit *eventsv1.WikiEdit) {
 		slog.ErrorContext(ctx, "feed events missed", "count", offset-last-1, "after_offset", last)
 	}
 
-	// After a reconnect the feed can repeat a little.
+	// After a reconnect the feed repeats a few seconds.
 	r.current.Offsets[topic] = max(last, offset)
 	r.newestEvent.Store(edit.GetEditedAt().AsTime().UnixMilli())
 }
@@ -345,6 +351,38 @@ func (r *Reader) watchLag() {
 			observe(time.Since(time.UnixMilli(newest)).Seconds())
 		}
 	})
+}
+
+// rewind moves an event id back in time. An id is a list of the feed's topics,
+// each with the timestamp in milliseconds or the offset to continue from. One we
+// do not understand is sent back as it came.
+func rewind(id string, by time.Duration) string {
+	var places []map[string]any
+
+	decoder := json.NewDecoder(strings.NewReader(id))
+	decoder.UseNumber()
+
+	if err := decoder.Decode(&places); err != nil {
+		return id
+	}
+
+	for _, place := range places {
+		number, ok := place["timestamp"].(json.Number)
+		if !ok {
+			continue
+		}
+
+		if at, err := number.Int64(); err == nil && at > by.Milliseconds() {
+			place["timestamp"] = at - by.Milliseconds()
+		}
+	}
+
+	rewound, err := json.Marshal(places)
+	if err != nil {
+		return id
+	}
+
+	return string(rewound)
 }
 
 func disconnectReason(err error) string {
