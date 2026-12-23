@@ -26,13 +26,14 @@ The nodes talk over a private encrypted network. No port is open to the internet
 | `deploy/platform/sealed-secrets` | `sealed-secrets` | Turns the encrypted secrets in this repository into Kubernetes Secrets | `arch` |
 | `deploy/platform/postgres` | `postgres` | PostgreSQL 19 with pgvector, one copy, 20 GB volume | `amulet` |
 | `deploy/platform/kafka` | `kafka` | [Kafka](live-updates.md#kafka), one broker, 8 GB volume | `amulet` |
+| `deploy/platform/keda` | `keda` | KEDA, which runs the [embedding workers](live-updates.md) only while there is work | `arch` |
 | `deploy/platform/telemetry` | `telemetry` | An OpenTelemetry Collector per node | both |
 | `deploy/overlays/home` | `travelamulet` | The API, the AI service, the ingress rule | both |
 | `deploy` in [TravelAmulet-Frontend](https://github.com/YashedP/TravelAmulet-Frontend) | `website` | The website and its ingress rule. Its own workflow writes its image tag there | `arch` |
 | `deploy/platform/cloudflared` | `cloudflared` | The Cloudflare Tunnel | `amulet` |
 
 The rows are in the order in which an empty cluster starts them (the
-`sync-wave` annotations): DNS, then secrets, then the database, Kafka, and telemetry,
+`sync-wave` annotations): DNS, then secrets, then the database, Kafka, KEDA, and telemetry,
 then the services, and the public door last.
 
 ## From A Merge To The Cluster
