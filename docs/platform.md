@@ -27,6 +27,7 @@ The nodes talk over a private encrypted network. No port is open to the internet
 | `deploy/platform/postgres` | `postgres` | PostgreSQL 19 with pgvector, one copy, 20 GB volume | `amulet` |
 | `deploy/platform/telemetry` | `telemetry` | An OpenTelemetry Collector per node | both |
 | `deploy/overlays/home` | `travelamulet` | The API, the AI service, the ingress rule | both |
+| `deploy` in [TravelAmulet-Frontend](https://github.com/YashedP/TravelAmulet-Frontend) | `website` | The website and its ingress rule. Its own workflow writes its image tag there | `arch` |
 | `deploy/platform/cloudflared` | `cloudflared` | The Cloudflare Tunnel | `amulet` |
 
 The rows are in the order in which an empty cluster starts them (the

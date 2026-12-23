@@ -12,3 +12,4 @@ resources:
   - telemetry.yaml
   - cloudflared.yaml
   - travelamulet.yaml
+  - website.yaml
