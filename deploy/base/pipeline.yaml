@@ -67,3 +67,135 @@ spec:
             readOnlyRootFilesystem: true
             capabilities:
               drop: [ALL]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pipeline-filter
+  labels:
+    app.kubernetes.io/name: pipeline-filter
+spec:
+  replicas: 1
+  # Wikivoyage gets one request at a time from us, also during a deploy.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pipeline-filter
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pipeline-filter
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      # Beside Kafka and the database, away from the laptop's Wi-Fi.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: travelamulet.dev/role
+                    operator: In
+                    values: [stateful]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: filter
+          image: ghcr.io/yashedp/travelamulet-api
+          command: [./pipeline, filter]
+          envFrom:
+            - configMapRef:
+                name: telemetry
+            - configMapRef:
+                name: pipeline
+          env:
+            - name: DB_CONNECTION
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: DB_CONNECTION
+            - name: GOMEMLIMIT
+              value: 45MiB
+          resources:
+            requests:
+              cpu: 20m
+              memory: 30Mi
+            limits:
+              memory: 60Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pipeline-relay
+  labels:
+    app.kubernetes.io/name: pipeline-relay
+spec:
+  replicas: 1
+  # Two would also work, but messages could then leave out of order.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pipeline-relay
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pipeline-relay
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      # Beside Kafka and the database, away from the laptop's Wi-Fi.
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: travelamulet.dev/role
+                    operator: In
+                    values: [stateful]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: relay
+          image: ghcr.io/yashedp/travelamulet-api
+          command: [./pipeline, relay]
+          envFrom:
+            - configMapRef:
+                name: telemetry
+            - configMapRef:
+                name: pipeline
+          env:
+            - name: DB_CONNECTION
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: DB_CONNECTION
+            - name: GOMEMLIMIT
+              value: 38MiB
+          resources:
+            requests:
+              cpu: 20m
+              memory: 30Mi
+            limits:
+              memory: 50Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
