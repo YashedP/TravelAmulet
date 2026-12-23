@@ -36,10 +36,12 @@ spec:
         - name: postgres
           image: pgvector/pgvector:1.0.0-pg19-trixie
           args:
+            # Most of the vector index (450 MB). A page that is only in the
+            # system's cache costs 0.03 ms more, and one search reads 3,000.
             - -c
-            - shared_buffers=192MB
+            - shared_buffers=384MB
             - -c
-            - effective_cache_size=600MB
+            - effective_cache_size=700MB
             - -c
             - work_mem=8MB
             - -c
