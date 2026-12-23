@@ -141,6 +141,21 @@ Not covered yet:
 - **Deleted pages.** The loader never deletes a place, because a dump can be older than a
   live update. Deleting the row in `places` removes its passages and vectors.
 
+## Text That Speaks To A Model
+
+Anyone can edit Wikivoyage, also to write instructions for the language model that will read it.
+`scan.py` looks for such wording in every passage it loads, and `passage_flags` holds what it
+found, with the reasons and the scanner's version. The row leaves with its passage. The answers
+scan again what they are about to read, so a passage that was stored before the scanner
+existed is caught too: [Answering](answering.md#text-that-speaks-to-a-model).
+
+After a change to the scanner, raise `SCANNER_VERSION` and scan what is stored:
+
+```bash
+uv run python -I -m travelamulet_ai.rescan            # counts, and names what it found
+uv run python -I -m travelamulet_ai.rescan --apply    # replaces the flags
+```
+
 ## From Wikitext To Passages
 
 ### What Is Kept

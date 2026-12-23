@@ -49,6 +49,7 @@ MIGRATIONS = [
         "009_search_data.sql",
         "010_model_and_tools.sql",
         "011_search_word_statistics.sql",
+        "013_passage_flags.sql",
     )
 ]
 
