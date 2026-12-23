@@ -22,6 +22,10 @@ KUBECONFORM_VERSION ?= v0.8.0
 KUBERNETES_VERSION ?= 1.34.0
 ACCESS_TOKEN_ALG ?= ML-DSA-44
 
+# A cache of this repository's own: verify empties it, and the default one is
+# shared with every other project on the machine.
+export GOLANGCI_LINT_CACHE ?= $(CURDIR)/.cache/golangci-lint
+
 .DEFAULT_GOAL := help
 
 .PHONY: help setup access-token-key deps tools run run-native run-ai db-cleanup test race coverage build docs govuln verify lint lint-interfaces compose-check container-build ai-sync ai-format ai-lint ai-test ai-verify ai-container-build deploy-check
@@ -151,7 +155,7 @@ docs: ## Regenerate OpenAPI documents
 
 lint: lint-interfaces ## Run linters
 	$(GOLANGCI_LINT) config verify
-	$(GOLANGCI_LINT) run ./...
+	$(GOLANGCI_LINT) run --allow-parallel-runners ./...
 
 lint-interfaces: ## Run consumer-owned interface analyzer
 	$(GO) run ./cmd/consumeriface ./...

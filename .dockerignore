@@ -5,6 +5,7 @@
 server
 dbcleanup
 coverage.out
+.cache/
 
 data/
 uploads/
