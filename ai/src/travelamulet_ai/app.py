@@ -13,7 +13,11 @@ from psycopg_pool import AsyncConnectionPool, PoolTimeout
 from pydantic import BaseModel
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from travelamulet_ai.answers.api import RegionCache, answers_router
+from travelamulet_ai.answers.graph import Deps, Limits
+from travelamulet_ai.answers.observe import AnswerObserver
 from travelamulet_ai.embedding import DEFAULT_MODEL, MODELS, Embedder, OnnxEmbedder
+from travelamulet_ai.llm import ModelClient, ModelSettings
 from travelamulet_ai.models import folder_of
 from travelamulet_ai.search.api import search_router
 from travelamulet_ai.search.engine import IndexNotReadyError, SearchEngine
@@ -138,13 +142,39 @@ def create_app(
     models: Callable[[Settings], tuple[Embedder, Reranker]] = load_models,
 ) -> FastAPI:
     toolbox = build_toolbox(ToolSettings(), telemetry.tracer_provider, telemetry.meter_provider)
+    model_settings = ModelSettings()
+    model = ModelClient.from_settings(
+        model_settings, telemetry.tracer_provider, telemetry.meter_provider
+    )
+    model_name = None if model_settings.provider == "none" else model_settings.model
+    observer = AnswerObserver(telemetry.tracer_provider, telemetry.meter_provider)
+
+    def answer_deps(engine: SearchEngine, regions: RegionCache) -> Deps:
+        async def index_version() -> int | None:
+            try:
+                return (await engine.check()).id
+            except (IndexNotReadyError, PoolTimeout, psycopg.Error):
+                return None
+
+        return Deps(
+            search=engine,
+            tools=toolbox,
+            model=model,
+            model_name=model_name,
+            regions=regions.get,
+            index_version=index_version,
+            observe=observer,
+            limits=Limits(settings.answer_timeout_seconds, settings.search_timeout_seconds),
+        )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         logger.info("server starting", extra={"version": settings.app_version})
         async with open_search(settings, telemetry, models) as search:
             app.state.search = search
+            app.state.answers = answer_deps(search, RegionCache(search.regions)) if search else None
             yield
+        await model.close()
         await toolbox.close()
         telemetry.shutdown()
 
@@ -177,6 +207,7 @@ def create_app(
 
     app.include_router(tools_router(toolbox))
     app.include_router(search_router(settings.search_timeout_seconds))
+    app.include_router(answers_router(model_name))
 
     FastAPIInstrumentor.instrument_app(
         app,

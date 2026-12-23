@@ -476,7 +476,12 @@ def finish_reading(question: str, read: QuestionRead, regions: Regions) -> Readi
         amount = None
     refusal: Refusal | None = None if read.verdict == "answerable" else read.verdict
     weather = read.temperature or rules.temperature
-    needs = _needs(question, read.needs, has_month=bool(months))
+    needs = _needs(
+        question,
+        # "In Kenya" is a limit and not something to compare places in Kenya by.
+        [n for n in read.needs if regions.resolve(n.words) is None],
+        has_month=bool(months),
+    )
     return replace(
         rules,
         months=months,

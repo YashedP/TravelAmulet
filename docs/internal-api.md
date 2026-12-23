@@ -12,12 +12,12 @@ Python side: every way an answer can end or break is a case there.
 
 | Endpoint | State | Described in |
 | --- | --- | --- |
-| `POST /v1/answers` | **To be built in Python.** The Go side is ready | This page |
-| `GET /v1/answers/version` | **To be built in Python.** The Go side is ready | This page |
+| `POST /v1/answers` | Running, in `ai/src/travelamulet_ai/answers/` | This page, and [Answering](answering.md) for how |
+| `GET /v1/answers/version` | Running | This page |
 | `POST /v1/search` | Running | `ai/src/travelamulet_ai/search/api.py` |
 | `GET /v1/places/{id}/climate`, `/advisory` | Running | [Tools](tools.md#over-http) |
 
-**Until the first two exist** they answer 404. The Go API then calls `POST /v1/search` and shows
+**When the first two are missing**, as in a version from before them, they answer 404. The Go API then calls `POST /v1/search` and shows
 search results with the reason `model_unavailable`. Adding the endpoints needs no change in Go.
 
 **Versions.** The path holds the version. New fields may be added at any time: both sides ignore

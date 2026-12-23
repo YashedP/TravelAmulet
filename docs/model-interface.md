@@ -11,7 +11,7 @@ the service asks a `ModelClient` and gets a reply or an `Unavailable` with a rea
 failure of a provider is raised as an exception, so there is one fallback for all of
 them: show the search results without written text.
 
-Nothing in the running service calls it yet. The agent of a later step will.
+[Answering](answering.md) explains who calls it, and for what.
 
 ## Use
 
