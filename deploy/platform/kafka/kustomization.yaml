@@ -1,0 +1,12 @@
+# Apache Kafka 4.3 in KRaft mode: one broker, on the node that keeps data.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: platform
+resources:
+  - kafka.yaml
+  - network-policy.yaml
+configMapGenerator:
+  - name: kafka-config
+    files:
+      - server.properties
+      - log4j2.yaml

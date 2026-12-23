@@ -3,6 +3,7 @@
 /tmp/
 /server
 /dbcleanup
+/pipeline
 *.exe
 *.exe~
 *.dll

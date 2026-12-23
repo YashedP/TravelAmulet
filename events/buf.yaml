@@ -1,0 +1,9 @@
+version: v2
+modules:
+  - path: .
+lint:
+  use: [STANDARD]
+breaking:
+  # The binary format and the field names. Moving a message to another file is
+  # allowed; changing what old bytes mean is not.
+  use: [WIRE_JSON]

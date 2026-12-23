@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: kafka
+  labels:
+    app.kubernetes.io/name: kafka
+spec:
+  serviceName: kafka
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kafka
+  # The volume outlives the StatefulSet.
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kafka
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      nodeSelector:
+        travelamulet.dev/role: stateful
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      # A clean stop writes everything out. Without one, the next start reads the
+      # last segments again to check them.
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: kafka
+          # The JVM image. The project calls its smaller "native" one experimental.
+          image: apache/kafka:4.3.2
+          # Formatting an already formatted folder does nothing. The cluster id is
+          # an arbitrary name in Kafka's format and not a secret.
+          command:
+            - sh
+            - -c
+            - >-
+              /opt/kafka/bin/kafka-storage.sh format --ignore-formatted
+              --cluster-id bm9uZS1vZi15b3VyLWJ1cw --config /config/server.properties
+              && exec /opt/kafka/bin/kafka-server-start.sh /config/server.properties
+          env:
+            # Also what `kubectl exec` would give Kafka's own command-line tools,
+            # each of which is another JVM inside this limit. Use `pipeline`
+            # instead: docs/live-updates.md.
+            - name: KAFKA_HEAP_OPTS
+              value: -Xms256m -Xmx320m
+            # Serial collection keeps fewer structures than G1, and this heap is
+            # small enough for its pauses not to matter.
+            - name: KAFKA_JVM_PERFORMANCE_OPTS
+              value: -XX:+UseSerialGC -XX:MaxDirectMemorySize=64m -XX:SharedArchiveFile=/opt/kafka/kafka.jsa
+            - name: KAFKA_LOG4J_OPTS
+              value: -Dlog4j2.configurationFile=/config/log4j2.yaml
+            - name: LOG_DIR
+              value: /tmp/logs
+          ports:
+            - name: kafka
+              containerPort: 9092
+          # After a hard stop the broker checks its last segments before it listens.
+          startupProbe:
+            tcpSocket:
+              port: kafka
+            periodSeconds: 2
+            failureThreshold: 150
+          readinessProbe:
+            tcpSocket:
+              port: kafka
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            tcpSocket:
+              port: kafka
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 600Mi
+            limits:
+              memory: 900Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/kafka/data
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: kafka-config
+        - name: tmp
+          emptyDir:
+            sizeLimit: 100Mi
+  volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        # local-path does not enforce this size. The topics' own limits do:
+        # internal/events/topics.go.
+        storageClassName: local-path
+        resources:
+          requests:
+            storage: 8Gi
+---
+# Reachable from inside the cluster only.
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka
+  labels:
+    app.kubernetes.io/name: kafka
+spec:
+  selector:
+    app.kubernetes.io/name: kafka
+  ports:
+    - name: kafka
+      port: 9092
+      targetPort: kafka
