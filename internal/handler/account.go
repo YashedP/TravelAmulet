@@ -278,6 +278,7 @@ func newAPIAccountSessionResponse(session *model.Session, currentSessionID strin
 //	@Failure		403	{object}	api.Problem
 //	@Failure		422	{object}	api.Problem
 //	@Failure		500	{object}	api.Problem
+//	@Failure		503	{object}	api.Problem	"email_not_configured"
 //	@Router			/v1/account/email-challenges [post]
 func (h *AccountHandler) APIStartEmailChangeChallenge(w http.ResponseWriter, r *http.Request) error {
 	userID := ctxkeys.Get(r.Context(), ctxkeys.Principal).Subject

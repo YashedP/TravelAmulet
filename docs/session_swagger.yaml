@@ -906,6 +906,9 @@ components:
           type: string
         app_url:
           type: string
+        email_enabled:
+          description: 'False while the server has no real mail key: no code can arrive.'
+          type: boolean
         github_oauth_enabled:
           type: boolean
         google_oauth_enabled:
@@ -1591,6 +1594,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/api.Problem'
           description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: email_not_configured
       security:
       - CSRFToken: []
         SessionCookie: []
@@ -2146,6 +2155,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/api.Problem'
           description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: email_not_configured
       security:
       - CSRFToken: []
       summary: Start email sign-in challenge
@@ -2397,6 +2412,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/api.Problem'
           description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: email_not_configured
       security:
       - CSRFToken: []
       summary: Start password reset email challenge
@@ -2487,6 +2508,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/api.Problem'
           description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: email_not_configured
       security:
       - CSRFToken: []
         SessionCookie: []

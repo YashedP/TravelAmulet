@@ -321,3 +321,37 @@ func TestAskConfiguration(t *testing.T) {
 		t.Errorf("debug setting in production: error = %v", err)
 	}
 }
+
+func TestEmailNeedsARealKey(t *testing.T) {
+	tests := []struct {
+		name         string
+		setEnv       func(*testing.T)
+		key          string
+		enabled      bool
+		canSendCodes bool
+	}{
+		{"production with a placeholder", setRequiredProductionEnv, "placeholder", false, false},
+		{"production with a key", setRequiredProductionEnv, "re_example", true, true},
+		{"development logs its codes", setRequiredDevelopmentEnv, "", false, true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			tt.setEnv(t)
+			t.Setenv("RESEND_API_KEY", tt.key)
+
+			cfg, err := config.Load()
+			if err != nil {
+				t.Fatalf("Load() error = %v", err)
+			}
+
+			if cfg.EmailEnabled != tt.enabled || cfg.Sanitized().EmailEnabled != tt.enabled {
+				t.Errorf("EmailEnabled = %t, sanitized %t, want %t", cfg.EmailEnabled, cfg.Sanitized().EmailEnabled, tt.enabled)
+			}
+
+			if got := cfg.CanSendCodes(); got != tt.canSendCodes {
+				t.Errorf("CanSendCodes() = %t, want %t", got, tt.canSendCodes)
+			}
+		})
+	}
+}

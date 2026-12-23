@@ -1328,6 +1328,10 @@
                     "app_url": {
                         "type": "string"
                     },
+                    "email_enabled": {
+                        "description": "False while the server has no real mail key: no code can arrive.",
+                        "type": "boolean"
+                    },
                     "github_oauth_enabled": {
                         "type": "boolean"
                     },
@@ -2359,6 +2363,16 @@
                             }
                         },
                         "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "email_not_configured"
                     }
                 },
                 "security": [
@@ -3244,6 +3258,16 @@
                             }
                         },
                         "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "email_not_configured"
                     }
                 },
                 "security": [
@@ -3634,6 +3658,16 @@
                             }
                         },
                         "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "email_not_configured"
                     }
                 },
                 "security": [
@@ -3782,6 +3816,16 @@
                             }
                         },
                         "description": "Internal Server Error"
+                    },
+                    "503": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "email_not_configured"
                     }
                 },
                 "security": [
