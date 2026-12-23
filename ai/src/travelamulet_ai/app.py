@@ -12,6 +12,8 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from travelamulet_ai.settings import Settings
 from travelamulet_ai.telemetry import Telemetry
+from travelamulet_ai.tools import ToolSettings, build_toolbox
+from travelamulet_ai.tools.routes import tools_router
 
 logger = logging.getLogger(__name__)
 
@@ -63,10 +65,13 @@ class RequestLogMiddleware:
 
 
 def create_app(settings: Settings, telemetry: Telemetry) -> FastAPI:
+    toolbox = build_toolbox(ToolSettings(), telemetry.tracer_provider, telemetry.meter_provider)
+
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         logger.info("server starting", extra={"version": settings.app_version})
         yield
+        await toolbox.close()
         telemetry.shutdown()
 
     app = FastAPI(title="TravelAmulet AI service", version=settings.app_version, lifespan=lifespan)
@@ -85,6 +90,8 @@ def create_app(settings: Settings, telemetry: Telemetry) -> FastAPI:
     @app.get("/v1/hello")
     async def hello() -> ServiceInfo:
         return ServiceInfo(name=settings.service_name, version=settings.app_version)
+
+    app.include_router(tools_router(toolbox))
 
     FastAPIInstrumentor.instrument_app(
         app,

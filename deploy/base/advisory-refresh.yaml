@@ -1,0 +1,64 @@
+# Reads the US State Department's travel advisories into the database. A failed
+# run changes nothing: the service keeps the last good copy and reports its age.
+# docs/tools.md explains it.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: advisory-refresh
+  labels:
+    app.kubernetes.io/name: advisory-refresh
+spec:
+  schedule: "17 */6 * * *"
+  concurrencyPolicy: Forbid
+  # A node that was off for an hour can still catch up on its run.
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      activeDeadlineSeconds: 600
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: advisory-refresh
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          affinity:
+            nodeAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+                - weight: 100
+                  preference:
+                    matchExpressions:
+                      - key: travelamulet.dev/role
+                        operator: In
+                        values: [stateless]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: refresh
+              image: ghcr.io/yashedp/travelamulet-ai
+              command: [python, -I, -m, travelamulet_ai.tools.backfill, advisories, --apply]
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: api-secrets
+                      key: DB_CONNECTION
+              resources:
+                requests:
+                  cpu: 20m
+                  memory: 80Mi
+                limits:
+                  memory: 200Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: [ALL]

@@ -46,6 +46,12 @@ spec:
               value: production
             - name: OTEL_SERVICE_NAME
               value: travelamulet-ai
+            # Where the climates, the advisories, and the daily limits are.
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: DB_CONNECTION
             # The current metric names, the same ones the API sends.
             - name: OTEL_SEMCONV_STABILITY_OPT_IN
               value: http

@@ -11,6 +11,7 @@ resources:
   - namespace.yaml
   - api.yaml
   - ai.yaml
+  - advisory-refresh.yaml
 
 # Generated names end in a hash of the content, so a changed value restarts
 # the pods that use it. An overlay changes values with `behavior: merge`.

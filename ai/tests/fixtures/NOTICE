@@ -15,3 +15,15 @@ https://en.wikivoyage.org/wiki/Ko_Lan
 https://en.wikivoyage.org/wiki/Main_Page
 https://en.wikivoyage.org/wiki/Bombay (a redirect)
 https://en.wikivoyage.org/wiki/Georgia (a redirect)
+
+open_meteo.json is a reply of Open-Meteo's historical weather API for Kalymnos, cut to the years
+2021 to 2025. Weather data by Open-Meteo.com, https://open-meteo.com/, under the Creative Commons
+Attribution 4.0 licence: https://creativecommons.org/licenses/by/4.0/
+
+travel_advisories.json is the US State Department's public feed,
+https://cadataapi.state.gov/api/TravelAdvisories, as of 23 December 2026. It is a work of the US
+government. Most summaries were cut after their first paragraph.
+
+responses_text.sse and responses_tool_call.sse are replies of a local model (qwen3.5:4b in Ollama)
+in the form of OpenAI's Responses API. countries.json lists the values of places.country after a
+full load of Wikivoyage.
