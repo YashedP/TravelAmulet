@@ -123,6 +123,11 @@ def apply_page(
             # Not edited since the last full load, so the stored passages are right.
             return _complete_vectors(connection, page_id, find_embedder, recompute=recompute)
         page = source.page()
+        if not source.deleted and _has_newer(connection, source):
+            # A full load from a dump brought a later revision than the last edit we saw.
+            applied = _complete_vectors(connection, page_id, find_embedder, recompute=recompute)
+            applied.changes_searchable = _mark_searchable(connection, page_id)
+            return applied
         if source.deleted or skip_reason(page):
             applied = _remove(connection, source)
         else:
@@ -141,6 +146,13 @@ def _read_source(connection: psycopg.Connection, page_id: int) -> Source | None:
                FROM article_sources WHERE page_id = %s""",
             (page_id,),
         ).fetchone()
+
+
+def _has_newer(connection: psycopg.Connection, source: Source) -> bool:
+    row = connection.execute(
+        "SELECT revision_id FROM article_versions WHERE place_id = %s", (place_id(source.page_id),)
+    ).fetchone()
+    return row is not None and row[0] > source.revision_id
 
 
 def _lock_unchanged(connection: psycopg.Connection, source: Source) -> bool:

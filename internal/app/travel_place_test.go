@@ -141,8 +141,12 @@ func TestFeaturedPlacesAndChanges(t *testing.T) {
 
 			seen = append(seen, id)
 
-			if change.Note != nil || change.Bytes != nil || change.URL != "https://en.wikivoyage.org/w/index.php?diff="+change.ID {
-				t.Errorf("change = %+v", change)
+			if revision, edited := strings.CutPrefix(change.ID, "rev-"); edited {
+				if *change.Section != "Eat" || *change.Bytes != -7 || change.URL != "https://en.wikivoyage.org/w/index.php?diff="+revision {
+					t.Errorf("edit = %+v", change)
+				}
+			} else if change.Note != nil || change.Bytes != nil || change.Article != "Tromsø" || !strings.HasSuffix(change.URL, "?title=Special:Log&logid=77") {
+				t.Errorf("move = %+v", change)
 			}
 		}
 
@@ -153,7 +157,7 @@ func TestFeaturedPlacesAndChanges(t *testing.T) {
 		cursor = *page.NextCursor
 	}
 
-	if got := strings.Join(seen, " "); got != "lisbon - tromso lisbon-region portugal -" {
+	if got := strings.Join(seen, " "); got != "lisbon - tromso lisbon-region portugal - tromso" {
 		t.Errorf("changes = %s", got)
 	}
 

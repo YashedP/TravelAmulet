@@ -220,6 +220,11 @@ kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline dead-letters --
 
 Each dead letter is replayed once: the consumer group `dead-letter-replay` remembers the place.
 
+**After an outage longer than the feed remembers** (a week at least), or to close the gap between a
+dump and the first day of the live updates, load a newer dump: [Search data](search-data.md#commands).
+A dump never overwrites a page that has a later revision. It does bring back a page that was deleted
+after the dump was made.
+
 | To | Do |
 | --- | --- |
 | Stop reading Wikimedia | Set `replicas: 0` for `pipeline-reader` in `deploy/base/pipeline.yaml` and merge. It continues where it was, for at least a week |

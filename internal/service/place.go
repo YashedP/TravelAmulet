@@ -22,6 +22,7 @@ const (
 	sectionDivider  = " > "
 	advisorySection = "Advisory"
 	changeURL       = "https://en.wikivoyage.org/w/index.php?diff="
+	logURL          = "https://en.wikivoyage.org/w/index.php?title=Special:Log&logid="
 )
 
 type placeAIClient interface {
@@ -153,9 +154,8 @@ func (s *PlaceService) Featured(ctx context.Context) ([]model.FeaturedPlace, err
 	return featured, nil
 }
 
-// Changes returns the newest revisions we hold, newest first. The database
-// keeps one revision for each article and not its author's summary, its
-// section, or its size, so those are null.
+// Changes returns the edits that search already knows, newest first. The section,
+// the note, and the size are null when the feed did not say or we withheld them.
 func (s *PlaceService) Changes(ctx context.Context, cursor string, limit int) (*model.ChangeListResponse, error) {
 	var before *repository.ChangeBoundary
 
@@ -165,12 +165,12 @@ func (s *PlaceService) Changes(ctx context.Context, cursor string, limit int) (*
 			return nil, err
 		}
 
-		revision, err := strconv.ParseInt(id, 10, 64)
+		change, err := strconv.ParseInt(id, 10, 64)
 		if err != nil {
 			return nil, ErrInvalidCursor
 		}
 
-		before = &repository.ChangeBoundary{RevisedAt: at, RevisionID: revision}
+		before = &repository.ChangeBoundary{EditedAt: at, ID: change}
 	}
 
 	rows, err := s.places.Changes(ctx, before, limit+1)
@@ -183,13 +183,20 @@ func (s *PlaceService) Changes(ctx context.Context, cursor string, limit int) (*
 	if len(rows) > limit {
 		rows = rows[:limit]
 		last := rows[limit-1]
-		next := encodeTimeCursor(last.RevisedAt, strconv.FormatInt(last.RevisionID, 10))
+		next := encodeTimeCursor(last.EditedAt, strconv.FormatInt(last.ID, 10))
 		page.NextCursor = &next
 	}
 
 	for _, row := range rows {
-		revision := strconv.FormatInt(row.RevisionID, 10)
-		change := model.Change{ID: revision, Article: row.Title, EditedAt: row.RevisedAt, URL: changeURL + revision}
+		change := model.Change{
+			ID:       strings.ReplaceAll(row.Key, ":", "-"),
+			Article:  row.Title,
+			Section:  row.Section,
+			Note:     row.Note,
+			Bytes:    row.BytesChanged,
+			EditedAt: row.EditedAt,
+			URL:      changePage(row.Key),
+		}
 
 		if hasPage(row.Kind) {
 			change.PlaceID = &row.Slug
@@ -199,6 +206,16 @@ func (s *PlaceService) Changes(ctx context.Context, cursor string, limit int) (*
 	}
 
 	return page, nil
+}
+
+// changePage is where Wikivoyage shows a change: what an edit did, or the log
+// entry of a move or a restore.
+func changePage(key string) string {
+	if id, logged := strings.CutPrefix(key, "log:"); logged {
+		return logURL + id
+	}
+
+	return changeURL + strings.TrimPrefix(key, "rev:")
 }
 
 var errNoSuchPlaces = errors.New("answer names no place we have")
