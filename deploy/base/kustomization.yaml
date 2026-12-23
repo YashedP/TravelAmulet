@@ -12,6 +12,7 @@ resources:
   - api.yaml
   - ai.yaml
   - advisory-refresh.yaml
+  - pipeline.yaml
 
 # Generated names end in a hash of the content, so a changed value restarts
 # the pods that use it. An overlay changes values with `behavior: merge`.
@@ -29,3 +30,8 @@ configMapGenerator:
       - DB_DRIVER=pgx
       - API_KEY_PREFIX=amulet
       - OTEL_SERVICE_NAME=travelamulet-api
+  # Read by every process of the live updates.
+  - name: pipeline
+    literals:
+      - APP_ENV=production
+      - KAFKA_BROKERS=kafka.platform:9092

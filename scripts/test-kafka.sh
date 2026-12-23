@@ -13,8 +13,9 @@ case "${1:-}" in
 start)
 	# Kafka tells its clients which address to use, and Docker picks the port only
 	# when the container starts. So the container waits until it is told.
+	# /tmp allows programs because Kafka unpacks its zstd library there.
 	container="$(docker run --detach --rm --publish 127.0.0.1::9092 \
-		--tmpfs /tmp:uid=1000 --tmpfs /var/lib/kafka/data:uid=1000 \
+		--tmpfs /tmp:uid=1000,exec --tmpfs /var/lib/kafka/data:uid=1000 \
 		--volume "$root/deploy/platform/kafka:/config:ro" \
 		--env KAFKA_HEAP_OPTS="-Xms128m -Xmx256m" --env LOG_DIR=/tmp/logs \
 		--env KAFKA_LOG4J_OPTS=-Dlog4j2.configurationFile=/config/log4j2.yaml \
