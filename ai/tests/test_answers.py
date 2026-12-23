@@ -51,8 +51,6 @@ PLACES = [
 class FakeWorld:
     """Search and tools with fixed answers. It writes down what it was asked."""
 
-    busy = False
-
     def __init__(self, places: Sequence[FoundPlace] = PLACES) -> None:
         self.places = list(places)
         self.queries: list[Query] = []

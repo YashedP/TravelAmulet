@@ -47,6 +47,9 @@ class Query:
     places: int = 10
     passages_per_place: int = 3
     rerank: int = 20
+    # Keep the merged order when others already wait for the re-ranker. A slightly worse order
+    # beats a visitor whose time runs out.
+    rerank_only_if_free: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,8 +103,8 @@ class _Stages:
                     seconds, {"search.stage": name, "search.version": self._version.value}
                 )
 
-    def flagged(self, passages: int) -> None:
-        self._whole.set_attribute("search.passages.flagged", passages)
+    def note(self, name: str, value: int | bool) -> None:
+        self._whole.set_attribute(name, value)
 
 
 class SearchEngine:
@@ -135,11 +138,6 @@ class SearchEngine:
             description="Time of one stage of a search",
             explicit_bucket_boundaries_advisory=_SECONDS,
         )
-
-    @property
-    def busy(self) -> bool:
-        """Whether another re-ranking would wait for more than one before it."""
-        return self._reranks > 1
 
     async def check(self) -> ActiveIndex:
         """Raise unless a search could be answered now."""
@@ -200,9 +198,11 @@ class SearchEngine:
         async with self._pool.connection() as connection:
             flagged = await _flagged(connection, [passage.id for passage in passages])
         passages = [passage for passage in passages if passage.id not in flagged]
-        stages.flagged(len(flagged))
+        stages.note("search.passages.flagged", len(flagged))
 
-        if query.version is Version.HYBRID_RERANK:
+        crowded = query.rerank_only_if_free and self._reranks > 1
+        stages.note("search.rerank.skipped", crowded)
+        if query.version is Version.HYBRID_RERANK and not crowded:
             passages = await self._rerank(query, stages, passages)
         with stages("load"):
             async with self._pool.connection() as connection:
@@ -251,19 +251,28 @@ class SearchEngine:
     ) -> list[ScoredPassage]:
         """Order the best passages again. The others keep their order behind them, with score 0."""
         candidates = passages[: query.rerank]
+        self._reranks += 1
+        try:
+            return await self._rerank_now(query, stages, passages, candidates)
+        finally:
+            self._reranks -= 1
+
+    async def _rerank_now(
+        self,
+        query: Query,
+        stages: _Stages,
+        passages: Sequence[ScoredPassage],
+        candidates: Sequence[ScoredPassage],
+    ) -> list[ScoredPassage]:
         with stages("rerank") as span:
             span.set_attribute("search.rerank.passages", len(candidates))
             async with self._pool.connection() as connection:
                 texts = await _texts(connection, [passage.id for passage in candidates])
             candidates = [passage for passage in candidates if passage.id in texts]
-            self._reranks += 1
-            try:
-                async with self._rerank_turn:
-                    scores = await asyncio.to_thread(
-                        self._reranker.score, query.text, [texts[p.id] for p in candidates]
-                    )
-            finally:
-                self._reranks -= 1
+            async with self._rerank_turn:
+                scores = await asyncio.to_thread(
+                    self._reranker.score, query.text, [texts[p.id] for p in candidates]
+                )
         ranked = [
             ScoredPassage(passage.id, passage.place_id, score)
             for passage, score in zip(candidates, scores, strict=True)
