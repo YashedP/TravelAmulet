@@ -1,0 +1,107 @@
+---
+title: "Deployment"
+description: "Deploy the backend API service"
+order: 31
+---
+
+# Deployment
+
+TravelAmulet runs on a small Kubernetes cluster. This page covers the two
+services in this repository. PostgreSQL, the ingress, and Argo CD are not in it
+yet.
+
+## Routing Model
+
+Use a clear split between frontend pages and backend-owned traffic. Browser
+users should land on the frontend. OAuth callbacks and API requests
+should reach the backend; credential emails use codes submitted by the
+frontend rather than backend verification links.
+
+## Production Readiness
+
+Before production, configure real database, email, OAuth, cookie,
+CORS, access-token signing key, and secret values. Every instance must use the
+same `ACCESS_TOKEN_SIGNING_KEY`; see [Configuration](../configuration.md) for
+generation and rotation.
+
+Instances sharing a database must keep their clocks synchronised (NTP) to well
+within the 30-second refresh grace window, because refresh-token classification
+compares timestamps written by different instances.
+
+`cmd/server` blank-imports `time/tzdata`, so `time.LoadLocation` works with IANA
+names such as `America/New_York` although the image has no zone files. Another
+binary that loads named zones needs the same import.
+
+## From A Merge To The Cluster
+
+1. A merge to `main` runs `ci.yml`.
+2. When it passes, `images.yml` builds both images for `linux/amd64` and pushes
+   them to GHCR, tagged with the full commit SHA.
+3. The same workflow writes that SHA into `deploy/overlays/home/kustomization.yaml`
+   and commits it to `main` with `[skip ci]`.
+4. Argo CD applies `deploy/overlays/home` to the cluster.
+
+| Service | Image | Port | Liveness | Readiness |
+| --- | --- | --- | --- | --- |
+| `api` | `ghcr.io/yashedp/travelamulet-api` | 8080 | `GET /health` | `GET /health` |
+| `ai` | `ghcr.io/yashedp/travelamulet-ai` | 8000 | `GET /healthz` | `GET /readyz` |
+
+`GET /health` reports only that the API process answers. It does not check the
+database or the AI service. The API exits at start-up when it cannot reach its
+database, and Kubernetes starts it again.
+
+The `ai` Deployment prefers nodes labelled `travelamulet.dev/role=stateless`.
+
+Run `make deploy-check` after changing a file in `deploy/`.
+
+## What The API Needs To Start
+
+A PostgreSQL database, empty on the first start, and a Secret named `api-secrets`
+in the `travelamulet` namespace. The pod waits with `CreateContainerConfigError`
+until the Secret exists. All of these keys are required:
+
+| Key | Value |
+| --- | --- |
+| `DB_CONNECTION` | `postgres://USER:PASSWORD@HOST:5432/DATABASE?sslmode=...` |
+| `ACCESS_TOKEN_SIGNING_KEY` | Output of `make access-token-key` |
+| `OAUTH_STATE_ENCRYPTION_KEY` | 32 random bytes in base64: `openssl rand -base64 32` |
+| `API_KEY_HASH_PEPPER` | A different 32 random bytes in base64 |
+| `RESEND_API_KEY` | Resend API key. The API starts with any value, but sign-in emails need a real one |
+
+`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`,
+`GITHUB_CLIENT_SECRET`, and `SENTRY_DSN` are optional keys of the same Secret.
+
+These settings are not secret and live in the `api` ConfigMap:
+
+| Setting | Where |
+| --- | --- |
+| `APP_NAME`, `APP_ENV`, `AI_SERVICE_URL`, `DB_DRIVER`, `API_KEY_PREFIX`, `OTEL_SERVICE_NAME` | `deploy/base` |
+| `APP_URL`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` | `deploy/overlays/home`, placeholders until the public addresses exist |
+| `EMAIL_FROM`, `SUPPORT_EMAIL`, `TRUSTED_PROXY_CIDRS`, `CLIENT_IP_HEADER_STRATEGY` | Not set yet. Set them with the ingress and the email domain; until then every visitor shares the proxy's address for rate limits |
+
+The AI service needs no secret and no database.
+
+Keep one `api` copy for now: the rate limits are held in memory, and the
+migrations take no lock.
+
+## Scheduled Cleanup
+
+The API image also holds `./dbcleanup`, which deletes expired sign-in data. It
+needs the API's environment and should run hourly with its own
+`OTEL_SERVICE_NAME`, such as `travelamulet-cleanup`. No CronJob exists yet.
+
+## Monitoring
+
+Both services print JSON lines on stdout and send traces and metrics over
+OTLP/HTTP to `OTEL_EXPORTER_OTLP_ENDPOINT`, a value of the `telemetry` ConfigMap
+in `deploy/base`. It is empty now, which keeps export off. Use the collector's
+HTTP port (4318), not its gRPC port (4317). A collector that is down never blocks
+a start or a request; the telemetry is dropped.
+
+## Operational Expectations
+
+Run database migrations, health checks, logs, and backups as normal production operations.
+
+The public Scalar API reference loads a pinned browser bundle from jsDelivr, while its OpenAPI document and all request-testing traffic remain on the deployed API origin.
+Verify `/docs/api/` after deployment and confirm `/docs/session/` returns `404` in production.
+Verify `/.well-known/jwks.json` publishes the expected `kid`.

@@ -1,0 +1,22 @@
+meta {
+  name: Hello
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/v1/hello
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # Hello
+
+  Calls the AI service and returns the name and version of both services.
+  Returns `502 ai_service_unavailable` when the AI service does not answer.
+}

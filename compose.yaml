@@ -1,0 +1,50 @@
+# Runs both services in containers on one machine. The cluster does not use
+# this file; see deploy/ and docs/guides/deployment.md.
+# compose.development.yaml adds the published port.
+services:
+  api:
+    build:
+      context: .
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      OTEL_SERVICE_NAME: travelamulet-api
+      AI_SERVICE_URL: http://ai:8000
+    expose:
+      - "8080"
+    volumes:
+      - api_data:/app/data
+    depends_on:
+      ai:
+        condition: service_healthy
+    mem_limit: 256m
+    # The server drains requests for up to 10 seconds.
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  ai:
+    build:
+      context: ai
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      OTEL_SERVICE_NAME: travelamulet-ai
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    expose:
+      - "8000"
+    mem_limit: 400m
+    stop_grace_period: 15s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  api_data:

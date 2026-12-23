@@ -1,0 +1,33 @@
+meta {
+  name: Complete Onboarding
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/v1/auth/onboarding
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-CSRF-Token: {{csrf_token}}
+}
+
+body:json {
+  {
+    "name": "{{display_name}}"
+  }
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  # Complete Onboarding
+
+  Sets the authenticated user's display name and marks onboarding complete.
+  Onboarding is frontend routing state and does not gate backend API routes.
+}

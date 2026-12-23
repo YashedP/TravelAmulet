@@ -1,0 +1,3755 @@
+{
+    "components": {
+        "schemas": {
+            "api.Problem": {
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "detail": {
+                        "type": "string"
+                    },
+                    "fields": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object"
+                    },
+                    "status": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "handler.apiAccountSessionListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/handler.apiAccountSessionResponse"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    }
+                },
+                "type": "object"
+            },
+            "handler.apiAccountSessionResponse": {
+                "properties": {
+                    "created_at": {
+                        "type": "string"
+                    },
+                    "current": {
+                        "type": "boolean"
+                    },
+                    "expires_at": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "ip_address": {
+                        "type": "string"
+                    },
+                    "last_seen_at": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "enum": [
+                            "active"
+                        ],
+                        "type": "string"
+                    },
+                    "user_agent": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "handler.apiChangeEmailRequest": {
+                "properties": {
+                    "email": {
+                        "maxLength": 255,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email"
+                ],
+                "type": "object"
+            },
+            "handler.apiChangePasswordRequest": {
+                "properties": {
+                    "confirm_password": {
+                        "type": "string"
+                    },
+                    "current_password": {
+                        "type": "string"
+                    },
+                    "new_password": {
+                        "minLength": 12,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "confirm_password",
+                    "current_password",
+                    "new_password"
+                ],
+                "type": "object"
+            },
+            "handler.apiDeleteAccountRequest": {
+                "properties": {
+                    "delete_confirmation": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "delete_confirmation"
+                ],
+                "type": "object"
+            },
+            "handler.apiEmailCodeVerifyRequest": {
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "type": "object"
+            },
+            "handler.apiEmailRequest": {
+                "properties": {
+                    "email": {
+                        "maxLength": 254,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email"
+                ],
+                "type": "object"
+            },
+            "handler.apiKeyCreateRequest": {
+                "properties": {
+                    "actions": {
+                        "items": {
+                            "enum": [
+                                "account:read"
+                            ],
+                            "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "expires_at": {
+                        "type": "string"
+                    },
+                    "ip_allowlist": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "not_before": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "actions",
+                    "name"
+                ],
+                "type": "object"
+            },
+            "handler.apiKeyPatchRequest": {
+                "properties": {
+                    "expires_at": {
+                        "type": "string"
+                    },
+                    "ip_allowlist": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "not_before": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "handler.apiNameRequest": {
+                "properties": {
+                    "name": {
+                        "maxLength": 100,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "type": "object"
+            },
+            "handler.apiOnboardingRequest": {
+                "properties": {
+                    "name": {
+                        "maxLength": 100,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "type": "object"
+            },
+            "handler.apiPasswordLoginRequest": {
+                "properties": {
+                    "email": {
+                        "maxLength": 254,
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "type": "object"
+            },
+            "handler.apiRecentAuthPasswordRequest": {
+                "properties": {
+                    "password": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "password"
+                ],
+                "type": "object"
+            },
+            "handler.apiResetPasswordRequest": {
+                "properties": {
+                    "confirm_password": {
+                        "type": "string"
+                    },
+                    "new_password": {
+                        "minLength": 12,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "confirm_password",
+                    "new_password"
+                ],
+                "type": "object"
+            },
+            "handler.apiSetPasswordRequest": {
+                "properties": {
+                    "confirm_password": {
+                        "type": "string"
+                    },
+                    "new_password": {
+                        "minLength": 12,
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "confirm_password",
+                    "new_password"
+                ],
+                "type": "object"
+            },
+            "handler.authorizationServerMetadata": {
+                "properties": {
+                    "grant_types_supported": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "issuer": {
+                        "example": "https://api.example.com",
+                        "type": "string"
+                    },
+                    "jwks_uri": {
+                        "example": "https://api.example.com/.well-known/jwks.json",
+                        "type": "string"
+                    },
+                    "response_types_supported": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    }
+                },
+                "type": "object"
+            },
+            "handler.docsResponse": {
+                "properties": {
+                    "next_page": {
+                        "$ref": "#/components/schemas/model.DocPage"
+                    },
+                    "page": {
+                        "$ref": "#/components/schemas/model.DocPage"
+                    },
+                    "prev_page": {
+                        "$ref": "#/components/schemas/model.DocPage"
+                    },
+                    "tree": {
+                        "$ref": "#/components/schemas/model.DocPage"
+                    }
+                },
+                "type": "object"
+            },
+            "handler.jwkDocument": {
+                "properties": {
+                    "alg": {
+                        "enum": [
+                            "ML-DSA-44",
+                            "ES256",
+                            "RS256"
+                        ],
+                        "type": "string"
+                    },
+                    "crv": {
+                        "type": "string"
+                    },
+                    "e": {
+                        "type": "string"
+                    },
+                    "kid": {
+                        "example": "rFp6ZQ0V8f1b2Wn7l3cD9uE4hG5jK6mN7pQ8rS9tU0w",
+                        "type": "string"
+                    },
+                    "kty": {
+                        "example": "AKP",
+                        "type": "string"
+                    },
+                    "n": {
+                        "type": "string"
+                    },
+                    "pub": {
+                        "type": "string"
+                    },
+                    "use": {
+                        "example": "sig",
+                        "type": "string"
+                    },
+                    "x": {
+                        "type": "string"
+                    },
+                    "y": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "handler.jwkSetDocument": {
+                "properties": {
+                    "keys": {
+                        "items": {
+                            "$ref": "#/components/schemas/handler.jwkDocument"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    }
+                },
+                "type": "object"
+            },
+            "handler.oauthConnectStartResponse": {
+                "properties": {
+                    "authorization_url": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.APIAction": {
+                "enum": [
+                    "account:read"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "APIActionAccountRead"
+                ]
+            },
+            "model.APIKey": {
+                "properties": {
+                    "actions": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.APIAction"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "availability": {
+                        "$ref": "#/components/schemas/model.APIKeyAvailability"
+                    },
+                    "created_at": {
+                        "type": "string"
+                    },
+                    "expires_at": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "ip_allowlist": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "key_id": {
+                        "type": "string"
+                    },
+                    "key_prefix": {
+                        "type": "string"
+                    },
+                    "last_used_at": {
+                        "type": "string"
+                    },
+                    "last_used_ip": {
+                        "type": "string"
+                    },
+                    "last_used_user_agent": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "not_before": {
+                        "type": "string"
+                    },
+                    "revoked_at": {
+                        "type": "string"
+                    },
+                    "revoked_reason": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/model.APIKeyStatus"
+                    },
+                    "updated_at": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.APIKeyAvailability": {
+                "enum": [
+                    "active",
+                    "not_yet_valid",
+                    "expired",
+                    "suspended",
+                    "revoked"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "APIKeyAvailabilityActive",
+                    "APIKeyAvailabilityNotYetValid",
+                    "APIKeyAvailabilityExpired",
+                    "APIKeyAvailabilitySuspended",
+                    "APIKeyAvailabilityRevoked"
+                ]
+            },
+            "model.APIKeyCreateResponse": {
+                "properties": {
+                    "api_key": {
+                        "$ref": "#/components/schemas/model.APIKey"
+                    },
+                    "secret": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.APIKeyListResponse": {
+                "properties": {
+                    "items": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.APIKey"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "next_cursor": {
+                        "type": "string"
+                    },
+                    "page_start": {
+                        "type": "integer"
+                    },
+                    "previous_cursor": {
+                        "type": "string"
+                    },
+                    "total_count": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "model.APIKeyStatus": {
+                "enum": [
+                    "active",
+                    "revoked",
+                    "expired",
+                    "suspended"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "APIKeyStatusActive",
+                    "APIKeyStatusRevoked",
+                    "APIKeyStatusExpired",
+                    "APIKeyStatusSuspended"
+                ]
+            },
+            "model.AuthIdentity": {
+                "properties": {
+                    "connected_at": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "last_used_at": {
+                        "type": "string"
+                    },
+                    "provider": {
+                        "$ref": "#/components/schemas/model.OAuthProvider"
+                    },
+                    "provider_email": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.DocHeading": {
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "level": {
+                        "type": "integer"
+                    },
+                    "text": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.DocPage": {
+                "properties": {
+                    "children": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.DocPage"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "content": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "headings": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.DocHeading"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "html_content": {
+                        "type": "string"
+                    },
+                    "order": {
+                        "type": "integer"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.EmailChallengeResponse": {
+                "properties": {
+                    "challenge_id": {
+                        "type": "string"
+                    },
+                    "expires_at": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.EmailCodeSignInMethod": {
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.HelloResponse": {
+                "properties": {
+                    "ai": {
+                        "$ref": "#/components/schemas/model.ServiceInfo"
+                    },
+                    "api": {
+                        "$ref": "#/components/schemas/model.ServiceInfo"
+                    }
+                },
+                "type": "object"
+            },
+            "model.LegalPage": {
+                "properties": {
+                    "html_content": {
+                        "type": "string"
+                    },
+                    "last_updated": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.MeResponse": {
+                "properties": {
+                    "profile": {
+                        "$ref": "#/components/schemas/model.Profile"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/model.UserResponse"
+                    }
+                },
+                "type": "object"
+            },
+            "model.OAuthProvider": {
+                "enum": [
+                    "google",
+                    "github"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "OAuthProviderGoogle",
+                    "OAuthProviderGitHub"
+                ]
+            },
+            "model.PasswordSignInMethod": {
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "model.Profile": {
+                "properties": {
+                    "created_at": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "onboarded_at": {
+                        "type": "string"
+                    },
+                    "updated_at": {
+                        "type": "string"
+                    },
+                    "user_id": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.RecentAuthState": {
+                "properties": {
+                    "expires_at": {
+                        "type": "string"
+                    },
+                    "verified": {
+                        "type": "boolean"
+                    }
+                },
+                "type": "object"
+            },
+            "model.ServiceInfo": {
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.SessionPublicConfig": {
+                "properties": {
+                    "app_env": {
+                        "type": "string"
+                    },
+                    "app_name": {
+                        "type": "string"
+                    },
+                    "app_url": {
+                        "type": "string"
+                    },
+                    "github_oauth_enabled": {
+                        "type": "boolean"
+                    },
+                    "google_oauth_enabled": {
+                        "type": "boolean"
+                    },
+                    "support_email": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "model.SessionResponse": {
+                "properties": {
+                    "authenticated": {
+                        "type": "boolean"
+                    },
+                    "csrf_token": {
+                        "type": "string"
+                    },
+                    "profile": {
+                        "$ref": "#/components/schemas/model.Profile"
+                    },
+                    "public_config": {
+                        "$ref": "#/components/schemas/model.SessionPublicConfig"
+                    },
+                    "recent_auth": {
+                        "$ref": "#/components/schemas/model.RecentAuthState"
+                    },
+                    "refresh_required": {
+                        "description": "True when no valid access token was presented but a refresh-token cookie\nwas: call POST /v1/auth/refresh, then request the session again.",
+                        "type": "boolean"
+                    },
+                    "requires_onboarding": {
+                        "type": "boolean"
+                    },
+                    "user": {
+                        "$ref": "#/components/schemas/model.UserResponse"
+                    }
+                },
+                "type": "object"
+            },
+            "model.SignInMethods": {
+                "properties": {
+                    "email_code": {
+                        "$ref": "#/components/schemas/model.EmailCodeSignInMethod"
+                    },
+                    "oauth_identities": {
+                        "items": {
+                            "$ref": "#/components/schemas/model.AuthIdentity"
+                        },
+                        "type": "array",
+                        "uniqueItems": false
+                    },
+                    "password": {
+                        "$ref": "#/components/schemas/model.PasswordSignInMethod"
+                    }
+                },
+                "type": "object"
+            },
+            "model.UserResponse": {
+                "properties": {
+                    "created_at": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "has_password": {
+                        "type": "boolean"
+                    },
+                    "id": {
+                        "type": "string"
+                    },
+                    "pending_email": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "BearerAPIKey": {
+                "bearerFormat": "opaque",
+                "description": "Account-owned server-to-server API key.",
+                "scheme": "bearer",
+                "type": "http"
+            },
+            "CSRFToken": {
+                "description": "CSRF token returned by GET /v1/session.",
+                "in": "header",
+                "name": "X-CSRF-Token",
+                "type": "apiKey"
+            },
+            "SessionCookie": {
+                "description": "HttpOnly signed access-token cookie (__Host-access_token in production). Refresh it with POST /v1/auth/refresh, which reads the refresh_token cookie.",
+                "in": "cookie",
+                "name": "access_token",
+                "type": "apiKey"
+            }
+        }
+    },
+    "externalDocs": {
+        "description": "",
+        "url": ""
+    },
+    "info": {
+        "description": "The TravelAmulet API: authentication, accounts, content, and access to the AI service.",
+        "title": "TravelAmulet API",
+        "version": "1.0.0"
+    },
+    "openapi": "3.1.0",
+    "paths": {
+        "/.well-known/jwks.json": {
+            "get": {
+                "description": "Returns the JSON Web Key Set used to verify access tokens offline: the active signing key and any retired keys still accepted during a rotation. Select the key by the token's kid and use only that key's alg.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.jwkSetDocument"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "Get access-token verification keys",
+                "tags": [
+                    "discovery"
+                ]
+            }
+        },
+        "/.well-known/oauth-authorization-server": {
+            "get": {
+                "description": "Returns RFC 8414 metadata naming the access-token issuer and its JWKS URI. There is no authorize or token endpoint, so the supported response and grant types are empty.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.authorizationServerMetadata"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "Get authorization server metadata",
+                "tags": [
+                    "discovery"
+                ]
+            }
+        },
+        "/auth/github": {
+            "get": {
+                "description": "Starts a browser sign-in flow, stores an OAuth state cookie, and redirects the browser to GitHub. Use POST /v1/account/oauth/{provider}/connect to connect GitHub to an existing signed-in account.",
+                "responses": {
+                    "307": {
+                        "description": "Redirect to GitHub OAuth sign-in"
+                    },
+                    "429": {
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    }
+                },
+                "summary": "Start GitHub OAuth sign-in",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/auth/github/callback": {
+            "get": {
+                "description": "Clears the OAuth state cookie on every outcome, including a cancel or error at the provider, then validates the state, exchanges the provider code, and redirects to the appropriate frontend handoff route. A connect or recent-auth flow completes only when the browser presents a credential for the session the flow started in: a valid access-token cookie for it, or a refresh-token cookie that is its current or previous token; a credential for any other session, or none, hands off oauth_state_invalid. Provider calls are bounded by a timeout. Failed callbacks are limited per client IP.",
+                "parameters": [
+                    {
+                        "description": "OAuth state",
+                        "in": "query",
+                        "name": "state",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "OAuth code",
+                        "in": "query",
+                        "name": "code",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "303": {
+                        "description": "Redirect to frontend handoff error"
+                    },
+                    "429": {
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Too many requests"
+                    }
+                },
+                "summary": "Handle GitHub OAuth callback",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/auth/google": {
+            "get": {
+                "description": "Starts a browser sign-in flow, stores an OAuth state cookie, and redirects the browser to Google. Use POST /v1/account/oauth/{provider}/connect to connect Google to an existing signed-in account.",
+                "responses": {
+                    "307": {
+                        "description": "Redirect to Google OAuth sign-in"
+                    },
+                    "429": {
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    }
+                },
+                "summary": "Start Google OAuth sign-in",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/auth/google/callback": {
+            "get": {
+                "description": "Clears the OAuth state cookie on every outcome, including a cancel or error at the provider, then validates the state, exchanges the provider code, and redirects to the appropriate frontend handoff route. A connect or recent-auth flow completes only when the browser presents a credential for the session the flow started in: a valid access-token cookie for it, or a refresh-token cookie that is its current or previous token; a credential for any other session, or none, hands off oauth_state_invalid. Provider calls are bounded by a timeout. Failed callbacks are limited per client IP.",
+                "parameters": [
+                    {
+                        "description": "OAuth state",
+                        "in": "query",
+                        "name": "state",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "OAuth code",
+                        "in": "query",
+                        "name": "code",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "303": {
+                        "description": "Redirect to frontend handoff error"
+                    },
+                    "429": {
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Too many requests"
+                    }
+                },
+                "summary": "Handle Google OAuth callback",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/health": {
+            "get": {
+                "description": "Returns OK when the HTTP process is accepting requests.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "ok"
+                    }
+                },
+                "summary": "Service health check",
+                "tags": [
+                    "operations"
+                ]
+            }
+        },
+        "/robots.txt": {
+            "get": {
+                "description": "Returns robots.txt content from static files or a default fallback.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "robots.txt"
+                    }
+                },
+                "summary": "Get robots.txt",
+                "tags": [
+                    "seo"
+                ]
+            }
+        },
+        "/sitemap.xml": {
+            "get": {
+                "description": "Returns a dynamically generated sitemap.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/xml": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "sitemap.xml"
+                    },
+                    "500": {
+                        "content": {
+                            "text/xml": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Failed to generate sitemap"
+                    }
+                },
+                "summary": "Get sitemap.xml",
+                "tags": [
+                    "seo"
+                ]
+            }
+        },
+        "/v1/account": {
+            "delete": {
+                "description": "Deletes the authenticated user's account after confirmation.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiDeleteAccountRequest",
+                                "description": "Account deletion request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Account deletion request",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Conflict"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Delete account",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/api-keys": {
+            "get": {
+                "description": "Lists metadata for API keys owned by the authenticated user. Raw secrets and hashes are never returned.",
+                "parameters": [
+                    {
+                        "description": "Page size",
+                        "in": "query",
+                        "name": "limit",
+                        "schema": {
+                            "default": 25,
+                            "maximum": 100,
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "description": "Opaque pagination cursor",
+                        "in": "query",
+                        "name": "cursor",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Stored lifecycle status filter",
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "enum": [
+                                "active",
+                                "revoked",
+                                "all"
+                            ],
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Effective availability filter",
+                        "in": "query",
+                        "name": "availability",
+                        "schema": {
+                            "enum": [
+                                "active",
+                                "not_yet_valid",
+                                "expired",
+                                "suspended",
+                                "revoked",
+                                "all"
+                            ],
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Name or safe key identifier search",
+                        "in": "query",
+                        "name": "search",
+                        "schema": {
+                            "maxLength": 120,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Sort field",
+                        "in": "query",
+                        "name": "sort",
+                        "schema": {
+                            "default": "created_at",
+                            "enum": [
+                                "created_at",
+                                "name",
+                                "last_used_at",
+                                "expires_at"
+                            ],
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "Sort direction",
+                        "in": "query",
+                        "name": "direction",
+                        "schema": {
+                            "default": "desc",
+                            "enum": [
+                                "asc",
+                                "desc"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.APIKeyListResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "List API keys",
+                "tags": [
+                    "api-keys"
+                ]
+            },
+            "post": {
+                "description": "Creates an account-owned API key. The raw secret is returned only in this response.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiKeyCreateRequest",
+                                "description": "API key request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "API key request",
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.APIKeyCreateResponse"
+                                }
+                            }
+                        },
+                        "description": "Created"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Create API key",
+                "tags": [
+                    "api-keys"
+                ]
+            }
+        },
+        "/v1/account/api-keys/{id}": {
+            "delete": {
+                "description": "Soft-revokes an API key owned by the authenticated user.",
+                "parameters": [
+                    {
+                        "description": "API key ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Revoke API key",
+                "tags": [
+                    "api-keys"
+                ]
+            },
+            "patch": {
+                "description": "Updates API-key metadata with an RFC 7396 merge patch. Raw secrets and hashes are never returned.",
+                "parameters": [
+                    {
+                        "description": "API key ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiKeyPatchRequest"
+                            }
+                        }
+                    },
+                    "description": "API key merge patch",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.APIKey"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Update API key",
+                "tags": [
+                    "api-keys"
+                ]
+            }
+        },
+        "/v1/account/email-challenges": {
+            "post": {
+                "description": "Stores a pending email address and sends a browser- and session-bound verification code.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiChangeEmailRequest",
+                                "description": "Email change request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Email change request",
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.EmailChallengeResponse"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Start email change challenge",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/email-challenges/{id}/verify": {
+            "post": {
+                "parameters": [
+                    {
+                        "description": "Email challenge ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiEmailCodeVerifyRequest",
+                                "description": "Email change code",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Email change code",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.UserResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Verify email change challenge",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/oauth/{provider}": {
+            "delete": {
+                "description": "Removes the selected OAuth sign-in method from the authenticated account.",
+                "parameters": [
+                    {
+                        "description": "OAuth provider",
+                        "in": "path",
+                        "name": "provider",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "google",
+                                "github"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Disconnect OAuth identity",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/oauth/{provider}/connect": {
+            "post": {
+                "description": "Creates a provider authorization URL for connecting an OAuth identity to the current account.",
+                "parameters": [
+                    {
+                        "description": "OAuth provider",
+                        "in": "path",
+                        "name": "provider",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "google",
+                                "github"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.oauthConnectStartResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Start OAuth connect",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/password": {
+            "delete": {
+                "description": "Removes password authentication from the authenticated user's account.",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Remove password",
+                "tags": [
+                    "account"
+                ]
+            },
+            "post": {
+                "description": "Changes password for an authenticated password account. Reads the current session row: a revoked or expired session returns 401 unauthorized and clears both auth cookies without checking the password. On success every session of the user ends, the current one included, and the current browser continues in a new session: the response sets new access-token and refresh-token cookies, and every token of the old session, its refresh chain included, stops working (other services may accept a remaining access token until it expires).",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiChangePasswordRequest",
+                                "description": "Password change request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Password change request",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Change password",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/password/set": {
+            "post": {
+                "description": "Adds password authentication to the authenticated user's account.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiSetPasswordRequest",
+                                "description": "Password set request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Password set request",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Set password",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/sessions": {
+            "get": {
+                "description": "Lists active browser sessions owned by the authenticated user.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.apiAccountSessionListResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "List account sessions",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/sessions/{id}": {
+            "delete": {
+                "description": "Deletes one active browser session owned by the authenticated user.",
+                "parameters": [
+                    {
+                        "description": "Session ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Delete account session",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/account/sign-in-methods": {
+            "get": {
+                "description": "Returns password, email-code, and connected OAuth sign-in methods for the authenticated account.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.SignInMethods"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Get sign-in methods",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/auth/email-challenges": {
+            "post": {
+                "description": "Sends a code to an email address without revealing whether an account exists.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiEmailRequest",
+                                "description": "Email challenge request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Email challenge request",
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.EmailChallengeResponse"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Start email sign-in challenge",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/email-challenges/{id}/verify": {
+            "post": {
+                "description": "Consumes the code and browser proof, provisions an unknown account if necessary, creates a session, and sets the access-token and refresh-token cookies.",
+                "parameters": [
+                    {
+                        "description": "Email challenge ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiEmailCodeVerifyRequest",
+                                "description": "Sign-in email code",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Sign-in email code",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.SessionResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Verify email sign-in challenge",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/logout": {
+            "post": {
+                "description": "Ends the browser session identified by either credential the browser holds: a valid access-token cookie, or a refresh-token cookie that is the session's current token or any token it has superseded, so logout works after the access token has expired and after another party rotated the session. Always clears both auth cookies and any OAuth state cookie left by an abandoned provider flow. Returns 204, also when no session matched. A request whose refresh-token cookie matched no session and that ended no session counts toward a per-IP limit; past it, such a request receives 429 rate_limited with Retry-After instead of 204, still clearing both auth cookies. A logout that ends a session is never limited. Other services may accept a remaining access token until it expires.",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Logout",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/onboarding": {
+            "post": {
+                "description": "Sets the current user's display name and onboarding state.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiOnboardingRequest",
+                                "description": "Onboarding request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Onboarding request",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Complete onboarding",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/password": {
+            "post": {
+                "description": "Authenticates a verified user with password credentials, creates a session, and sets the access-token and refresh-token cookies.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiPasswordLoginRequest",
+                                "description": "Password login request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Password login request",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.SessionResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Password login",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/password-reset/email-challenges": {
+            "post": {
+                "description": "Sends a browser-bound password reset code without revealing whether the account exists.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiEmailRequest",
+                                "description": "Password reset challenge request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Password reset challenge request",
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.EmailChallengeResponse"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Start password reset email challenge",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/password-reset/email-challenges/{id}/verify": {
+            "post": {
+                "parameters": [
+                    {
+                        "description": "Email challenge ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiEmailCodeVerifyRequest",
+                                "description": "Password reset email code",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Password reset email code",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Verify password reset email challenge",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/recent/email-challenges": {
+            "post": {
+                "description": "Sends a code to the current account email and binds it to this browser and session.",
+                "responses": {
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.EmailChallengeResponse"
+                                }
+                            }
+                        },
+                        "description": "Accepted"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Start recent-auth email challenge",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/recent/email-challenges/{id}/verify": {
+            "post": {
+                "parameters": [
+                    {
+                        "description": "Email challenge ID",
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiEmailCodeVerifyRequest",
+                                "description": "Recent-auth email code",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Recent-auth email code",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Verify recent-auth email challenge",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/recent/oauth/{provider}": {
+            "post": {
+                "description": "Creates a provider authorization URL for refreshing the current browser session's recent-auth window.",
+                "parameters": [
+                    {
+                        "description": "OAuth provider",
+                        "in": "path",
+                        "name": "provider",
+                        "required": true,
+                        "schema": {
+                            "enum": [
+                                "google",
+                                "github"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.oauthConnectStartResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Start OAuth recent auth",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/recent/password": {
+            "post": {
+                "description": "Refreshes the current browser session's recent-auth window after verifying the current account password and reissues the access-token cookie with a current auth_time.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiRecentAuthPasswordRequest",
+                                "description": "Recent auth password request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Recent auth password request",
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Confirm recent auth with password",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/refresh": {
+            "post": {
+                "description": "Reads only the HttpOnly refresh-token cookie. Returns 204 and sets a new access-token cookie in every success case. A current refresh token rotates and a new refresh-token cookie is also set. A superseded refresh token presented within 30 seconds of its grace timestamp (when it was superseded, or when a lost-response recovery consumed it) sets only the access-token cookie and leaves the refresh-token cookie untouched; concurrent requests from one browser take this path. The immediately preceding refresh token, presented more than 30 seconds and at most the recovery window (the access-token lifetime plus 60 seconds) after it was superseded, while its replacement has never been presented, means the rotating response was lost: the session rotates again, both cookies are set, and the presented token is consumed so it can never recover again. Any other superseded refresh token is reuse: the session ends. A session that has superseded its maximum number of refresh tokens also ends. Reuse, an unknown token, an expired or ended session, or the per-session limit returns 401 invalid_refresh_token and clears both auth cookies; a request without a refresh-token cookie returns 401 invalid_refresh_token and sets no cookies. Only requests that present an invalid refresh token count toward the per-IP failure limit; past it they receive 429 rate_limited with Retry-After instead of 401, still clearing both auth cookies, and a valid refresh token is never limited.",
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Refresh session tokens",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/auth/reset-password": {
+            "post": {
+                "description": "Replaces the password using the HttpOnly reset-grant cookie, ends every existing session, creates a new session, and sets the access-token and refresh-token cookies.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiResetPasswordRequest",
+                                "description": "Password reset request",
+                                "summary": "request"
+                            }
+                        }
+                    },
+                    "description": "Password reset request",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.SessionResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "429": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Too Many Requests"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": []
+                    }
+                ],
+                "summary": "Reset password",
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/v1/content/docs": {
+            "get": {
+                "description": "Returns the docs navigation tree, default docs page, and adjacent pages.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.docsResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get default docs page",
+                "tags": [
+                    "content"
+                ]
+            }
+        },
+        "/v1/content/docs/{path}": {
+            "get": {
+                "description": "Returns a docs page, navigation tree, and adjacent pages.",
+                "parameters": [
+                    {
+                        "description": "Docs page path",
+                        "in": "path",
+                        "name": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/handler.docsResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get docs page",
+                "tags": [
+                    "content"
+                ]
+            }
+        },
+        "/v1/content/legal/{page}": {
+            "get": {
+                "description": "Returns one parsed legal markdown page.",
+                "parameters": [
+                    {
+                        "description": "Legal page slug",
+                        "in": "path",
+                        "name": "page",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.LegalPage"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Not Found"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get legal page",
+                "tags": [
+                    "content"
+                ]
+            }
+        },
+        "/v1/hello": {
+            "get": {
+                "description": "Calls the AI service and returns the name and version of both services.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.HelloResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "502": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Gateway"
+                    }
+                },
+                "summary": "Check the path to the AI service",
+                "tags": [
+                    "operations"
+                ]
+            }
+        },
+        "/v1/me": {
+            "get": {
+                "description": "Returns stable user and profile data for browser sessions or API keys with account:read access.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.MeResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "SessionCookie": []
+                    },
+                    {
+                        "BearerAPIKey": []
+                    }
+                ],
+                "summary": "Get current account",
+                "tags": [
+                    "account"
+                ]
+            }
+        },
+        "/v1/profile/name": {
+            "patch": {
+                "description": "Updates the authenticated user's display name with an RFC 7396 merge patch. Requires Content-Type: application/merge-patch+json.",
+                "requestBody": {
+                    "content": {
+                        "application/merge-patch+json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/handler.apiNameRequest"
+                            }
+                        }
+                    },
+                    "description": "Profile name merge patch",
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.Profile"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unauthorized"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Unprocessable Entity"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "security": [
+                    {
+                        "CSRFToken": [],
+                        "SessionCookie": []
+                    }
+                ],
+                "summary": "Update profile name",
+                "tags": [
+                    "profile"
+                ]
+            }
+        },
+        "/v1/session": {
+            "get": {
+                "description": "Returns authenticated user, profile, public config, recent-auth, and CSRF boot state. A valid access-token cookie is checked against its session row; if the row is gone the response is unauthenticated and both auth cookies are cleared. refresh_required is true when no valid access token was sent but a refresh-token cookie was: call POST /v1/auth/refresh, then request the session again.",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/model.SessionResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    },
+                    "500": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/api.Problem"
+                                }
+                            }
+                        },
+                        "description": "Internal Server Error"
+                    }
+                },
+                "summary": "Get current session",
+                "tags": [
+                    "session"
+                ]
+            }
+        }
+    },
+    "servers": [
+        {
+            "description": "Local development server",
+            "url": "http://localhost:8090/"
+        }
+    ]
+}

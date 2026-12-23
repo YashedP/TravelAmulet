@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+
+server
+dbcleanup
+coverage.out
+
+data/
+uploads/
+
+# Not part of the API image.
+.git/
+.github/
+ai/
+bruno/
+deploy/
+
+.DS_Store
