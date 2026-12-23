@@ -1,0 +1,96 @@
+# The Python half of the live updates (docs/live-updates.md): the AI service's
+# image with another program. KEDA runs none, one, or two of them.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: embedding-worker
+  labels:
+    app.kubernetes.io/name: embedding-worker
+spec:
+  # No "replicas": KEDA sets it, and Argo CD would set it back.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: embedding-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: embedding-worker
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      # Not merely preferred: two of them do not fit beside the database.
+      nodeSelector:
+        travelamulet.dev/role: stateless
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      # Time to finish the page it is on.
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: worker
+          image: ghcr.io/yashedp/travelamulet-ai
+          command: [python, -I, -m, travelamulet_ai.updates]
+          envFrom:
+            - configMapRef:
+                name: telemetry
+          env:
+            - name: APP_ENV
+              value: production
+            - name: KAFKA_BROKERS
+              value: kafka.platform:9092
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: api-secrets
+                  key: DB_CONNECTION
+            - name: MODEL_THREADS
+              value: "2"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 350Mi
+            limits:
+              memory: 600Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: embedding-worker
+  labels:
+    app.kubernetes.io/name: embedding-worker
+spec:
+  scaleTargetRef:
+    name: embedding-worker
+  minReplicaCount: 0
+  maxReplicaCount: 2
+  # How often Kafka is asked. An edit waits for this and then for a start.
+  pollingInterval: 10
+  # How long nothing may wait before the last one stops. Wikivoyage has an edit
+  # every two minutes or so, and starting costs more than waiting.
+  cooldownPeriod: 300
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 60
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka.platform:9092
+        consumerGroup: embedding-worker
+        topic: wikivoyage.embedding-requests
+        # The first message starts one worker. More than this many start another.
+        lagThreshold: "50"
+        # A group that has never run has everything to do.
+        offsetResetPolicy: earliest
+        # The oldest protocol to speak. KEDA's default of 1.0 is older than what
+        # Kafka 4 understands.
+        version: "4.0.0"
