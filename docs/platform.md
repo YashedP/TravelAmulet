@@ -199,6 +199,38 @@ own node.
 - Each agent keeps its place in the logs and its unsent data in `/var/lib/travelamulet-otel-agent` on the node, so a restart loses nothing.
 - The agents do not send their own logs: `kubectl -n platform logs daemonset/otel-agent`.
 
+## Memory
+
+Measured on 2026-12-23 with `kubectl top`, an hour after the cluster was made,
+with no traffic. MiB, beside the plan's budget. `kubectl top` counts recently
+used file cache too, which the system can take back.
+
+| Node | Part | Used now | Highest seen | Limit | Budget |
+| --- | --- | --- | --- | --- | --- |
+| `amulet` | k3s server, containerd, and the operating system | 1,761 | | none | 900, with the four rows below |
+| | Traefik | 31 | 31 | 150 | |
+| | CoreDNS | 19 | 20 | 170 | |
+| | metrics-server | 25 | 26 | none | |
+| | local-path-provisioner | 14 | 15 | none | |
+| | PostgreSQL, empty | 40 | 46 | 1,024 | 1,000 |
+| | API | 8 | 17 | 150 | 350, with the two rows below |
+| | Telemetry agent | 80 | 80 | 150 | |
+| | `cloudflared` | 21 | 22 | 100 | |
+| | **Whole node** | **1,999** | | | **about 3,200, with Kafka (900)** |
+| `arch` | k3s agent and containerd | 254 | | none | 300 |
+| | Argo CD, four pods | 328 | 565 | 1,080 | 800, with Argo Rollouts and KEDA |
+| | Sealed Secrets | 34 | 35 | 100 | |
+| | Telemetry agent | 85 | 90 | 150 | 350, with an API copy and a cache |
+| | AI service, one copy | 47 | 50 | 400 | 1,400 for two copies with models |
+| | **All of the cluster's part** | **748** | | | **3,500 to 4,100** |
+
+**The platform alone is not under the 2,200 MB gate.** Without the API and the
+AI service it uses about 2,690 MiB: 1,990 on `amulet` and 700 on `arch`.
+
+- **The k3s server is the reason.** Its own process holds about 1,170 MiB. The whole control plane was budgeted at 900.
+- **Counting only memory the system cannot take back,** the total is about 1,900 MiB.
+- **`amulet` is the node to watch.** About 1,900 MiB is free there. Kafka (900) and a full PostgreSQL (about 960 more) would use nearly all of it.
+
 ## Rules That Were Learned The Hard Way
 
 - **Never create a Service of type `LoadBalancer`, and never use a `hostPort` of 80 or 443.** The laptop serves other sites on those ports.

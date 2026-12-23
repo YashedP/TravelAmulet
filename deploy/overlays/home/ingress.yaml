@@ -5,6 +5,7 @@ kind: Ingress
 metadata:
   name: api
   annotations:
+    travelamulet.dev/docs: https://github.com/YashedP/TravelAmulet/blob/main/docs/platform.md
     traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
   ingressClassName: traefik
