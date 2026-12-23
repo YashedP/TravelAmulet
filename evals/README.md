@@ -17,6 +17,8 @@ whether written answers are backed by their sources.
 | [`questions.jsonl`](questions.jsonl) | One question per line |
 | [`schema.json`](schema.json) | The fields of a line |
 | [`validate.py`](validate.py) | Checks the set and prints the table below |
+| [`judgments.jsonl`](judgments.jsonl), [`judgments.schema.json`](judgments.schema.json) | Grades for places that searches returned, see [below](#pooled-judging) |
+| [`run.py`](run.py), [`metrics.py`](metrics.py) | Score a search version, see [below](#scoring-search) |
 | [`REVIEW.md`](REVIEW.md) | 30 random questions for a person to check |
 | [`tools/dump.py`](tools/dump.py) | Reads and searches a local Wikivoyage dump |
 | [`tools/review.py`](tools/review.py) | Writes `REVIEW.md` |
@@ -87,7 +89,7 @@ many answers and were made narrower, and one combined question was replaced.
   so scores are too low. Country and region articles are the most often left out.
 - **Labels favour word search.** They were found with word search, so they
   share words with the questions. This can make word search look better than
-  vector search. Do not choose between them on this set before pooled judging.
+  vector search. Choose between them with the [pooled judgments](#pooled-judging).
 - **One labeller, and it is a language model.** No second labeller has measured
   agreement. The owner reviews the 30 questions in `REVIEW.md`.
 - **Invented questions.** They imitate how people type, but no real user wrote
@@ -99,17 +101,68 @@ many answers and were made narrower, and one combined question was replaced.
 - **Old facts.** Some prices and safety statements in Wikivoyage are years old.
   A label means "the article says so", not "this is true today".
 
-## Correcting results later
+## Pooled judging
 
-When search exists, use pooled judging:
+The labels were found with word search and are incomplete, so results are also scored with
+pooled judgments. The top 10 places of every search version, and of every embedding
+model and passage length that was compared, are collected for each `dev` question. Every place
+without a label is judged. [`judgments.jsonl`](judgments.jsonl) holds
+the grades, 0 included, and never changes a label in `questions.jsonl`. Every score is reported
+twice: with the original labels, and with the judgments added.
 
-1. Take the top 10 of every search version for each `dev` question.
-2. Judge every place that has no label, without knowing which version found it,
-   by the same rule: the article must support it, with a quote.
-3. Add the good ones as labels and score all versions again.
-4. Do the same for `test` once, just before the final report.
+The judge is the same kind of labeller, a language model. It saw the question, the place, and the
+passages of that article that fit best, in no order that shows which version found it, and it
+opened the article where those did not settle the grade. A script copied each quote.
 
-Report scores before and after pooling, and the number of labels added.
+### Rubric
+
+Written before the first judgment.
+
+1. **Only the article counts.** Something true that the article does not say earns nothing.
+   Where a place lies is taken from the breadcrumb, and which months are summer from the map.
+2. **Hard limits come first.** A place outside the region asked for, or inside one ruled out, is a
+   0. So is a place whose article says the opposite: closed, dangerous, wrong season.
+3. **Grade 2:** the article supports every main part of the question, and the place is one to go
+   to for it.
+4. **Grade 1:** the article supports the main thing asked for, and another part is weak or not
+   mentioned. Also a wide area, such as a country, whose article names where in it to go.
+5. **Grade 0:** the main thing is missing, is a passing mention, or is only somewhere else.
+6. **The quote must carry the grade** when read alone with the question.
+7. **When in doubt, the lower grade.**
+
+There are 2,421 judgments: 154 of grade 2, 306 of grade 1, and 1,961 of grade 0. A random 10% was
+judged a second time, without the first grade in sight. The grade was the same for 95.5%.
+[`docs/search-quality.md`](../docs/search-quality.md) has the details and all results.
+
+`test` has not been judged this way, so its results use the original labels only. The first run on
+`test` was on 2026-12-23, after every choice was made.
+
+## Scoring search
+
+```bash
+cd ai
+export DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/DATABASE   # loaded, with an active index
+uv run python -I ../evals/run.py                         # checks, and says what would run
+uv run python -I ../evals/run.py --run                   # all four versions on dev, about a minute
+uv run python -I ../evals/run.py --run --kinds --out ../evals/results
+uv run python -I ../evals/run.py --run --limits labelled # with the question's regions as limits
+uv run python -I ../evals/run.py --run --url http://localhost:8000 --concurrency 4
+```
+
+It only reads the database. With `--url` the running service does the searching, which is how its
+speed is measured; the times include the way there.
+
+- **Hit at 10:** a labelled place is in the top 10.
+- **Recall at 10 and 20:** the share of the labelled places found. A question with 17 labels cannot
+  pass 59% at 10.
+- **nDCG at 10:** rewards grade 2 over grade 1, and a high rank over a low one.
+- **MRR:** 1 divided by the rank of the first labelled place, within the top 20.
+- **Strict** counts the labelled article only. **Family** also counts its direct parent and direct
+  children, each label once: a district for its city, a region for its town.
+- The range after a score is a 95% bootstrap interval over the questions.
+
+`--split test` refuses to run without `--held-out`, and prints and writes no result of a single
+question.
 
 ## Changing the set
 
@@ -141,5 +194,9 @@ python3 -I evals/tools/dump.py CACHE get "Rai Leh" --section Climbing
 
 ## Changelog
 
+- 2026-12-23: added `judgments.jsonl`, the pooled judgments for `dev`. No question changed.
+- 2026-12-23: `make evals-check-dump` no longer asks that a near miss is an article search keeps,
+  only that it is a page in the dump. "San Lorenzo" in una-005 is a disambiguation page, which the
+  loader drops. No question changed, so results stay comparable.
 - **1** (2026-12-23): first version, from the dump downloaded that day.
   150 questions and 1,186 labels.

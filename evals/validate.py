@@ -1,4 +1,4 @@
-"""Check questions.jsonl and print a summary table.
+"""Check questions.jsonl and judgments.jsonl, and print a summary table.
 
     python3 -I evals/validate.py                                  # schema, ids, splits, REVIEW.md
     python3 -I evals/validate.py --titles titles.txt              # and every title exists
@@ -158,12 +158,55 @@ def review_errors(questions: list[dict], review: str) -> Iterator[str]:
             yield f"REVIEW.md: the text of {name} is out of date"
 
 
+def judgment_errors(judgments: list[dict], questions: list[dict]) -> Iterator[str]:
+    """Pooled judgments add to the labels of the dev split and never change them."""
+    known = {question["id"]: question for question in questions}
+    for judgment in judgments:
+        where = f"{judgment['id']}: judgment of {judgment['title']}"
+        question = known.get(judgment["id"])
+        if question is None:
+            yield f"{where} is for a question that does not exist"
+            continue
+        if question["split"] != "dev":
+            yield f"{where} is for a held-out question"
+        if question["expected_behaviour"] == "decline":
+            yield f"{where} is for a question without a good answer"
+        if judgment["title"] in {label["title"] for label in question["expected"]}:
+            yield f"{where} repeats a label of questions.jsonl"
+        if ("quote" in judgment, "section" in judgment) != (judgment["grade"] > 0,) * 2:
+            yield f"{where} needs a section and a quote exactly when its grade is above 0"
+        quote = judgment.get("quote", "")
+        if quote != normalise(quote) or len(quote.split()) > MAX_QUOTE_WORDS:
+            yield f"{where} has a quote with extra whitespace or over {MAX_QUOTE_WORDS} words"
+    pairs = Counter((judgment["id"], judgment["title"]) for judgment in judgments)
+    for (name, title), count in pairs.items():
+        if count > 1:
+            yield f"{name}: {title} is judged {count} times"
+
+
+def as_labels(judgments: list[dict]) -> list[dict]:
+    """Judgments in the shape of questions, so the checks of labels read them too."""
+    return [
+        {"id": judgment["id"], "expected": [judgment]}
+        for judgment in judgments
+        if judgment["grade"] > 0
+    ]
+
+
 def title_errors(questions: list[dict], titles: set[str]) -> Iterator[str]:
     for question in questions:
-        used = [label["title"] for label in question["expected"]] + question["near_misses"]
-        yield from (
-            f"{question['id']}: no article titled {title}" for title in used if title not in titles
-        )
+        for label in question["expected"]:
+            if label["title"] not in titles:
+                yield f"{question['id']}: no article titled {label['title']}"
+
+
+def near_miss_errors(questions: list[dict], pages_in_dump: set[str]) -> Iterator[str]:
+    """A near miss must be a real page. It can be one that search does not keep, such as a
+    disambiguation page: "San Lorenzo" is what a made-up San Lorenzo would be mistaken for."""
+    for question in questions:
+        for title in question["near_misses"]:
+            if title not in pages_in_dump:
+                yield f"{question['id']}: no page titled {title}"
 
 
 def quote_errors(questions: list[dict], articles: dict[str, str]) -> Iterator[str]:
@@ -184,8 +227,8 @@ def quote_errors(questions: list[dict], articles: dict[str, str]) -> Iterator[st
                     )
 
 
-def read_dump(dump: Path, used: set[str]) -> tuple[dict[str, str], dict[str, str]]:
-    """Return the wikitext of the used articles, and the country each one is in."""
+def read_dump(dump: Path, used: set[str]) -> tuple[dict[str, str], dict[str, str], set[str]]:
+    """Return the wikitext of the used articles, the country each is in, and every page's title."""
     articles: dict[str, str] = {}
     parents: dict[str, str | None] = {}
     countries: set[str] = set()
@@ -204,7 +247,7 @@ def read_dump(dump: Path, used: set[str]) -> tuple[dict[str, str], dict[str, str
             if place in countries:
                 located[title] = place
             place = parents.get(place)
-    return articles, located
+    return articles, located, set(parents)
 
 
 def summary(questions: list[dict], located: dict[str, str] | None) -> str:
@@ -242,6 +285,7 @@ def load(path: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--questions", type=Path, default=HERE / "questions.jsonl")
+    parser.add_argument("--judgments", type=Path, default=HERE / "judgments.jsonl")
     parser.add_argument("--review", type=Path, default=HERE / "REVIEW.md")
     parser.add_argument("--titles", type=Path, help="file with one article title per line")
     parser.add_argument("--dump", type=Path, help="enwikivoyage pages-articles .xml.bz2 file")
@@ -254,19 +298,31 @@ def main() -> int:
         for number, question in enumerate(questions, start=1)
         for error in schema_errors(question, schema, f"line {number}")
     ]
+    judgments = load(arguments.judgments) if arguments.judgments.exists() else []
+    schema = json.loads((HERE / "judgments.schema.json").read_text(encoding="utf-8"))
+    errors += [
+        error
+        for number, judgment in enumerate(judgments, start=1)
+        for error in schema_errors(judgment, schema, f"judgments line {number}")
+    ]
     located = None
     if not errors:
         for question in questions:
             errors += question_errors(question)
         errors += set_errors(questions)
         errors += review_errors(questions, arguments.review.read_text(encoding="utf-8"))
+        errors += judgment_errors(judgments, questions)
+        judged = as_labels(judgments)
         if arguments.titles:
             titles = set(arguments.titles.read_text(encoding="utf-8").splitlines())
-            errors += title_errors(questions, titles)
+            errors += title_errors(questions + judged, titles)
         if arguments.dump:
-            used = {label["title"] for question in questions for label in question["expected"]}
-            articles, located = read_dump(arguments.dump, used)
-            errors += quote_errors(questions, articles)
+            used = {
+                label["title"] for question in questions + judged for label in question["expected"]
+            }
+            articles, located, every_title = read_dump(arguments.dump, used)
+            errors += quote_errors(questions + judged, articles)
+            errors += near_miss_errors(questions, every_title)
         print(summary(questions, located))
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
