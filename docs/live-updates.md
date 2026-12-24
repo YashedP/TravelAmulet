@@ -380,23 +380,12 @@ million a day would say nothing.
 - **The lag of `dead-letter-replay`** is the number of dead letters that nobody has replayed.
 - **Titles and page ids** are in logs and spans, and never in labels.
 
-### Suggested Alerts
+### Alerts And The Dashboard
 
-For the monitoring stack, which has its own repository. Names as Prometheus shows them:
-
-| Alert | Rule | Why this number |
-| --- | --- | --- |
-| Feed stands still | `travelamulet_feed_lag_seconds > 300` for 5 minutes, or no value for 10 | The feed is never quiet for a minute |
-| Feed has a hole | `increase(travelamulet_feed_missed_total[1h]) > 0` | It should not be possible |
-| Outbox is stuck | `travelamulet_outbox_oldest_age_seconds > 300` for 5 minutes | It is sent every second |
-| Edits wait | `travelamulet_pipeline_lag{group="pipeline-fetch"} > 100` for 15 minutes | 100 edits are about four hours of Wikivoyage |
-| Worker stands still | `travelamulet_pipeline_lag{group="embedding-worker"} > 0` for 30 minutes, and `increase(travelamulet_worker_requests_total[30m]) == 0` | A long backfill moves; this does not |
-| Dead letters | `travelamulet_pipeline_lag{group="dead-letter-replay"} > 0` | Someone has to look |
-| Edits are slow | 95th percentile of `travelamulet_edit_searchable_duration_seconds` over 6 hours above 600 | The target is 10 minutes |
-
-A dashboard needs six panels: feed events by outcome with the lag, consumer lag by group, the outbox's
-oldest age, the 50th and 95th percentile until searchable with its stages stacked, failures by stage
-and reason, and the worker's replicas (`k8s_deployment_available`) beside its lag.
+They live with the monitoring stack. [Reliability](reliability.md) says what each is for, and
+[the runbooks](runbooks/_index.md) what to do. `travelamulet_feed_missed_total` and other counters that rarely
+move have no series until their first event, and `increase()` does not see that one: compare with the value
+before, and count a new series in full.
 
 ## Messages
 

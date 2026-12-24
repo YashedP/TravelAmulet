@@ -33,6 +33,7 @@
 | Questions, answers, streaming, the answer cache, limits on asking, place pages, recent changes, or saved trips | [`docs/public-api.md`](docs/public-api.md), [`docs/architecture.md`](docs/architecture.md), [`docs/features/security.md`](docs/features/security.md) |
 | Anything between the Go API and the AI service | [`docs/internal-api.md`](docs/internal-api.md), [`ai/README.md`](ai/README.md) |
 | Search, ranking, the question set, or anything that changes what search returns | [`docs/search-quality.md`](docs/search-quality.md), [`evals/README.md`](evals/README.md), [`ai/README.md`](ai/README.md) |
+| Reliability targets, alerts, runbooks, or load tests | [`docs/reliability.md`](docs/reliability.md), [`docs/runbooks/_index.md`](docs/runbooks/_index.md), [`docs/load-test.md`](docs/load-test.md) |
 | The Python AI service | [`ai/README.md`](ai/README.md) |
 | Taking a fix from the Go boilerplate this API started from | [`docs/guides/updating.md`](docs/guides/updating.md) |
 | Tests, fixtures, provider fakes, migration verification, or coverage decisions | [`docs/test-coverage-audit.md`](docs/test-coverage-audit.md) |
@@ -132,6 +133,7 @@ Use targeted Make targets for fast iteration when useful, but before every commi
 | Passages that speak to a model | `ai/src/travelamulet_ai/scan.py`, `ai/src/travelamulet_ai/rescan.py` |
 | Live updates: Kafka topics, messages, and the Go processes | `events/`, `internal/events/`, `internal/pipeline/`, `cmd/pipeline/`; the embedding worker: `ai/src/travelamulet_ai/updates/` |
 | Search quality: questions, judgments, and the scoring command | `evals/` |
+| Load test scripts | `loadtest/` |
 
 ## Existing Backend Surface
 

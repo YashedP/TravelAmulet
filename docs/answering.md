@@ -294,19 +294,14 @@ In Tempo: `{resource.service.name="travelamulet-ai" && name="answer"}`, and for 
 
 No question, passage, or place is in a span, a metric's label, or a log line.
 
-Panels for a dashboard (Prometheus, metric names as the collector writes them):
+The dashboard **TravelAmulet** lives with the monitoring stack, in another repository. It shows answers by ending,
+the time to the places and of each step, and why answers were declined.
 
-| Panel | Query |
-| --- | --- |
-| Answers by ending | `sum by (travelamulet_ending) (rate(travelamulet_answer_duration_seconds_count[5m]))` |
-| Time to the places, 95% | `histogram_quantile(0.95, sum by (le) (rate(travelamulet_answer_time_to_places_seconds_bucket[5m])))` |
-| Time of each step, 95% | `histogram_quantile(0.95, sum by (le, travelamulet_answer_step) (rate(travelamulet_answer_step_duration_seconds_bucket[5m])))` |
-| Share of claims that hold | `sum(rate(travelamulet_answer_claims_total{travelamulet_claim_result="verified"}[1h])) / sum(rate(travelamulet_answer_claims_total[1h]))` |
-| Why claims are dropped | `sum by (travelamulet_claim_result) (increase(travelamulet_answer_claims_total[1d]))` |
-| Why answers are declined | `sum by (travelamulet_decline_reason) (increase(travelamulet_answer_duration_seconds_count{travelamulet_ending="declined"}[1d]))` |
-| Passages that speak to a model | `increase(travelamulet_answer_suspicious_passages_total[1d])` |
-
-Dashboards live with the monitoring stack, in another repository, so they are not files here.
+- **Claims are not on it yet.** `travelamulet_answer_claims_total` (`travelamulet_claim_result`: `verified`, or why a
+  claim was dropped) has no series before a model writes. Add its panels at the launch.
+- **Skipped re-ranking** is `search.rerank.skipped` on the span `search`. In the metrics, compare
+  `travelamulet_search_stage_duration_seconds_count{search_stage="rerank"}` with
+  `travelamulet_search_duration_seconds_count`: `search_version` says `hybrid_rerank` either way.
 
 ## When I Would Not Build This
 

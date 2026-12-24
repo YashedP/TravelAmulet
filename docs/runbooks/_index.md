@@ -1,0 +1,49 @@
+---
+title: "Runbooks"
+description: "What to do for each alert"
+order: 40
+---
+
+# Runbooks
+
+One page for each alert. The rules are in the monitoring stack's own repository, and each alert links
+here. All of them are quiet notices: none makes a sound, by day or by night.
+
+**Before you type anything:**
+
+```bash
+export KUBECONFIG=~/.kube/travelamulet.yaml
+```
+
+- **Look, then change.** Every "first check" only reads.
+- **Change through Git.** Argo CD puts a change by hand back within seconds.
+- **The dashboard** TravelAmulet in Grafana shows most of what these pages ask for.
+- `amulet` is the VM with the control plane, PostgreSQL, Kafka, and the API. `arch` is the laptop with
+  the AI service, the website, and the workers.
+
+| Page | Alert | Speaks when |
+| --- | --- | --- |
+| [API requests fail](slo-availability.md) | `ErrorBudgetBurn` | over 14.4% of requests fail for an hour, or 6% for six |
+| [Answers are slow or fail](slo-answers.md) | `ErrorBudgetBurn` | over 72% of answers are late for an hour, or 30% for six |
+| [Edits become searchable too late](slo-freshness.md) | `ErrorBudgetBurn` | over 14.4% of edits are late for an hour, or 6% for six |
+| [The pipeline is stuck](slo-pipeline.md) | `ErrorBudgetBurn` | the pipeline is unhealthy for 9 minutes of an hour, or 22 of six |
+| [A public page does not answer](page-down.md) | `PageDown` | a page fails for 3 minutes |
+| [A certificate ends soon](certificate-expiring.md) | `CertificateExpiring` | under 14 days are left |
+| [The tunnel to Cloudflare is down](tunnel-down.md) | `TunnelDown` | no connection for 5 minutes |
+| [A node is not ready](node-not-ready.md) | `NodeNotReady` | for 5 minutes |
+| [No news from the cluster](cluster-silent.md) | `ClusterSilent` | nothing for 10 minutes |
+| [amulet's disk is nearly full](disk-low.md) | `DiskLow` | under 10% free for 10 minutes |
+| [The database is down](database-down.md) | `DatabaseDown` | not ready for 2 minutes |
+| [The database restarted by itself](database-restarted.md) | `DatabaseRestarted` | at once |
+| [Kafka is down](kafka-down.md) | `KafkaDown` | not ready for 5 minutes |
+| [A container ran out of memory](out-of-memory.md) | `OutOfMemory` | at once |
+| [A container keeps restarting](crash-loop.md) | `CrashLoop` | 3 restarts in 30 minutes |
+| [A part of the system does not run](workload-down.md) | `WorkloadDown` | no copy for 10 minutes |
+| [Nothing comes from Wikimedia](feed-silent.md) | `FeedSilent` | nothing for 15 minutes |
+| [The feed has a hole](feed-missed.md) | `FeedMissed` | at once |
+| [Messages were set aside](dead-letters.md) | `DeadLetters` | for 5 minutes |
+| [Pages wait and no worker handles them](worker-stuck.md) | `WorkerStuck` | nothing done for 30 minutes |
+| [The model's daily budget is nearly used](budget-nearly-used.md) | `BudgetNearlyUsed` | over $0.80 in 24 hours |
+| [A deploy does not finish](deploy-stuck.md) | `DeployStuck` | for 30 minutes |
+
+The alerts' names all start with `TravelAmulet`, which the table leaves out.

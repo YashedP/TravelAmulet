@@ -1,0 +1,85 @@
+---
+title: "Reliability"
+description: "The targets, the alerts, and what they are for"
+order: 11
+---
+
+# Reliability
+
+## The Targets
+
+**These numbers are proposals and wait for the owner's yes.**
+
+| Target | A good event | Proposed | Measured when it was chosen |
+| --- | --- | --- | --- |
+| `availability` | The API answered with anything but 500 to 599 | 99% | None on places, changes, or answers in the first day. A 500 came from sign-in mail, which has no key yet, and a 502 from `/v1/hello` |
+| `answers` | The first places came within 3 seconds | 95% | Half within 1.6 s. **Missed for places without a stored climate** ([why](load-test.md#a-question-about-a-new-place)) |
+| `freshness` | An edit was searchable within 10 minutes | 99% | 95% within 16 seconds, the slowest 119 |
+| `pipeline` | A minute in which nothing was stuck | 99% | No bad minute in the first hours |
+
+All look back 30 days. Where the numbers come from:
+
+- **99% and not 99.9%:** one laptop on Wi-Fi, one VM, one database. 99.9% would leave 43 minutes a month, and
+  one evening's repair takes longer. A target that is always missed teaches people to ignore it.
+- **3 seconds** is about twice the usual time, and the point where people start to doubt that something is
+  happening. A written answer comes later and has no target yet.
+- **10 minutes** is far above what is measured. It is what a visitor would notice.
+
+## The Error Budget
+
+A target of 99% allows 1% to go wrong. Of 100,000 requests, 1,000 may fail. That is the budget, and it is
+there to be spent: on deploys, on tests, on changes. When it is used up, the next work is reliability and not
+a feature.
+
+The alerts ask **how fast it is being spent**. A burn rate of 1 uses exactly the budget in 30 days.
+
+| | Burn rate | Looks at | The budget lasts |
+| --- | --- | --- | --- |
+| Fast | 14.4 | The last hour, and the last 5 minutes | 2 days |
+| Slow | 6 | The last 6 hours, and the last 30 minutes | 5 days |
+
+The long window says that it matters, and the short one that it is still going on. Both also ask for at
+least five bad events, because on a quiet site one slow answer can be all of the hour's answers.
+
+**Counting on a quiet site.** The usual functions `rate()` and `increase()` never see the first event of a new
+counter, and here the first is often the only one. The rules count each minute's new events and add them up.
+
+**What a target does not see:** a visitor who never reaches the API. A check from outside asks both public
+pages once a minute for that.
+
+## The Alerts
+
+Two for each target, and 18 for causes. **None makes a sound.** This site has no visitor who needs someone out
+of bed, so all are notices, by day and by night. [The runbooks](runbooks/_index.md) have a page for each.
+
+| Kind | Which | Why it is there |
+| --- | --- | --- |
+| Something visitors feel | The targets, a page that does not answer | These are the ones that count |
+| Something that will hurt soon | Disk, certificate, the model's budget, memory kills, a restarted database | Time to act before anyone feels it |
+| Something nobody would notice | The feed, stuck workers, messages set aside, a hole in the feed, a deploy that hangs | The site looks fine meanwhile and gets old |
+| Something that explains the others | A node, the database, Kafka, the tunnel, a part that does not run, a crash loop | Where to look first |
+| The guard | No news from the cluster | Without data the others are silent, and silence looks like health |
+
+The rules, their tests, and the dashboard **TravelAmulet** live with the monitoring stack, in another
+repository. The cluster sends its data there itself ([Telemetry](platform.md#telemetry)).
+
+**Without a rule yet:** PostgreSQL's own numbers, such as its connections. No exporter runs for it. The load
+test showed that connections are what runs out first, so that would be the next one to add.
+
+## What The Load Test Showed
+
+[About 120 questions a minute and 40 page reads a second](load-test.md). First the re-ranking on the laptop
+gives out, and for reads the database's connections. The real traffic is far below both.
+
+## When I Would Not Build This
+
+- **For a site of this size, a check that asks "is it up?" and an error log would do.** I built the rest to
+  learn it, and because the pipeline can stop without anyone noticing.
+- **Burn rates need traffic.** With a few questions a day the percentage jumps. Under some thousand events a
+  month I would count failures and look at each one.
+- **Twenty alerts for one person are many.** They are bearable because all are quiet and each has a page. In a
+  team I would let only the targets call someone, and leave the causes on the dashboard.
+- **A target needs someone who acts on it.** Without the agreement that a used-up budget stops new features, it
+  is only a graph.
+- **Four targets are the most I would keep.** The first to go would be `pipeline`: it protects `freshness`, which
+  is what people feel.
