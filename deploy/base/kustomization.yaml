@@ -13,6 +13,7 @@ resources:
   - ai.yaml
   - advisory-refresh.yaml
   - pipeline.yaml
+  - probe.yaml
   - worker.yaml
 
 # Generated names end in a hash of the content, so a changed value restarts
