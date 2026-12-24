@@ -26,3 +26,16 @@ ALTER ROLE travelamulet_reader SET work_mem = '4MB';
 ALTER ROLE travelamulet_reader SET hash_mem_multiplier = 1;
 ALTER ROLE travelamulet_reader SET max_parallel_workers_per_gather = 0;
 ALTER ROLE travelamulet_reader SET temp_file_limit = '256MB';
+
+-- For the Collector that reads the server's own numbers. It sees statistics and no table. Without
+-- pg_read_all_stats, other roles' connections have no state.
+\getenv monitor_password MONITOR_PASSWORD
+SELECT 'CREATE ROLE travelamulet_monitor LOGIN'
+WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'travelamulet_monitor') \gexec
+ALTER ROLE travelamulet_monitor NOSUPERUSER NOCREATEDB NOCREATEROLE CONNECTION LIMIT 2
+    PASSWORD :'monitor_password';
+GRANT pg_read_all_stats TO travelamulet_monitor;
+GRANT CONNECT ON DATABASE travelamulet TO travelamulet_monitor;
+ALTER ROLE travelamulet_monitor SET default_transaction_read_only = on;
+ALTER ROLE travelamulet_monitor SET statement_timeout = '5s';
+ALTER ROLE travelamulet_monitor SET idle_in_transaction_session_timeout = '10s';

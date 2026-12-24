@@ -51,6 +51,11 @@ spec:
                 secretKeyRef:
                   name: postgres-credentials
                   key: superuser-password
+            - name: MONITOR_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: monitor-password
           resources:
             requests:
               cpu: 10m

@@ -75,6 +75,11 @@ spec:
                 secretKeyRef:
                   name: otel-gateway
                   key: endpoint
+            - name: POSTGRES_MONITOR_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: monitor-password
             - name: GOMEMLIMIT
               value: 110MiB
           ports:

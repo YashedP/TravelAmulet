@@ -1,5 +1,5 @@
-# Only the application's namespace may open a database connection, and the Job
-# that sets the roles' limits.
+# Only the application's namespace may open a database connection, the Job that
+# sets the roles' limits, and the Collector that reads the server's numbers.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -17,5 +17,8 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: postgres-roles
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: otel-cluster
       ports:
         - port: postgres
