@@ -27,14 +27,13 @@ patches:
               readOnlyRootFilesystem: true
               capabilities: {drop: [ALL]}
 
-# .github/workflows/images.yml writes both tags after each merge. All zeros
-# means that no image has been built yet. Keep the quotes: a commit SHA can
-# look like a number.
+# These stay zeros on main. scripts/publish-deploy.sh writes the real tags on the
+# branch deployed. Keep the quotes: a commit SHA can look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "aaed060fa40f150712bc9a5ba76cdc12b023de81"
+    newTag: "0000000000000000000000000000000000000000"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "aaed060fa40f150712bc9a5ba76cdc12b023de81"
+    newTag: "0000000000000000000000000000000000000000"
 
 configMapGenerator:
   - name: telemetry
