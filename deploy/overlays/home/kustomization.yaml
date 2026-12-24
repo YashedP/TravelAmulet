@@ -32,9 +32,9 @@ patches:
 # look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "00ddc560b34f7f2d0b521442665a36212bd58798"
+    newTag: "be108668cb435684967027757f62d3d282ba1faa"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "00ddc560b34f7f2d0b521442665a36212bd58798"
+    newTag: "be108668cb435684967027757f62d3d282ba1faa"
 
 configMapGenerator:
   - name: telemetry
