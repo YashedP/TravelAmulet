@@ -114,7 +114,10 @@ func TestExampleAnswer(t *testing.T) {
 		}
 	}
 
-	header := v.json(api, http.MethodGet, examplePath, "", http.StatusOK, nil)
+	// A shared cache may keep the example, so nobody gets a cookie with it, and above all not who has none yet.
+	stranger := &visitor{t: t, client: &http.Client{}, ip: "203.0.113.64"}
+
+	header := stranger.json(api, http.MethodGet, examplePath, "", http.StatusOK, nil)
 	if header.Get("Cache-Control") != "public, max-age=300" || header.Get("Set-Cookie") != "" || header.Get("ETag") == "" {
 		t.Errorf("headers = %v", header)
 	}
