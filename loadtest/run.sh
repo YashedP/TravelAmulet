@@ -5,6 +5,7 @@
 #   loadtest/run.sh asks 10 20 30 45 60      questions a minute
 #   loadtest/run.sh warm 1                   each question once, before "asks"
 #   loadtest/run.sh visit 1                  eight questions through the API
+#   loadtest/run.sh new 1                    eight others, whose places nobody asked about yet
 #
 # Read docs/load-test.md first. The alerts of the monitoring stack must be silenced before this runs.
 #
@@ -14,13 +15,13 @@
 #   SECONDS_EACH length of a step, 75 by default. PAUSE between steps, 20 by default
 set -euo pipefail
 
-mix="${1:?usage: $0 reads|warm|asks|visit RATE...}"
+mix="${1:?usage: $0 reads|warm|asks|visit|new RATE...}"
 shift
 : "${PROMETHEUS:?set PROMETHEUS to the address of the monitoring stack}"
 case "$mix" in
   reads) service=api limit_ms=1000 ;;
   asks | warm) service=ai limit_ms=3000 ;;
-  visit) service=api limit_ms=3000 ;;
+  visit | new) service=api limit_ms=3000 ;;
   *) echo "unknown mix: $mix" >&2; exit 2 ;;
 esac
 port="$(kubectl -n travelamulet get service "$service" -o jsonpath='{.spec.ports[0].port}')"

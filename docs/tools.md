@@ -191,7 +191,7 @@ what is stored, so it can be stopped and repeated. To read other years, change t
 | `DATABASE_URL` | empty | Without it both tools answer `storage_unavailable` |
 | `OPEN_METEO_URL` | the public address | |
 | `OPEN_METEO_DAILY_CALLS` | `9000` | Our own limit, below Open-Meteo's 10,000 |
-| `CLIMATE_TIMEOUT_SECONDS` | `8` | For one request |
+| `CLIMATE_TIMEOUT_SECONDS` | `30` | For one request. Nobody waits for it, and the slowest took 14 s |
 | `ADVISORY_URL` | the public address | |
 | `ADVISORY_STALE_HOURS` | `72` | |
 

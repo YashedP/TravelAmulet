@@ -35,6 +35,7 @@ order: 22
 
 ## Likely Causes
 
+- **`travelamulet` is Synced and Degraded:** a [release was taken back](release-stopped.md).
 - **A new pod does not become ready.** See [a crash loop](crash-loop.md).
 - **Someone changes a field that Git also sets.** KEDA does this with `replicas`, so the worker's file has none.
 - **Argo CD cannot read GitHub.** All Applications then say `Unknown`.

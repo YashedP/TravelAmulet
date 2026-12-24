@@ -49,14 +49,14 @@ pages once a minute for that.
 
 ## The Alerts
 
-Two for each target, and 18 for causes. **None makes a sound.** This site has no visitor who needs someone out
+Two for each target, and 21 for causes. **None makes a sound.** This site has no visitor who needs someone out
 of bed, so all are notices, by day and by night. [The runbooks](runbooks/_index.md) have a page for each.
 
 | Kind | Which | Why it is there |
 | --- | --- | --- |
 | Something visitors feel | The targets, a page that does not answer | These are the ones that count |
-| Something that will hurt soon | Disk, certificate, the model's budget, memory kills, a restarted database | Time to act before anyone feels it |
-| Something nobody would notice | The feed, stuck workers, messages set aside, a hole in the feed, a deploy that hangs | The site looks fine meanwhile and gets old |
+| Something that will hurt soon | Disk, certificate, the model's budget, memory kills, a restarted database, connections nearly used up | Time to act before anyone feels it |
+| Something nobody would notice | The feed, stuck workers, messages set aside, a hole in the feed, a deploy that hangs, a release that was taken back, re-ranking left out | The site looks fine meanwhile and gets old |
 | Something that explains the others | A node, the database, Kafka, the tunnel, a part that does not run, a crash loop | Where to look first |
 | The guard | No news from the cluster | Without data the others are silent, and silence looks like health |
 
@@ -74,7 +74,7 @@ gives out, and for reads the database's connections. The real traffic is far bel
   learn it, and because the pipeline can stop without anyone noticing.
 - **Burn rates need traffic.** With a few questions a day the percentage jumps. Under some thousand events a
   month I would count failures and look at each one.
-- **Twenty alerts for one person are many.** They are bearable because all are quiet and each has a page. In a
+- **Twenty-odd alerts for one person are many.** They are bearable because all are quiet and each has a page. In a
   team I would let only the targets call someone, and leave the causes on the dashboard.
 - **A target needs someone who acts on it.** Without the agreement that a used-up budget stops new features, it
   is only a graph.

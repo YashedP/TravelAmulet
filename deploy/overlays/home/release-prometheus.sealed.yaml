@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: release-prometheus
+  namespace: travelamulet
+spec:
+  encryptedData:
+    address: AgAMT/21KstAc0QfsHBYgP6yIbeQhgwfy9FXcmPRzozmkDjRVj65KtAQD4BPmB6jPqvLs0r6NJSnHmWzTGav4/0fI0s9jIu2s/5OlE5rQmFiMtC6eHX3jJygsGltobVXLtKuPIc2Q6sW6umg1U1Yypu/r9t0sdpscr+7Di9IF5C9DNoFv02e75rrPM+nJp+gOprr/iSszNMOcjzugKS6Am7tDNwoTpNxEcSIOOdm2vfophyRIuwVJ84QtnXfFC8Y56NSkcZuR4PFo2aK8W7jBjiXqKAgLpT+RDYoEuY0tfwiUIsTNOsyO+hD7tD+8o2B6KJDpF6iMZMWZVx5udFN5PjUIfv88TsINqNrIbFoimHIns163PStgSCLBA1UegMYuiWBkEGj/E85cDMpt7xYa6Vor6gk/5VMagVcsZrKuz7l5vzYl6BBNbpQTeR/BOvXDE98Ei9VbplaHtPUX4IJiO3Zjpr8hjy+RMdbYWVCvef1aRvUO5aoUOh8Q3moU7CoAE1pu7chCvjMlHLzhqqKaxs+f/SC3/rE+xjZj26t56fylP2hxMNxPoVnIzmxsQl4cgayb0Gmn8lpxp5bOXeEkFwqdcBZO/kAxVpNG8QX/Lm8tBKEdV4tWimO3r2wYULtaGCwwd1yZajhHAhcUqR6Q6ohnU1+dE97Gk3Eq9mSiNmvXqylXkBtJELh1SYcc41gOQqbKo8OrAe9S6UTd4FqgFX4fuKffOGFU1Bx
+  template:
+    metadata:
+      name: release-prometheus
+      namespace: travelamulet

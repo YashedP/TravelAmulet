@@ -23,6 +23,10 @@ spec:
       selfHeal: true
     syncOptions:
       - ServerSideApply=true
+      # Leave alone what is listed below, also while applying something else.
+      - RespectIgnoreDifferences=true
+      # Remove old things only when the new ones run.
+      - PruneLast=true
     retry:
       limit: 10
       # Try the newest commit, or a fix never reaches a sync that keeps failing.
@@ -36,3 +40,11 @@ spec:
     - group: bitnami.com
       kind: SealedSecret
       jsonPointers: [/status]
+    # Argo Rollouts writes these during a release: which version each Service leads
+    # to, and how the requests are shared. docs/releases.md.
+    - group: ""
+      kind: Service
+      jsonPointers: [/spec/selector]
+    - group: traefik.io
+      kind: TraefikService
+      jsonPointers: [/spec/weighted/services]

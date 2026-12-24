@@ -45,5 +45,8 @@ export KUBECONFIG=~/.kube/travelamulet.yaml
 | [Pages wait and no worker handles them](worker-stuck.md) | `WorkerStuck` | nothing done for 30 minutes |
 | [The model's daily budget is nearly used](budget-nearly-used.md) | `BudgetNearlyUsed` | over $0.80 in 24 hours |
 | [A deploy does not finish](deploy-stuck.md) | `DeployStuck` | for 30 minutes |
+| [A release was taken back or stands still](release-stopped.md) | `ReleaseStopped` | for 10 minutes |
+| [The database's connections are nearly used up](connections-nearly-used.md) | `ConnectionsNearlyUsed` | over 85% for 5 minutes |
+| [Most answers are not re-ranked](reranking-skipped.md) | `RerankingSkipped` | over half for 15 minutes |
 
 The alerts' names all start with `TravelAmulet`, which the table leaves out.

@@ -11,9 +11,14 @@ resources:
   - namespace.yaml
   - api.yaml
   - ai.yaml
+  - releases.yaml
   - advisory-refresh.yaml
   - pipeline.yaml
   - worker.yaml
+
+# Kustomize does not know that a Rollout names a ConfigMap.
+configurations:
+  - rollout-names.yaml
 
 # Generated names end in a hash of the content, so a changed value restarts
 # the pods that use it. An overlay changes values with `behavior: merge`.
@@ -27,7 +32,7 @@ configMapGenerator:
     literals:
       - APP_NAME=TravelAmulet
       - APP_ENV=production
-      - AI_SERVICE_URL=http://ai:8000
+      - AI_SERVICE_URL=http://ai-split
       - DB_DRIVER=pgx
       - API_KEY_PREFIX=amulet
       - OTEL_SERVICE_NAME=travelamulet-api

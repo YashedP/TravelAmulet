@@ -26,7 +26,7 @@ order: 2
 3. What does it say?
 
    ```bash
-   kubectl -n travelamulet logs deploy/ai --since=30m | grep -E '"level": ?"(WARN|ERROR)"' | tail -20
+   kubectl -n travelamulet logs -l app.kubernetes.io/name=ai --tail=-1 --since=30m | grep -E '"level": ?"(WARN|ERROR)"' | tail -20
    ```
 
 ## Likely Causes

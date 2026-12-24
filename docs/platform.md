@@ -28,13 +28,14 @@ The nodes talk over a private encrypted network. No port is open to the internet
 | `deploy/platform/postgres` | `postgres` | PostgreSQL 19 with pgvector, one copy, 20 GB volume | `amulet` |
 | `deploy/platform/kafka` | `kafka` | [Kafka](live-updates.md#kafka), one broker, 8 GB volume | `amulet` |
 | `deploy/platform/keda` | `keda` | KEDA, which runs the [embedding workers](live-updates.md) only while there is work | `arch` |
+| `deploy/platform/argo-rollouts` | `argo-rollouts` | Argo Rollouts, which [releases](releases.md) the API and the AI service gradually | `arch` |
 | `deploy/platform/telemetry` | `telemetry` | An OpenTelemetry Collector per node, and one for the state of the cluster | both |
 | `deploy/overlays/home` | `travelamulet` | The API, the AI service, the ingress rule | both |
 | `deploy` in [TravelAmulet-Frontend](https://github.com/YashedP/TravelAmulet-Frontend) | `website` | The website and its ingress rule. Its own workflow writes its image tag there | `arch` |
 | `deploy/platform/cloudflared` | `cloudflared` | The Cloudflare Tunnel | `amulet` |
 
 The rows are in the order in which an empty cluster starts them (the
-`sync-wave` annotations): DNS, then secrets, then the database, Kafka, KEDA, and telemetry,
+`sync-wave` annotations): DNS, then secrets, then the database, Kafka, KEDA, Argo Rollouts, and telemetry,
 then the services, and the public door last.
 
 ## From A Merge To The Cluster
@@ -44,7 +45,7 @@ then the services, and the public door last.
    the cluster.
 2. The API and the AI service (`deploy/overlays/home`) take the way through the branch
    `deployed`: GitHub Actions tests the commit, builds its images, and only then writes files and
-   image tags there. See [Deployment](guides/deployment.md#from-a-merge-to-the-cluster).
+   image tags there. A new version of either is then [released gradually](releases.md). See [Deployment](guides/deployment.md#from-a-merge-to-the-cluster).
 3. A change made with `kubectl` to something in Git is put back within seconds.
 
 ```bash
@@ -70,7 +71,8 @@ Revert the commit on `main`. The platform's parts are back within a minute, and 
 AI service after CI and new images, about seven minutes.
 
 When that is too slow for the API and the AI service, undo the last commit of `deployed`, which
-holds their files and image tags. The old images still exist, so it takes a minute. Then
+holds their files and image tags. The old images still exist. Going back is a [release](releases.md) too, so it
+takes about eight minutes; a bad version that is still being released is taken back faster by itself. Then
 revert on `main` as well, because the next merge writes `deployed` again.
 
 ```bash
@@ -110,13 +112,14 @@ printf %s "$VALUE" | kubectl create secret generic api-secrets --namespace trave
 
 Add a new file to `resources` in the folder's `kustomization.yaml` and merge.
 A pod reads a Secret only when it starts, so after a changed value restart it:
-`kubectl -n travelamulet rollout restart deployment api`.
+`kubectl -n travelamulet delete pod -l app.kubernetes.io/name=api`. That is a few seconds without the API.
 
 | Secret | Namespace | Keys |
 | --- | --- | --- |
 | `api-secrets` | `travelamulet` | Listed in [Deployment](guides/deployment.md#what-the-api-needs-to-start) |
 | `postgres-credentials` | `platform` | `superuser-password`, `app-password`, `monitor-password` |
 | `cloudflared-token` | `platform` | `token` |
+| `release-prometheus` | `travelamulet` | `address`: where a release asks for its numbers. A private address too |
 | `otel-gateway` | `platform` | `endpoint`: `host:port` of the monitoring stack. Not a password, but a private address |
 
 The database's password is in two places. To change it, change the role's
@@ -261,7 +264,7 @@ and must not believe an invented one. A request passes four parties:
 Neither Traefik nor the API can check the header, so what makes it true is that
 nobody else can reach them:
 
-- Traefik accepts connections only from the `cloudflared` pod, and the API only from Traefik (NetworkPolicies).
+- Traefik accepts connections only from the `cloudflared` pod and the API, and the API only from Traefik and the checks of a release (NetworkPolicies).
 - Traefik's Service is a `ClusterIP`. A `NodePort` or `LoadBalancer` would open a port on every node, and requests through it can look as if they came from the pod network.
 
 `10.42.0.0/16` is k3s's default pod network. A cluster with another range needs

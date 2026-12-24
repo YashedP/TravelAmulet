@@ -33,6 +33,7 @@
 | Questions, answers, streaming, the answer cache, limits on asking, place pages, recent changes, or saved trips | [`docs/public-api.md`](docs/public-api.md), [`docs/architecture.md`](docs/architecture.md), [`docs/features/security.md`](docs/features/security.md) |
 | Anything between the Go API and the AI service | [`docs/internal-api.md`](docs/internal-api.md), [`ai/README.md`](ai/README.md) |
 | Search, ranking, the question set, or anything that changes what search returns | [`docs/search-quality.md`](docs/search-quality.md), [`evals/README.md`](evals/README.md), [`ai/README.md`](ai/README.md) |
+| Releases, Argo Rollouts, how a new version is judged, or what a database migration may do | [`docs/releases.md`](docs/releases.md), [`docs/platform.md`](docs/platform.md) |
 | Reliability targets, alerts, runbooks, or load tests | [`docs/reliability.md`](docs/reliability.md), [`docs/runbooks/_index.md`](docs/runbooks/_index.md), [`docs/load-test.md`](docs/load-test.md) |
 | The Python AI service | [`ai/README.md`](ai/README.md) |
 | Taking a fix from the Go boilerplate this API started from | [`docs/guides/updating.md`](docs/guides/updating.md) |
@@ -45,6 +46,7 @@
 - Keep routes, Swag annotations, generated OpenAPI documents, Scalar reference pages, and Bruno synchronized.
 - Before every commit or handoff, run `make verify`, review generated diffs, and fix introduced failures.
 - Type every hand-written query as the role `travelamulet_reader`: [Limits in the database](docs/platform.md#limits-in-the-database).
+- The old and the new version run side by side during a release, so a migration only adds: [Migrations](docs/releases.md#migrations).
 - Never log or expose raw tokens, secrets, credentials, authorization headers, provider secrets, or arbitrary unsanitized request values.
 
 You are working inside **TravelAmulet**: a Go API at the repository root, a Python AI service in `ai/`, and Kubernetes files in `deploy/`. The website lives in another repository. The rules below are for the Go API unless they name another part.

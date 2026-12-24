@@ -1,6 +1,7 @@
-# The API believes the visitor's address that its caller names, so its only
-# caller is Traefik. The AI service has no sign-in of its own, so its only
-# caller is the API. The kubelet's health checks are always allowed.
+# The API believes the visitor's address that its caller names, so its callers are
+# Traefik and the checks of a release. The AI service has no sign-in of its own:
+# the API reaches it through Traefik, which has a rule for that alone, and only the
+# checks come directly. The kubelet's health checks are always allowed.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -18,6 +19,9 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: traefik
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: release-check
       ports:
         - port: http
 ---
@@ -32,8 +36,14 @@ spec:
   policyTypes: [Ingress]
   ingress:
     - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
         - podSelector:
             matchLabels:
-              app.kubernetes.io/name: api
+              app.kubernetes.io/name: release-check
       ports:
         - port: http

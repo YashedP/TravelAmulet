@@ -48,7 +48,7 @@ async def backfill_climate(settings: ToolSettings, options: argparse.Namespace) 
 
     tool = ClimateTool(
         connect,
-        build_http(settings.climate_timeout_seconds * 4),  # Nobody is waiting.
+        build_http(settings.climate_timeout_seconds),
         settings.open_meteo_url,
         settings.open_meteo_daily_calls,
     )

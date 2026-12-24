@@ -8,12 +8,13 @@ resources:
   - api-secrets.sealed.yaml
   - ingress.yaml
   - network-policy.yaml
+  - release-prometheus.sealed.yaml
 
 # The network policies let a new pod's address in only a second or so after it
 # starts. The API exits when it cannot reach its database, so without this wait
 # every release would begin with one crash.
 patches:
-  - target: {kind: Deployment, name: api}
+  - target: {kind: Rollout, name: api}
     patch: |
       - op: add
         path: /spec/template/spec/initContainers

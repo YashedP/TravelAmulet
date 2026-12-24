@@ -8,7 +8,7 @@ order: 16
 
 **Alert:** `TravelAmuletWorkloadDown`
 
-**What it means.** A Deployment that should have a running copy has had none for 10 minutes.
+**What it means.** A Deployment or Rollout that should have a running copy has had none for 10 minutes.
 
 **What the visitor sees.** See the table.
 
@@ -21,6 +21,7 @@ order: 16
 | `cloudflared`, `traefik`, `coredns` | Nobody gets in |
 | `sealed-secrets-controller` | Changed secrets do not arrive. The present ones stay |
 | `keda-operator` | The number of workers stays as it is |
+| `argo-rollouts` | A new version of the API or the AI service waits. What runs stays |
 | `argocd-*` | Merges do not arrive |
 | `otel-cluster` | [No news from the cluster](cluster-silent.md) |
 
@@ -30,6 +31,7 @@ order: 16
 
    ```bash
    kubectl get deployments -A | awk '$3 ~ /^0/'
+   kubectl -n travelamulet get rollouts            # the API and the AI service
    kubectl -n NAMESPACE describe pod -l app.kubernetes.io/name=NAME | tail -20
    ```
 
@@ -42,7 +44,7 @@ order: 16
 3. What does it say?
 
    ```bash
-   kubectl -n NAMESPACE logs deploy/NAME --tail=30
+   kubectl -n NAMESPACE logs -l app.kubernetes.io/name=NAME --tail=30
    ```
 
 ## Likely Causes

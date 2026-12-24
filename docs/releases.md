@@ -1,0 +1,149 @@
+---
+title: "Releases"
+description: "How a new version gets its visitors, and how a bad one loses them"
+order: 13
+---
+
+# Releases
+
+A new version of the API or the AI service first gets a tenth of the requests. It is judged by its own
+numbers, gets half, is judged again, and then gets all. A bad one loses its requests at once, and
+nobody has to do anything for that.
+
+```text
+merge to main -> CI -> images -> one commit on the branch "deployed" -> Argo CD applies it
+                                                                             |
+                                                      Argo Rollouts sees a new pod template
+                                                                             v
+   visitor -> Cloudflare -> tunnel --+
+                                     v
+   API ---- http://ai-split ---> Traefik --- 90% ---> old version
+                                     |
+                                     +------ 10% ---> new version <--- checks, a steady pace
+                                                          |
+                                            its numbers, once a minute
+                                                          v
+                          Prometheus on another machine <--- asked every 20 seconds by Argo Rollouts
+                                                                             |
+                                             good: 50%, judged again, 100% --+-- bad: 0%, old version stays
+```
+
+| Step | Takes about |
+| --- | --- |
+| The new pod starts and is ready | 20 s |
+| 10% of the requests, judged | 3 min 20 s |
+| 50%, judged | 3 min 20 s |
+| 100%. The old pod stays for another 30 s | |
+
+## How The Requests Are Shared
+
+- **Traefik counts requests, not pods.** Each service has two Kubernetes Services, `ai` and `ai-canary`, and
+  a `TraefikService` with a weight for each. Argo Rollouts writes the weights, and into each Service which
+  version it leads to. With one pod of each version, Kubernetes alone could only share half and half.
+- **The API reaches the AI service through Traefik too,** by the name `ai-split`. Otherwise a new AI service would
+  get no share, because its only caller is inside the cluster. The rule for that name refuses requests with
+  `CF-Connecting-IP`, which Cloudflare writes into everything from outside.
+- **A visitor can meet both versions** within a minute. Nothing pins them to one.
+
+## How A Version Is Judged
+
+`deploy/base/releases.yaml` holds the rules. One bad look is enough to end a release.
+
+| Number | Bad | From | The [target](reliability.md) |
+| --- | --- | --- | --- |
+| AI: answers that ended in an error | over 5% | 20 answers | 99% good |
+| AI: answers whose places took over 3 s | over 10% | 20 answers | 95% in time |
+| AI: climates and advisories that failed | over 5% | 20 requests | 99% good |
+| API: replies from 500 to 599 | over 5% | 40 requests | 99% good |
+| API: pages that took over 1 s | over 10% | 40 pages | None yet. 1 s is the limit of the [load test](load-test.md) |
+| Both: checks that failed, seen by their sender | over 5%, and at least two | | |
+
+**Why not the targets themselves?** With 20 to 40 requests, one failure is already 3 to 5%. A limit of 1% would
+roll back for one unlucky request. A version that fails 5% uses a month's error budget in six days, and that
+is worth stopping. A version that fails 2% gets through, and the [alerts](reliability.md#the-alerts) have to
+find it.
+
+**Most of the requests are not visitors.** The site has a few an hour, and a tenth of nearly nothing proves
+nothing. So a Job sends requests to the new version alone while it is judged: a question and two facts every 4
+seconds, or a page every second. That is an honest test of what the checks ask for, and no more. The questions ask
+for search results only, so they will not cost money when a model is connected.
+
+| What happens | Then |
+| --- | --- |
+| Too few requests for a verdict in 7 of the 8 looks | The release stops where it is, neither promoted nor taken back. [Runbook](runbooks/release-stopped.md) |
+| The new pod is not ready within 5 minutes | Taken back |
+| Prometheus cannot be reached five times in a row | Taken back: a version that nobody can judge is not promoted |
+
+## After A Bad Version
+
+**The old version runs with all requests. Git still names the bad one.** The Rollout says `Degraded`, and so
+does the Argo CD Application `travelamulet`, while its sync says `Synced`. After 10 minutes a quiet notice comes.
+
+What a person does next:
+
+1. Look at why: [the runbook](runbooks/release-stopped.md).
+2. Revert the commit on `main`, or merge a fix. Either makes a new version, which is released and judged like any other.
+
+**Nothing writes that revert by itself, on purpose.** The site is already safe, so there is no hurry. A robot would need
+the right to write to this repository from inside the cluster. And it cannot tell a bad commit from a bad
+minute of the laptop, for which the right answer is to try the same version again.
+
+- The next merge that touches the same service tries again, with the bad change still in it, and is
+  taken back again.
+- **The other processes of the same commit stay new.** `pipeline-*` and `embedding-worker` run the same images and
+  are replaced at once. So are changes of settings and network rules.
+
+A merge starts a release only of the service whose image it changes (`scripts/publish-deploy.sh`). A change of
+the docs starts none.
+
+## Migrations
+
+The new API runs the migrations when it starts, before it gets a request. From then on, the old
+version works on the new schema: for minutes in a good release, and for good after a bad one.
+
+**So a migration only adds. What is no longer used goes in a later release.** For example, to rename a column:
+
+1. Add the new column. The code writes both and reads the old one.
+2. Copy the old rows. The code reads the new one.
+3. When no running version knows the old column, drop it.
+
+A test (`internal/db/migration_rule_test.go`) refuses drops, renames, changed types, and new
+required columns without a default, unless a line `-- contract: ...` says why no running version needs
+them. It cannot see everything. Ask in the review:
+
+- Does the **old** code still work after this migration, reads and writes?
+- Does the **new** code work when the other service is still old? The AI service writes tables that the API
+  creates, and the two are released separately.
+- Does a new constraint or unique index refuse something that the old code writes?
+- Does it finish within the role's `statement_timeout`, without a long lock?
+
+The same goes for the [contract between the services](internal-api.md): an old API can meet a new AI service, and
+the other way round.
+
+## Limits In Memory
+
+The API counts sign-in attempts and API-key requests in its own memory. While two versions run, each has its own
+counters, so somebody could get up to twice the attempts, and a new version starts from zero, as with
+every deploy before. The limits on questions are in the database and are not affected.
+
+## What It Does Not Protect Against
+
+- **A bug that these numbers do not show.** Wrong places in the right time, a broken sign-in, an answer that
+  cites nonsense: status 200. The [answer tests](answering.md) are for that, before the merge.
+- **A slow leak.** A version is watched for seven minutes.
+- **What only happens under load.** The checks are one question at a time.
+- **A bad migration,** which hurts the old version too.
+- **The website, the pipeline, and the workers.** They are replaced at once.
+- **The first tenth.** Someone meets the bad version before it is noticed.
+
+## When I Would Not Build This
+
+- **For this site, a rolling update with a readiness check would do.** It has few visitors, and going back takes a
+  minute by hand. I built it to learn how it works and where it stops.
+- **Without traffic, a gradual release is mostly a test in production.** A tenth of three visitors is
+  nobody. What decides here are the checks, and the same checks could run before any visitor is let in
+  (blue-green), which is simpler and exposes nobody. A gradual release pays off when real requests differ from
+  what a test can think of.
+- **It needs two versions at once.** That is memory, a schema that fits both, and a contract that fits both. In a
+  small team the last two cost more than the tool.
+- **The judge must be trusted.** Prometheus is now part of every deploy. When it is down, nothing is released.

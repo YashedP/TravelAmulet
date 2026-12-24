@@ -5,6 +5,8 @@
 //   MIX=warm   each of the questions once, one at a time, so that the climates of their places are
 //              stored. Otherwise the test measures how fast Open-Meteo answers
 //   MIX=visit  a visitor's questions through the API, one at a time (the limit allows ten)
+//   MIX=new    the same with eight questions that no other mix asks: most of their places have no
+//              stored climate the first time. The second time they have one
 //
 // An open model: requests start at the given rate whether or not the earlier ones are done. With
 // a fixed number of patient users, a slow server would be asked less and look better than it is.
@@ -19,9 +21,11 @@ const seconds = Number(__ENV.SECONDS || 75);
 
 // Only questions that search may be tuned on. The held-out ones stay unseen. Twelve, because a new
 // place costs a call to Open-Meteo, and there are few of those in a day.
+const visit = mix === 'visit' || mix === 'new';
 const questions = new SharedArray('questions', () =>
   open('../evals/questions.jsonl').trim().split('\n').map(JSON.parse)
-    .filter((q) => q.split === 'dev').map((q) => q.question).filter((q, i) => i % 8 === 0).slice(0, 12));
+    .filter((q) => q.split === 'dev').map((q) => q.question).filter((q, i) => i % 8 === (mix === 'new' ? 5 : 0))
+    .slice(0, mix === 'new' ? 8 : 12));
 
 // Featured places: their climates are stored, so no outside service is asked.
 const places = ['ilulissat', 'reykjavik', 'london', 'lisbon', 'marrakech', 'dubai', 'nairobi',
@@ -43,7 +47,7 @@ const oneByOne = {
 };
 
 export const options = {
-  scenarios: { step: mix === 'visit' || mix === 'warm' ? oneByOne : steady },
+  scenarios: { step: visit || mix === 'warm' ? oneByOne : steady },
   summaryTrendStats: ['med', 'p(95)', 'p(99)', 'max'],
   noConnectionReuse: false,
 };
@@ -59,7 +63,7 @@ function read() {
 }
 
 function ask(url, headers) {
-  const pick = mix === 'warm' ? __ITER : Math.floor(Math.random() * questions.length);
+  const pick = mix === 'warm' || mix === 'new' ? __ITER : Math.floor(Math.random() * questions.length);
   const body = { question: questions[pick] };
   if (toAi) body.write = false;
   const reply = http.post(url, JSON.stringify(body), { headers: { ...json, ...headers }, timeout: '60s' });
@@ -71,7 +75,7 @@ function ask(url, headers) {
 // Cookies are set by hand, because the session's cookie is only sent over HTTPS, and this goes
 // through a port-forward.
 export function setup() {
-  if (mix !== 'visit') return {};
+  if (!visit) return {};
   const reply = http.get(`${base}/v1/session`);
   const cookies = Object.entries(reply.cookies).map(([name, all]) => `${name}=${all[0].value}`).join('; ');
   return { 'X-CSRF-Token': reply.json('csrf_token'), Cookie: cookies, Origin: __ENV.ORIGIN || '' };

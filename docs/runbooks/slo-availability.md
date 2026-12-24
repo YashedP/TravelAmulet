@@ -23,7 +23,7 @@ order: 1
 2. What does the API say?
 
    ```bash
-   kubectl -n travelamulet logs deploy/api --since=30m | grep -E '"level": ?"(WARN|ERROR)"' | tail -20
+   kubectl -n travelamulet logs -l app.kubernetes.io/name=api --tail=-1 --since=30m | grep -E '"level": ?"(WARN|ERROR)"' | tail -20
    ```
 
 3. Is the database there, and does it still take connections?
