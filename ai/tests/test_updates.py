@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import psycopg
 import pytest
-from confluent_kafka import Consumer, Producer
+from confluent_kafka import Consumer, KafkaError, Producer
 from confluent_kafka.admin import AdminClient, NewTopic
 from conftest import count_tokens
 from opentelemetry.metrics import NoOpMeter
@@ -323,6 +323,8 @@ class FakeKafka:
         self.committed = 0
         self.produced: list[tuple[str, bytes]] = []
         self.on_empty: Callable[[], None] = lambda: None
+        self.refusals = 0
+        self.unanswered: list[Callable[[KafkaError | None, None], None]] = []
 
     def subscribe(self, topics: list[str]) -> None:
         assert topics == [EMBEDDING_REQUESTS]
@@ -339,10 +341,24 @@ class FakeKafka:
     def close(self) -> None:
         pass
 
-    def produce(self, topic: str, *, value: bytes, **_: object) -> None:
-        self.produced.append((topic, value))
+    def produce(
+        self,
+        topic: str,
+        *,
+        value: bytes,
+        on_delivery: Callable[[KafkaError | None, None], None],
+        **_: object,
+    ) -> None:
+        self.unanswered.append(on_delivery)
+        if not self.refusals:
+            self.produced.append((topic, value))
 
     def flush(self, _: float) -> int:
+        # As in librdkafka, a refused message leaves the queue like a delivered one.
+        while self.unanswered:
+            error = KafkaError(KafkaError.UNKNOWN_TOPIC_OR_PART) if self.refusals else None
+            self.refusals = max(self.refusals - 1, 0)
+            self.unanswered.pop()(error, None)
         return 0
 
 
@@ -403,6 +419,14 @@ def test_a_page_that_always_fails_is_set_aside_and_the_next_goes_on() -> None:
     assert (first.error, first.attempts, first.offset) == ("ValueError: bad page", 3, 7)
     assert first.value == request(5)
     assert first.headers["traceparent"].startswith("00-0af7")
+
+
+def test_a_refused_dead_letter_is_sent_again() -> None:
+    kafka = FakeKafka(b"\xff")
+    kafka.refusals = 2
+    waits = run_worker(kafka, lambda *_: Applied("updated"))
+    # Two waits between the three attempts to read it, and two for the refusals.
+    assert (len(kafka.produced), kafka.committed, len(waits)) == (1, 1, 4)
 
 
 def test_an_outage_is_waited_out() -> None:

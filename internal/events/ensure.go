@@ -20,6 +20,11 @@ var ErrTopicMismatch = errors.New("topic does not match")
 // keeps a message.
 const segmentsPerRetention = 7
 
+// brokerReplicas leaves the number of copies to the broker's
+// default.replication.factor. A number here would keep one copy of every topic
+// on a cluster of three brokers.
+const brokerReplicas = -1
+
 func (t Topic) config() map[string]string {
 	config := map[string]string{
 		// Not "compact": a compacted topic would keep each page's newest request
@@ -76,7 +81,7 @@ func createTopic(ctx context.Context, admin *kadm.Client, topic Topic) error {
 		config[key] = &value
 	}
 
-	_, err := admin.CreateTopic(ctx, topic.Partitions, 1, config, topic.Name)
+	_, err := admin.CreateTopic(ctx, topic.Partitions, brokerReplicas, config, topic.Name)
 	// Another copy of this program can be faster.
 	if err != nil && !errors.Is(err, kerr.TopicAlreadyExists) {
 		return fmt.Errorf("create topic %s: %w", topic.Name, err)

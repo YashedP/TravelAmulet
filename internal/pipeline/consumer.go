@@ -26,6 +26,9 @@ const (
 	longestRetry = time.Minute
 	maxErrorText = 1000
 	pollRecords  = 500
+	// maxBufferedBytes is how much a producer holds while Kafka is away.
+	maxBufferedBytes = 16 << 20
+	producerLinger   = 50 * time.Millisecond
 )
 
 // errMessage marks a failure that the message itself causes, so trying for ever
@@ -40,6 +43,23 @@ type kafkaClient interface {
 }
 
 var _ kafkaClient = (*kgo.Client)(nil)
+
+// ProducerOptions are the client's settings for sending. The first is franz-go's
+// default too. It is written down because everything here promises that an
+// acknowledged message is not lost, and with fewer acknowledgements the loss of
+// one broker would break that.
+//
+// Two more defaults matter. The producer is idempotent, so its own retries make
+// neither copies nor disorder. And it retries for ever, so a message fails only
+// when Kafka refuses it for good or its context ends.
+func ProducerOptions() []kgo.Opt {
+	return []kgo.Opt{
+		kgo.RequiredAcks(kgo.AllISRAcks()),
+		kgo.ProducerBatchCompression(kgo.ZstdCompression(), kgo.NoCompression()),
+		kgo.ProducerLinger(producerLinger),
+		kgo.MaxBufferedBytes(maxBufferedBytes),
+	}
+}
 
 // ConsumerOptions are the client's settings for a consumer of one topic. A new
 // group starts at the oldest message, and only a handled one is committed.

@@ -114,6 +114,10 @@ makes the broker match. The size limits are the only thing that keeps the disk f
 the `local-path` volumes of k3s do not enforce their size. All topics together can take
 3.7 GB. Automatic topic creation is off, so a misspelled name is an error.
 
+**What the senders ask for:** the acknowledgement of every copy that is in sync (`acks=all`),
+idempotence, and retries without an end in Go. With one broker, "every copy" is one. How many copies a
+topic gets, and how many must be in sync, is the broker's setting and not the application's.
+
 ### Choices
 
 - **Plain files, not the Strimzi operator.** The operator asks for 384 MiB before it runs a
@@ -289,7 +293,7 @@ topic of their own.
 
 - **A message that is at fault itself** (unreadable, a value the database refuses, or a page our code
   cannot handle) is tried three times, after 2 and 4 seconds, and then goes to `wikivoyage.dead-letters` with the error. What is
-  behind it goes on.
+  behind it goes on. When Kafka refuses the dead letter itself, the worker sends it again and does not go on.
 - **Everything else** (Wikivoyage, PostgreSQL, or Kafka is away) is tried for ever, at most a minute
   apart. Setting these messages aside would only move them all to another topic.
 - **A page that kills the worker's process,** for example by using up its memory. No code of ours runs then,

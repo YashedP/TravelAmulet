@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"slices"
 	"time"
 
 	"github.com/jmoiron/sqlx"
@@ -22,9 +23,6 @@ const (
 	// The database allows 50 connections for everything.
 	databaseConnections = 2
 	startRetry          = 2 * time.Second
-	// maxBufferedBytes is how much a producer holds while Kafka is away.
-	maxBufferedBytes = 16 << 20
-	producerLinger   = 50 * time.Millisecond
 )
 
 func runTopics(ctx context.Context, env environment, _ []string) error {
@@ -303,13 +301,10 @@ func together(ctx context.Context, first, second func(context.Context) error) er
 // openKafka waits for the broker and makes sure that the topics exist. Every
 // process does this, so none has to start before another.
 func openKafka(ctx context.Context, env environment, options ...kgo.Opt) (*kgo.Client, error) {
-	client, err := kgo.NewClient(append([]kgo.Opt{
+	client, err := kgo.NewClient(slices.Concat([]kgo.Opt{
 		kgo.SeedBrokers(env.brokers...),
 		kgo.ClientID(env.serviceName),
-		kgo.ProducerBatchCompression(kgo.ZstdCompression(), kgo.NoCompression()),
-		kgo.ProducerLinger(producerLinger),
-		kgo.MaxBufferedBytes(maxBufferedBytes),
-	}, options...)...)
+	}, pipeline.ProducerOptions(), options)...)
 	if err != nil {
 		return nil, fmt.Errorf("configure Kafka: %w", err)
 	}

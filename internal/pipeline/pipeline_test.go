@@ -605,3 +605,24 @@ func TestSelectChange(t *testing.T) {
 }
 
 func formatInt(n int64) string { return strconv.FormatInt(n, 10) }
+
+// With fewer acknowledgements the loss of one broker would lose messages that
+// the outbox has already marked as sent.
+func TestProducersWaitForEveryReplica(t *testing.T) {
+	t.Parallel()
+
+	client, err := kgo.NewClient(ProducerOptions()...)
+	if err != nil {
+		t.Fatalf("NewClient() error = %v", err)
+	}
+
+	t.Cleanup(client.Close)
+
+	if got := client.OptValue(kgo.RequiredAcks); got != kgo.AllISRAcks() {
+		t.Errorf("acks = %v, want all in-sync replicas", got)
+	}
+
+	if off, ok := client.OptValue(kgo.DisableIdempotentWrite).(bool); !ok || off {
+		t.Error("the producer is not idempotent")
+	}
+}
