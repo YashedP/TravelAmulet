@@ -256,6 +256,7 @@ class ClimateTool:
     async def fill_one(self) -> bool:
         """Do one request. False when none is due. Raises SourceError when the source failed; the
         request then stays for later."""
+        started = time.monotonic()
         async with self._connect() as connection:
             place_id = await _take_request(connection)
             if place_id is None:
@@ -285,7 +286,8 @@ class ClimateTool:
             raise
         async with self._connect() as connection:
             await _finish_request(connection, place_id)
-        logger.info("climate read", extra={"place_id": place_id})
+        seconds = round(time.monotonic() - started, 1)
+        logger.info("climate read", extra={"place_id": place_id, "seconds": seconds})
         return True
 
     async def close(self) -> None:
