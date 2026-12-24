@@ -1,6 +1,9 @@
 """One page at a time: what an edit, a move, and a deletion change, and what they leave alone."""
 
 import os
+import signal
+import subprocess
+import sys
 import uuid
 from collections.abc import Callable, Iterator, Sequence
 from datetime import UTC, datetime
@@ -9,6 +12,8 @@ from pathlib import Path
 import numpy as np
 import psycopg
 import pytest
+from confluent_kafka import Consumer, Producer
+from confluent_kafka.admin import AdminClient, NewTopic
 from conftest import count_tokens
 from opentelemetry.metrics import NoOpMeter
 from opentelemetry.trace import NoOpTracer
@@ -23,6 +28,7 @@ from travelamulet_ai.generated.travelamulet.events.v1.events_pb2 import (
 from travelamulet_ai.load import load
 from travelamulet_ai.updates import apply as updates
 from travelamulet_ai.updates.apply import Applied, ModelMissingError, apply_page
+from travelamulet_ai.updates.deliveries import Deliveries
 from travelamulet_ai.updates.outbox import EMBEDDING_REQUESTS
 from travelamulet_ai.updates.worker import Worker
 
@@ -346,8 +352,31 @@ def request(page: int) -> bytes:
     ).SerializeToString()
 
 
-def run_worker(kafka: FakeKafka, apply: Callable[[int, bool], Applied]) -> list[float]:
-    worker = Worker(kafka, kafka, apply, NoOpTracer(), NoOpMeter("test"))
+class FakeCount:
+    """Deliveries of messages that never came before."""
+
+    def __init__(self, before: int = 0, failures: int = 0) -> None:
+        self.before = before
+        self.failures = failures
+        self.open = 0
+
+    def begin(self, _: object) -> int:
+        if self.failures:
+            self.failures -= 1
+            raise psycopg.errors.UndefinedTable("the migration has not run")
+        self.open += 1
+        return self.before + 1
+
+    def end(self, _: object) -> None:
+        self.open -= 1
+
+    give_back = end
+
+
+def run_worker(
+    kafka: FakeKafka, apply: Callable[[int, bool], Applied], count: FakeCount | None = None
+) -> list[float]:
+    worker = Worker(kafka, kafka, apply, count or FakeCount(), NoOpTracer(), NoOpMeter("test"))
     waits: list[float] = []
     worker._sleep = waits.append
     kafka.on_empty = worker.stop
@@ -390,13 +419,123 @@ def test_an_outage_is_waited_out() -> None:
     assert max(waits) <= 72
 
 
+def test_a_message_that_workers_died_with_is_not_tried_again() -> None:
+    def apply(_: int, __: bool) -> Applied:
+        raise AssertionError("the page was touched")
+
+    kafka, count = FakeKafka(request(5)), FakeCount(before=3)
+    assert run_worker(kafka, apply, count) == []
+    ((_, value),) = kafka.produced
+    letter = DeadLetter.FromString(value)
+    assert (letter.attempts, letter.value) == (3, request(5))
+    assert letter.error.startswith("WorkerDiedError")
+    assert (kafka.committed, count.open) == (1, 0)
+
+
+def test_a_count_that_fails_is_no_fault_of_the_page() -> None:
+    kafka, count = FakeKafka(request(5)), FakeCount(before=2, failures=8)
+    waits = run_worker(kafka, lambda *_: Applied("updated"), count)
+    assert (kafka.committed, kafka.produced, len(waits), count.open) == (1, [], 8, 0)
+
+
+def test_deliveries_are_counted_in_the_database(database: psycopg.Connection) -> None:
+    deliveries = Deliveries(address_of(database))
+    first = FakeRecord(b"")
+    assert [deliveries.begin(first) for _ in range(3)] == [1, 2, 3]
+    deliveries.give_back(first)
+    assert deliveries.begin(first) == 3
+    # Another connection sees the same count, as the next worker would.
+    other = Deliveries(address_of(database))
+    assert other.begin(first) == 4
+    other.close()
+    database.execute("UPDATE message_deliveries SET delivered_at = now() - interval '2 days'")
+    assert deliveries.begin(first) == 1
+    deliveries.end(first)
+    deliveries.close()
+    assert database.execute("SELECT count(*) FROM message_deliveries").fetchone() == (0,)
+
+
+def address_of(database: psycopg.Connection) -> str:
+    schema = database.execute("SELECT current_schema()").fetchone()[0]
+    return f"{os.environ['TRAVELAMULET_POSTGRES_TEST_DSN']}&options=-csearch_path%3D{schema}"
+
+
+# A worker in a process of its own. Page 666 ends it with the signal that the kernel sends when
+# memory runs out.
+DOOMED_WORKER = """
+import os, signal, sys
+from confluent_kafka import Consumer, Producer
+from opentelemetry.metrics import NoOpMeter
+from opentelemetry.trace import NoOpTracer
+from travelamulet_ai.updates import worker as module
+from travelamulet_ai.updates.apply import Applied
+from travelamulet_ai.updates.deliveries import Deliveries
+
+brokers, database, topic, letters = sys.argv[1:]
+module.EMBEDDING_REQUESTS, module.DEAD_LETTERS = topic, letters
+
+def apply(page, _):
+    print("page", page, flush=True)
+    if page == 666:
+        os.kill(os.getpid(), signal.SIGKILL)
+    worker.stop()
+    return Applied("updated")
+
+consumer = Consumer({
+    "bootstrap.servers": brokers, "group.id": topic, "auto.offset.reset": "earliest",
+    "enable.auto.commit": False,
+    # The next process takes the place of the dead one at once.
+    "group.instance.id": "worker", "session.timeout.ms": 45000,
+})
+producer = Producer({"bootstrap.servers": brokers})
+worker = module.Worker(
+    consumer, producer, apply, Deliveries(database), NoOpTracer(), NoOpMeter("test")
+)
+worker.run()
+"""
+
+
+def test_a_page_that_kills_the_process_is_set_aside(database: psycopg.Connection) -> None:
+    brokers = os.environ.get("TRAVELAMULET_KAFKA_TEST_BROKERS")
+    if not brokers:
+        pytest.skip("TRAVELAMULET_KAFKA_TEST_BROKERS is not set")
+    topic = f"requests-{uuid.uuid4().hex}"
+    letters = f"{topic}-letters"
+    admin = AdminClient({"bootstrap.servers": brokers})
+    for future in admin.create_topics([NewTopic(topic, 1, 1), NewTopic(letters, 1, 1)]).values():
+        future.result(10)
+    producer = Producer({"bootstrap.servers": brokers})
+    for page in (666, 5):
+        producer.produce(topic, value=request(page))
+    assert producer.flush(10) == 0
+
+    command = [
+        sys.executable, "-I", "-c", DOOMED_WORKER, brokers, address_of(database), topic, letters,
+    ]  # fmt: skip
+    runs = [
+        subprocess.run(command, capture_output=True, text=True, timeout=60, check=False)  # noqa: S603
+        for _ in range(4)
+    ]
+
+    # Three die, and the fourth leaves the page alone and goes on with the next.
+    assert [run.returncode for run in runs] == [-signal.SIGKILL] * 3 + [0], runs[-1].stderr
+    assert [run.stdout.split("\n")[:-1] for run in runs] == [["page 666"]] * 3 + [["page 5"]]
+    reader = Consumer(
+        {"bootstrap.servers": brokers, "group.id": letters, "auto.offset.reset": "earliest"}
+    )
+    reader.subscribe([letters])
+    found = reader.poll(30)
+    reader.close()
+    assert found is not None
+    letter = DeadLetter.FromString(found.value())
+    assert (letter.value, letter.offset, letter.attempts) == (request(666), 0, 3)
+    assert database.execute("SELECT count(*) FROM message_deliveries").fetchone() == (0,)
+
+
 def test_a_request_through_a_real_broker() -> None:
     brokers = os.environ.get("TRAVELAMULET_KAFKA_TEST_BROKERS")
     if not brokers:
         pytest.skip("TRAVELAMULET_KAFKA_TEST_BROKERS is not set")
-    from confluent_kafka import Consumer, Producer
-    from confluent_kafka.admin import AdminClient, NewTopic
-
     admin = AdminClient({"bootstrap.servers": brokers})
     if EMBEDDING_REQUESTS not in admin.list_topics(timeout=10).topics:
         for future in admin.create_topics([NewTopic(EMBEDDING_REQUESTS, 4, 1)]).values():
@@ -422,6 +561,6 @@ def test_a_request_through_a_real_broker() -> None:
             worker.stop()
         return Applied("updated")
 
-    worker = Worker(consumer, producer, apply, NoOpTracer(), NoOpMeter("test"))
+    worker = Worker(consumer, producer, apply, FakeCount(), NoOpTracer(), NoOpMeter("test"))
     worker.run()
     assert page in seen

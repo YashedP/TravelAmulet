@@ -26,6 +26,8 @@ from travelamulet_ai.updates.apply import Applied, ModelMissingError
 from travelamulet_ai.updates.outbox import DEAD_LETTERS, EMBEDDING_REQUESTS, headers
 
 ATTEMPTS = 3
+# This many workers may die with a message. The next one sets it aside without touching the page.
+CRASHES = 3
 FIRST_WAIT = 2.0
 LONGEST_WAIT = 60.0
 MAX_ERROR_TEXT = 1000
@@ -41,6 +43,10 @@ OUTAGES = (psycopg.OperationalError, psycopg.InterfaceError, KafkaException, Mod
 ROW_TOO_LARGE = "54"
 
 logger = logging.getLogger(__name__)
+
+
+class WorkerDiedError(Exception):
+    """Workers died with this message and could not say why."""
 
 
 class Record(Protocol):
@@ -59,10 +65,25 @@ class Record(Protocol):
 Apply = Callable[[int, bool], Applied]
 
 
+class Count(Protocol):
+    """How often a message was delivered, kept outside this process: updates/deliveries.py."""
+
+    def begin(self, message: Record) -> int: ...
+    def end(self, message: Record) -> None: ...
+    def give_back(self, message: Record) -> None: ...
+
+
 class Worker:
     def __init__(
-        self, consumer: Any, producer: Any, apply: Apply, tracer: Tracer, meter: Meter
+        self,
+        consumer: Any,
+        producer: Any,
+        apply: Apply,
+        deliveries: Count,
+        tracer: Tracer,
+        meter: Meter,
     ) -> None:
+        self._deliveries = deliveries
         self._consumer = consumer
         self._producer = producer
         self._apply = apply
@@ -133,6 +154,13 @@ class Worker:
         ) as span:
             wait = FIRST_WAIT
             own = 0
+            deliveries = self._begin(record)
+            if deliveries is None:
+                return False
+            if deliveries > CRASHES:
+                died = WorkerDiedError(f"{CRASHES} workers died while they handled this message")
+                span.set_status(StatusCode.ERROR, type(died).__name__)
+                return self._end(record, self._set_aside(record, carrier, died, CRASHES))
             while True:
                 try:
                     request, applied = self._try(record)
@@ -148,14 +176,47 @@ class Worker:
                     span.record_exception(error)
                     if own == ATTEMPTS:
                         span.set_status(StatusCode.ERROR, type(error).__name__)
-                        return self._set_aside(record, carrier, error)
+                        return self._end(record, self._set_aside(record, carrier, error, ATTEMPTS))
                     self._sleep(wait * random.uniform(0.8, 1.2))  # noqa: S311 - only spreads load.
                     if self._stopping.is_set():
-                        return False
+                        return self._end(record, False)
                     wait = min(wait * 2, LONGEST_WAIT)
                 else:
                     self._report(request, applied, span, time.monotonic() - started)
-                    return True
+                    return self._end(record, True)
+
+    def _begin(self, record: Record) -> int | None:
+        """Count this delivery before the page is touched. None means that we stop."""
+        wait = FIRST_WAIT
+        while True:
+            try:
+                deliveries = self._deliveries.begin(record)
+            except psycopg.Error as error:
+                # Never the page's fault, also when the table is not there yet after a deploy.
+                logger.warning("delivery not counted", extra={"cause": describe(error)})
+                self._sleep(wait * random.uniform(0.8, 1.2))  # noqa: S311 - only spreads load.
+                if self._stopping.is_set():
+                    return None
+                wait = min(wait * 2, LONGEST_WAIT)
+            else:
+                if deliveries > 1:
+                    logger.warning(
+                        "message delivered again",
+                        extra={"deliveries": deliveries, "offset": record.offset()},
+                    )
+                return deliveries
+
+    def _end(self, record: Record, handled: bool) -> bool:
+        """Forget the count, or take this delivery back when we were told to stop."""
+        try:
+            if handled:
+                self._deliveries.end(record)
+            else:
+                self._deliveries.give_back(record)
+        except psycopg.Error as error:
+            # The message only counts once too often if it ever comes again.
+            logger.warning("delivery count not cleared", extra={"cause": describe(error)})
+        return handled
 
     def _try(self, record: Record) -> tuple[EmbeddingRequest, Applied]:
         request = EmbeddingRequest()
@@ -191,7 +252,9 @@ class Worker:
             },
         )
 
-    def _set_aside(self, record: Record, carrier: dict[str, str], error: Exception) -> bool:
+    def _set_aside(
+        self, record: Record, carrier: dict[str, str], error: Exception, attempts: int
+    ) -> bool:
         letter = DeadLetter(
             topic=record.topic(),
             partition=record.partition(),
@@ -199,7 +262,7 @@ class Worker:
             key=record.key() or b"",
             value=record.value() or b"",
             error=describe(error),
-            attempts=ATTEMPTS,
+            attempts=attempts,
             failed_in="worker",
             headers=carrier,
         )
