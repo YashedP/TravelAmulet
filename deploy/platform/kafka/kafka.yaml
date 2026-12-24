@@ -6,7 +6,8 @@ metadata:
     app.kubernetes.io/name: kafka
 spec:
   serviceName: kafka
-  replicas: 1
+  # A failure drill of ten minutes. Reverted right after.
+  replicas: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: kafka
