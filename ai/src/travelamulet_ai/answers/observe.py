@@ -78,6 +78,7 @@ class AnswerObserver:
                 elif event.name == "done":
                     decline = data["decline_reason"] or ""
                     ending = "declined" if data["outcome"] == "no_information" else mode
+                    span.set_attribute("travelamulet.search.left_out", data["left_out"])
                     index = data["versions"]["index_version"]
                     if index is not None:
                         span.set_attribute("travelamulet.index.version", index)

@@ -23,6 +23,9 @@ const keepAliveInterval = 10 * time.Second
 
 const exampleMaxAge = 5 * time.Minute
 
+// searchRetrySeconds is what a visitor is told to wait after a failed search.
+const searchRetrySeconds = 2
+
 type answerService interface {
 	Ask(ctx context.Context, question, visitorIP string, sink service.AnswerSink) error
 	Kept(ctx context.Context, id string) (*model.KeptAnswer, error)
@@ -48,7 +51,7 @@ type askRequest struct {
 // APIAsk answers a question as a stream of events.
 //
 //	@Summary		Ask a question
-//	@Description	Answers with server-sent events, each with an id, a name, and one line of JSON: `answer` (model.AnswerStart), `places` (model.AnswerPlaces), any number of `lead` (model.LeadSegment) and then `claim` (model.Claim), and `done` (model.AnswerDone). `mode` (model.AnswerModeChange) before `done` means that the model failed: drop what was written. `error` (model.AnswerFailure) ends the stream instead of `done`. Comment lines keep a quiet stream open. Open to visitors who are not signed in.
+//	@Description	Answers with server-sent events, each with an id, a name, and one line of JSON: `answer` (model.AnswerStart), `places` (model.AnswerPlaces), any number of `lead` (model.LeadSegment) and then `claim` (model.Claim), and `done` (model.AnswerDone). `mode` (model.AnswerModeChange) before `done` means that the model failed: drop what was written. `error` (model.AnswerFailure) ends the stream instead of `done`: `search_timeout` and `search_unavailable` are worth another try, and `counted` says whether this one used up a question. Comment lines keep a quiet stream open. Open to visitors who are not signed in.
 //	@Tags			answers
 //	@Produce		text/event-stream
 //	@Param			request	body	askRequest	true	"Question"
@@ -87,16 +90,28 @@ func (h *AnswerHandler) APIAsk(w http.ResponseWriter, r *http.Request) error {
 
 	slog.ErrorContext(r.Context(), "answer stream ended with an error", "error", err)
 
-	failure := model.AnswerFailure{Code: "internal_error", Title: "Internal server error", Status: http.StatusInternalServerError}
-	if errors.Is(err, service.ErrSearchUnavailable) {
-		failure = model.AnswerFailure{Code: "search_unavailable", Title: "Search unavailable", Status: http.StatusServiceUnavailable}
-	}
-
-	if err := stream.Send("error", failure); err != nil {
+	if err := stream.Send("error", answerFailure(err)); err != nil {
 		slog.DebugContext(r.Context(), "error event not sent", "error", err)
 	}
 
 	return nil
+}
+
+func answerFailure(err error) model.AnswerFailure {
+	failure := model.AnswerFailure{Code: "internal_error", Title: "Internal server error", Status: http.StatusInternalServerError, Counted: true}
+
+	switch {
+	case errors.Is(err, service.ErrSearchTimeout):
+		failure.Code, failure.Title, failure.Status = "search_timeout", "Search took too long", http.StatusServiceUnavailable
+	case errors.Is(err, service.ErrSearchUnavailable):
+		failure.Code, failure.Title, failure.Status = "search_unavailable", "Search unavailable", http.StatusServiceUnavailable
+	}
+
+	if unanswered, ok := errors.AsType[*service.UnansweredError](err); ok {
+		failure.Counted = unanswered.Counted
+	}
+
+	return failure
 }
 
 func askProblem(w http.ResponseWriter, r *http.Request, err error) error {
@@ -106,13 +121,28 @@ func askProblem(w http.ResponseWriter, r *http.Request, err error) error {
 		return api.RateLimited("Too many questions in a short time. Try again later.") //nolint:wrapcheck
 	}
 
-	if errors.Is(err, service.ErrSearchUnavailable) {
+	if _, ok := errors.AsType[*service.UnansweredError](err); ok {
 		slog.WarnContext(r.Context(), "question not answered", "error", err)
+		w.Header().Set("Retry-After", strconv.Itoa(searchRetrySeconds))
+
+		if errors.Is(err, service.ErrSearchTimeout) {
+			return searchTimeout()
+		}
 
 		return searchUnavailable()
 	}
 
 	return fmt.Errorf("answer question: %w", err)
+}
+
+// searchTimeout is a 503 and not a 504, because proxies put their own page in place of a 504.
+func searchTimeout() error {
+	return api.Error( //nolint:wrapcheck // Already the client-safe problem.
+		http.StatusServiceUnavailable,
+		"search_timeout",
+		"Search took too long",
+		"The search took too long. Try again.",
+	)
 }
 
 func searchUnavailable() error {

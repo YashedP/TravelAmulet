@@ -87,7 +87,7 @@ func TestAskOutcomes(t *testing.T) {
 		name   string
 		script http.HandlerFunc
 		events string
-		// reason is that of the last mode the visitor was told.
+		// reason is that of the last mode the visitor was told, or the code of a failure.
 		reason string
 	}{
 		{"no model", events(sse("start", startNoModel), places, sse("done", doneSearch)), "answer places done", "model_unavailable"},
@@ -106,14 +106,17 @@ func TestAskOutcomes(t *testing.T) {
 		{"too little held", events(sse("start", startWritten), places, sse("done", doneUnsupported)), "answer places done", ""},
 		{"no information after a text", events(written, sse("done", doneUnsupported)), fallback, "model_unavailable"},
 		{"written without a text", events(sse("start", startWritten), places, sse("done", doneAnswered)), "answer places mode done", "model_unavailable"},
-		{"error before places", events(sse("start", startWritten), sse("error", `{"code":"search_unavailable"}`)), "answer error", ""},
-		{"stream cut before places", events(sse("start", startWritten)), "answer error", ""},
-		{"places without a start", events(places), "", ""},
-		{"empty stream", events(), "", ""},
+		{"error before places", events(sse("start", startWritten), sse("error", `{"code":"search_unavailable"}`)), "answer error", "search_unavailable"},
+		{"search too slow", events(sse("start", startWritten), sse("error", `{"code":"timeout"}`)), "answer error", "search_timeout"},
+		{"timeout after places", events(written, sse("error", `{"code":"timeout"}`)), fallback, "model_unavailable"},
+		{"stream cut before places", events(sse("start", startWritten)), "answer error", "search_unavailable"},
+		{"places without a start", events(places), "", "search_unavailable"},
+		{"empty stream", events(), "", "search_unavailable"},
 		{"server error", func(w http.ResponseWriter, _ *http.Request) {
 			http.Error(w, "secret detail", http.StatusInternalServerError)
-		}, "", ""},
-		{"search not ready", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusServiceUnavailable) }, "", ""},
+		}, "", "search_unavailable"},
+		{"search not ready", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusServiceUnavailable) }, "", "search_unavailable"},
+		{"database too slow", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusGatewayTimeout) }, "", "search_timeout"},
 	}
 
 	ai := newFakeAI(t)
@@ -125,7 +128,7 @@ func TestAskOutcomes(t *testing.T) {
 			ai.script(test.name, test.script)
 
 			if test.events == "" {
-				v.problem(api, http.MethodPost, "/v1/answers", question(test.name), http.StatusServiceUnavailable, "search_unavailable")
+				v.problem(api, http.MethodPost, "/v1/answers", question(test.name), http.StatusServiceUnavailable, test.reason)
 
 				return
 			}
@@ -135,15 +138,7 @@ func TestAskOutcomes(t *testing.T) {
 				t.Fatalf("events = %s, want %s", names(got), test.events)
 			}
 
-			reason := ""
-
-			for _, event := range got {
-				if value, ok := event.data["reason"].(string); ok {
-					reason = value
-				}
-			}
-
-			if reason != test.reason {
+			if reason := lastReason(got); reason != test.reason {
 				t.Errorf("reason = %q, want %q", reason, test.reason)
 			}
 
@@ -151,7 +146,7 @@ func TestAskOutcomes(t *testing.T) {
 			path := "/v1/answers/" + got[0].data["id"].(string)
 
 			if last.name == "error" {
-				if last.data["code"] != "search_unavailable" || last.data["status"] != 503.0 {
+				if last.data["status"] != 503.0 {
 					t.Errorf("error = %v", last.data)
 				}
 
@@ -354,7 +349,7 @@ func TestAskGivesUpOnASlowAnswer(t *testing.T) {
 	api, _ := startSeeded(t, ai, func(cfg *config.Config) { cfg.AskTimeout = 3 * time.Second })
 	v := newVisitor(t, api, "203.0.113.5")
 
-	if got := v.ask(api, "hangs early"); names(got) != "answer error" {
+	if got := v.ask(api, "hangs early"); names(got) != "answer error" || got[1].data["code"] != "search_timeout" {
 		t.Errorf("events = %s", names(got))
 	}
 
@@ -517,6 +512,84 @@ func TestTwoCopiesShareLimits(t *testing.T) {
 	}
 }
 
+// The page may show that a part of the search is missing, and only when places can be missing.
+func TestAskSaysWhenTheSearchWasPartial(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.51")
+	places := sse("places", oneLine(placesJSON()))
+
+	for leftOut, want := range map[string]bool{`["words"]`: true, `["rerank","vectors"]`: true, `["rerank"]`: false, `[]`: false, `null`: false} {
+		done := strings.Replace(doneSearch, "{", `{"left_out":`+leftOut+`,`, 1)
+		ai.script("left out "+leftOut, events(sse("start", startNoModel), places, sse("done", done)))
+
+		got := v.ask(api, "left out "+leftOut)
+		if got[2].data["partial"] != want {
+			t.Errorf("left out %s: partial = %v, want %v", leftOut, got[2].data["partial"], want)
+		}
+
+		var whole map[string]any
+
+		v.json(api, http.MethodGet, "/v1/answers/"+got[0].data["id"].(string), "", http.StatusOK, &whole)
+
+		if whole["partial"] != want {
+			t.Errorf("left out %s: stored partial = %v, want %v", leftOut, whole["partial"], want)
+		}
+	}
+}
+
+// lastReason is the last mode's reason or the failure's code that the visitor was told.
+func lastReason(events []event) string {
+	reason := ""
+
+	for _, event := range events {
+		for _, field := range []string{"reason", "code"} {
+			if value, ok := event.data[field].(string); ok {
+				reason = value
+			}
+		}
+	}
+
+	return reason
+}
+
+// Hypotheses: our failure uses up the visitor's question, or failing on purpose lifts the limit.
+func TestAQuestionWithoutAnAnswerIsGivenBackOnce(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	ai.script("slow", events(sse("start", startNoModel), sse("error", `{"code":"timeout"}`)))
+	ai.script("nothing", events(sse("start", startNoModel), sse("done", doneNothing)))
+	ai.script("down", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusServiceUnavailable) })
+
+	api, _ := startSeeded(t, ai, func(cfg *config.Config) {
+		cfg.AskRateLimitRequests = 2
+		cfg.AskRateLimitWindow = 2 * time.Hour
+	})
+
+	v := newVisitor(t, api, "203.0.113.52")
+	if got := v.ask(api, "slow"); got[1].data["counted"] != false {
+		t.Errorf("first failure = %v", got[1].data)
+	}
+
+	if got := v.ask(api, "slow"); got[1].data["counted"] != true {
+		t.Errorf("second failure = %v", got[1].data)
+	}
+
+	// One is used up. Having no answer is an answer, so it counts.
+	v.ask(api, "nothing")
+	v.problem(api, http.MethodPost, "/v1/answers", question("nothing"), http.StatusTooManyRequests, "rate_limited")
+
+	// The same before the stream starts, with the last question of the allowance.
+	other := newVisitor(t, api, "203.0.113.53")
+	other.ask(api, "nothing")
+	other.problem(api, http.MethodPost, "/v1/answers", question("down"), http.StatusServiceUnavailable, "search_unavailable")
+	other.ask(api, "nothing")
+	other.problem(api, http.MethodPost, "/v1/answers", question("nothing"), http.StatusTooManyRequests, "rate_limited")
+}
+
 func TestLimitHoldsForQuestionsAtOnce(t *testing.T) {
 	t.Parallel()
 
@@ -648,7 +721,10 @@ func TestOnlyFullAnswersAreCached(t *testing.T) {
 
 	ai.script("too little held", events(sse("start", startWritten), places, sse("done", doneUnsupported)))
 
-	for _, text := range []string{"no model", "daily", "breaks", "no version", "too little held"} {
+	partial := strings.Replace(doneAnswered, "{", `{"left_out":["words"],`, 1)
+	ai.script("partial", events(append(writtenAnswer()[1:5], sse("done", partial))...))
+
+	for _, text := range []string{"no model", "daily", "breaks", "no version", "too little held", "partial"} {
 		v.ask(api, text)
 
 		if got := v.ask(api, text); got[0].data["cached"] != false {

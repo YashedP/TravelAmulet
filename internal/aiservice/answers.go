@@ -86,6 +86,9 @@ type AnswerDone struct {
 	model.AnswerDone
 
 	Versions AnswerVersions `json:"versions"`
+	// LeftOut names the stages that the search went on without, because they
+	// were too slow or failed: "words", "vectors", or "rerank".
+	LeftOut []string `json:"left_out"`
 }
 
 // AnswerFailure is the event "error".
@@ -139,6 +142,10 @@ func (c *Client) Answer(ctx context.Context, question AnswerRequest) (*AnswerStr
 		stream.Close()
 
 		return nil, ErrNoAnswers
+	case http.StatusGatewayTimeout:
+		stream.Close()
+
+		return nil, fmt.Errorf("%w: answer", ErrTimeout)
 	default:
 		stream.Close()
 

@@ -183,6 +183,40 @@ and new pages. During somebody else's load test the same run took 1.97 s and 3.8
 1.57 s for the 95th percentile, over three runs. Just before, it was 1.24 to 1.26 s and 1.64 to 1.65 s
 ([the comparison](platform.md#limits-in-the-database)). The target of 1.5 s is still missed by a little.
 
+## Five Seconds For A Word Search
+
+On 24 December 2026, between 21:40 and 21:49 UTC, a reviewer asked eleven questions on the live site, one at a time. Three failed
+at the limit of 5 seconds, and one more took 4.4. Nothing else ran. The traces say the same for all four: **word search**
+took 3.6 to 4.9 seconds, while the embedding took 0.03 and vector search 0.2 to 0.5.
+
+**Two faults, and a cold disk that showed them:**
+
+1. **A wrong plan for large regions.** The limit was `place_id IN (SELECT unnest(...))`. PostgreSQL does not look into that array and
+   expects 200 places. For so few, it is right to read every passage of each place and compare the words. Europe has 9,077 places. The
+   repaired query passes the array itself, so the planner sees its length and starts from the word index.
+2. **No bound on the candidates.** "Where can I see the northern lights without driving?" has only common words, so the rarest one
+   alone chose the candidates: 13,000 passages with "north" in them. Now the rarest pairs do. And whatever the question, parts are added,
+   rarest first, only until chance alone would find 1% of the passages.
+
+| Question | Limits | Pages read before | After | From memory, before | After |
+| --- | --- | --- | --- | --- | --- |
+| Long, 389 characters | Europe, 9,077 places | 266,423 | 13,687 | 1.5 s | 0.22 s |
+| Long, 307 characters | Europe | 262,704 | 13,375 | 1.0 s | 0.18 s |
+| "Which countries in South America..." | 1,504 places | 33,584 | 3,933 | 0.05 s | 0.03 s |
+| "Where can I see the northern lights..." | none | 48,095 | 23,428 | 0.13 s | 0.06 s |
+
+A page that is not in memory costs about 0.2 ms, one after the other. Asked again an hour later, the second question still took
+**7.1 seconds** with the old query, for 28,972 pages from the disk. That is why the same question failed and then worked: the first try had
+brought the pages into memory.
+
+**Why this page did not show it.** The questions here are sent without limits. An answer reads the region from the question and sends it
+as one. With the labelled regions the old query was slow too, but only the scores were written down.
+
+**The scores are the same** as before, to the last digit shown, on the development questions with and without limits.
+
+**What it was not:** the second, retired index version (36 of its pages were read all evening, and no plan mentions it), locks (reading takes
+none that an edit holds), the model, or the connections.
+
 ## Embedding model
 
 Exact search over all vectors on a Mac, so only the models differ. Both saw the same passages, and

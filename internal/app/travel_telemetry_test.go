@@ -52,6 +52,9 @@ func TestAnswerTelemetry(t *testing.T) {
 	ai.script("broken "+secret, events(sse("start", startWritten), sse("lead", `{"text":"`+secret)))
 	v.ask(api, "broken "+secret)
 
+	ai.script("slow "+secret, events(sse("start", startNoModel), sse("error", `{"code":"timeout"}`)))
+	v.ask(api, "slow "+secret)
+
 	var trace string
 
 	for _, span := range spans.GetSpans() {
@@ -77,7 +80,7 @@ func TestAnswerTelemetry(t *testing.T) {
 		t.Fatalf("collect metrics: %v", err)
 	}
 
-	cache := map[string]int64{}
+	cache, failures := map[string]int64{}, map[string]int64{}
 
 	for _, scope := range metrics.ScopeMetrics {
 		for _, metric := range scope.Metrics {
@@ -89,6 +92,15 @@ func TestAnswerTelemetry(t *testing.T) {
 				t.Errorf("%s holds a question, an id, or an address", metric.Name)
 			}
 
+			// The reliability target counts outcome="failed".
+			if sum, ok := metric.Data.(metricdata.Sum[int64]); ok && metric.Name == "travelamulet.answers" {
+				for _, point := range sum.DataPoints {
+					outcome, _ := point.Attributes.Value("outcome")
+					failure, _ := point.Attributes.Value("failure")
+					failures[outcome.AsString()+" "+failure.AsString()] += point.Value
+				}
+			}
+
 			if sum, ok := metric.Data.(metricdata.Sum[int64]); ok && metric.Name == "travelamulet.answer.cache" {
 				for _, point := range sum.DataPoints {
 					result, _ := point.Attributes.Value("result")
@@ -98,8 +110,12 @@ func TestAnswerTelemetry(t *testing.T) {
 		}
 	}
 
-	if cache["hit"] != 1 || cache["miss"] != 2 {
+	if cache["hit"] != 1 || cache["miss"] != 3 {
 		t.Errorf("cache metric = %v", cache)
+	}
+
+	if failures["failed timeout"] != 1 || failures["failed search_unavailable"] != 1 || failures["answered none"] != 2 {
+		t.Errorf("answers metric = %v", failures)
 	}
 
 	debugging := startAPI(t, dsn, ai.URL, func(cfg *config.Config) { cfg.AskTraceQuestions = true })

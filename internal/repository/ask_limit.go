@@ -17,6 +17,9 @@ type AskLimitRepository interface {
 	// Take counts one question. Over the limit it counts nothing and returns
 	// how long to wait, which is never zero then.
 	Take(ctx context.Context, visitor []byte, limit int, window time.Duration) (time.Duration, error)
+	// Return takes one question back, at most once every window/limit, and
+	// reports whether it did.
+	Return(ctx context.Context, visitor []byte, limit int, window time.Duration) (bool, error)
 	// TakeWritten counts one written answer on a day, unless limit are counted.
 	TakeWritten(ctx context.Context, visitor []byte, day time.Time, limit int) (bool, error)
 	// ReturnWritten takes one written answer back.
@@ -72,6 +75,30 @@ func (r *askLimitRepository) Take(ctx context.Context, visitor []byte, limit int
 	}
 
 	return max(time.Duration(seconds*float64(time.Second)), time.Millisecond), nil
+}
+
+// Return lets a visitor ask again after a failure of ours. Only one question
+// comes back in the time in which one becomes free anyway, so a question that
+// always fails can be asked twice as often as others and not without end.
+func (r *askLimitRepository) Return(ctx context.Context, visitor []byte, limit int, window time.Duration) (bool, error) {
+	var returned bool
+
+	err := r.db.GetContext(ctx, &returned, `
+		UPDATE ask_rate_limits
+		SET busy_until = busy_until - make_interval(secs => $2), returned_at = clock_timestamp()
+		WHERE visitor = $1
+		  AND (returned_at IS NULL OR returned_at <= clock_timestamp() - make_interval(secs => $2))
+		RETURNING TRUE
+	`, visitor, (window / time.Duration(limit)).Seconds())
+
+	switch {
+	case errors.Is(err, sql.ErrNoRows):
+		return false, nil
+	case err != nil:
+		return false, fmt.Errorf("return question: %w", err)
+	}
+
+	return returned, nil
 }
 
 func (r *askLimitRepository) TakeWritten(ctx context.Context, visitor []byte, day time.Time, limit int) (bool, error) {

@@ -27,6 +27,7 @@ export KUBECONFIG=~/.kube/travelamulet.yaml
 | --- | --- | --- |
 | [API requests fail](slo-availability.md) | `ErrorBudgetBurn` | over 14.4% of requests fail for an hour, or 6% for six |
 | [Answers are slow or fail](slo-answers.md) | `ErrorBudgetBurn` | over 72% of answers are late for an hour, or 30% for six |
+| [Questions fail](questions-failed.md) | `QuestionsFail` | 3 questions in an hour failed or were partial, and over a tenth |
 | [Edits become searchable too late](slo-freshness.md) | `ErrorBudgetBurn` | over 14.4% of edits are late for an hour, or 6% for six |
 | [The pipeline is stuck](slo-pipeline.md) | `ErrorBudgetBurn` | the pipeline is unhealthy for 9 minutes of an hour, or 22 of six |
 | [A public page does not answer](page-down.md) | `PageDown` | a page fails for 3 minutes |

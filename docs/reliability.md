@@ -53,17 +53,22 @@ least five bad events, because on a quiet site one slow answer can be all of the
 **Counting on a quiet site.** The usual functions `rate()` and `increase()` never see the first event of a new
 counter, and here the first is often the only one. The rules count each minute's new events and add them up.
 
+**A target is slow to speak on a quiet site.** On 24 December 2026 three of eleven questions failed and two were late. The target counted
+all five: 56% bad in that hour. Its fast alert for `answers` needs 72%, and its slow one 30% over six hours, where 140 questions from a load test
+and a drill diluted them to 27%. So failed questions have [an alert of their own](runbooks/questions-failed.md), which counts: three in an hour and
+over a tenth. It counts partial answers too, because they [hide a slow search](answering.md#when-a-part-of-the-search-is-slow) from the target.
+
 **What a target does not see:** a visitor who never reaches the API. A check from outside asks both public
 pages once a minute for that.
 
 ## The Alerts
 
-Two for each target, and 21 for causes. **None makes a sound.** This site has no visitor who needs someone out
+Two for each target, and 22 for causes. **None makes a sound.** This site has no visitor who needs someone out
 of bed, so all are notices, by day and by night. [The runbooks](runbooks/_index.md) have a page for each.
 
 | Kind | Which | Why it is there |
 | --- | --- | --- |
-| Something visitors feel | The targets, a page that does not answer | These are the ones that count |
+| Something visitors feel | The targets, questions that fail, a page that does not answer | These are the ones that count |
 | Something that will hurt soon | Disk, certificate, the model's budget, memory kills, a restarted database, connections nearly used up | Time to act before anyone feels it |
 | Something nobody would notice | The feed, stuck workers, messages set aside, a hole in the feed, a deploy that hangs, a release that was taken back, re-ranking left out | The site looks fine meanwhile and gets old |
 | Something that explains the others | A node, the database, Kafka, the tunnel, a part that does not run, a crash loop | Where to look first |
@@ -85,7 +90,7 @@ in seconds. Without the laptop the site is back in about a minute and a half, bu
 uses up a month's error budget for `answers` in two or three days, so its alert will speak, rightly.
 
 **The alerts came when they should, with one exception:** a full data disk would have raised none. Since the same day
-[`DiskLow` watches that disk too](failure-drills.md#7-the-data-disk-fills), so there are still 21 alerts for causes.
+[`DiskLow` watches that disk too](failure-drills.md#7-the-data-disk-fills), so that added none.
 
 **Releases are the other guard.** A new version is [judged before it gets everyone](releases.md), with limits that come from
 these targets.

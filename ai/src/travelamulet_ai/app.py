@@ -167,9 +167,11 @@ def create_app(
         try:
             async with open_search(settings, telemetry, models) as search:
                 app.state.search = search
-                app.state.answers = (
-                    answer_deps(search, RegionCache(search.regions)) if search else None
-                )
+                app.state.answers = None
+                if search:
+                    regions = RegionCache(search.regions)
+                    regions.start_reading()
+                    app.state.answers = answer_deps(search, regions)
                 yield
         finally:
             if filling:

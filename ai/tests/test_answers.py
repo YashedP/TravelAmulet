@@ -15,7 +15,7 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-from travelamulet_ai.answers.api import encode
+from travelamulet_ai.answers.api import REGIONS_SECONDS, RegionCache, encode
 from travelamulet_ai.answers.events import Event
 from travelamulet_ai.answers.graph import PROMPT_VERSION, Deps, Limits, answer
 from travelamulet_ai.answers.observe import AnswerObserver
@@ -58,12 +58,14 @@ class FakeWorld:
         self.error: Exception | None = None
         self.highs = {"wv-1": 31.0, "wv-2": 24.0, "wv-3": 2.0}
         self.level = 2
+        self.left_out: dict[str, str] = {}
 
     async def search(self, query: Query) -> Result:
         self.queries.append(query)
         if self.error:
             raise self.error
-        return Result(self.places[: query.places], Index(7, "test-model", 3), {})
+        index = Index(7, "test-model", 3)
+        return Result(self.places[: query.places], index, {}, self.left_out)
 
     async def run(self, call: ToolCall) -> str:
         self.calls.append(call)
@@ -513,6 +515,45 @@ async def test_search_fails_after_the_start(kit: Kit, error: Exception, code: st
     events = await ask(kit.deps(world))
     assert names(events) == "start error"
     assert events[-1].data == {"code": code}
+
+
+async def test_an_answer_says_what_the_search_left_out(kit: Kit) -> None:
+    world = FakeWorld()
+    world.left_out = {"words": "slow", "rerank": "busy"}
+    events = await ask(kit.deps(world))
+    assert names(events) == "start places done"
+    assert events[-1].data["left_out"] == ["rerank", "words"]
+    # The answer itself may leave out what is slow. Measurements may not.
+    assert all(query.budget for query in world.queries)
+
+    world.left_out = {}
+    assert (await ask(kit.deps(world)))[-1].data["left_out"] == []
+
+
+async def test_the_list_of_places_is_read_again_while_the_old_one_serves() -> None:
+    old, new = Regions([("wv-1", "Old", "city", None)]), Regions([("wv-1", "New", "city", None)])
+    replies: list[Regions | Exception] = [psycopg.OperationalError(), old, new]
+    released = asyncio.Event()
+    released.set()
+
+    async def read() -> Regions:
+        await released.wait()
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    cache = RegionCache(read)
+    with pytest.raises(psycopg.OperationalError):
+        await cache.get()
+    assert await asyncio.gather(cache.get(), cache.get()) == [old, old]
+
+    released.clear()
+    cache._read_at -= REGIONS_SECONDS
+    assert await cache.get() is old
+    released.set()
+    await cache.start_reading()
+    assert await cache.get() is new
 
 
 class Hanging:

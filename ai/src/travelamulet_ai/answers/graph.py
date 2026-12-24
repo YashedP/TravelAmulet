@@ -13,7 +13,7 @@ import logging
 import time
 from collections.abc import AsyncGenerator, Awaitable, Callable, Sequence
 from contextlib import aclosing
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal, Protocol, TypedDict, cast
 
 import psycopg
@@ -74,6 +74,7 @@ from travelamulet_ai.llm import (
 )
 from travelamulet_ai.regions import Regions
 from travelamulet_ai.search.engine import (
+    Budget,
     IndexNotReadyError,
     Query,
     Result,
@@ -128,6 +129,7 @@ class Limits:
 
     total: float = 80
     search: float = 5
+    stages: Budget = field(default_factory=Budget)  # Inside a search.
     tools: float = 6
 
 
@@ -159,6 +161,7 @@ class State(TypedDict, total=False):
     fallback: Fallback | None  # Set when there will be no written text.
     late: bool  # `start` said "written" before the model failed.
     index_version: int | None
+    left_out: list[str]  # Stages that the search went on without.
     candidates: list[Candidate]
     widened: list[tuple[str, str]]  # Regions with almost nothing inside, and what was searched.
     refusal: Refusal
@@ -233,6 +236,7 @@ async def search(state: State, context: Context, emit: "Emit", span: Span) -> St
             result = replace(
                 result,
                 places=[*result.places, *(p for p in more.places if p.id not in known)],
+                left_out=result.left_out | more.left_out,
             )
     dropped = 0
     candidates = []
@@ -254,6 +258,7 @@ async def search(state: State, context: Context, emit: "Emit", span: Span) -> St
         "candidates": candidates,
         "widened": widened,
         "index_version": result.index.id if result.index else None,
+        "left_out": sorted(result.left_out),
     }
     if not candidates:
         update["refusal"] = "not_in_guide"
@@ -475,7 +480,8 @@ async def finish(state: State, context: Context, emit: "Emit", span: Span) -> St
         note = REFUSED[refusal]
     else:
         note = not_checked(reading, state["candidates"], state.get("widened", []))
-    emit(events.done(outcome, versions, note, refusal, state.get("suggested_question")))
+    suggested = state.get("suggested_question")
+    emit(events.done(outcome, versions, note, refusal, suggested, state.get("left_out", [])))
     span.set_attribute("travelamulet.outcome", outcome)
     return {}
 
@@ -505,7 +511,7 @@ async def _search(
         Filters(tuple(inside), tuple(outside), KINDS),
         places=places,
         passages_per_place=passages,
-        rerank_only_if_free=True,
+        budget=context.deps.limits.stages,
     )
     try:
         async with asyncio.timeout(context.deps.limits.search):

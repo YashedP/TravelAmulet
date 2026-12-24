@@ -49,26 +49,39 @@ class AnswerVersions(BaseModel):
 
 
 class RegionCache:
-    """The names of all places, read again every hour. An old list is better than none."""
+    """The names of all places, read again every hour. Reading takes half a second, so only a
+    question before the first list waits for it. An old list is better than none."""
 
     def __init__(self, read: Callable[[], Awaitable[Regions]]) -> None:
         self._read = read
         self._regions: Regions | None = None
         self._read_at = 0.0
-        self._turn = asyncio.Lock()
+        self._reading: asyncio.Task[Regions] | None = None
 
     async def get(self) -> Regions:
-        if self._regions and time.monotonic() - self._read_at < REGIONS_SECONDS:
+        fresh = time.monotonic() - self._read_at < REGIONS_SECONDS
+        if self._regions and fresh:
             return self._regions
-        async with self._turn:
-            if self._regions is None or time.monotonic() - self._read_at >= REGIONS_SECONDS:
-                try:
-                    self._regions = await self._read()
-                except (psycopg.Error, PoolTimeout):
-                    if self._regions is None:
-                        raise
-                    logger.warning("the list of places could not be read again")
-                self._read_at = time.monotonic()
+        reading = self.start_reading()
+        # One visitor who leaves must not stop it for the others.
+        return self._regions or await asyncio.shield(reading)
+
+    def start_reading(self) -> asyncio.Task[Regions]:
+        """Called when the service starts too, so usually no visitor waits."""
+        if self._reading is None or self._reading.done():
+            self._reading = asyncio.create_task(self._read_again())
+            # Whoever waits gets the error. Without anybody, the next question tries again.
+            self._reading.add_done_callback(lambda task: task.cancelled() or task.exception())
+        return self._reading
+
+    async def _read_again(self) -> Regions:
+        try:
+            self._regions = await self._read()
+        except (psycopg.Error, PoolTimeout):
+            if self._regions is None:
+                raise
+            logger.warning("the list of places could not be read again")
+        self._read_at = time.monotonic()
         return self._regions
 
 

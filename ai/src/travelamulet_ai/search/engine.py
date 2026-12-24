@@ -3,11 +3,11 @@
 import asyncio
 import logging
 import time
-from collections.abc import Collection, Iterator, Sequence
+from collections.abc import Collection, Coroutine, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import Protocol
+from typing import Any, Protocol
 
 import psycopg
 from opentelemetry.metrics import MeterProvider
@@ -31,6 +31,8 @@ STATISTICS_SECONDS = 600
 MODELS_SECONDS = 15
 _SECONDS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5)
 
+# The index version that was read, for a list that has one, and the passages, best first.
+type Found = tuple[Index | None, list[ScoredPassage]]
 
 logger = logging.getLogger(__name__)
 
@@ -59,6 +61,21 @@ class Models(Protocol):
 
 
 @dataclass(frozen=True, slots=True)
+class Budget:
+    """What each stage may take when somebody waits, in seconds since the search began.
+
+    A stage that takes longer is left out if there is something to show without it. If there is
+    not, the search goes on until its caller gives up. An ordinary search takes 1.2 seconds, and
+    the target for places on the page is 3 (docs/reliability.md).
+    """
+
+    # From then on one list is enough: words or vectors.
+    lists: float = 1.5
+    # Then the merged order has to do. A slightly worse order beats a visitor who gives up.
+    rerank: float = 2.8
+
+
+@dataclass(frozen=True, slots=True)
 class Query:
     text: str
     version: Version = Version.HYBRID_RERANK
@@ -66,9 +83,9 @@ class Query:
     places: int = 10
     passages_per_place: int = 3
     rerank: int = 20
-    # Keep the merged order when others already wait for the re-ranker. A slightly worse order
-    # beats a visitor whose time runs out.
-    rerank_only_if_free: bool = False
+    # Leave out what is slow or fails, and the re-ranking when others already wait for it. Without
+    # a budget a search is whole or an error, which is what a measurement needs.
+    budget: Budget | None = None
     # An index version that is ready, to compare it with the active one.
     index: int | None = None
 
@@ -98,13 +115,18 @@ class Result:
     places: list[FoundPlace]
     index: Index | None
     stage_seconds: dict[str, float]
+    # What a budget left out, and why: "words", "vectors", or "rerank", and "slow", "error", or
+    # "busy".
+    left_out: dict[str, str] = field(default_factory=dict)
 
 
 class _Stages:
     """Times each stage once: as a span, as a metric, and in the result."""
 
     def __init__(self, engine: "SearchEngine", version: Version, whole: Span) -> None:
+        self.started = time.perf_counter()
         self.seconds: dict[str, float] = {}
+        self.left_out: dict[str, str] = {}
         self._engine = engine
         self._version = version
         self._whole = whole
@@ -123,6 +145,11 @@ class _Stages:
                 self._engine.stage_duration.record(
                     seconds, {"search.stage": name, "search.version": self._version.value}
                 )
+
+    def leave_out(self, name: str, reason: str) -> None:
+        self.left_out[name] = reason
+        self._whole.set_attribute(f"search.{name}.left_out", reason)
+        self._engine.left_out.add(1, {"search.stage": name, "search.left_out.reason": reason})
 
     def note(self, name: str, value: int | bool | str) -> None:
         self._whole.set_attribute(name, value)
@@ -143,6 +170,8 @@ class SearchEngine:
         # The model already uses several cores for one question. Two at once only slow each other.
         self._rerank_turn = asyncio.Semaphore(1)
         self._reranks = 0  # Running and waiting.
+        # Queries that nobody waits for any more, until PostgreSQL has stopped them.
+        self._stopping: set[asyncio.Task[Found]] = set()
         self._statistics: Statistics | None = None
         self._statistics_read = 0.0
         self.tracer = tracer_provider.get_tracer(__name__)
@@ -164,6 +193,11 @@ class SearchEngine:
             "travelamulet.search.reranks",
             unit="{search}",
             description="Searches that were to be re-ranked, by whether they were and why not",
+        )
+        self.left_out = meter.create_counter(
+            "travelamulet.search.left_out",
+            unit="{stage}",
+            description="Stages that a search went on without, by stage and reason",
         )
 
     async def check(self) -> Index:
@@ -221,23 +255,22 @@ class SearchEngine:
                 allowed = await allowed_places(connection, query.filters)
                 statistics = await self._current_statistics(connection)
 
-        index = None
+        index: Index | None = None
         by_words: list[ScoredPassage] = []
         by_vectors: list[ScoredPassage] = []
         if query.version is Version.WORDS:
-            by_words = await self._words(query, stages, statistics, allowed)
+            _, by_words = await self._words(query, stages, statistics, allowed)
         elif query.version is Version.VECTORS:
             index, by_vectors = await self._vectors(query, stages, allowed)
         else:
-            try:
-                async with asyncio.TaskGroup() as tasks:
-                    words = tasks.create_task(self._words(query, stages, statistics, allowed))
-                    vectors = tasks.create_task(self._vectors(query, stages, allowed))
-            except ExceptionGroup as group:
-                # One failure is enough to end the search, and callers know the plain errors.
-                raise group.exceptions[0] from None
-            by_words = words.result()
-            index, by_vectors = vectors.result()
+            found = await self._both(
+                stages,
+                query.budget,
+                words=self._words(query, stages, statistics, allowed),
+                vectors=self._vectors(query, stages, allowed),
+            )
+            _, by_words = found["words"]
+            index, by_vectors = found["vectors"]
 
         if query.version in (Version.WORDS, Version.VECTORS):
             passages = by_words or by_vectors
@@ -251,23 +284,64 @@ class SearchEngine:
         passages = [passage for passage in passages if passage.id not in flagged]
         stages.note("search.passages.flagged", len(flagged))
 
-        crowded = query.rerank_only_if_free and self._reranks > 1
-        stages.note("search.rerank.skipped", crowded)
         if query.version is Version.HYBRID_RERANK:
-            if not crowded:
-                passages = await self._rerank(query, stages, passages)
-            self.reranks.add(
-                1,
-                {
-                    "search.reranked": not crowded,
-                    "search.rerank.skip_reason": "busy" if crowded else "",
-                },
-            )
+            passages = await self._rerank_in_time(query, stages, passages)
         with stages("load"):
             async with self._pool.connection() as connection:
                 places = group_by_place(passages)[: query.places]
                 found = await _load(connection, places, query.passages_per_place)
-        return Result(found, index, stages.seconds)
+        return Result(found, index, stages.seconds, stages.left_out)
+
+    async def _both(
+        self, stages: _Stages, budget: Budget | None, **lists: Coroutine[Any, Any, Found]
+    ) -> dict[str, Found]:
+        """Wait for both lists, or with a budget for what is worth waiting for.
+
+        A list that is left out is empty, and merging goes on without it.
+        """
+        tasks = {name: asyncio.create_task(search) for name, search in lists.items()}
+        found: dict[str, Found] = {}
+        failed: dict[str, psycopg.Error] = {}
+        try:
+            while waiting := [task for name, task in tasks.items() if name not in found | failed]:
+                left = None
+                if budget and any(passages for _, passages in found.values()):
+                    left = max(0, budget.lists - (time.perf_counter() - stages.started))
+                done, _ = await asyncio.wait(
+                    waiting, timeout=left, return_when=asyncio.FIRST_COMPLETED
+                )
+                if not done:
+                    break
+                for name, task in tasks.items():
+                    if task not in done:
+                        continue
+                    try:
+                        found[name] = task.result()
+                    except psycopg.Error as error:  # An empty pool is one too.
+                        if budget is None:
+                            raise
+                        failed[name] = error
+        finally:
+            for task in tasks.values():
+                self._stop(task)
+        if failed and not any(passages for _, passages in found.values()):
+            raise next(iter(failed.values()))
+        for name in tasks.keys() - found.keys():
+            error = failed.get(name)
+            slow = error is None or isinstance(error, psycopg.errors.QueryCanceled)
+            stages.leave_out(name, "slow" if slow else "error")
+            found[name] = (None, [])
+        return found
+
+    def _stop(self, task: asyncio.Task[Found]) -> None:
+        """Cancel without waiting: psycopg first asks PostgreSQL to stop, which may take a while."""
+        if task.done():
+            if not task.cancelled():
+                task.exception()  # Seen, so asyncio does not complain about it.
+            return
+        task.cancel()
+        self._stopping.add(task)
+        task.add_done_callback(self._stopping.discard)
 
     async def _current_statistics(self, connection: psycopg.AsyncConnection) -> Statistics:
         now = time.monotonic()
@@ -282,17 +356,15 @@ class SearchEngine:
         stages: _Stages,
         statistics: Statistics,
         allowed: Sequence[str] | None,
-    ) -> list[ScoredPassage]:
+    ) -> Found:
         with stages("words"):
             async with self._pool.connection() as connection:
                 rows = await search_words(
                     connection, query.text, statistics, query.filters, allowed, PASSAGES_PER_LIST
                 )
-        return [ScoredPassage(*row) for row in rows]
+        return None, [ScoredPassage(*row) for row in rows]
 
-    async def _vectors(
-        self, query: Query, stages: _Stages, allowed: Sequence[str] | None
-    ) -> tuple[Index, list[ScoredPassage]]:
+    async def _vectors(self, query: Query, stages: _Stages, allowed: Sequence[str] | None) -> Found:
         # The version is chosen once. The model and the table both follow from it, so a search
         # during a switch is answered by the old version or the new one, and never by a mixture.
         index = await self._choose_index(query.index)
@@ -321,6 +393,33 @@ class SearchEngine:
             raise UnknownIndexError(f"index version {version_id} is not ready")
         return chosen
 
+    async def _rerank_in_time(
+        self, query: Query, stages: _Stages, passages: list[ScoredPassage]
+    ) -> list[ScoredPassage]:
+        """Re-rank, or with a budget keep the merged order when that would take too long."""
+        skipped = ""
+        left = None
+        if query.budget:
+            left = query.budget.rerank - (time.perf_counter() - stages.started)
+            if self._reranks > 1:
+                skipped = "busy"
+            elif left <= 0:
+                skipped = "slow"
+        if not skipped:
+            try:
+                async with asyncio.timeout(left):
+                    passages = await self._rerank(query, stages, passages)
+            except (TimeoutError, psycopg.Error) as error:
+                if query.budget is None:
+                    raise
+                slow = isinstance(error, TimeoutError | psycopg.errors.QueryCanceled)
+                skipped = "slow" if slow else "error"
+        if skipped:
+            stages.leave_out("rerank", skipped)
+        stages.note("search.rerank.skipped", bool(skipped))
+        self.reranks.add(1, {"search.reranked": not skipped, "search.rerank.skip_reason": skipped})
+        return passages
+
     async def _rerank(
         self, query: Query, stages: _Stages, passages: Sequence[ScoredPassage]
     ) -> list[ScoredPassage]:
@@ -344,10 +443,15 @@ class SearchEngine:
             async with self._pool.connection() as connection:
                 texts = await _texts(connection, [passage.id for passage in candidates])
             candidates = [passage for passage in candidates if passage.id in texts]
-            async with self._rerank_turn:
-                scores = await asyncio.to_thread(
+            await self._rerank_turn.acquire()
+            scoring = asyncio.ensure_future(
+                asyncio.to_thread(
                     self._reranker.score, query.text, [texts[p.id] for p in candidates]
                 )
+            )
+            # A thread cannot be stopped. Whoever gives up on it leaves, and the turn ends with it.
+            scoring.add_done_callback(lambda _: self._rerank_turn.release())
+            scores = await asyncio.shield(scoring)
         ranked = [
             ScoredPassage(passage.id, passage.place_id, score)
             for passage, score in zip(candidates, scores, strict=True)

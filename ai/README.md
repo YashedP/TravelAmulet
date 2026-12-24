@@ -56,6 +56,9 @@ answer; it means something else in every version. `stage_seconds` says where the
 | 503 | No database, no active index, or an index whose model is not in the image |
 | 504 | Longer than `SEARCH_TIMEOUT_SECONDS` |
 
+This endpoint gives a whole search or an error. Inside an answer, a stage that is slow is
+[left out](../docs/answering.md#when-a-part-of-the-search-is-slow) instead, and counted in `travelamulet.search.left_out`.
+
 Passages in `passage_flags` are never found: [`docs/search-data.md`](../docs/search-data.md#text-that-speaks-to-a-model).
 
 Every stage (`limits`, `embed`, `words`, `vectors`, `merge`, `rerank`, `load`) is a span below the

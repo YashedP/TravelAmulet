@@ -5,6 +5,7 @@ import asyncio
 import hashlib
 import json
 import socket
+import time
 from collections.abc import Awaitable, Callable, Collection, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -24,7 +25,7 @@ from psycopg_pool import AsyncConnectionPool
 from travelamulet_ai import index_versions as iv
 from travelamulet_ai.app import create_app
 from travelamulet_ai.embedding import DEFAULT_MODEL, Model
-from travelamulet_ai.search.engine import Query, SearchEngine, Version
+from travelamulet_ai.search.engine import Budget, Query, Result, SearchEngine, Version
 from travelamulet_ai.search.filters import Filters, UnknownRegionError, allowed_places
 from travelamulet_ai.search.ranking import ScoredPassage, fuse, group_by_place
 from travelamulet_ai.search.words import (
@@ -109,6 +110,7 @@ class PrefersDeserts:
 def world(database: psycopg.Connection, monkeypatch: pytest.MonkeyPatch) -> psycopg.Connection:
     # In eight articles every word is common, so each one has to be enough alone.
     monkeypatch.setattr("travelamulet_ai.search.words.RARE_WORD", 1)
+    monkeypatch.setattr("travelamulet_ai.search.words.MOST_CANDIDATES", len(WORLD))
     ids = {title: f"wv-{number}" for number, (title, *_) in enumerate(WORLD)}
     for number, (title, kind, template, parent, passages) in enumerate(WORLD):
         place = ids[title]
@@ -214,8 +216,18 @@ def test_a_place_takes_the_score_of_its_best_passage() -> None:
 def test_rare_words_and_unusual_pairs_choose_the_candidates() -> None:
     share = {"shoebill": 0.0005, "snorkel": 0.0012, "calm": 0.01, "beach": 0.2, "town": 0.5}
     assert _candidates(share) == "'shoebill' | ('snorkel' & 'calm') | ('snorkel' & 'beach')"
-    # Neither word is unusual, and nor are both together.
-    assert _candidates({"beach": 0.2, "town": 0.5}) == "'beach'"
+    # Neither word is unusual, and nor are both together. Together they are still rarer than alone.
+    assert _candidates({"beach": 0.2, "town": 0.5}) == "('beach' & 'town')"
+    assert _candidates({"beach": 0.2}) == "'beach'"
+
+
+def test_a_question_reads_a_limited_number_of_candidates() -> None:
+    # Each pair alone is expected in 0.4% of the passages, and there are fifteen.
+    share = dict.fromkeys(("bus", "train", "car", "rain", "old", "easi"), 0.063)
+    assert _candidates(share).count("&") == 2
+    # Many rare pairs, as in a question of 400 characters.
+    share = {f"word{number}": 0.016 for number in range(30)}
+    assert _candidates(share).count("&") == 39
 
 
 def test_a_word_outside_the_statistics_counts_as_rare() -> None:
@@ -559,7 +571,7 @@ def test_a_crowded_reranker_is_skipped_when_asked(
                 TracerProvider(),
                 MeterProvider(metric_readers=[metrics]),
             )
-            query = Query("coral reef", rerank_only_if_free=True)
+            query = Query("coral reef", budget=Budget(lists=60, rerank=60))
             searches = [asyncio.create_task(engine.search(query)) for _ in range(6)]
             # Two hold the re-ranker, so only the four that skip it can end.
             for finished in range(4):
@@ -585,6 +597,176 @@ def test_a_crowded_reranker_is_skipped_when_asked(
         assert counted == {(True, ""): 2, (False, "busy"): 4}
 
     asyncio.run(run())
+
+
+async def stuck(*_: object) -> list[tuple[str, str, float]]:
+    await asyncio.sleep(60)
+    return []
+
+
+async def broken(*_: object) -> list[tuple[str, str, float]]:
+    raise psycopg.errors.OutOfMemory("a query wanted too much")
+
+
+async def empty(*_: object) -> list[tuple[str, str, float]]:
+    return []
+
+
+async def stopped(*_: object) -> list[tuple[str, str, float]]:
+    raise psycopg.errors.QueryCanceled("canceling statement due to statement timeout")
+
+
+class SlowToRank(PrefersDeserts):
+    """It cannot be stopped, like the real one."""
+
+    def __init__(self, seconds: float) -> None:
+        super().__init__()
+        self.seconds = seconds
+
+    def score(self, question: str, texts: Sequence[str]) -> list[float]:
+        time.sleep(self.seconds)
+        return super().score(question, texts)
+
+
+def search_with(
+    connection: psycopg.Connection, query: Query, reranker: PrefersDeserts | None = None
+) -> tuple[Result, dict[tuple[str, str], int]]:
+    """One search, and what the metric says was left out."""
+    metrics = InMemoryMetricReader()
+
+    async def run() -> Result:
+        async with AsyncConnectionPool(dsn(connection), max_size=8, open=False) as pool:
+            engine = SearchEngine(
+                pool,
+                Shelf(WordCounter()),
+                reranker or PrefersDeserts(),
+                TracerProvider(),
+                MeterProvider(metric_readers=[metrics]),
+            )
+            async with asyncio.timeout(5):
+                return await engine.search(query)
+
+    result = asyncio.run(run())
+    data = metrics.get_metrics_data()
+    counted = {
+        (point.attributes["search.stage"], point.attributes["search.left_out.reason"]): point.value
+        for resource in data.resource_metrics
+        for scope in resource.scope_metrics
+        for metric in scope.metrics
+        if metric.name == "travelamulet.search.left_out"
+        for point in metric.data.data_points
+    }
+    return result, counted
+
+
+@pytest.mark.parametrize("stage", ["words", "vectors"])
+@pytest.mark.parametrize(
+    ("search", "reason"), [(stuck, "slow"), (stopped, "slow"), (broken, "error")]
+)
+def test_one_list_is_enough_when_the_other_does_not_come(
+    indexed: psycopg.Connection,
+    monkeypatch: pytest.MonkeyPatch,
+    stage: str,
+    search: Callable[..., object],
+    reason: str,
+) -> None:
+    monkeypatch.setattr(f"travelamulet_ai.search.engine.search_{stage}", search)
+    query = Query("coral reef", budget=Budget(lists=0.3))
+    result, counted = search_with(indexed, query)
+    assert "Reef Town" in [place.title for place in result.places]
+    assert result.left_out == {stage: reason}
+    assert counted == {(stage, reason): 1}
+    # What was left out is not re-used as the version of the index.
+    assert (result.index is None) == (stage == "vectors")
+
+
+def test_postgresql_stops_a_query_that_was_left_out(
+    indexed: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def sleeps(connection: psycopg.AsyncConnection, *_: object) -> list:
+        await connection.execute("SELECT pg_sleep(30)")
+        return []
+
+    monkeypatch.setattr("travelamulet_ai.search.engine.search_words", sleeps)
+
+    async def run() -> None:
+        async with AsyncConnectionPool(dsn(indexed), min_size=1, max_size=2, open=False) as pool:
+            engine = SearchEngine(
+                pool, Shelf(WordCounter()), PrefersDeserts(), TracerProvider(), MeterProvider()
+            )
+            # Two connections and three searches, so each one has to come back.
+            for _ in range(3):
+                async with asyncio.timeout(5):
+                    result = await engine.search(Query("reef", budget=Budget(lists=0.3)))
+                assert result.left_out == {"words": "slow"}
+            if engine._stopping:
+                await asyncio.wait(engine._stopping, timeout=5)
+
+    asyncio.run(run())
+    running = indexed.execute(
+        "SELECT count(*) FROM pg_stat_activity WHERE query LIKE '%pg_sleep(30)%' "
+        "AND state = 'active' AND pid <> pg_backend_pid()"
+    ).fetchone()
+    assert running == (0,)
+
+
+def test_a_slow_list_is_waited_for_when_the_other_found_nothing(
+    indexed: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def slow(*args: object) -> object:
+        await asyncio.sleep(0.4)
+        return await search_words(*args)  # type: ignore[arg-type]
+
+    monkeypatch.setattr("travelamulet_ai.search.engine.search_words", slow)
+    monkeypatch.setattr("travelamulet_ai.search.engine.search_vectors", empty)
+    result, counted = search_with(indexed, Query("coral reef", budget=Budget(lists=0.1)))
+    assert result.places
+    assert (result.left_out, counted) == ({}, {})
+
+
+def test_a_search_with_nothing_to_show_is_an_error(
+    indexed: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("travelamulet_ai.search.engine.search_words", broken)
+    monkeypatch.setattr("travelamulet_ai.search.engine.search_vectors", empty)
+    with pytest.raises(psycopg.errors.OutOfMemory):
+        search_with(indexed, Query("coral reef", budget=Budget(lists=0.1)))
+
+
+def test_without_a_budget_a_search_is_whole_or_an_error(
+    indexed: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("travelamulet_ai.search.engine.search_words", broken)
+    with pytest.raises(psycopg.errors.OutOfMemory):
+        search_with(indexed, Query("coral reef"))
+
+
+def test_a_slow_reranker_is_left_out(indexed: psycopg.Connection) -> None:
+    budget = Budget(lists=60, rerank=0.5)
+    result, counted = search_with(indexed, Query("coral reef", budget=budget), SlowToRank(1.5))
+    merged, _ = search_with(indexed, Query("coral reef", version=Version.HYBRID))
+    assert [p.id for p in result.places] == [p.id for p in merged.places]
+    assert result.left_out == {"rerank": "slow"}
+    assert counted == {("rerank", "slow"): 1}
+
+
+def test_no_time_is_left_for_the_reranker(indexed: psycopg.Connection) -> None:
+    reranker = PrefersDeserts()
+    result, _ = search_with(indexed, Query("reef", budget=Budget(rerank=0)), reranker)
+    assert result.places
+    assert result.left_out == {"rerank": "slow"}
+    assert not reranker.seen
+
+
+def test_a_broken_reranking_keeps_the_merged_order(
+    indexed: psycopg.Connection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("travelamulet_ai.search.engine._texts", broken)
+    result, _ = search_with(indexed, Query("coral reef", budget=Budget()))
+    assert result.places
+    assert result.left_out == {"rerank": "error"}
+    with pytest.raises(psycopg.errors.OutOfMemory):
+        search_with(indexed, Query("coral reef"))
 
 
 def events_of(text: str) -> list[tuple[str, dict]]:

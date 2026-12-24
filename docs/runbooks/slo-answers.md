@@ -10,6 +10,8 @@ order: 2
 
 **What it means.** 95% of questions should show their first places within 3 seconds. A failed answer counts as late.
 
+Failed questions raise [an alert of their own](questions-failed.md) much earlier: this one needs 30% to 72% bad ones.
+
 **What the visitor sees.** The table of places stays empty for longer than usual, or "could not be loaded".
 
 ## First Checks

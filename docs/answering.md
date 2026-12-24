@@ -306,9 +306,27 @@ the time to the places and of each step, and why answers were declined.
 
 - **Claims are not on it yet.** `travelamulet_answer_claims_total` (`travelamulet_claim_result`: `verified`, or why a
   claim was dropped) has no series before a model writes. Add its panels at the launch.
-- **Skipped re-ranking** is `search.rerank.skipped` on the span `search`. In the metrics, compare
-  `travelamulet_search_stage_duration_seconds_count{search_stage="rerank"}` with
-  `travelamulet_search_duration_seconds_count`: `search_version` says `hybrid_rerank` either way.
+- **What a search left out** is `search.words.left_out`, `search.vectors.left_out`, or `search.rerank.left_out` on the span
+  `search`, with the reason. In the metrics it is `travelamulet_search_left_out_total` by `search_stage` and
+  `search_left_out_reason`.
+
+## When A Part Of The Search Is Slow
+
+On 24 December 2026 three of eleven real questions ended with nothing after five seconds. In each, vector search had been
+ready within half a second, and word search used up the time ([why](search-quality.md#five-seconds-for-a-word-search)). Now a part that is slow is left out:
+
+| Part | Left out | The visitor gets | Reason |
+| --- | --- | --- | --- |
+| Word search or vector search | 1.5 seconds after the search began, when the other one found something. Or when it fails | The places of the other one, and `partial: true` | `slow`, `error` |
+| Re-ranking | 2.8 seconds after the search began, or when two others are in line for it. Or when it fails | The merged order | `slow`, `busy`, `error` |
+
+- **Only when there is something to show without it.** If the other list is empty or not there, the search waits on. After
+  five seconds with nothing it is an `error` with `timeout`.
+- **1.5 and 2.8** leave room for the target of 3 seconds: re-ranking takes about one. An ordinary search needs neither.
+- **Limits, flags, and the texts are never left out.** Without them an answer could break the question's limits, or show a passage that speaks to a model.
+- **`POST /v1/search` leaves nothing out.** The scoring command uses it, and a measurement must not mix whole searches with partial ones.
+- **A re-ranking that was given up runs on** in its thread and keeps its turn, because a thread cannot be stopped.
+- The numbers are `Budget` in `search/engine.py`.
 
 ## When I Would Not Build This
 
