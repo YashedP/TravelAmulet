@@ -66,17 +66,17 @@ On 23 December 2026, on the cluster, during the first hours of operation.
 
 | From an edit until search finds it | |
 | --- | --- |
-| Two hours without tests, 20:58 to 22:59 UTC | 31 edits of 19 articles. **Half within 8 seconds, 95% within 19, the slowest 24** |
-| Where that time goes, on average | 3.5 s until Wikimedia's feed brings it, 0.3 s to fetch and store it, 4.6 s for the outbox, a worker's start, and the model |
+| Four hours without tests, 20:58 to 01:08 UTC | 61 changes. **Half within 7 seconds, 95% within 16, the slowest 24** |
+| Where that time goes, on average over the first two hours | 3.5 s until Wikimedia's feed brings it, 0.3 s to fetch and store it, 4.6 s for the outbox, a worker's start, and the model |
 | With the failure tests, 19:36 to 22:59 UTC | 42 edits. The slowest took 119 seconds: PostgreSQL was down |
-| Complete? | Wikivoyage's own list had 46 edits since the start. All 46 are here |
+| Complete? | Wikivoyage's own list had 76 edits in the first six hours. All 76 are here |
 
 A quiet evening before a holiday: about 15 edits an hour. The target is 10 minutes.
 
 | The whole feed | |
 | --- | --- |
 | Events | 41 a second over 3 h 40 min, so about 3.5 million a day |
-| `wiki.edits` on disk | 225 bytes an event, compressed. 124 MB after 3 h 45 min, so **about 0.8 GB for a day**, of 3.2 allowed. A full day was not measured |
+| `wiki.edits` on disk | 225 bytes an event, compressed. 187 MB after 5 h 54 min, so **about 0.8 GB for a day**, of 3.2 allowed. A full day was not measured |
 | Kafka's other topics | 35 MB, most of it the places of the consumers |
 
 | Memory, MiB | Highest seen in 4 hours | Limit | Node |
@@ -142,7 +142,7 @@ Wikimedia's artificial "canary" events.
 1. Every event carries an id, and the feed continues from the one it gets as `Last-Event-ID`. It
    remembers at least a week. The id is a time in milliseconds, and events can share one, so the
    reader asks for five seconds before the last event. Without that, one event was skipped at one
-   of the first nine reconnects.
+   of the first nine reconnects. With it, none was at the next 13.
 2. Every five seconds the reader waits until Kafka has acknowledged everything, and then saves
    the id of five seconds before in the table `stream_positions`. So the saved place is never
    ahead of Kafka, not even when a power cut takes what was not on the disk yet.
