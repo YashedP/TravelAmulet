@@ -1,0 +1,18 @@
+# For the telemetry stack only (deploy/platform/telemetry/cluster-config.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudflared-metrics
+  labels:
+    app.kubernetes.io/name: cloudflared
+spec:
+  clusterIP: None
+  # A tunnel that has lost its connections is not ready, and that is when its
+  # numbers matter.
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: cloudflared
+  ports:
+    - name: metrics
+      port: 2000
+      targetPort: metrics
