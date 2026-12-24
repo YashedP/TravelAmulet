@@ -26,7 +26,7 @@ above the line there too, but so few questions cannot rule out a value just unde
 - **Questions:** 100 development questions, 84 of them with a good answer. The other 50 are held
   out. [`evals/README.md`](../evals/README.md) says how they were made.
 - **Labels:** the original ones, and the original ones plus 2,421 pooled judgments. Every place in
-  the top 10 of anything compared on this page was judged, with one rubric.
+  the top 10 of anything compared on this page was judged, with one rubric. MiniLM is the exception.
 - **Matches:** *strict* counts only the labelled article. *Family* also counts its direct parent
   and direct children.
 - **Ranges** are 95% bootstrap intervals over the questions. Two versions answer the same questions,
@@ -195,6 +195,20 @@ the unlabelled places of both were judged.
 | Vector index | 450 MB | about 800 MB (estimate) | 1.8 times |
 | Model file | 66 MB | 218 MB | 3.3 times |
 | Speed on the Mac | 188 passages per second | 57 passages per second | 36 minutes against 2 hours |
+
+**Other small models,** on 24 December 2026, with 403,818 passages, the same exact search, and 325 more judgments:
+
+| Strict match | `bge-small-en-v1.5` | `snowflake-arctic-embed-s` | `all-MiniLM-L6-v2` |
+| --- | --- | --- | --- |
+| Hit at 10, original | 85% | 82% | 76% |
+| Hit at 10, pooled | 89% | 94% | 85% |
+| nDCG at 10, original | 0.27 | 0.30 | 0.22 |
+| nDCG at 10, pooled | 0.36 | 0.38 | 0.28 |
+| Places in the top 10 not judged | 0 | 0 | 347 |
+
+Arctic is ahead by less than the questions can prove: +5 points (-4 to +13) and +0.02 (-0.02 to +0.06). MiniLM is
+clearly behind on the original labels too, so its places were not judged. On the cluster, with word search and re-ranking, [it is a
+tie](model-switch.md#which-model).
 
 **Stay with the small model.** The larger one finds slightly more good places, and nothing else is
 clearly better. Its index would be twice the 384 MB of shared buffers, and close to the 1 GiB limit

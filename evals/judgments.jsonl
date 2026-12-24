@@ -1,5 +1,6 @@
 {"id": "act-001", "title": "Ang Thong National Marine Park", "grade": 0}
 {"id": "act-001", "title": "Bogor Raya", "grade": 0}
+{"id": "act-001", "title": "Botolan", "grade": 0}
 {"id": "act-001", "title": "Cat Tien National Park", "grade": 0}
 {"id": "act-001", "title": "Catalonia", "grade": 0}
 {"id": "act-001", "title": "Climbing Mount Semeru", "grade": 0}
@@ -16,6 +17,7 @@
 {"id": "act-001", "title": "Mount Kinabalu", "grade": 0}
 {"id": "act-001", "title": "Mount Merbabu National Park", "grade": 0}
 {"id": "act-001", "title": "Muang Ngoi Neua", "grade": 0}
+{"id": "act-001", "title": "Pangmapha", "grade": 0}
 {"id": "act-001", "title": "Sabah", "grade": 0}
 {"id": "act-001", "title": "Saraburi", "grade": 0}
 {"id": "act-001", "title": "Serra de Montsant Natural Park", "grade": 0}
@@ -24,20 +26,29 @@
 {"id": "act-001", "title": "Southern Mountains", "grade": 0}
 {"id": "act-001", "title": "Thailand", "grade": 1, "section": "Do > Outdoors", "quote": "The limestone cliffs of Rai Leh are among the best in the world for rock-climbing."}
 {"id": "act-001", "title": "The Horseshoe", "grade": 0}
+{"id": "act-001", "title": "Vang Vieng", "grade": 0}
 {"id": "act-002", "title": "Arrecifes de Cozumel National Park", "grade": 0}
 {"id": "act-002", "title": "Baja Whale Trail", "grade": 1, "section": "Humpback Whales, Whale Sharks and Vaquitas in the lower Gulf of California", "quote": "that most of the \"whale\" tours in La Paz don't actually go anywhere the whales live, they take you to places where you can see and swim with Whale Sharks."}
 {"id": "act-002", "title": "Bimini", "grade": 0}
 {"id": "act-002", "title": "Churchill", "grade": 0}
+{"id": "act-002", "title": "Dauin", "grade": 0}
 {"id": "act-002", "title": "Derawan", "grade": 0}
+{"id": "act-002", "title": "Diving in Saipan", "grade": 0}
 {"id": "act-002", "title": "Diving in Thailand", "grade": 0}
+{"id": "act-002", "title": "Fernandina", "grade": 0}
 {"id": "act-002", "title": "Gili Air", "grade": 0}
 {"id": "act-002", "title": "Inopacan", "grade": 0}
+{"id": "act-002", "title": "Ko Lipe", "grade": 1, "section": "Do > Diving and snorkeling", "quote": "You can see sharks, whale sharks, and manta rays."}
 {"id": "act-002", "title": "Ko Phi Phi", "grade": 0}
 {"id": "act-002", "title": "Las Terrenas", "grade": 0}
 {"id": "act-002", "title": "Ma'alaea", "grade": 0}
 {"id": "act-002", "title": "Maui", "grade": 0}
+{"id": "act-002", "title": "Padang Bai", "grade": 0}
+{"id": "act-002", "title": "Perhentian Islands", "grade": 0}
+{"id": "act-002", "title": "Roatán", "grade": 0}
 {"id": "act-002", "title": "Shark Bay", "grade": 0}
 {"id": "act-002", "title": "Tanzania", "grade": 1, "section": "See > Islands", "quote": "You may also get to swim with whale sharks, as this is one of the few areas in the world where they congregate annually."}
+{"id": "act-002", "title": "Tioman", "grade": 0}
 {"id": "act-002", "title": "Île Sainte-Marie", "grade": 0}
 {"id": "act-003", "title": "Butogota", "grade": 1, "section": "See", "quote": "Wonderful scenery Lush tea plantations The incredible mountain gorillas in Bwindi Impenetrable National Park"}
 {"id": "act-003", "title": "Dzanga-Sangha Special Reserve", "grade": 0}
@@ -62,7 +73,9 @@
 {"id": "act-004", "title": "Cyangugu", "grade": 0}
 {"id": "act-004", "title": "Dzanga-Sangha Special Reserve", "grade": 0}
 {"id": "act-004", "title": "El Triunfo Biosphere Reserve", "grade": 0}
+{"id": "act-004", "title": "Everglades National Park", "grade": 0}
 {"id": "act-004", "title": "Gabon", "grade": 0}
+{"id": "act-004", "title": "Guinea-Bissau", "grade": 1, "section": "See", "quote": "Cantanhez Natural Park, where, with a bit of luck, you can see chimpanzees."}
 {"id": "act-004", "title": "Guinee Forestiere", "grade": 1, "section": "See", "quote": "Wild chimpanzees at I.R.E.B."}
 {"id": "act-004", "title": "Hartebeespoort", "grade": 0}
 {"id": "act-004", "title": "Hlane Royal National Park", "grade": 0}
@@ -70,17 +83,22 @@
 {"id": "act-004", "title": "Kenya", "grade": 0}
 {"id": "act-004", "title": "Kruger National Park", "grade": 0}
 {"id": "act-004", "title": "Laikipia", "grade": 0}
+{"id": "act-004", "title": "Los Cristianos", "grade": 0}
 {"id": "act-004", "title": "Mpumalanga", "grade": 0}
+{"id": "act-004", "title": "Mungo National Park", "grade": 0}
 {"id": "act-004", "title": "Ol Pejeta Conservancy", "grade": 0}
 {"id": "act-004", "title": "Pointe-Noire", "grade": 0}
+{"id": "act-004", "title": "Salemata", "grade": 1, "section": "Understand", "quote": "The local campsite manager, Gilbert, serves as a chimpanzee guide."}
 {"id": "act-004", "title": "Sapo National Park", "grade": 1, "section": "Do", "quote": "Primate and wildlife tracking: Set out on multi-day walking treks led by experienced FDA rangers to detect signs of chimpanzee nesting sites, fresh pygmy hippo tracks, and elephant dung."}
 {"id": "act-004", "title": "Uganda", "grade": 1, "section": "See", "quote": "While good birding options can be found in most of the national parks, Kibale Forest National Park is an especially good pick and also famous for its chimpanzee tracking."}
 {"id": "act-004", "title": "Volcanoes National Park", "grade": 0}
+{"id": "act-004", "title": "Walt Disney World/Animal Kingdom", "grade": 0}
 {"id": "act-004", "title": "Wartrail and New England", "grade": 0}
 {"id": "act-004", "title": "Western Kenya", "grade": 0}
 {"id": "act-004", "title": "Western Uganda", "grade": 1, "section": "Other destinations", "quote": "Lake Bunyonyi - pretty lake with several tiny islands Lake Mburo National Park Kibale Forest National Park near the town of Fort Portal is famed for chimpanzee tracking and is highly recommended."}
 {"id": "act-005", "title": "Arusha", "grade": 0}
 {"id": "act-005", "title": "Barbilla National Park", "grade": 0}
+{"id": "act-005", "title": "Bettendorf", "grade": 0}
 {"id": "act-005", "title": "Black Canyon of the Gunnison National Park", "grade": 0}
 {"id": "act-005", "title": "Bonthe", "grade": 0}
 {"id": "act-005", "title": "Buffalo National River", "grade": 0}
@@ -91,12 +109,16 @@
 {"id": "act-005", "title": "Drumheller", "grade": 0}
 {"id": "act-005", "title": "Edgeley", "grade": 0}
 {"id": "act-005", "title": "Folkston", "grade": 0}
+{"id": "act-005", "title": "Fort Lauderdale", "grade": 0}
 {"id": "act-005", "title": "Gautier", "grade": 0}
 {"id": "act-005", "title": "Goondiwindi", "grade": 0}
 {"id": "act-005", "title": "Grand Canyon", "grade": 0}
 {"id": "act-005", "title": "Greater New Orleans", "grade": 0}
 {"id": "act-005", "title": "Guigang", "grade": 0}
+{"id": "act-005", "title": "Haiku", "grade": 0}
 {"id": "act-005", "title": "Hayle", "grade": 0}
+{"id": "act-005", "title": "Horicon Marsh", "grade": 0}
+{"id": "act-005", "title": "Isla Contoy", "grade": 0}
 {"id": "act-005", "title": "Knysna", "grade": 0}
 {"id": "act-005", "title": "Ko Phi Phi", "grade": 0}
 {"id": "act-005", "title": "Kruger National Park", "grade": 0}
@@ -108,7 +130,10 @@
 {"id": "act-005", "title": "Murray Sunset National Park", "grade": 0}
 {"id": "act-005", "title": "North Shore (Massachusetts)", "grade": 0}
 {"id": "act-005", "title": "Pilanesberg National Park", "grade": 0}
+{"id": "act-005", "title": "Punta Allen", "grade": 0}
+{"id": "act-005", "title": "Rio Grande Valley", "grade": 0}
 {"id": "act-005", "title": "Rosebery", "grade": 0}
+{"id": "act-005", "title": "Santa Cruz (Laguna)", "grade": 0}
 {"id": "act-005", "title": "Shai Hills Resource Reserve", "grade": 0}
 {"id": "act-005", "title": "Tokyo Disney Resort", "grade": 0}
 {"id": "act-006", "title": "Agulhas National Park", "grade": 0}
@@ -120,7 +145,9 @@
 {"id": "act-006", "title": "Chiricahua National Park", "grade": 0}
 {"id": "act-006", "title": "Cirque de Mafate", "grade": 0}
 {"id": "act-006", "title": "Colonia Carlos Pellegrini", "grade": 0}
+{"id": "act-006", "title": "Corcovado National Park", "grade": 0}
 {"id": "act-006", "title": "Cueva de los Guacharos National Natural Park", "grade": 0}
+{"id": "act-006", "title": "Cuyabeno Wildlife Reserve", "grade": 2, "section": "Understand", "quote": "About 550 bird species, 12000 plant species, 350 fish species and many insects, mammals and reptiles call Cuyabeno home."}
 {"id": "act-006", "title": "DeLeon Springs", "grade": 0}
 {"id": "act-006", "title": "El Impenetrable National Park", "grade": 0}
 {"id": "act-006", "title": "El Rey National Park", "grade": 0}
@@ -141,6 +168,7 @@
 {"id": "act-006", "title": "Pantanal Matogrossense National Park", "grade": 0}
 {"id": "act-006", "title": "Perito Moreno National Park", "grade": 0}
 {"id": "act-006", "title": "Peru", "grade": 0}
+{"id": "act-006", "title": "Piedras Blancas National Park", "grade": 0}
 {"id": "act-006", "title": "Pinnacles National Park", "grade": 0}
 {"id": "act-006", "title": "Pululahua Geobotanical Reserve", "grade": 0}
 {"id": "act-006", "title": "Puracé National Natural Park", "grade": 0}
@@ -187,6 +215,7 @@
 {"id": "act-008", "title": "Mielno", "grade": 0}
 {"id": "act-008", "title": "New York City", "grade": 0}
 {"id": "act-008", "title": "Oxford", "grade": 0}
+{"id": "act-008", "title": "Piran", "grade": 0}
 {"id": "act-008", "title": "Poznań", "grade": 0}
 {"id": "act-008", "title": "Santa Maria del Camí", "grade": 0}
 {"id": "act-008", "title": "Skopje", "grade": 0}
@@ -223,6 +252,7 @@
 {"id": "act-009", "title": "Polynesia", "grade": 1, "section": "Do", "quote": "While most of Polynesia saw little action during the Second World War (unlike neighboring Melanesia and Micronesia), there are still wrecks to be found."}
 {"id": "act-009", "title": "Puerto Escondido", "grade": 0}
 {"id": "act-009", "title": "Rabaul", "grade": 2, "section": "Do", "quote": "Apart from incredible coral and fish there are numerous sunken WWII Japanese battleships to explore."}
+{"id": "act-009", "title": "Raja Ampat", "grade": 0}
 {"id": "act-009", "title": "Seal Rocks", "grade": 0}
 {"id": "act-009", "title": "Seattle/West", "grade": 0}
 {"id": "act-009", "title": "Sinai", "grade": 0}
@@ -236,6 +266,8 @@
 {"id": "act-012", "title": "Indiana Dunes National Park", "grade": 0}
 {"id": "act-012", "title": "K'gari", "grade": 0}
 {"id": "act-012", "title": "Liwa Oasis", "grade": 0}
+{"id": "act-012", "title": "Merzouga", "grade": 0}
+{"id": "act-012", "title": "Mishawaka", "grade": 0}
 {"id": "act-012", "title": "Namib-Naukluft National Park", "grade": 0}
 {"id": "act-012", "title": "Oregon Coast", "grade": 1, "section": "Do", "quote": "Rent a sandboard in Florence and ride the slopes of the dunes."}
 {"id": "act-012", "title": "Permian Basin", "grade": 1, "section": "Other destinations", "quote": "Almost 4000 acres of dunes up to 70 feet high, with hiking, horse and camel riding, picnic spots and sand surfing."}
@@ -245,7 +277,9 @@
 {"id": "act-013", "title": "Ada (Ghana)", "grade": 2, "section": "Go next", "quote": "Turtle Tour: Join a night turtle tour along the beach with the Wildlife Division."}
 {"id": "act-013", "title": "Canaveral National Seashore", "grade": 2, "section": "See", "quote": "park visitors an opportunity to learn about sea turtles and the role that the National Park Service plays in their conservation as well as the possibility of watching turtles nest and lay eggs."}
 {"id": "act-013", "title": "Culebra", "grade": 1, "section": "Do", "quote": "Returning to the island to lay their eggs, Hawksbill, Leatherback, and Green sea turtles can be observed by beachgoers in the dark of night so long as their direct nesting sites are left undisturbed."}
+{"id": "act-013", "title": "El Paredón", "grade": 0}
 {"id": "act-013", "title": "Isle of Palms", "grade": 0}
+{"id": "act-013", "title": "Jomalig", "grade": 1, "section": "Do", "quote": "Sea turtles regularly lay eggs in the island on different times of the year."}
 {"id": "act-013", "title": "Khao Lampi-Hat Thai Mueang National Park", "grade": 2, "section": "Do", "quote": "Join a park ranger for a night patrol to find sea turtle nests and help with egg relocation."}
 {"id": "act-013", "title": "Kiawah Island", "grade": 0}
 {"id": "act-013", "title": "Mesoamerican Barrier Reef", "grade": 0}
@@ -253,15 +287,20 @@
 {"id": "act-013", "title": "Naozhou Island", "grade": 0}
 {"id": "act-013", "title": "Nosy Tanikely", "grade": 0}
 {"id": "act-013", "title": "Patara", "grade": 0}
+{"id": "act-013", "title": "Patnanungan", "grade": 1, "section": "Do", "quote": "Sea turtles regularly lay eggs in the island on different times of the year."}
 {"id": "act-013", "title": "Puerto Escondido", "grade": 2, "section": "Do > Other activities", "quote": "Regardless of your tour operator, you will be escorted by a friendly but watchful local guide."}
 {"id": "act-013", "title": "Puerto Vallarta", "grade": 1, "section": "Do > Wildlife", "quote": "Turtle-watching & repatriation: Some tour companies offer educational programs combined with hands-on activities to help save Mexico’s turtles."}
 {"id": "act-013", "title": "Queensland", "grade": 1, "section": "See > Nesting Sea Turtles", "quote": "The Turtle Nesting and Hatching season is an amazing experience and visitors to Queensland will find opportunities to witness these nocturnal events in a controlled environment at a number of island and mainland locations."}
 {"id": "act-013", "title": "San Narciso", "grade": 0}
+{"id": "act-013", "title": "San Narciso (Zambales)", "grade": 1, "section": "Do", "quote": "The center secures the eggs from laying until hatching and release, with visitors allowed to explore and participate in the activities."}
 {"id": "act-013", "title": "Sandakan", "grade": 0}
 {"id": "act-013", "title": "Trinidad and Tobago", "grade": 1, "section": "See", "quote": "Tours are available from conservation groups."}
 {"id": "act-013", "title": "Western Galilee", "grade": 0}
+{"id": "act-013", "title": "Yakushima", "grade": 2, "section": "See", "quote": "Two ecotour centers offer guided tours:"}
 {"id": "act-013", "title": "Zakynthos", "grade": 0}
 {"id": "act-016", "title": "Aquismón", "grade": 0}
+{"id": "act-016", "title": "Calkini", "grade": 1, "section": "See", "quote": "It's a town of traditional weavers whose claim to fame is that they make the best woven hats in the Yucatan Peninsula."}
+{"id": "act-016", "title": "Campo Grande", "grade": 0}
 {"id": "act-016", "title": "Chiautempan", "grade": 1, "section": "Buy", "quote": "You can still find hand-woven artesanal textiles in local shops and Chiautempan is known for sarapes, blankets and similar products in colors and textures reminiscent of Saltillo."}
 {"id": "act-016", "title": "Chimayó", "grade": 0}
 {"id": "act-016", "title": "Cobán", "grade": 0}
@@ -283,6 +322,7 @@
 {"id": "act-016", "title": "Morocco", "grade": 0}
 {"id": "act-016", "title": "Na'in", "grade": 0}
 {"id": "act-016", "title": "Navajo Nation", "grade": 0}
+{"id": "act-016", "title": "Nicaragua", "grade": 0}
 {"id": "act-016", "title": "Panajachel", "grade": 0}
 {"id": "act-016", "title": "Panama", "grade": 0}
 {"id": "act-016", "title": "Panama City", "grade": 0}
@@ -290,6 +330,7 @@
 {"id": "act-016", "title": "Quito", "grade": 0}
 {"id": "act-016", "title": "Ranikhet", "grade": 0}
 {"id": "act-016", "title": "Salcajá", "grade": 0}
+{"id": "act-016", "title": "San Juan Chamula", "grade": 0}
 {"id": "act-016", "title": "Solola", "grade": 0}
 {"id": "act-016", "title": "Tarabuco", "grade": 1, "section": "Buy", "quote": "The market is an outstanding place to see and buy local textiles and other handicraft items."}
 {"id": "act-016", "title": "Temoaya", "grade": 2, "section": "Buy", "quote": "Observing and buying carpets from the weavers of Temoaya (80% of whom are women), who work with multicolored wool threads, is like watching the musicians of an orchestra follow the instructions of a powerful, invisible conductor"}
@@ -299,18 +340,23 @@
 {"id": "act-017", "title": "Anamur", "grade": 0}
 {"id": "act-017", "title": "Ankara", "grade": 0}
 {"id": "act-017", "title": "Arbanasi", "grade": 0}
+{"id": "act-017", "title": "Batumi", "grade": 0}
 {"id": "act-017", "title": "Berd", "grade": 0}
 {"id": "act-017", "title": "Birgi", "grade": 0}
 {"id": "act-017", "title": "Central Anatolia", "grade": 0}
+{"id": "act-017", "title": "Cilician Plains", "grade": 0}
 {"id": "act-017", "title": "Demir Hisar", "grade": 0}
 {"id": "act-017", "title": "Demre", "grade": 1, "section": "Do", "quote": "Lycian Way is a long-distance hiking trail from Fethiye to the hills above Antalya."}
 {"id": "act-017", "title": "Dârjiu", "grade": 1, "section": "Understand", "quote": "The commune is composed of two villages, Dârjiu (Székelyderzs) and Mujna (Székelymuzsna), both of which are on the route of the Via Transilvanica long-distance trail."}
 {"id": "act-017", "title": "Gaberoun", "grade": 0}
+{"id": "act-017", "title": "Istanbul", "grade": 0}
 {"id": "act-017", "title": "Istanbul/Kadıköy", "grade": 0}
 {"id": "act-017", "title": "Kadykchan", "grade": 0}
 {"id": "act-017", "title": "Kalkan", "grade": 1, "section": "Do", "quote": "Lycian Way is a long-distance hiking trail from Fethiye to Antalya."}
+{"id": "act-017", "title": "Karaisalı", "grade": 0}
 {"id": "act-017", "title": "Karkamış", "grade": 0}
 {"id": "act-017", "title": "Kayaköy", "grade": 0}
+{"id": "act-017", "title": "Kazbegi", "grade": 0}
 {"id": "act-017", "title": "Kaş", "grade": 1, "section": "Do", "quote": "Lycian Way is a long-distance hiking route along the Med coast."}
 {"id": "act-017", "title": "Kyubyume", "grade": 0}
 {"id": "act-017", "title": "Melnik", "grade": 0}
@@ -322,9 +368,11 @@
 {"id": "act-017", "title": "Scottish Borders", "grade": 0}
 {"id": "act-017", "title": "Sheki Region", "grade": 0}
 {"id": "act-017", "title": "Silk Road", "grade": 0}
+{"id": "act-017", "title": "Southeastern Anatolia", "grade": 0}
 {"id": "act-017", "title": "Southern Upland Way", "grade": 0}
 {"id": "act-017", "title": "Turkey", "grade": 1, "section": "Get around > On foot", "quote": "The oldest, and the most popular trail is the Lycian Way, which snakes its way over the mountains backing the Turquoise Coast in the southwest."}
 {"id": "act-017", "title": "Ushguli", "grade": 0}
+{"id": "act-017", "title": "Via Pontica", "grade": 0}
 {"id": "act-017", "title": "Zugdidi", "grade": 0}
 {"id": "act-017", "title": "Çanakkale", "grade": 0}
 {"id": "act-017", "title": "Çatalhöyük", "grade": 0}
@@ -345,6 +393,7 @@
 {"id": "act-019", "title": "Golan Heights", "grade": 1, "section": "See > Historic and other sights", "quote": "Quneitra is a ghost town, which was abandoned by the Syrians during the 1967 war and left in the no-man's-land ever since."}
 {"id": "act-019", "title": "Guanajuato (state)", "grade": 0}
 {"id": "act-019", "title": "Helper", "grade": 0}
+{"id": "act-019", "title": "Hurricane (Utah)", "grade": 0}
 {"id": "act-019", "title": "Innamincka", "grade": 0}
 {"id": "act-019", "title": "Kaiping", "grade": 2, "section": "See > Other sites", "quote": "The people of Dengbian Village (邓边村) gradually moved away to cities, leaving their village to be overgrown by trees and vines."}
 {"id": "act-019", "title": "Karakum", "grade": 0}
@@ -354,6 +403,7 @@
 {"id": "act-019", "title": "Loneliest Road in America", "grade": 0}
 {"id": "act-019", "title": "Lordsburg", "grade": 0}
 {"id": "act-019", "title": "Mexico City", "grade": 0}
+{"id": "act-019", "title": "Miami (Oklahoma)", "grade": 0}
 {"id": "act-019", "title": "Mineral de Pozos", "grade": 0}
 {"id": "act-019", "title": "Missoula", "grade": 0}
 {"id": "act-019", "title": "North America itineraries", "grade": 0}
@@ -364,12 +414,15 @@
 {"id": "act-019", "title": "Northern Saskatchewan", "grade": 0}
 {"id": "act-019", "title": "Oregon Trail", "grade": 0}
 {"id": "act-019", "title": "Oroville (Washington)", "grade": 0}
+{"id": "act-019", "title": "Patagonia (Arizona)", "grade": 0}
 {"id": "act-019", "title": "Peru", "grade": 0}
 {"id": "act-019", "title": "Radiator Springs", "grade": 0}
 {"id": "act-019", "title": "Route 66", "grade": 0}
 {"id": "act-019", "title": "Ruta de los Conventos del Popocatépetl", "grade": 0}
 {"id": "act-019", "title": "Santa Fe (New Mexico)", "grade": 0}
+{"id": "act-019", "title": "Sierra Vista", "grade": 0}
 {"id": "act-019", "title": "Southeast Arizona", "grade": 0}
+{"id": "act-019", "title": "Southwest New Mexico", "grade": 0}
 {"id": "act-019", "title": "State College", "grade": 0}
 {"id": "act-019", "title": "Thompson Springs", "grade": 0}
 {"id": "act-019", "title": "Tombstone", "grade": 0}
@@ -382,8 +435,10 @@
 {"id": "act-019", "title": "Yass", "grade": 0}
 {"id": "act-021", "title": "Ajai Game Reserve", "grade": 1, "section": "Get around", "quote": "By foot or safari vehicle."}
 {"id": "act-021", "title": "Amboseli National Park", "grade": 1, "section": "Do > Guided nature walks (outside the park)", "quote": "While walking is prohibited inside the main park, many nearby lodges and conservancies offer guided nature walks."}
+{"id": "act-021", "title": "Bandhavgarh National Park", "grade": 0}
 {"id": "act-021", "title": "Chad Basin National Park", "grade": 0}
 {"id": "act-021", "title": "Chitwan National Park", "grade": 0}
+{"id": "act-021", "title": "Damongo", "grade": 0}
 {"id": "act-021", "title": "Diani Beach", "grade": 0}
 {"id": "act-021", "title": "East Africa", "grade": 0}
 {"id": "act-021", "title": "East African Islands", "grade": 0}
@@ -398,18 +453,22 @@
 {"id": "act-021", "title": "Mfuwe", "grade": 0}
 {"id": "act-021", "title": "Mikumi National Park", "grade": 0}
 {"id": "act-021", "title": "Mkhaya Game Reserve", "grade": 0}
+{"id": "act-021", "title": "Mombasa", "grade": 0}
 {"id": "act-021", "title": "Mtwapa", "grade": 0}
 {"id": "act-021", "title": "Nairobi National Park", "grade": 0}
+{"id": "act-021", "title": "Southern Africa", "grade": 0}
 {"id": "act-021", "title": "Tanzania", "grade": 0}
 {"id": "act-021", "title": "Tsavo East National Park", "grade": 0}
 {"id": "act-021", "title": "Uganda", "grade": 0}
 {"id": "act-021", "title": "Yankari Game Reserve", "grade": 0}
 {"id": "act-021", "title": "Zambia", "grade": 0}
 {"id": "act-022", "title": "Alps", "grade": 0}
+{"id": "act-022", "title": "Amberg", "grade": 0}
 {"id": "act-022", "title": "Bad Doberan", "grade": 1, "section": "Do", "quote": "Steam-powered museum train."}
 {"id": "act-022", "title": "Bad Schandau", "grade": 0}
 {"id": "act-022", "title": "Belgium", "grade": 0}
 {"id": "act-022", "title": "Bernese Highlands", "grade": 2, "section": "See and do", "quote": "Brienz Rothornbahn, the railway ascending from Brienz, is the last steam-powered mountain line in Switzerland."}
+{"id": "act-022", "title": "Carstairs", "grade": 0}
 {"id": "act-022", "title": "Central Europe", "grade": 0}
 {"id": "act-022", "title": "Corwen", "grade": 0}
 {"id": "act-022", "title": "Darjeeling", "grade": 0}
@@ -418,6 +477,7 @@
 {"id": "act-022", "title": "Efteling", "grade": 0}
 {"id": "act-022", "title": "England", "grade": 0}
 {"id": "act-022", "title": "European Route of Industrial Heritage", "grade": 0}
+{"id": "act-022", "title": "Frankfurt", "grade": 1, "section": "Do > Other activities", "quote": "About once a month, an old steam engine train rides along tracks on the northern riverbank of the Main."}
 {"id": "act-022", "title": "Frostburg", "grade": 0}
 {"id": "act-022", "title": "Germany", "grade": 0}
 {"id": "act-022", "title": "Goes", "grade": 1, "section": "Do", "quote": "Take a ride on the steam train from Goes to Borsele and back."}
@@ -433,14 +493,18 @@
 {"id": "act-022", "title": "Netherlands", "grade": 0}
 {"id": "act-022", "title": "Nice", "grade": 2, "section": "Do > Beautiful landscapes", "quote": "Reservations for the steam trains are mandatory."}
 {"id": "act-022", "title": "Portugal to Singapore by train", "grade": 0}
+{"id": "act-022", "title": "Quedlinburg", "grade": 2, "section": "Get around", "quote": "Anyone who likes train travel, beautiful scenery and history will love the Harz Narrow Gauge Railways."}
 {"id": "act-022", "title": "Romania", "grade": 0}
 {"id": "act-022", "title": "Rügen", "grade": 2, "section": "Get around", "quote": "Bus: RPNV Steam-powered narrow gauge railway, Rügensche BäderBahn - Rasender Roland (Rushing Roland) Ship: www.fahrgastschifffahrt-ruegen.de"}
 {"id": "act-022", "title": "Slovakia", "grade": 1, "section": "Do", "quote": "like to spend a day romantically, Slovakia offers a number of phased-out railway tracks, which were once used for transporting wood, but now transport only tourists in cosy steam trains through forests and valleys."}
 {"id": "act-022", "title": "South East England", "grade": 0}
 {"id": "act-022", "title": "Tierra del Fuego", "grade": 0}
+{"id": "act-022", "title": "Todmorden", "grade": 0}
 {"id": "act-022", "title": "Transylvania", "grade": 0}
 {"id": "act-022", "title": "Tyrol", "grade": 1, "section": "Do", "quote": "The Achensee Railway, near Schwaz, is Europe's oldest steam-operated cog railway."}
 {"id": "act-022", "title": "United Kingdom", "grade": 0}
+{"id": "act-022", "title": "Wakefield (England)", "grade": 0}
+{"id": "act-022", "title": "Winchester (England)", "grade": 0}
 {"id": "act-025", "title": "Algeria", "grade": 1, "section": "See > Ancient ruins", "quote": "Calama at Guelma: Uncover the secrets of this ancient Roman city, renowned for its exceptional mosaics."}
 {"id": "act-025", "title": "Aqaba", "grade": 0}
 {"id": "act-025", "title": "Beth Guvrin", "grade": 0}
@@ -455,6 +519,8 @@
 {"id": "act-025", "title": "Israel", "grade": 0}
 {"id": "act-025", "title": "Italy", "grade": 0}
 {"id": "act-025", "title": "Jerash", "grade": 0}
+{"id": "act-025", "title": "Jericho", "grade": 0}
+{"id": "act-025", "title": "Jerusalem/East", "grade": 1, "section": "See > Mount Zion", "quote": "The main part of the church contains a mosaic floor featuring the signs of the zodiac and the names of various saints and prophets."}
 {"id": "act-025", "title": "Kerak", "grade": 0}
 {"id": "act-025", "title": "Kilis", "grade": 0}
 {"id": "act-025", "title": "Libya", "grade": 0}
@@ -477,9 +543,11 @@
 {"id": "bud-001", "title": "Canna", "grade": 0}
 {"id": "bud-001", "title": "Coffs Harbour", "grade": 0}
 {"id": "bud-001", "title": "Costa Rica", "grade": 0}
+{"id": "bud-001", "title": "David (Panama)", "grade": 0}
 {"id": "bud-001", "title": "Eindhoven", "grade": 0}
 {"id": "bud-001", "title": "Finland", "grade": 0}
 {"id": "bud-001", "title": "GR 20", "grade": 0}
+{"id": "bud-001", "title": "Gobi Gurvan Saikhan National Park", "grade": 0}
 {"id": "bud-001", "title": "Iceland", "grade": 0}
 {"id": "bud-001", "title": "Ireland", "grade": 0}
 {"id": "bud-001", "title": "Israel", "grade": 0}
@@ -488,6 +556,7 @@
 {"id": "bud-001", "title": "Kampala", "grade": 0}
 {"id": "bud-001", "title": "León (Nicaragua)", "grade": 0}
 {"id": "bud-001", "title": "Lore Lindu National Park", "grade": 0}
+{"id": "bud-001", "title": "Managua", "grade": 0}
 {"id": "bud-001", "title": "Mexico", "grade": 0}
 {"id": "bud-001", "title": "Morocco", "grade": 0}
 {"id": "bud-001", "title": "Moshi", "grade": 0}
@@ -502,16 +571,21 @@
 {"id": "bud-001", "title": "Southern Africa", "grade": 0}
 {"id": "bud-001", "title": "Southern Coast (Peru)", "grade": 0}
 {"id": "bud-001", "title": "Stewart Island", "grade": 0}
+{"id": "bud-001", "title": "Sydney City South", "grade": 0}
 {"id": "bud-001", "title": "Sydney/City South", "grade": 0}
 {"id": "bud-001", "title": "Tanzania", "grade": 0}
 {"id": "bud-001", "title": "United States", "grade": 0}
 {"id": "bud-001", "title": "Vancouver/Yaletown-False Creek", "grade": 0}
+{"id": "bud-001", "title": "Voyaging along the Amazon River", "grade": 0}
+{"id": "bud-002", "title": "Ambon", "grade": 0}
+{"id": "bud-002", "title": "Amed", "grade": 0}
 {"id": "bud-002", "title": "Bandar Seri Begawan", "grade": 0}
 {"id": "bud-002", "title": "Bangkok/Khao San Road", "grade": 0}
 {"id": "bud-002", "title": "Batad", "grade": 0}
 {"id": "bud-002", "title": "Batu Ferringhi", "grade": 0}
 {"id": "bud-002", "title": "Buffalo/Elmwood Village", "grade": 0}
 {"id": "bud-002", "title": "Darkhan", "grade": 0}
+{"id": "bud-002", "title": "Dumaguete", "grade": 0}
 {"id": "bud-002", "title": "East Asia", "grade": 0}
 {"id": "bud-002", "title": "East Rutherford", "grade": 0}
 {"id": "bud-002", "title": "El Salvador", "grade": 0}
@@ -528,13 +602,16 @@
 {"id": "bud-002", "title": "Kep", "grade": 0}
 {"id": "bud-002", "title": "Kuala Lumpur/Old City Centre", "grade": 0}
 {"id": "bud-002", "title": "Kunming", "grade": 0}
+{"id": "bud-002", "title": "Langkawi", "grade": 0}
 {"id": "bud-002", "title": "Laos", "grade": 0}
 {"id": "bud-002", "title": "Maumere", "grade": 0}
 {"id": "bud-002", "title": "Mekong Lowlands and Central Plains", "grade": 0}
 {"id": "bud-002", "title": "Midway Islands", "grade": 0}
 {"id": "bud-002", "title": "Mindanao", "grade": 0}
 {"id": "bud-002", "title": "Nanjing", "grade": 0}
+{"id": "bud-002", "title": "Pak Chong", "grade": 0}
 {"id": "bud-002", "title": "Palawan", "grade": 0}
+{"id": "bud-002", "title": "Perhentian Islands", "grade": 0}
 {"id": "bud-002", "title": "Porto", "grade": 0}
 {"id": "bud-002", "title": "Quy Nhon", "grade": 0}
 {"id": "bud-002", "title": "Shanghai", "grade": 0}
@@ -543,8 +620,10 @@
 {"id": "bud-002", "title": "Singapore/East Coast", "grade": 0}
 {"id": "bud-002", "title": "Sioux Falls", "grade": 0}
 {"id": "bud-002", "title": "Sipadan", "grade": 0}
+{"id": "bud-002", "title": "Solo", "grade": 0}
 {"id": "bud-002", "title": "Southeast Asia", "grade": 1, "section": "Buy > Costs", "quote": "US$20 is a perfectly serviceable daily backpacker budget in most countries in the region, while the savvy traveler can eat well, drink a lot, and stay in luxury hotels for US$100 a day."}
 {"id": "bud-002", "title": "Takayama", "grade": 0}
+{"id": "bud-002", "title": "Tana Toraja", "grade": 0}
 {"id": "bud-002", "title": "Three days in Singapore", "grade": 0}
 {"id": "bud-002", "title": "Tokyo", "grade": 0}
 {"id": "bud-002", "title": "Ubud", "grade": 0}
@@ -557,18 +636,23 @@
 {"id": "bud-003", "title": "Coron", "grade": 0}
 {"id": "bud-003", "title": "Cozumel", "grade": 0}
 {"id": "bud-003", "title": "Diving in Australia", "grade": 0}
+{"id": "bud-003", "title": "Diving in South Australia", "grade": 0}
 {"id": "bud-003", "title": "Diving in Thailand", "grade": 1, "section": "Destinations > The Gulf of Thailand > Ko Tao > Diver training", "quote": "In 2009, the price for PADI open water certification including the new PADI training manual, professional instruction, rental equipment, boat dives, and certification was around 9,800 baht; insurance and basic accommodation may also be included."}
 {"id": "bud-003", "title": "Diving in the Philippines", "grade": 0}
 {"id": "bud-003", "title": "Diving inland in South Africa/Badgat", "grade": 0}
 {"id": "bud-003", "title": "Diving the Cape Peninsula and False Bay", "grade": 0}
+{"id": "bud-003", "title": "Eilat", "grade": 0}
 {"id": "bud-003", "title": "El Gouna", "grade": 0}
 {"id": "bud-003", "title": "Galapagos Islands", "grade": 0}
 {"id": "bud-003", "title": "Gili Trawangan", "grade": 0}
 {"id": "bud-003", "title": "Kapas", "grade": 0}
 {"id": "bud-003", "title": "Ko Tao", "grade": 1, "section": "Do > Scuba diving > Dive training", "quote": "The price for PADI open water certification including the new PADI training manual, professional instruction, rental equipment, boat dives, and certification is around 9,800 baht."}
+{"id": "bud-003", "title": "Manly", "grade": 0}
 {"id": "bud-003", "title": "Moalboal", "grade": 0}
 {"id": "bud-003", "title": "Nusa Lembongan", "grade": 1, "section": "Do > Scuba diving", "quote": "Course fees run from about US$60 for a half-day Discover Scuba introduction, to US$395 for PADI Open Water certification."}
 {"id": "bud-003", "title": "Percé", "grade": 0}
+{"id": "bud-003", "title": "Playa del Carmen", "grade": 0}
+{"id": "bud-003", "title": "Rarotonga", "grade": 0}
 {"id": "bud-003", "title": "Saba", "grade": 0}
 {"id": "bud-003", "title": "Sydney/Manly", "grade": 0}
 {"id": "bud-004", "title": "Alps", "grade": 0}
@@ -576,6 +660,7 @@
 {"id": "bud-004", "title": "Banff", "grade": 0}
 {"id": "bud-004", "title": "Bled", "grade": 0}
 {"id": "bud-004", "title": "Carinthia", "grade": 0}
+{"id": "bud-004", "title": "Charlevoix", "grade": 1, "section": "Do", "quote": "$41/day for 1 adult."}
 {"id": "bud-004", "title": "Crans Montana", "grade": 0}
 {"id": "bud-004", "title": "El Colorado (Chile)", "grade": 0}
 {"id": "bud-004", "title": "Franconian Switzerland", "grade": 0}
@@ -589,6 +674,7 @@
 {"id": "bud-004", "title": "Les Arcs", "grade": 0}
 {"id": "bud-004", "title": "Les Deux Alpes", "grade": 0}
 {"id": "bud-004", "title": "Les Gets", "grade": 0}
+{"id": "bud-004", "title": "Leysin", "grade": 0}
 {"id": "bud-004", "title": "Lyon", "grade": 0}
 {"id": "bud-004", "title": "Mayrhofen", "grade": 0}
 {"id": "bud-004", "title": "Mont Ventoux", "grade": 1, "section": "Do", "quote": "Mont Serein Skiing station."}
@@ -597,6 +683,8 @@
 {"id": "bud-004", "title": "Praz de Lys-Sommand", "grade": 0}
 {"id": "bud-004", "title": "Risoul", "grade": 0}
 {"id": "bud-004", "title": "Saas-Fee", "grade": 0}
+{"id": "bud-004", "title": "Saint-Gervais-les-Bains", "grade": 0}
+{"id": "bud-004", "title": "Samoëns", "grade": 0}
 {"id": "bud-004", "title": "Saxon Ore Mountains", "grade": 2, "section": "Understand", "quote": "Compared to the Alps, skiing areas are smaller but cheaper and the effects of mass tourism are not that notable, owing in part to the fact that even cheaper slopes on the Czech side aren't far"}
 {"id": "bud-004", "title": "Schladming", "grade": 0}
 {"id": "bud-004", "title": "South Pole", "grade": 0}
@@ -624,20 +712,27 @@
 {"id": "bud-010", "title": "Alicante", "grade": 1, "section": "Eat > Splurge", "quote": "Michelin-starred chef María José San Román focuses on contemporary and avant-garde cuisine, relying on local products."}
 {"id": "bud-010", "title": "Alquezar", "grade": 0}
 {"id": "bud-010", "title": "Barcelona", "grade": 0}
+{"id": "bud-010", "title": "Barcelona Inland Suburbs", "grade": 0}
 {"id": "bud-010", "title": "Barcelona/Ciutat Vella", "grade": 0}
 {"id": "bud-010", "title": "Barcelona/Gràcia", "grade": 0}
 {"id": "bud-010", "title": "Barcelona/Inland Suburbs", "grade": 0}
 {"id": "bud-010", "title": "Berkshire", "grade": 0}
+{"id": "bud-010", "title": "Blanes", "grade": 0}
 {"id": "bud-010", "title": "Cala en Bosch", "grade": 0}
 {"id": "bud-010", "title": "Catalonia", "grade": 0}
 {"id": "bud-010", "title": "Edinburgh/Leith", "grade": 0}
+{"id": "bud-010", "title": "Eixample", "grade": 0}
 {"id": "bud-010", "title": "Figueres", "grade": 0}
+{"id": "bud-010", "title": "Granada (province)", "grade": 0}
+{"id": "bud-010", "title": "Gràcia", "grade": 0}
 {"id": "bud-010", "title": "Hong Kong/Central", "grade": 0}
 {"id": "bud-010", "title": "La Llacuna", "grade": 0}
 {"id": "bud-010", "title": "Las Palmas", "grade": 0}
 {"id": "bud-010", "title": "Las Vegas/The Strip", "grade": 0}
 {"id": "bud-010", "title": "Lloret de Mar", "grade": 0}
+{"id": "bud-010", "title": "Madrid/Northern Suburbs", "grade": 0}
 {"id": "bud-010", "title": "Madrid/Sol-Letras-Lavapiés", "grade": 0}
+{"id": "bud-010", "title": "Nerja", "grade": 0}
 {"id": "bud-010", "title": "Spain", "grade": 0}
 {"id": "bud-010", "title": "The Hague", "grade": 0}
 {"id": "bud-010", "title": "Tossa de Mar", "grade": 0}
@@ -651,6 +746,7 @@
 {"id": "bud-011", "title": "Achi", "grade": 0}
 {"id": "bud-011", "title": "Appi Kogen", "grade": 0}
 {"id": "bud-011", "title": "Balestrand", "grade": 0}
+{"id": "bud-011", "title": "Breckenridge (Colorado)", "grade": 0}
 {"id": "bud-011", "title": "Bunaken", "grade": 0}
 {"id": "bud-011", "title": "Cabo San Lucas", "grade": 0}
 {"id": "bud-011", "title": "California", "grade": 0}
@@ -669,6 +765,8 @@
 {"id": "bud-011", "title": "Las Anod", "grade": 0}
 {"id": "bud-011", "title": "Long Beach (New York)", "grade": 0}
 {"id": "bud-011", "title": "Manado", "grade": 0}
+{"id": "bud-011", "title": "Mayrhofen", "grade": 0}
+{"id": "bud-011", "title": "Montecito", "grade": 0}
 {"id": "bud-011", "title": "Montenegro", "grade": 0}
 {"id": "bud-011", "title": "Montreux", "grade": 0}
 {"id": "bud-011", "title": "Norrland", "grade": 0}
@@ -678,18 +776,26 @@
 {"id": "bud-011", "title": "Phoenix", "grade": 0}
 {"id": "bud-011", "title": "Pom Pom Island", "grade": 0}
 {"id": "bud-011", "title": "Port El Kantaoui", "grade": 0}
+{"id": "bud-011", "title": "Punta del Este", "grade": 0}
 {"id": "bud-011", "title": "Reno", "grade": 0}
 {"id": "bud-011", "title": "Rhodope Mountains", "grade": 0}
+{"id": "bud-011", "title": "Rusutsu", "grade": 1, "section": "Sleep", "quote": "Ski-in/ski-out facilities, awarded best ski hotel in Japan in 2019."}
+{"id": "bud-011", "title": "Serre-Chevalier", "grade": 0}
 {"id": "bud-011", "title": "Sipadan", "grade": 0}
 {"id": "bud-011", "title": "Soldeu", "grade": 0}
 {"id": "bud-011", "title": "Southwestern Europe", "grade": 0}
 {"id": "bud-011", "title": "Tam Kỳ", "grade": 0}
+{"id": "bud-011", "title": "Tulum", "grade": 0}
+{"id": "bud-011", "title": "Universal Orlando", "grade": 0}
 {"id": "bud-011", "title": "Vail", "grade": 0}
 {"id": "bud-011", "title": "Vevey", "grade": 0}
 {"id": "bud-011", "title": "Walt Disney World/Epcot", "grade": 0}
+{"id": "bud-011", "title": "Windhoek", "grade": 0}
 {"id": "bud-011", "title": "Yasuj", "grade": 0}
 {"id": "bud-011", "title": "Zermatt", "grade": 1, "section": "Sleep > Splurge", "quote": "Considered to be one of the best hotels in town."}
 {"id": "bud-012", "title": "Amman", "grade": 0}
+{"id": "bud-012", "title": "Asni", "grade": 0}
+{"id": "bud-012", "title": "Bahariyya", "grade": 0}
 {"id": "bud-012", "title": "Dahab", "grade": 0}
 {"id": "bud-012", "title": "Douz", "grade": 0}
 {"id": "bud-012", "title": "Gambia", "grade": 0}
@@ -706,7 +812,9 @@
 {"id": "bud-012", "title": "Nuweiba", "grade": 0}
 {"id": "bud-012", "title": "Oman", "grade": 0}
 {"id": "bud-012", "title": "Petra", "grade": 0}
+{"id": "bud-012", "title": "Serengeti National Park", "grade": 0}
 {"id": "bud-012", "title": "Sinai", "grade": 0}
+{"id": "bud-012", "title": "South Africa", "grade": 0}
 {"id": "bud-012", "title": "Tataouine", "grade": 0}
 {"id": "bud-012", "title": "White Desert National Park", "grade": 0}
 {"id": "bud-015", "title": "Amed", "grade": 0}
@@ -728,6 +836,7 @@
 {"id": "bud-015", "title": "Ko Tao", "grade": 1, "section": "Do > Scuba diving > Dive training > SSI dive centres", "quote": "A good diving centre on a quiet beach."}
 {"id": "bud-015", "title": "Ko Tarutao", "grade": 2, "section": "Sleep", "quote": "Guests have the choice of non-aircon bungalow with ensuite (600 baht per night), aircon bungalow (1500 baht), or a space on the beach to pitch a tent (approximately 150 baht)."}
 {"id": "bud-015", "title": "Koh Rong", "grade": 2, "section": "Sleep > Lonely Beach", "quote": "Lonely-Beach Bungalow Resort."}
+{"id": "bud-015", "title": "Mae Nam", "grade": 2, "section": "Sleep", "quote": "Beach has 3 lines of coconut palms, absolutely quiet."}
 {"id": "bud-015", "title": "Moorea", "grade": 0}
 {"id": "bud-015", "title": "Ngapali", "grade": 1, "section": "Sleep", "quote": "Fan, shared bathroom, simple rooms in bungalows."}
 {"id": "bud-015", "title": "Nong Khiaw", "grade": 0}
@@ -737,8 +846,10 @@
 {"id": "bud-015", "title": "Rote", "grade": 1, "section": "Sleep > Budget", "quote": "Probably the cheapest serviceable accommodation in Nembrala."}
 {"id": "bud-015", "title": "Sabang (Indonesia)", "grade": 2, "section": "Sleep > Iboih", "quote": "Backpacker style beach huts with hammocks on the balconies from Rp 50,000 per night (long stay) up to Rp 150,000 (short stay) depending on the location and features of the bungalow (and your negotiating ability)."}
 {"id": "bud-015", "title": "Satun", "grade": 0}
+{"id": "bud-015", "title": "Singaraja", "grade": 0}
 {"id": "bud-015", "title": "Togian Islands", "grade": 1, "section": "Sleep > Lodging", "quote": "With 19 nice simple budget bungalows on a small, beautiful island."}
 {"id": "bud-015", "title": "Trikora", "grade": 1, "section": "Sleep > Budget", "quote": "A nice rustic 2-person bungalow built over the water for S$34 per night."}
+{"id": "bud-016", "title": "Als", "grade": 0}
 {"id": "bud-016", "title": "Enontekiö", "grade": 1, "section": "See > Itineraries", "quote": "There are wilderness huts about a day's hiking apart, but the weather may turn demanding."}
 {"id": "bud-016", "title": "Finland", "grade": 1, "section": "Sleep > Cabins", "quote": "and by popular hiking routes, the Finnish Forest Administration (Metsähallitus/Forststyrelsen) maintains wilderness huts, especially in the north, most of them open and free to use for a day or two without fees by anybody coming independently"}
 {"id": "bud-016", "title": "Finnish Lapland", "grade": 1, "section": "Sleep", "quote": "At many hiking destinations there are Spartan open wilderness huts available for free, or reservation huts with some equipment for a very moderate price (€15/person/night, check where to get the key)."}
@@ -746,6 +857,9 @@
 {"id": "bud-016", "title": "Green Ribbon", "grade": 0}
 {"id": "bud-016", "title": "Haba", "grade": 0}
 {"id": "bud-016", "title": "Kelabit Highlands", "grade": 0}
+{"id": "bud-016", "title": "Kevo Strict Nature Reserve", "grade": 2, "section": "Sleep > On the trail", "quote": "The Ruktajávri open wilderness hut in Paistunturit Wilderness Area is the only hut for hikers on the Kevo trail"}
+{"id": "bud-016", "title": "Kvarken Archipelago", "grade": 0}
+{"id": "bud-016", "title": "Lapplandsleden", "grade": 0}
 {"id": "bud-016", "title": "Miyoshi (Tokushima)/Iya Valley", "grade": 0}
 {"id": "bud-016", "title": "Nordic countries", "grade": 1, "section": "Sleep", "quote": "In national parks and similar, and in the Norwegian mountains, there are also wilderness huts, with price of lodging varying from free (open wilderness huts in Finland, a few primitive huts in Norway) to cheap or"}
 {"id": "bud-016", "title": "Nordkalottleden", "grade": 2, "section": "Prepare > Sleep > Finland", "quote": "The huts on the Finnish legs of this itinerary are maintained by the governmental Metsähallitus and are either open wilderness huts or reserveable \"shared rental huts\"."}
@@ -754,7 +868,10 @@
 {"id": "bud-016", "title": "Torngat Mountains National Park", "grade": 0}
 {"id": "bud-016", "title": "Utsjoki", "grade": 2, "section": "Sleep > Open wilderness cottages", "quote": "There are open wilderness huts in the nearby wilderness areas, but only one reasonably close to Utsjoki: Goahppelasjávri Open Wilderness Hut."}
 {"id": "bud-018", "title": "Baja Peninsula", "grade": 0}
+{"id": "bud-018", "title": "Ciudad Acuña", "grade": 0}
 {"id": "bud-018", "title": "Coatzacoalcos", "grade": 0}
+{"id": "bud-018", "title": "Corozal Town", "grade": 0}
+{"id": "bud-018", "title": "El Ceibo", "grade": 0}
 {"id": "bud-018", "title": "El Oro de Hidalgo", "grade": 0}
 {"id": "bud-018", "title": "Guachochi", "grade": 0}
 {"id": "bud-018", "title": "Honduras", "grade": 0}
@@ -762,15 +879,18 @@
 {"id": "bud-018", "title": "Iguala", "grade": 0}
 {"id": "bud-018", "title": "Juarez", "grade": 0}
 {"id": "bud-018", "title": "Khmelnytskyi", "grade": 0}
+{"id": "bud-018", "title": "Maspalomas", "grade": 0}
 {"id": "bud-018", "title": "Matamoros", "grade": 0}
 {"id": "bud-018", "title": "Mexicali", "grade": 0}
 {"id": "bud-018", "title": "Mexico", "grade": 0}
+{"id": "bud-018", "title": "Northeast New Mexico", "grade": 0}
 {"id": "bud-018", "title": "Northern Interior (Uruguay)", "grade": 0}
 {"id": "bud-018", "title": "Northern Mexico", "grade": 0}
 {"id": "bud-018", "title": "Phnom Penh", "grade": 0}
 {"id": "bud-018", "title": "Point Roberts", "grade": 0}
 {"id": "bud-018", "title": "Puerto Peñasco", "grade": 0}
 {"id": "bud-018", "title": "San Diego", "grade": 0}
+{"id": "bud-018", "title": "Sangre de Cristo Mountains", "grade": 0}
 {"id": "bud-018", "title": "Sejong City", "grade": 0}
 {"id": "bud-018", "title": "Tabasco", "grade": 0}
 {"id": "bud-018", "title": "Tecate", "grade": 0}
@@ -780,6 +900,7 @@
 {"id": "bud-019", "title": "Aachen", "grade": 0}
 {"id": "bud-019", "title": "Anda", "grade": 0}
 {"id": "bud-019", "title": "Antwerp", "grade": 0}
+{"id": "bud-019", "title": "Aranjuez", "grade": 0}
 {"id": "bud-019", "title": "Baia Mare", "grade": 0}
 {"id": "bud-019", "title": "Barcelona", "grade": 1, "section": "Eat", "quote": "As with all cities which welcome large numbers of tourists, Barcelona's cuisine is inconsistent in quality, but there are plenty of restaurants serving excellent food at very reasonable prices, if you know where to look."}
 {"id": "bud-019", "title": "Barcelona/Ciutat Vella", "grade": 0}
@@ -790,6 +911,7 @@
 {"id": "bud-019", "title": "Brussels/Centre", "grade": 0}
 {"id": "bud-019", "title": "Chiang Rai", "grade": 0}
 {"id": "bud-019", "title": "Cholula", "grade": 0}
+{"id": "bud-019", "title": "Ciutat Vella", "grade": 0}
 {"id": "bud-019", "title": "Constanța", "grade": 0}
 {"id": "bud-019", "title": "Copenhagen/Nørrebro", "grade": 0}
 {"id": "bud-019", "title": "Eindhoven", "grade": 0}
@@ -799,10 +921,13 @@
 {"id": "bud-019", "title": "Gura Humorului", "grade": 0}
 {"id": "bud-019", "title": "Iași", "grade": 0}
 {"id": "bud-019", "title": "Karlsruhe", "grade": 0}
+{"id": "bud-019", "title": "Kaş", "grade": 0}
+{"id": "bud-019", "title": "Košice", "grade": 2, "section": "Drink", "quote": "Košice is faithful to its east Slovakian tradition in providing great and cheap parties for both locals and travellers while competing with many of Europe's much bigger and more often visited cities in what travel books usually call 'liveliness'."}
 {"id": "bud-019", "title": "Lucerne", "grade": 0}
 {"id": "bud-019", "title": "Lugano", "grade": 0}
 {"id": "bud-019", "title": "Mumbai/South", "grade": 0}
 {"id": "bud-019", "title": "Nicosia", "grade": 0}
+{"id": "bud-019", "title": "Nijmegen", "grade": 0}
 {"id": "bud-019", "title": "Nizhny Novgorod", "grade": 0}
 {"id": "bud-019", "title": "Oulu", "grade": 0}
 {"id": "bud-019", "title": "Paris/7th arrondissement", "grade": 0}
@@ -810,15 +935,19 @@
 {"id": "bud-019", "title": "Poznań", "grade": 1, "section": "Eat", "quote": "In other districts you will usually find inexpensive bistro and kebab places."}
 {"id": "bud-019", "title": "Reykjavík", "grade": 0}
 {"id": "bud-019", "title": "Russia", "grade": 0}
+{"id": "bud-019", "title": "Sant Antoni de Portmany", "grade": 0}
 {"id": "bud-019", "title": "Sanur", "grade": 0}
 {"id": "bud-019", "title": "Solothurn", "grade": 0}
 {"id": "bud-019", "title": "Tampere", "grade": 0}
+{"id": "bud-019", "title": "Tartu", "grade": 0}
 {"id": "bud-019", "title": "Venice", "grade": 0}
+{"id": "bud-019", "title": "Via Hansaetica", "grade": 0}
 {"id": "bud-019", "title": "Vianden", "grade": 0}
 {"id": "bud-019", "title": "Vienna", "grade": 0}
 {"id": "bud-019", "title": "Weinheim", "grade": 0}
 {"id": "bud-019", "title": "Winterthur", "grade": 0}
 {"id": "bud-019", "title": "Würzburg", "grade": 0}
+{"id": "bud-021", "title": "Akrotiri", "grade": 0}
 {"id": "bud-021", "title": "Albania", "grade": 0}
 {"id": "bud-021", "title": "Ancona", "grade": 0}
 {"id": "bud-021", "title": "Ancona (province)", "grade": 0}
@@ -835,6 +964,7 @@
 {"id": "bud-021", "title": "Cres", "grade": 0}
 {"id": "bud-021", "title": "Croatia", "grade": 0}
 {"id": "bud-021", "title": "Dalmatia", "grade": 0}
+{"id": "bud-021", "title": "Dubrovnik", "grade": 0}
 {"id": "bud-021", "title": "Eraclea", "grade": 0}
 {"id": "bud-021", "title": "Fortaleza", "grade": 0}
 {"id": "bud-021", "title": "Greece", "grade": 0}
@@ -851,6 +981,8 @@
 {"id": "bud-021", "title": "Marmara Ereğlisi", "grade": 0}
 {"id": "bud-021", "title": "Mediterranean Turkey", "grade": 1, "section": "Sleep", "quote": "Supply usually exceeds demand, and package deals are often superb value compared to the walk-up prices quoted on these pages."}
 {"id": "bud-021", "title": "Melilla", "grade": 0}
+{"id": "bud-021", "title": "Mumbai/North", "grade": 0}
+{"id": "bud-021", "title": "Mykonos", "grade": 0}
 {"id": "bud-021", "title": "Nin", "grade": 0}
 {"id": "bud-021", "title": "Perissa", "grade": 0}
 {"id": "bud-021", "title": "Poros", "grade": 0}
@@ -858,17 +990,21 @@
 {"id": "bud-021", "title": "Rijeka", "grade": 0}
 {"id": "bud-021", "title": "Samsun", "grade": 0}
 {"id": "bud-021", "title": "Split", "grade": 0}
+{"id": "bud-021", "title": "Sveti Stefan", "grade": 0}
 {"id": "bud-021", "title": "Syvota", "grade": 0}
 {"id": "bud-021", "title": "Turgutreis", "grade": 0}
+{"id": "bud-021", "title": "Turkey", "grade": 0}
 {"id": "bud-021", "title": "Umag", "grade": 0}
 {"id": "bud-021", "title": "Vasto", "grade": 0}
 {"id": "bud-021", "title": "Via Pontica", "grade": 0}
 {"id": "bud-021", "title": "Western Karadeniz", "grade": 0}
 {"id": "bud-021", "title": "Çanakkale", "grade": 0}
+{"id": "bud-022", "title": "Akagera National Park", "grade": 1, "section": "Sleep", "quote": "Tents are available for hire at reception and firewood is provided but guests are asked to bring their own camping equipment and supplies."}
 {"id": "bud-022", "title": "Arusha", "grade": 1, "section": "Do > Safari", "quote": "But even the cheaper excursions to reserves and parks are worth doing."}
 {"id": "bud-022", "title": "Boma National Park", "grade": 0}
 {"id": "bud-022", "title": "Buffalo Springs National Reserve", "grade": 2, "section": "Sleep > Camping", "quote": "Camping is possible at designated public and special campsites."}
 {"id": "bud-022", "title": "Bulawayo", "grade": 0}
+{"id": "bud-022", "title": "Bwindi Impenetrable National Park", "grade": 1, "section": "Sleep > Camping", "quote": "Offers camping and budget bandas next to the park boundary."}
 {"id": "bud-022", "title": "Dar es Salaam", "grade": 0}
 {"id": "bud-022", "title": "Ethiopia", "grade": 0}
 {"id": "bud-022", "title": "Garamba National Park", "grade": 1, "section": "Do", "quote": "The principal activities are day-long drives at US$70/vehicle, and guided hikes for as little as US$10/day, which presumably would be an incredible way to experience this remotest of remote African bushland."}
@@ -882,6 +1018,7 @@
 {"id": "bud-022", "title": "Moshi", "grade": 0}
 {"id": "bud-022", "title": "Naboisho Conservancy", "grade": 0}
 {"id": "bud-022", "title": "Namibia", "grade": 1, "section": "Sleep > Camping", "quote": "Near every tourist attraction you will find several camp sites, from very simple, communally run places on sand that just have water and a dry toilet (about 100 N$ per person) to private park-like settings with"}
+{"id": "bud-022", "title": "Ol Pejeta Conservancy", "grade": 1, "section": "Sleep", "quote": "Ol Pejeta maintains several wilderness campsites, including Ewaso, Hippo Hide, Mbogo, Murera Donga, Ol Lerai and Scott's Hide."}
 {"id": "bud-022", "title": "Serengeti National Park", "grade": 2, "section": "Sleep > Camping", "quote": "A much cheaper alternative is to stay on one of the Serengeti's nine campsites."}
 {"id": "bud-022", "title": "Tanzania", "grade": 1, "section": "See > Safari prices", "quote": "You can use your own vehicle, provided it's a 4x4 with adequate clearance."}
 {"id": "bud-022", "title": "Uganda", "grade": 1, "section": "Get around > By car", "quote": "going around with public transport may not suit the safari-going tourist, as it is hard to reach the national parks, opting to hire a car can be a budget friendly alternative."}
@@ -914,10 +1051,15 @@
 {"id": "bud-024", "title": "Dubai", "grade": 0}
 {"id": "bud-024", "title": "Essen", "grade": 1, "section": "Work", "quote": "If you are working for a place that is easy going for digital nomads, have a look at KaBü anna Rü."}
 {"id": "bud-024", "title": "Finnish Lapland", "grade": 0}
+{"id": "bud-024", "title": "Gaberoun", "grade": 0}
 {"id": "bud-024", "title": "Iceland", "grade": 0}
 {"id": "bud-024", "title": "Indonesia", "grade": 1, "section": "Work", "quote": "In 2024, Indonesia introduced the Remote Worker Visa (E33G) visa targeted at digital nomads, allowing them to work legally in Indonesia for up to a year, as long as they can demonstrate income of at least"}
+{"id": "bud-024", "title": "Kenya", "grade": 0}
 {"id": "bud-024", "title": "Kyrgyzstan", "grade": 0}
+{"id": "bud-024", "title": "León (Nicaragua)", "grade": 2, "section": "Work", "quote": "León attracts digital nomads and remote workers thanks to its intellectual atmosphere, lively student life, low cost of living, and affordable hostels with reliable Internet access."}
+{"id": "bud-024", "title": "Maldives", "grade": 0}
 {"id": "bud-024", "title": "Mazunte", "grade": 0}
+{"id": "bud-024", "title": "Morocco", "grade": 0}
 {"id": "bud-024", "title": "Mtwapa", "grade": 0}
 {"id": "bud-024", "title": "Nepal", "grade": 0}
 {"id": "bud-024", "title": "Peru", "grade": 0}
@@ -960,16 +1102,22 @@
 {"id": "bud-025", "title": "Sea Lion Island", "grade": 0}
 {"id": "bud-025", "title": "Southern Coast (Peru)", "grade": 1, "section": "Other destinations", "quote": "Among the animals stand out the Humboldt penguins and sea lions."}
 {"id": "bud-025", "title": "Tucupita", "grade": 0}
+{"id": "bud-025", "title": "Uvita", "grade": 0}
 {"id": "bud-025", "title": "Valdes Peninsula", "grade": 1, "section": "Understand > Flora and fauna", "quote": "Other inhabitants include sea lions, elephant seals, armadillos, guanacos, maras and gray foxes."}
+{"id": "bud-025", "title": "Walt Disney World", "grade": 0}
+{"id": "com-001", "title": "Asheville", "grade": 0}
+{"id": "com-001", "title": "Bandelier National Monument", "grade": 0}
 {"id": "com-001", "title": "Banff", "grade": 0}
 {"id": "com-001", "title": "Basel", "grade": 0}
 {"id": "com-001", "title": "Batam", "grade": 0}
+{"id": "com-001", "title": "Benson (Arizona)", "grade": 0}
 {"id": "com-001", "title": "Berchtesgaden", "grade": 0}
 {"id": "com-001", "title": "Booterstown", "grade": 0}
 {"id": "com-001", "title": "Chamonix", "grade": 0}
 {"id": "com-001", "title": "Dharamsala", "grade": 0}
 {"id": "com-001", "title": "Durfort", "grade": 0}
 {"id": "com-001", "title": "Everest Base Camp Trek", "grade": 0}
+{"id": "com-001", "title": "Great Smoky Mountains National Park", "grade": 0}
 {"id": "com-001", "title": "Hell's Gate National Park", "grade": 1, "section": "Do", "quote": "The rock walls are just made for climbing."}
 {"id": "com-001", "title": "Huashan National Park", "grade": 0}
 {"id": "com-001", "title": "Huayna Potosí", "grade": 0}
@@ -983,12 +1131,17 @@
 {"id": "com-001", "title": "Mount Fuji", "grade": 0}
 {"id": "com-001", "title": "Mount Kinabalu", "grade": 0}
 {"id": "com-001", "title": "North Conway", "grade": 0}
+{"id": "com-001", "title": "Panajachel", "grade": 0}
 {"id": "com-001", "title": "Peak District", "grade": 0}
 {"id": "com-001", "title": "Port Barton", "grade": 0}
 {"id": "com-001", "title": "Pucon", "grade": 0}
+{"id": "com-001", "title": "Quetzaltenango", "grade": 0}
 {"id": "com-001", "title": "Reno", "grade": 0}
 {"id": "com-001", "title": "Rocky Mountain National Park", "grade": 0}
+{"id": "com-001", "title": "Ruta de los Conventos del Popocatépetl", "grade": 0}
 {"id": "com-001", "title": "Samedan", "grade": 0}
+{"id": "com-001", "title": "San Diego", "grade": 0}
+{"id": "com-001", "title": "Santa Catalina Mountains", "grade": 0}
 {"id": "com-001", "title": "Sheffield", "grade": 0}
 {"id": "com-001", "title": "Snowdonia National Park", "grade": 0}
 {"id": "com-001", "title": "Snowy Mountains", "grade": 0}
@@ -1022,12 +1175,14 @@
 {"id": "com-002", "title": "Mabul", "grade": 1, "section": "Sleep > Budget", "quote": "Is a backpackers lodge with diving facility/Sipadan permit."}
 {"id": "com-002", "title": "Maldives", "grade": 0}
 {"id": "com-002", "title": "Masbate", "grade": 0}
+{"id": "com-002", "title": "Maumere", "grade": 1, "section": "Sleep > East of town", "quote": "It has 3 bungalows on the beach (during high tide, there is no beach, so they're by the sea)."}
 {"id": "com-002", "title": "Mindoro", "grade": 1, "section": "Do > Diving", "quote": "Mindoro is one of the best diving destinations in the Philippines."}
 {"id": "com-002", "title": "Nusa Lembongan", "grade": 0}
 {"id": "com-002", "title": "Perhentian Islands", "grade": 0}
 {"id": "com-002", "title": "Phu Quoc", "grade": 1, "section": "Sleep", "quote": "This certainly applies in Jan-Feb, the dry high season as the island gains popularity."}
 {"id": "com-002", "title": "Raja Ampat", "grade": 0}
 {"id": "com-002", "title": "Sa Pa", "grade": 0}
+{"id": "com-002", "title": "Sekotong", "grade": 1, "section": "Sleep > Gili Gede", "quote": "Gili Gede's only dive operation and bungalows."}
 {"id": "com-002", "title": "Semporna", "grade": 1, "section": "Sleep > Budget", "quote": "Diver discount: 20 MYR/night for dorm bed, 40 MYR for non-divers."}
 {"id": "com-002", "title": "Si Phan Don", "grade": 0}
 {"id": "com-002", "title": "Southeast Asia", "grade": 0}
@@ -1051,21 +1206,28 @@
 {"id": "com-003", "title": "Hobart", "grade": 0}
 {"id": "com-003", "title": "Hunter", "grade": 0}
 {"id": "com-003", "title": "Maipú Wine Route", "grade": 2, "section": "Lead", "quote": "districts are only a few kilometres apart on mostly flat roads, it is one of the most popular places in Argentina to tour wineries by bicycle at your own pace."}
+{"id": "com-003", "title": "Monferrato", "grade": 0}
 {"id": "com-003", "title": "Naracoorte", "grade": 0}
 {"id": "com-003", "title": "New South Wales", "grade": 0}
 {"id": "com-003", "title": "New York (state)", "grade": 0}
 {"id": "com-003", "title": "Nicholasville", "grade": 0}
+{"id": "com-003", "title": "Nouvelle-Aquitaine", "grade": 0}
+{"id": "com-003", "title": "Occitanie", "grade": 0}
 {"id": "com-003", "title": "Okanagan", "grade": 0}
 {"id": "com-003", "title": "Oliver", "grade": 0}
 {"id": "com-003", "title": "Otago", "grade": 0}
+{"id": "com-003", "title": "Portland (Oregon)", "grade": 0}
 {"id": "com-003", "title": "Queenstown (New Zealand)", "grade": 0}
 {"id": "com-003", "title": "San Francisco", "grade": 0}
+{"id": "com-003", "title": "Santa Barbara County", "grade": 0}
 {"id": "com-003", "title": "Santa Clarita", "grade": 0}
 {"id": "com-003", "title": "Santiago", "grade": 0}
 {"id": "com-003", "title": "Serrapetrona", "grade": 0}
 {"id": "com-003", "title": "South Australia", "grade": 0}
 {"id": "com-003", "title": "South East England", "grade": 0}
 {"id": "com-003", "title": "Southern Oregon", "grade": 0}
+{"id": "com-003", "title": "Southwest Virginia", "grade": 0}
+{"id": "com-003", "title": "Spring Green", "grade": 0}
 {"id": "com-003", "title": "Sydney to Brisbane by car", "grade": 0}
 {"id": "com-003", "title": "Tarija (department)", "grade": 0}
 {"id": "com-003", "title": "Tenerife", "grade": 0}
@@ -1075,14 +1237,17 @@
 {"id": "com-003", "title": "Yorke Peninsula and Clare Valley", "grade": 0}
 {"id": "com-005", "title": "Amed", "grade": 0}
 {"id": "com-005", "title": "Antigua", "grade": 0}
+{"id": "com-005", "title": "Archipelago Sea", "grade": 0}
 {"id": "com-005", "title": "Big Corn Island", "grade": 0}
 {"id": "com-005", "title": "Bintan", "grade": 0}
 {"id": "com-005", "title": "Boipeba", "grade": 2, "section": "Get around", "quote": "There are no cars on the island (excepting the ambulance and the police motorbike)."}
 {"id": "com-005", "title": "British Virgin Islands", "grade": 0}
 {"id": "com-005", "title": "Catania (province)", "grade": 0}
 {"id": "com-005", "title": "Coral Bay", "grade": 0}
+{"id": "com-005", "title": "Dominica", "grade": 0}
 {"id": "com-005", "title": "Havelock Island", "grade": 0}
 {"id": "com-005", "title": "Islas del Rosario", "grade": 0}
+{"id": "com-005", "title": "Jost Van Dyke", "grade": 0}
 {"id": "com-005", "title": "Kauai", "grade": 0}
 {"id": "com-005", "title": "Kingston (Jamaica)", "grade": 0}
 {"id": "com-005", "title": "Ko Lon", "grade": 0}
@@ -1091,10 +1256,12 @@
 {"id": "com-005", "title": "Lampedusa", "grade": 0}
 {"id": "com-005", "title": "Las Terrenas", "grade": 0}
 {"id": "com-005", "title": "Mamanuca Islands", "grade": 1, "section": "Do", "quote": "Snorkel straight off the beach in the crystal clear waters and vibrant coral reefs or enjoy other non-motorised watersports such as kayaks, catamarans, windsurfers and spyboards."}
+{"id": "com-005", "title": "Moorea", "grade": 0}
 {"id": "com-005", "title": "Mount Desert Island", "grade": 0}
 {"id": "com-005", "title": "Neil Island", "grade": 0}
 {"id": "com-005", "title": "Nusa Lembongan", "grade": 1, "section": "Do > Snorkelling", "quote": "Non-divers should not feel left out, as good snorkelling is available close inshore at various spots around the island."}
 {"id": "com-005", "title": "Phuket", "grade": 0}
+{"id": "com-005", "title": "Rangiroa", "grade": 0}
 {"id": "com-005", "title": "Saint Thomas", "grade": 0}
 {"id": "com-005", "title": "San Andrés", "grade": 0}
 {"id": "com-005", "title": "San Blas Islands", "grade": 1, "section": "Sleep", "quote": "Also most hotels will include day trips to some of the smaller islands, where they will leave you alone for several hours to snorkel, sunbathe or swim."}
@@ -1102,7 +1269,9 @@
 {"id": "com-005", "title": "Terengganu", "grade": 1, "section": "Other destinations", "quote": "Kapas Island, a small island with some accommodation and nice snorkeling."}
 {"id": "com-005", "title": "Tioman", "grade": 0}
 {"id": "com-005", "title": "Tonga", "grade": 0}
+{"id": "com-005", "title": "Tortola", "grade": 0}
 {"id": "com-005", "title": "Ua Huka", "grade": 0}
+{"id": "com-005", "title": "Upolu", "grade": 0}
 {"id": "com-006", "title": "Aguas Calientes", "grade": 2, "section": "Sleep > Budget", "quote": "billiard table and internet access downstairs, the staff are very friendly and helpful, this hostel is great if you're on a budget and is just meters from the hot springs."}
 {"id": "com-006", "title": "Alajuela", "grade": 0}
 {"id": "com-006", "title": "Antigua Guatemala", "grade": 0}
@@ -1117,6 +1286,7 @@
 {"id": "com-006", "title": "Copper Canyon", "grade": 2, "section": "Understand", "quote": "There are numerous waterfalls and hot springs hidden away in the backcountry."}
 {"id": "com-006", "title": "Costa Rica", "grade": 1, "section": "Cities", "quote": "Nosara, Carillo Puerto Limón – main city on the Caribbean side Quesada – the largest city by far in the north, surrounded by hot springs popular with Costa Rican vacationers; known locally as \"San Carlos\""}
 {"id": "com-006", "title": "Cotopaxi", "grade": 0}
+{"id": "com-006", "title": "Cuenca (Ecuador)", "grade": 0}
 {"id": "com-006", "title": "Cunha", "grade": 0}
 {"id": "com-006", "title": "Cuzco", "grade": 0}
 {"id": "com-006", "title": "Gualaca", "grade": 0}
@@ -1124,17 +1294,23 @@
 {"id": "com-006", "title": "Guelma", "grade": 0}
 {"id": "com-006", "title": "Heredia", "grade": 0}
 {"id": "com-006", "title": "Hot Springs (Arkansas)", "grade": 0}
+{"id": "com-006", "title": "Ilha Grande", "grade": 0}
 {"id": "com-006", "title": "Isla del Sol", "grade": 0}
 {"id": "com-006", "title": "La Paz", "grade": 0}
+{"id": "com-006", "title": "León (Nicaragua)", "grade": 0}
 {"id": "com-006", "title": "Managua", "grade": 0}
 {"id": "com-006", "title": "Medellín", "grade": 0}
 {"id": "com-006", "title": "Mexico", "grade": 0}
 {"id": "com-006", "title": "Montreal", "grade": 0}
 {"id": "com-006", "title": "Montreal/Quartier Latin-Le Village", "grade": 0}
 {"id": "com-006", "title": "Oaxaca (city)", "grade": 0}
+{"id": "com-006", "title": "Pereira", "grade": 1, "section": "Go next", "quote": "Hotsprings: The region is renowned in Colombia for its hot springs and resorts, such as the 'Hotspring of Santa Rosa de Cabal'."}
 {"id": "com-006", "title": "Puerto Maldonado", "grade": 0}
+{"id": "com-006", "title": "Quetzaltenango", "grade": 1, "section": "Do", "quote": "Xela is well known for its abundance of volcanoes, mountains, and hot springs"}
 {"id": "com-006", "title": "Quito", "grade": 0}
+{"id": "com-006", "title": "Salkantay trail", "grade": 1, "section": "Walk", "quote": "As you descend down on the road from Collapampa, near the hot springs, you can cross the river and hike down on the left side of the valley to join the trek, which is more interesting."}
 {"id": "com-006", "title": "San José (Costa Rica)", "grade": 0}
+{"id": "com-006", "title": "San Juan del Sur", "grade": 0}
 {"id": "com-006", "title": "Santo Domingo (Venezuela)", "grade": 0}
 {"id": "com-006", "title": "Simatai", "grade": 0}
 {"id": "com-006", "title": "Sounkyo Onsen", "grade": 0}
@@ -1144,23 +1320,31 @@
 {"id": "com-006", "title": "Taipei/Beitou", "grade": 0}
 {"id": "com-006", "title": "Turku", "grade": 0}
 {"id": "com-006", "title": "Uyuni", "grade": 0}
+{"id": "com-006", "title": "Vilcabamba", "grade": 0}
 {"id": "com-006", "title": "Villazón and La Quiaca", "grade": 0}
 {"id": "com-006", "title": "Yubeng", "grade": 0}
 {"id": "com-007", "title": "Alaska", "grade": 1, "section": "Get around > By boat", "quote": "Many vessels include naturalist guided hikes and sea kayaking right from the ship, perfect for active, casual travelers."}
+{"id": "com-007", "title": "Baja Whale Trail", "grade": 0}
 {"id": "com-007", "title": "Blake Island", "grade": 0}
 {"id": "com-007", "title": "Churchill", "grade": 2, "section": "Do > Boating", "quote": "Kayak and standup paddleboard tours also run July–August at $160/person and $170/person respectively for three hours."}
 {"id": "com-007", "title": "Diving in Canada", "grade": 0}
 {"id": "com-007", "title": "Forillon National Park", "grade": 1, "section": "Do > In the water > Sea kayaking", "quote": "Opportunities for the adventurous visitor to Forillon don't come much better than Cap Aventure's guided kayak tours."}
 {"id": "com-007", "title": "Friday Harbor", "grade": 0}
+{"id": "com-007", "title": "Gaspé", "grade": 2, "section": "Do > On the water > Boating", "quote": "Sea kayaking is the name of the game at Aube sur Mer, with several different regularly-scheduled excursions setting off from their Cap-aux-Os headquarters."}
+{"id": "com-007", "title": "Girdwood", "grade": 0}
 {"id": "com-007", "title": "Gustavus", "grade": 2, "section": "Do", "quote": "You can cruise aboard Wild Alaska Charters to Point Adolphus for an unforgettable whale watching experience, hike through an old growth rain forest or kayak through wilderness waters and see magnificent glaciers, whales, bears, sea otters"}
 {"id": "com-007", "title": "Kenai Fjords National Park", "grade": 0}
 {"id": "com-007", "title": "Key Peninsula", "grade": 0}
 {"id": "com-007", "title": "Kitsap Peninsula", "grade": 0}
+{"id": "com-007", "title": "Les Bergeronnes", "grade": 1, "section": "Do", "quote": "The coastline of the Haute-Côte-Nord is an ideal place for sea kayaking."}
+{"id": "com-007", "title": "Maui", "grade": 0}
 {"id": "com-007", "title": "Nome (Alaska)", "grade": 0}
 {"id": "com-007", "title": "Olympic Peninsula", "grade": 0}
 {"id": "com-007", "title": "Orcas Island", "grade": 0}
 {"id": "com-007", "title": "Percé", "grade": 2, "section": "Do > On the water > Boat tours", "quote": "Jeffrey Samuel-Bond and his crack team lead guests on a series of sea kayak tours in and around Percé that are suitable for everyone from experienced outdoor adventurers to newbies who've never laid their hands on"}
 {"id": "com-007", "title": "Puget Sound", "grade": 0}
+{"id": "com-007", "title": "Sacré-Coeur (Quebec)", "grade": 1, "section": "Do", "quote": "The Saguenay coastline is an ideal place to practice sea kayaking."}
+{"id": "com-007", "title": "Seattle/West", "grade": 0}
 {"id": "com-007", "title": "Seward", "grade": 1, "section": "Do > Kayaking", "quote": "Year-round outfitter providing guided sea kayaking trips."}
 {"id": "com-007", "title": "Sirmilik National Park", "grade": 0}
 {"id": "com-007", "title": "Ucluelet", "grade": 1, "section": "Do > Kayaking", "quote": "Guided kayaking and hiking tours, which range from half a day to a week long."}
@@ -1175,8 +1359,12 @@
 {"id": "com-010", "title": "Budapest", "grade": 0}
 {"id": "com-010", "title": "Budapest/South Buda", "grade": 0}
 {"id": "com-010", "title": "Budapest/Városliget", "grade": 0}
+{"id": "com-010", "title": "Central America", "grade": 0}
 {"id": "com-010", "title": "Chamonix", "grade": 0}
+{"id": "com-010", "title": "Churin", "grade": 0}
 {"id": "com-010", "title": "Cologne", "grade": 0}
+{"id": "com-010", "title": "Edessa", "grade": 0}
+{"id": "com-010", "title": "El Colorado (Chile)", "grade": 0}
 {"id": "com-010", "title": "Finland", "grade": 0}
 {"id": "com-010", "title": "Győr-Moson-Sopron County", "grade": 0}
 {"id": "com-010", "title": "Iceland", "grade": 1, "section": "Do", "quote": "Iceland is not well known for skiing or big ski areas but the town of Akureyri in the north has a great little ski area and the mountains of the Troll Peninsula offer world class terrain"}
@@ -1193,6 +1381,7 @@
 {"id": "com-010", "title": "Sicily", "grade": 0}
 {"id": "com-010", "title": "Szeged", "grade": 0}
 {"id": "com-010", "title": "Tiszafüred", "grade": 0}
+{"id": "com-010", "title": "Ustka", "grade": 0}
 {"id": "com-010", "title": "Val Lumnezia", "grade": 1, "section": "Go next", "quote": "Travel on to Vals in the neighbouring valley, famous for its thermal baths."}
 {"id": "com-010", "title": "Wiesbaden", "grade": 0}
 {"id": "com-010", "title": "Šumperk", "grade": 2, "section": "Do", "quote": "Hiking and cycling in the Jeseníky Mountains Skiing and winter sports in nearby resorts Visiting local festivals and cultural events Relaxing in Velké Losiny thermal spa"}
@@ -1205,13 +1394,17 @@
 {"id": "com-011", "title": "Ichkabal", "grade": 1, "section": "Understand > Landscape", "quote": "The site is deep within a dense jungle."}
 {"id": "com-011", "title": "Izamal", "grade": 0}
 {"id": "com-011", "title": "Kohunlich", "grade": 2, "section": "Understand > Flora and fauna", "quote": "About 50 mammal species can be found here including several monkeys, like the saraguatos monkeys (howlers) as well as jungle cats like jaguars and pumas."}
+{"id": "com-011", "title": "Mahahual", "grade": 0}
 {"id": "com-011", "title": "Mayapan", "grade": 0}
 {"id": "com-011", "title": "Mérida (Mexico)", "grade": 0}
 {"id": "com-011", "title": "Northern Lowlands (Guatemala)", "grade": 1, "section": "See", "quote": "crowded tourist paths but still find well explored sites with amenities are advised to visit San Clemente, La Blanca and Nakum (providing for the greatest Palace Acropolis of the Maya World)."}
+{"id": "com-011", "title": "Placencia", "grade": 0}
 {"id": "com-011", "title": "Placencia Peninsula", "grade": 1, "section": "Do", "quote": "See howler monkeys, crocodiles, turtles, anteaters and more."}
+{"id": "com-011", "title": "Ruta Rio Bec", "grade": 2, "section": "Stay safe", "quote": "If you wander into the jungle, don't pet the jaguars and don't feed bananas to the howler monkeys."}
 {"id": "com-011", "title": "San Ignacio (Belize)", "grade": 1, "section": "Understand", "quote": "San Ignacio is renowned for its close proximity to Belize's famous Maya ruins, and is a hub for outdoor activities such as caving, hiking, kayaking, horseback riding, and Belize being a small country the Caribbean beaches"}
 {"id": "com-011", "title": "Tizimin", "grade": 0}
 {"id": "com-011", "title": "Tren Maya", "grade": 0}
+{"id": "com-011", "title": "Tulum", "grade": 0}
 {"id": "com-011", "title": "Uaxactun", "grade": 2, "section": "Understand > Flora and fauna", "quote": "Howler monkeys and spider monkeys are still common around the ruins, and animals like jaguars, anteaters, and tapirs are theoretically present in the area."}
 {"id": "com-011", "title": "Valladolid (Mexico)", "grade": 1, "section": "Do > Out of town trips", "quote": "This ruin is way less crowded than Chichen Itza and it provides a similar experience."}
 {"id": "com-011", "title": "Yucatán", "grade": 0}
@@ -1227,6 +1420,7 @@
 {"id": "com-012", "title": "Chinchiná", "grade": 1, "section": "Lead", "quote": "It is settled in a valley surrounded by coffee plantations."}
 {"id": "com-012", "title": "Choachí", "grade": 0}
 {"id": "com-012", "title": "Colombia", "grade": 0}
+{"id": "com-012", "title": "Concepción de Ataco", "grade": 2, "section": "Introduction", "quote": "The plantations are right at the town's edge and small roasters and baristas will be happy to fix you a cup of steaming gladness."}
 {"id": "com-012", "title": "Jacó", "grade": 0}
 {"id": "com-012", "title": "Manizales", "grade": 0}
 {"id": "com-012", "title": "Medellín", "grade": 0}
@@ -1237,8 +1431,11 @@
 {"id": "com-012", "title": "Tayrona National Park", "grade": 0}
 {"id": "com-012", "title": "Zona Cafetera", "grade": 1, "section": "Do > Quindío", "quote": "The National Coffee Farm offers theme-park rides and tours The Panaca animal petting farm The \"Mariposario\" or Butterfly Park"}
 {"id": "com-014", "title": "Along the Magnificent Mile", "grade": 0}
+{"id": "com-014", "title": "Beach Cities", "grade": 0}
 {"id": "com-014", "title": "Brighton", "grade": 0}
+{"id": "com-014", "title": "Bronzeville", "grade": 0}
 {"id": "com-014", "title": "Buenos Aires", "grade": 0}
+{"id": "com-014", "title": "Chatham-South Shore", "grade": 0}
 {"id": "com-014", "title": "Chicago", "grade": 0}
 {"id": "com-014", "title": "Chicago/Lakeview-North Center", "grade": 0}
 {"id": "com-014", "title": "Chicago/Rogers Park", "grade": 0}
@@ -1249,21 +1446,26 @@
 {"id": "com-014", "title": "Germany", "grade": 0}
 {"id": "com-014", "title": "Hamburg", "grade": 0}
 {"id": "com-014", "title": "Israel", "grade": 0}
+{"id": "com-014", "title": "Lakeview-North Center", "grade": 0}
 {"id": "com-014", "title": "Lavras", "grade": 0}
 {"id": "com-014", "title": "Llandudno", "grade": 0}
 {"id": "com-014", "title": "London", "grade": 0}
 {"id": "com-014", "title": "Manchester", "grade": 0}
 {"id": "com-014", "title": "Mexico City/Zona Rosa", "grade": 0}
 {"id": "com-014", "title": "Mykonos", "grade": 0}
+{"id": "com-014", "title": "Near South (Chicago)", "grade": 0}
 {"id": "com-014", "title": "Newcastle upon Tyne", "grade": 0}
 {"id": "com-014", "title": "Palm Springs", "grade": 0}
 {"id": "com-014", "title": "Portugal", "grade": 0}
 {"id": "com-014", "title": "Rhode Island", "grade": 0}
+{"id": "com-014", "title": "Rogers Park", "grade": 0}
 {"id": "com-014", "title": "Rotterdam", "grade": 0}
+{"id": "com-014", "title": "Southwest Side of Chicago", "grade": 0}
 {"id": "com-014", "title": "Tel Aviv", "grade": 0}
 {"id": "com-014", "title": "Turkey", "grade": 0}
 {"id": "com-014", "title": "United Kingdom", "grade": 0}
 {"id": "com-014", "title": "United States", "grade": 0}
+{"id": "com-014", "title": "Uptown Chicago", "grade": 0}
 {"id": "com-014", "title": "Wörthersee", "grade": 0}
 {"id": "com-015", "title": "Abu Dhabi (emirate)", "grade": 0}
 {"id": "com-015", "title": "Aitutaki", "grade": 0}
@@ -1277,36 +1479,46 @@
 {"id": "com-015", "title": "Fa'a'ā", "grade": 0}
 {"id": "com-015", "title": "Georgia (country)", "grade": 0}
 {"id": "com-015", "title": "Gorongosa National Park", "grade": 1, "section": "Get in > By air", "quote": "can take a short Safari Air charter directly into Gorongosa, or connect via a newly introduced scheduled route between Beira and Vilanculos, enabling easy combinations of a safari in Gorongosa with Mozambique’s coastal destinations."}
+{"id": "com-015", "title": "Haad Rin", "grade": 0}
 {"id": "com-015", "title": "Havelock Island", "grade": 0}
 {"id": "com-015", "title": "Imsouane", "grade": 0}
 {"id": "com-015", "title": "Livingstone", "grade": 0}
 {"id": "com-015", "title": "Maasai Mara National Reserve", "grade": 0}
 {"id": "com-015", "title": "Maldives", "grade": 0}
+{"id": "com-015", "title": "Merzouga", "grade": 0}
+{"id": "com-015", "title": "Moorea", "grade": 0}
 {"id": "com-015", "title": "Moshi", "grade": 0}
 {"id": "com-015", "title": "Mozambique", "grade": 1, "section": "Lead", "quote": "Its eastern coastline along the Indian Ocean is more than 1,000 km long, a fantastic draw for scuba divers, fishermen, sailors and beach lovers."}
+{"id": "com-015", "title": "Msambweni", "grade": 0}
 {"id": "com-015", "title": "North Pole", "grade": 0}
 {"id": "com-015", "title": "Nosara", "grade": 0}
+{"id": "com-015", "title": "Nungwi", "grade": 0}
 {"id": "com-015", "title": "Ol Pejeta Conservancy", "grade": 0}
 {"id": "com-015", "title": "Palolem", "grade": 0}
 {"id": "com-015", "title": "Selous Game Reserve", "grade": 0}
 {"id": "com-015", "title": "Serekunda", "grade": 0}
 {"id": "com-015", "title": "Serengeti National Park", "grade": 0}
 {"id": "com-015", "title": "Seychelles", "grade": 0}
+{"id": "com-015", "title": "South Georgia and the South Sandwich Islands", "grade": 0}
 {"id": "com-015", "title": "Southern Mozambique", "grade": 2, "section": "Do", "quote": "Safaris can be taken into Maputo National Park or up into Limpopo National Park."}
 {"id": "com-015", "title": "Swakopmund", "grade": 0}
+{"id": "com-015", "title": "Upolu", "grade": 0}
 {"id": "com-015", "title": "Zambia", "grade": 0}
 {"id": "com-015", "title": "Zanzibar", "grade": 1, "section": "Go next", "quote": "Arusha, the gateway to the northern safari circuit can be reached by direct flights from Zanzibar or by a more than 12-hr bus trip from Dar es Salaam."}
 {"id": "com-016", "title": "Agafay Desert", "grade": 0}
 {"id": "com-016", "title": "Algeria", "grade": 0}
+{"id": "com-016", "title": "Asni", "grade": 0}
 {"id": "com-016", "title": "Chinguetti", "grade": 0}
 {"id": "com-016", "title": "Delta (Utah)", "grade": 0}
 {"id": "com-016", "title": "Douz", "grade": 2, "section": "Sleep", "quote": "If you take an overnight camel trek, you will get to sleep out in the desert (and hence save the cost of a night's accommodation!)."}
 {"id": "com-016", "title": "Dunhuang", "grade": 0}
+{"id": "com-016", "title": "Heligoland", "grade": 0}
 {"id": "com-016", "title": "Kgalagadi Transfrontier Park", "grade": 0}
 {"id": "com-016", "title": "Khuri", "grade": 0}
 {"id": "com-016", "title": "Ksar Ghilane", "grade": 1, "section": "Understand", "quote": "Three camps with Berber tents and a luxury hotel including sixty-conditioned tents are used to spend the night."}
 {"id": "com-016", "title": "Marrakech", "grade": 1, "section": "Do > Desert trekking", "quote": "The company organizes 2–4 day Sahara tours including camel rides, overnight camps at Erg Chebbi, transportation, and optional hotel upgrades."}
 {"id": "com-016", "title": "North Africa", "grade": 1, "section": "Other destinations", "quote": "filmed Merzouga and M'Hamid — from either of these two settlements in Morocco at the edge of the Sahara, ride a camel or 4x4 into the desert for a night (or a week) among the dunes"}
+{"id": "com-016", "title": "Ouarzazate", "grade": 0}
 {"id": "com-016", "title": "Rajasthan", "grade": 0}
 {"id": "com-016", "title": "Sahara", "grade": 0}
 {"id": "com-016", "title": "Saharan Morocco", "grade": 2, "section": "See > M'Hamid", "quote": "A night in the Sahara is unforgettable and can be the best part of your Moroccan adventure."}
@@ -1325,22 +1537,28 @@
 {"id": "com-017", "title": "Golan Trail", "grade": 0}
 {"id": "com-017", "title": "Green Ribbon", "grade": 0}
 {"id": "com-017", "title": "Heaphy Track", "grade": 0}
+{"id": "com-017", "title": "In July", "grade": 0}
 {"id": "com-017", "title": "Indigenous Peoples Trail", "grade": 0}
 {"id": "com-017", "title": "Jämtlandsleden", "grade": 0}
 {"id": "com-017", "title": "Kaunertal", "grade": 0}
 {"id": "com-017", "title": "Kungsleden", "grade": 2, "section": "Prepare > Climate", "quote": "Summer (June-August) brings long days with the midnight sun, particularly in the northern sections, and temperatures typically range from cool to warm."}
+{"id": "com-017", "title": "Lapplandsleden", "grade": 1, "section": "Prepare", "quote": "Huts provide wood-burning stoves, cooking equipment, mattresses, pillows, and blankets."}
 {"id": "com-017", "title": "Mount Mulanje", "grade": 0}
 {"id": "com-017", "title": "Muonio", "grade": 1, "section": "See", "quote": "The midnight sun is visible from May 25th until July 19th in the Muonio village."}
+{"id": "com-017", "title": "Nimbin", "grade": 0}
 {"id": "com-017", "title": "Nordkalottleden", "grade": 2, "section": "Prepare > Climate", "quote": "At the southern end, the midnight sun does not occur, but nights remain very bright until early August."}
+{"id": "com-017", "title": "Numbur Cheese Circuit", "grade": 0}
 {"id": "com-017", "title": "Padjelantaleden", "grade": 2, "section": "Prepare > Climate", "quote": "Expect long days with the midnight sun in early summer and the chance to see the northern lights in late August and September."}
 {"id": "com-017", "title": "Pirin National Park", "grade": 0}
 {"id": "com-017", "title": "Pyrenean High Route", "grade": 0}
 {"id": "com-017", "title": "Pöyrisjärvi Wilderness Area", "grade": 1, "section": "Fees and permits", "quote": "The other huts are free open wilderness huts, where beds cannot be reserved."}
+{"id": "com-017", "title": "Stuorrahanoaivi trek", "grade": 1, "section": "Prepare", "quote": "The wilderness huts do not have mattresses, blankets or pillows, so you need sleeping bag and hiking mattress regardless of whether you are carrying a tent."}
 {"id": "com-017", "title": "Södra Kungsleden", "grade": 0}
 {"id": "com-017", "title": "Te Araroa", "grade": 0}
 {"id": "com-017", "title": "Urho Kekkonen National Park", "grade": 1, "section": "Sleep", "quote": "There are some 50 huts of different types in the national park, those close to Saariselkä mostly day huts, not meant for overnight stays in normal conditions."}
 {"id": "com-017", "title": "Wilderness", "grade": 0}
 {"id": "com-017", "title": "Yurihonjo", "grade": 0}
+{"id": "com-018", "title": "Fairbanks", "grade": 0}
 {"id": "com-018", "title": "Finnish Lapland", "grade": 1, "section": "Understand > When to go", "quote": "By the end of February both the weather and the light improve, with temperatures on the better side of -10 c and nearly 12 hours of light a day, although the sun is low and it"}
 {"id": "com-018", "title": "Hetta", "grade": 2, "section": "Do", "quote": "Due to the low number of customers and gentle slopes this is a perfect place to try skiing or snowboarding for the first time."}
 {"id": "com-018", "title": "Ivalo", "grade": 0}
@@ -1352,6 +1570,7 @@
 {"id": "com-018", "title": "Nuorgam", "grade": 0}
 {"id": "com-018", "title": "Pallas-Yllästunturi National Park", "grade": 0}
 {"id": "com-018", "title": "South-east Lapland", "grade": 0}
+{"id": "com-018", "title": "Thredbo", "grade": 0}
 {"id": "com-018", "title": "Urho Kekkonen National Park", "grade": 0}
 {"id": "com-018", "title": "Äkäslompolo", "grade": 2, "section": "Do", "quote": "Travel agencies offer practice of Lappish activities like husky or reindeer sleigh trips, visits to reindeer farms and traditional Sami lávvus, as well as snowmobile safaris."}
 {"id": "com-019", "title": "Annapurna Circuit", "grade": 1, "section": "Prepare > Eat", "quote": "Because this is a \"teahouse trek,\" you do not need to carry food or a camping stove."}
@@ -1360,12 +1579,14 @@
 {"id": "com-019", "title": "Central Himalayas", "grade": 0}
 {"id": "com-019", "title": "Chhukhung", "grade": 0}
 {"id": "com-019", "title": "Chitwan National Park", "grade": 0}
+{"id": "com-019", "title": "Dehradun", "grade": 0}
 {"id": "com-019", "title": "Dingboche", "grade": 0}
 {"id": "com-019", "title": "Everest Base Camp Trek", "grade": 0}
 {"id": "com-019", "title": "Gokyo", "grade": 0}
 {"id": "com-019", "title": "Himalayas (Nepal)", "grade": 0}
 {"id": "com-019", "title": "Jiri", "grade": 0}
 {"id": "com-019", "title": "Jomsom", "grade": 0}
+{"id": "com-019", "title": "Jyamrung Trek", "grade": 0}
 {"id": "com-019", "title": "K2 base camp trek", "grade": 0}
 {"id": "com-019", "title": "Kakarbhitta", "grade": 0}
 {"id": "com-019", "title": "Kathmandu", "grade": 0}
@@ -1389,7 +1610,9 @@
 {"id": "com-020", "title": "Aner Dam Wildlife Sanctuary", "grade": 0}
 {"id": "com-020", "title": "Annapurna Sanctuary trek", "grade": 0}
 {"id": "com-020", "title": "Araku Valley", "grade": 0}
+{"id": "com-020", "title": "Bardiya National Park", "grade": 0}
 {"id": "com-020", "title": "Bodh Gaya", "grade": 0}
+{"id": "com-020", "title": "Candaba", "grade": 0}
 {"id": "com-020", "title": "Celestún", "grade": 0}
 {"id": "com-020", "title": "Chimmony Wildlife Sanctuary", "grade": 0}
 {"id": "com-020", "title": "Chitwan National Park", "grade": 0}
@@ -1408,15 +1631,19 @@
 {"id": "com-020", "title": "Medak", "grade": 1, "section": "Do", "quote": "Boat services are available to take the visitors around the sanctuary for bird watching, with binoculars and books to identify birds provided to visitors."}
 {"id": "com-020", "title": "Modhera", "grade": 1, "section": "See > Farther out", "quote": "A large embankment forms this wetland where migratory and local birds flock in winter."}
 {"id": "com-020", "title": "Nagarhole National Park", "grade": 0}
+{"id": "com-020", "title": "Panaji", "grade": 0}
 {"id": "com-020", "title": "Patiala", "grade": 0}
 {"id": "com-020", "title": "Pench National Park", "grade": 0}
 {"id": "com-020", "title": "Ponmudi", "grade": 0}
 {"id": "com-020", "title": "Punjab (India)", "grade": 1, "section": "Other destinations", "quote": "It was Harike Pattan Bird Sanctuary and is known for its many species of migratory birds."}
+{"id": "com-020", "title": "Ranganathittu Bird Sanctuary", "grade": 0}
 {"id": "com-020", "title": "Sama Biological Reserve", "grade": 0}
 {"id": "com-020", "title": "Satpura National Park", "grade": 0}
 {"id": "com-020", "title": "Sipahijala Wildlife Sanctuary", "grade": 2, "section": "Do", "quote": "Winter is particularly good for waterbirds and migrants."}
+{"id": "com-020", "title": "Sundarbans National Park", "grade": 1, "section": "Understand", "quote": "Over 120 species of fish and over 260 species of birds have been recorded in the Sundarbans."}
 {"id": "com-020", "title": "Thekkady", "grade": 0}
 {"id": "com-020", "title": "Visakhapatnam", "grade": 0}
+{"id": "saf-001", "title": "Amsterdam", "grade": 0}
 {"id": "saf-001", "title": "Armenia", "grade": 2, "section": "Stay safe", "quote": "Armenia is a very safe country, so you shouldn't worry about walking around late at night."}
 {"id": "saf-001", "title": "Baliem Valley", "grade": 0}
 {"id": "saf-001", "title": "Beira", "grade": 0}
@@ -1429,6 +1656,9 @@
 {"id": "saf-001", "title": "Gunung Leuser National Park", "grade": 0}
 {"id": "saf-001", "title": "India", "grade": 0}
 {"id": "saf-001", "title": "Israel", "grade": 1, "section": "Stay safe", "quote": "Otherwise, Israel is safe for women traveling alone."}
+{"id": "saf-001", "title": "Jinan", "grade": 1, "section": "Stay safe", "quote": "The city centre and other commercial areas are safe to walk around until late at night; there will be large numbers of people going about their business until around 22:00 from which time the streets quite quickly empty."}
+{"id": "saf-001", "title": "Kalyan-Dombivli", "grade": 0}
+{"id": "saf-001", "title": "Kazakhstan", "grade": 0}
 {"id": "saf-001", "title": "Kyrgyzstan", "grade": 0}
 {"id": "saf-001", "title": "Las Victorias National Park", "grade": 0}
 {"id": "saf-001", "title": "Lesotho", "grade": 0}
@@ -1457,9 +1687,12 @@
 {"id": "saf-005", "title": "England", "grade": 1, "section": "Stay safe", "quote": "Brighton is sometimes called \"the gay capital of Europe\"."}
 {"id": "saf-005", "title": "Germany", "grade": 0}
 {"id": "saf-005", "title": "Hamburg", "grade": 0}
+{"id": "saf-005", "title": "Hamburg/Altona-St. Pauli", "grade": 0}
 {"id": "saf-005", "title": "Hong Kong", "grade": 0}
+{"id": "saf-005", "title": "In July", "grade": 0}
 {"id": "saf-005", "title": "Israel", "grade": 0}
 {"id": "saf-005", "title": "Italy", "grade": 0}
+{"id": "saf-005", "title": "Maspalomas", "grade": 1, "section": "Understand", "quote": "The tourist offices scattered about Playa del Inglés and Maspalomas are rarely open unless it is Caravale (main festival in February, gay festival in May)."}
 {"id": "saf-005", "title": "Namibia", "grade": 0}
 {"id": "saf-005", "title": "Netherlands", "grade": 1, "section": "Respect > Gay and lesbian travellers", "quote": "The Netherlands has a reputation of being the first country to recognise same-sex marriage, and openly displaying your orientation won't cause much upset in the Netherlands."}
 {"id": "saf-005", "title": "Philippines", "grade": 0}
@@ -1484,6 +1717,7 @@
 {"id": "saf-005", "title": "Zurich", "grade": 0}
 {"id": "saf-006", "title": "Amman", "grade": 0}
 {"id": "saf-006", "title": "Ashdod", "grade": 0}
+{"id": "saf-006", "title": "Bangkok/Silom", "grade": 2, "section": "Drink > Silom Soi 2 and 4", "quote": "Sois 2 and 4 are the centre of gay nightlife in Bangkok, although these days Soi 4 packs in a mixed crowd with plenty of bars that aren't gay by any stretch of the imagination."}
 {"id": "saf-006", "title": "Beijing", "grade": 2, "section": "Drink > Places to drink", "quote": "It is also the hub of Beijing's LGBT community, and home to the largest concentration of gay bars in the city."}
 {"id": "saf-006", "title": "Bogotá/Chapinero-Zona G", "grade": 0}
 {"id": "saf-006", "title": "Central Europe", "grade": 0}
@@ -1492,6 +1726,7 @@
 {"id": "saf-006", "title": "Dubai/Bur Dubai", "grade": 0}
 {"id": "saf-006", "title": "East Asia", "grade": 1, "section": "Stay safe", "quote": "East Asia is generally a safe destination for LGBT travellers, and anti-LGBT violence is exceedingly rare."}
 {"id": "saf-006", "title": "Groningen", "grade": 0}
+{"id": "saf-006", "title": "Indonesia", "grade": 1, "section": "Stay safe", "quote": "Cosmopolitan Jakarta and Bali boast gay nightclubs"}
 {"id": "saf-006", "title": "Jerusalem/West", "grade": 0}
 {"id": "saf-006", "title": "Jounieh", "grade": 0}
 {"id": "saf-006", "title": "Lebanon", "grade": 0}
@@ -1504,6 +1739,8 @@
 {"id": "saf-006", "title": "New England", "grade": 0}
 {"id": "saf-006", "title": "Okinawa", "grade": 1, "section": "Drink > Nightlife", "quote": "There is some gay nightlife in Naha."}
 {"id": "saf-006", "title": "Osaka/North", "grade": 0}
+{"id": "saf-006", "title": "Philippines", "grade": 2, "section": "Stay safe > Homosexuality", "quote": "Despite prevailing conservative mores, the Philippines is very tolerant to homosexuals and is the most LGBTQ+-tolerant nation in Southeast Asia."}
+{"id": "saf-006", "title": "Pingdingshan", "grade": 0}
 {"id": "saf-006", "title": "Riyadh", "grade": 0}
 {"id": "saf-006", "title": "Seattle/Capitol Hill-Central District", "grade": 0}
 {"id": "saf-006", "title": "Singapore", "grade": 2, "section": "Drink", "quote": "Hipsters congregate in Kampong Glam/Arab St near Bugis, while gay bars are concentrated around Neil Road in Chinatown."}
@@ -1523,6 +1760,8 @@
 {"id": "saf-007", "title": "Guatemala", "grade": 0}
 {"id": "saf-007", "title": "Ilha Comprida", "grade": 0}
 {"id": "saf-007", "title": "Kerala", "grade": 0}
+{"id": "saf-007", "title": "La Guajira", "grade": 0}
+{"id": "saf-007", "title": "La Paloma", "grade": 0}
 {"id": "saf-007", "title": "Las Lajas", "grade": 0}
 {"id": "saf-007", "title": "Las Peñitas", "grade": 0}
 {"id": "saf-007", "title": "Las Terrenas", "grade": 0}
@@ -1530,6 +1769,7 @@
 {"id": "saf-007", "title": "Lugu Lake", "grade": 0}
 {"id": "saf-007", "title": "Manuel Antonio", "grade": 0}
 {"id": "saf-007", "title": "Mar del Plata", "grade": 0}
+{"id": "saf-007", "title": "Mexico", "grade": 2, "section": "Respect", "quote": "Attitudes towards LGBT travellers can be hostile in more rural states, but Mexico City is very LGBT friendly as are popular beach resort areas such as Cancun, Puerto Vallarta, and Acapulco."}
 {"id": "saf-007", "title": "Miami Beach/South Beach", "grade": 0}
 {"id": "saf-007", "title": "Morocco", "grade": 0}
 {"id": "saf-007", "title": "Ocumare de la Costa de Oro", "grade": 0}
@@ -1542,6 +1782,7 @@
 {"id": "saf-007", "title": "Samothrace", "grade": 0}
 {"id": "saf-007", "title": "San Andrés", "grade": 0}
 {"id": "saf-007", "title": "Santos", "grade": 0}
+{"id": "saf-007", "title": "Santos and South Coast", "grade": 0}
 {"id": "saf-007", "title": "South Africa", "grade": 0}
 {"id": "saf-007", "title": "Spain", "grade": 0}
 {"id": "saf-007", "title": "São Luís", "grade": 0}
@@ -1549,6 +1790,7 @@
 {"id": "saf-007", "title": "Tamarindo", "grade": 0}
 {"id": "saf-007", "title": "Trindade", "grade": 0}
 {"id": "saf-007", "title": "Tutóia", "grade": 0}
+{"id": "saf-007", "title": "Yucatán and the South", "grade": 0}
 {"id": "saf-008", "title": "Aarhus", "grade": 0}
 {"id": "saf-008", "title": "Amsterdam", "grade": 0}
 {"id": "saf-008", "title": "Baltimore", "grade": 0}
@@ -1561,7 +1803,9 @@
 {"id": "saf-008", "title": "Nordic countries", "grade": 0}
 {"id": "saf-008", "title": "Pine City", "grade": 0}
 {"id": "saf-008", "title": "Rochester (New York)", "grade": 0}
+{"id": "saf-008", "title": "Rymättylä", "grade": 0}
 {"id": "saf-008", "title": "Sacramento", "grade": 0}
+{"id": "saf-008", "title": "San Francisco/Civic Center-Tenderloin", "grade": 0}
 {"id": "saf-008", "title": "Seattle", "grade": 0}
 {"id": "saf-008", "title": "Stockholm/Östermalm", "grade": 0}
 {"id": "saf-008", "title": "Tampere", "grade": 0}
@@ -1574,18 +1818,25 @@
 {"id": "saf-009", "title": "Aruba", "grade": 0}
 {"id": "saf-009", "title": "Astypalaia", "grade": 0}
 {"id": "saf-009", "title": "Cancún", "grade": 0}
+{"id": "saf-009", "title": "El Hierro", "grade": 0}
 {"id": "saf-009", "title": "Erdemli", "grade": 0}
+{"id": "saf-009", "title": "Galatas", "grade": 1, "section": "Do", "quote": "It has shallow water and Bourtzi is right across where anyone can swim to."}
 {"id": "saf-009", "title": "Gold Coast", "grade": 0}
 {"id": "saf-009", "title": "Hydra", "grade": 0}
+{"id": "saf-009", "title": "Ierapetra", "grade": 0}
 {"id": "saf-009", "title": "Ischia", "grade": 1, "section": "Do > Beaches", "quote": "The clear sea water is very hot and the water is extremely shallow."}
+{"id": "saf-009", "title": "Kassiopi", "grade": 0}
 {"id": "saf-009", "title": "Kavala", "grade": 2, "section": "Do > Beaches", "quote": "The city beaches are flat and suitable for children."}
 {"id": "saf-009", "title": "Kefalonia", "grade": 1, "section": "Do > Beaches", "quote": "Kaminia Beach is a lovely shallow beach between Anno Katelios and Skala, where you may see a turtle!"}
+{"id": "saf-009", "title": "Koroni", "grade": 2, "section": "Do", "quote": "A great, long sandy beach with good shallow water."}
 {"id": "saf-009", "title": "Lefkada", "grade": 0}
 {"id": "saf-009", "title": "Lemnos", "grade": 2, "section": "Do > Beaches", "quote": "The beach is shallow and ideal for children."}
+{"id": "saf-009", "title": "Leros", "grade": 1, "section": "Do > Beaches", "quote": "Calm and sandy."}
 {"id": "saf-009", "title": "Metaponto", "grade": 2, "section": "Do", "quote": "The water gets deep only after you get 30-50 m out and most Italians stay on the beach."}
 {"id": "saf-009", "title": "Methoni", "grade": 2, "section": "Do", "quote": "A sand beach with water that stays shallow quite a way out."}
 {"id": "saf-009", "title": "North Corfu", "grade": 0}
 {"id": "saf-009", "title": "Paleo Trikeri", "grade": 0}
+{"id": "saf-009", "title": "Patmos", "grade": 1, "section": "See > Beaches", "quote": "Psili Ammos Beach is widely regarded as the finest sandy beach on Patmos, prized for its soft golden sand and clear, shallow waters."}
 {"id": "saf-009", "title": "Rarotonga", "grade": 0}
 {"id": "saf-009", "title": "Rhodes", "grade": 1, "section": "Do > Beaches", "quote": "The east side of the island has almost continuous sandy beaches with calm waters."}
 {"id": "saf-009", "title": "Samos", "grade": 1, "section": "Do > Swimming and sunbathing", "quote": "Small pebbly beach, 200 m long, that is protected from the winds with relatively shallow waters."}
@@ -1594,15 +1845,18 @@
 {"id": "saf-009", "title": "Tinos", "grade": 2, "section": "Do", "quote": "A long, sandy beach east of Porto, with clear shallow water and a less built-up feel."}
 {"id": "saf-009", "title": "Voidokilia", "grade": 2, "section": "See", "quote": "The shallow, calm waters make it ideal for swimming, while the unspoiled setting—backed by dunes and lagoons—gives it a wild, almost untouched feel."}
 {"id": "saf-010", "title": "Aitutaki", "grade": 1, "section": "Lead", "quote": "The classic picture postcard of small palm tree fringed tropical island, with shallow, warm turquoise waters, corals, tropical fish and blue skies is taken here."}
+{"id": "saf-010", "title": "Albania", "grade": 0}
 {"id": "saf-010", "title": "Aruba", "grade": 2, "section": "Do > Beaches", "quote": "Boca Catalina- Shallow waters with plenty of fish, good place to snorkel."}
 {"id": "saf-010", "title": "Australia", "grade": 0}
 {"id": "saf-010", "title": "Bibione", "grade": 0}
+{"id": "saf-010", "title": "Binz", "grade": 0}
 {"id": "saf-010", "title": "Bora Bora", "grade": 1, "section": "Do > Water activities", "quote": "Even in Matira Beach, you will be surrounded by multicolored tropical fish in seconds, and in shallow waters."}
 {"id": "saf-010", "title": "Bottle Beach", "grade": 0}
 {"id": "saf-010", "title": "Bouzigues", "grade": 0}
 {"id": "saf-010", "title": "British coast", "grade": 0}
 {"id": "saf-010", "title": "Busan", "grade": 2, "section": "Stay safe > At the beach", "quote": "Songjeong beach is very calm, shallow and safe."}
 {"id": "saf-010", "title": "Cancún", "grade": 2, "section": "Do > Beaches", "quote": "with caution Red or Black - not safe to swim The following are some of Cancun's beaches and access pointsː Playa Las Perlas - Very calm waters, family friendly beach with playground."}
+{"id": "saf-010", "title": "Chrisi Akti Panagias", "grade": 0}
 {"id": "saf-010", "title": "Clinton (Washington)", "grade": 0}
 {"id": "saf-010", "title": "Clipperton Island", "grade": 0}
 {"id": "saf-010", "title": "Constanța", "grade": 0}
@@ -1612,6 +1866,8 @@
 {"id": "saf-010", "title": "Diani Beach", "grade": 0}
 {"id": "saf-010", "title": "Diving the Cape Peninsula and False Bay", "grade": 0}
 {"id": "saf-010", "title": "Diving the Cape Peninsula and False Bay/Mushroom Pinnacle", "grade": 0}
+{"id": "saf-010", "title": "El Hierro", "grade": 0}
+{"id": "saf-010", "title": "Erdemli", "grade": 0}
 {"id": "saf-010", "title": "Exuma", "grade": 0}
 {"id": "saf-010", "title": "Forillon National Park", "grade": 0}
 {"id": "saf-010", "title": "Germany", "grade": 0}
@@ -1619,22 +1875,30 @@
 {"id": "saf-010", "title": "Ko Lon", "grade": 0}
 {"id": "saf-010", "title": "Kovalam", "grade": 0}
 {"id": "saf-010", "title": "Kustavi", "grade": 0}
+{"id": "saf-010", "title": "L'Escala", "grade": 0}
 {"id": "saf-010", "title": "Latvia", "grade": 0}
 {"id": "saf-010", "title": "Lithuania Minor", "grade": 0}
 {"id": "saf-010", "title": "Mangaia", "grade": 0}
 {"id": "saf-010", "title": "Mitiaro", "grade": 0}
 {"id": "saf-010", "title": "Mussulo Island", "grade": 1, "section": "See", "quote": "The Atlantic side is not very safe for swimming, so virtually everything is bay-facing."}
+{"id": "saf-010", "title": "Nestos", "grade": 0}
 {"id": "saf-010", "title": "Pensacola Beach", "grade": 0}
 {"id": "saf-010", "title": "Poneloya", "grade": 0}
 {"id": "saf-010", "title": "Primorsko", "grade": 0}
 {"id": "saf-010", "title": "Rio de Janeiro/Zona Sul", "grade": 0}
+{"id": "saf-010", "title": "Rovaniemi", "grade": 0}
 {"id": "saf-010", "title": "Saimaa", "grade": 0}
+{"id": "saf-010", "title": "Samos", "grade": 0}
+{"id": "saf-010", "title": "San Andrés", "grade": 2, "section": "See", "quote": "Beach good for kids."}
 {"id": "saf-010", "title": "San Blas Islands", "grade": 0}
 {"id": "saf-010", "title": "Sayulita", "grade": 1, "section": "Do > Beaches", "quote": "The beach is shallow and you can reach the bottom even fifty meters away from the shore."}
+{"id": "saf-010", "title": "Singapore/Sentosa and Harbourfront", "grade": 0}
 {"id": "saf-010", "title": "South China", "grade": 0}
 {"id": "saf-010", "title": "Stagnone Lagoon and Islands Nature Reserve", "grade": 0}
+{"id": "saf-010", "title": "Tinos", "grade": 0}
 {"id": "saf-010", "title": "Troncones", "grade": 0}
 {"id": "saf-010", "title": "Wörthersee", "grade": 0}
+{"id": "saf-010", "title": "Zakynthos", "grade": 0}
 {"id": "saf-011", "title": "Berlin", "grade": 0}
 {"id": "saf-011", "title": "Białystok", "grade": 0}
 {"id": "saf-011", "title": "Birmingham", "grade": 0}
@@ -1643,11 +1907,15 @@
 {"id": "saf-011", "title": "East Midlands", "grade": 0}
 {"id": "saf-011", "title": "England", "grade": 0}
 {"id": "saf-011", "title": "Finland", "grade": 0}
+{"id": "saf-011", "title": "Hebden Bridge", "grade": 0}
 {"id": "saf-011", "title": "Košice", "grade": 1, "section": "Get around > By public transport > By tram", "quote": "In the schedule there's a wheelchair symbol next to departures where trains with a lower floor (i.e., wheelchair accessible) are used."}
 {"id": "saf-011", "title": "Kuala Lumpur", "grade": 0}
 {"id": "saf-011", "title": "Liverpool", "grade": 0}
+{"id": "saf-011", "title": "London/North", "grade": 0}
 {"id": "saf-011", "title": "New Orleans/Uptown", "grade": 0}
 {"id": "saf-011", "title": "Nogales (Sonora)", "grade": 0}
+{"id": "saf-011", "title": "Norwich", "grade": 0}
+{"id": "saf-011", "title": "Ruhr", "grade": 0}
 {"id": "saf-011", "title": "Seattle", "grade": 2, "section": "Get around > By public transit > By King County Metro", "quote": "Additionally, all buses are fully accessible for wheelchairs and walkers."}
 {"id": "saf-011", "title": "Serbia", "grade": 0}
 {"id": "saf-011", "title": "Sheffield", "grade": 2, "section": "Get around > Public transport > By tram > Using the tram", "quote": "The Supertram network is fully accessible to wheelchair users and parents with prams."}
@@ -1656,6 +1924,7 @@
 {"id": "saf-011", "title": "Walt Disney World", "grade": 1, "section": "Get around", "quote": "All Walt Disney World transit vehicles are wheelchair-accessible, and there is no additional fee to use any of them."}
 {"id": "saf-011", "title": "Žilina", "grade": 1, "section": "Get around > On foot", "quote": "Many areas have also been made wheelchair accessible."}
 {"id": "saf-012", "title": "Andasibe-Mantadia National Park", "grade": 0}
+{"id": "saf-012", "title": "Athabasca", "grade": 0}
 {"id": "saf-012", "title": "Banff", "grade": 2, "section": "Do > Summer > Hiking and wildlife viewing", "quote": "The Bow River Trail is a riverside trail of 0.9 or 1.4 km, which are paved and according to the home page of the Town of Banff even wheelchair accessible."}
 {"id": "saf-012", "title": "British Columbia", "grade": 0}
 {"id": "saf-012", "title": "Bruce Peninsula National Park", "grade": 0}
@@ -1663,10 +1932,13 @@
 {"id": "saf-012", "title": "Cape Breton Highlands National Park", "grade": 0}
 {"id": "saf-012", "title": "Carlsbad Caverns National Park", "grade": 2, "section": "See", "quote": "The route through the Big Room is paved (visitors are forbidden to leave the trail unless guided) and generally accessible to wheelchairs, although one section is problematic for the wheelchair and can and should be bypassed."}
 {"id": "saf-012", "title": "Castelbuono", "grade": 0}
+{"id": "saf-012", "title": "Central Ontario", "grade": 0}
 {"id": "saf-012", "title": "Congaree National Park", "grade": 2, "section": "Get around", "quote": "The visitor's center and the boardwalk, which offers a stunning view of the flood plain, are both handicapped accessible."}
 {"id": "saf-012", "title": "East Kootenays", "grade": 0}
 {"id": "saf-012", "title": "Eastport Peninsula", "grade": 0}
+{"id": "saf-012", "title": "Grasslands National Park", "grade": 2, "section": "Do", "quote": "The bright lights at Parks Canada have created a variety of experiences for all skill levels, ranging from 15-minute wheelchair-friendly loops to day-long backpacking excursions."}
 {"id": "saf-012", "title": "Greater Toronto Area", "grade": 0}
+{"id": "saf-012", "title": "Haliburton Highlands", "grade": 0}
 {"id": "saf-012", "title": "Hawaii Volcanoes National Park", "grade": 2, "section": "Do", "quote": "Devastation and Waldron Ledge trails are paved and accessible to wheelchairs and strollers."}
 {"id": "saf-012", "title": "Isle Royale National Park", "grade": 0}
 {"id": "saf-012", "title": "Kananaskis Country", "grade": 2, "section": "See", "quote": "From the Highwood Meadows Day Use Area car park just south of the pass high point is a small paved and board-walk providing a good opportunity to see alpine flowers as well as ground squirrels and"}
@@ -1676,6 +1948,8 @@
 {"id": "saf-012", "title": "Medicine Hat", "grade": 0}
 {"id": "saf-012", "title": "Naikoon Provincial Park", "grade": 0}
 {"id": "saf-012", "title": "Nesebar", "grade": 0}
+{"id": "saf-012", "title": "Northern Ontario", "grade": 0}
+{"id": "saf-012", "title": "Northwestern Ontario", "grade": 0}
 {"id": "saf-012", "title": "Oakville (Ontario)", "grade": 0}
 {"id": "saf-012", "title": "Pinnacles National Park", "grade": 0}
 {"id": "saf-012", "title": "Plitvice Lakes National Park", "grade": 0}
@@ -1687,29 +1961,38 @@
 {"id": "saf-012", "title": "Trail", "grade": 0}
 {"id": "saf-012", "title": "Victoria (British Columbia)", "grade": 0}
 {"id": "saf-012", "title": "Watarrka National Park", "grade": 1, "section": "Do", "quote": "Finally the walk at Kathleen Springs just at the end of the park is a short flat trail, accessible to everyone."}
+{"id": "saf-012", "title": "Wells Gray Provincial Park", "grade": 0}
 {"id": "saf-012", "title": "Yosemite National Park", "grade": 2, "section": "Do > Hiking > Yosemite Valley", "quote": "The eastern part of the loop is wheelchair accessible."}
 {"id": "saf-013", "title": "Apalachicola National Forest", "grade": 0}
 {"id": "saf-013", "title": "Belgian coast by tram", "grade": 0}
+{"id": "saf-013", "title": "Canaveral National Seashore", "grade": 1, "section": "Do", "quote": "Visitors with disabilities will find beach access points at Playalinda Beach: Eddy Creek and Parking Area No."}
 {"id": "saf-013", "title": "Cape Le Grand National Park", "grade": 0}
 {"id": "saf-013", "title": "Crete", "grade": 0}
 {"id": "saf-013", "title": "Diving in Barbados/Cobblers Reef", "grade": 0}
 {"id": "saf-013", "title": "Diving the Cape Peninsula and False Bay/Balcony", "grade": 0}
 {"id": "saf-013", "title": "Eastham", "grade": 1, "section": "Do > Beaches", "quote": "Best handicapped access."}
 {"id": "saf-013", "title": "Elbow Cay", "grade": 0}
+{"id": "saf-013", "title": "Great Barrier Island", "grade": 0}
+{"id": "saf-013", "title": "Hastings (New Zealand)", "grade": 0}
 {"id": "saf-013", "title": "Indiana Dunes National Park", "grade": 1, "section": "Do > Swimming", "quote": "Less than a half mile apart, Kemil is wheelchair-accessible."}
 {"id": "saf-013", "title": "Iriomote", "grade": 0}
 {"id": "saf-013", "title": "Israeli Coastal Plain", "grade": 0}
 {"id": "saf-013", "title": "Jastrzębia Góra", "grade": 0}
 {"id": "saf-013", "title": "K'gari", "grade": 0}
+{"id": "saf-013", "title": "Karon", "grade": 0}
 {"id": "saf-013", "title": "Kassandra", "grade": 0}
 {"id": "saf-013", "title": "Kuala Lumpur", "grade": 0}
 {"id": "saf-013", "title": "Kustavi", "grade": 0}
 {"id": "saf-013", "title": "Malta Island", "grade": 0}
 {"id": "saf-013", "title": "Mount Desert Island", "grade": 0}
+{"id": "saf-013", "title": "Mui Ne", "grade": 0}
 {"id": "saf-013", "title": "Naantali", "grade": 0}
+{"id": "saf-013", "title": "Nai Thon and Nai Yang", "grade": 0}
 {"id": "saf-013", "title": "Naikoon Provincial Park", "grade": 0}
 {"id": "saf-013", "title": "Navarre (Florida)", "grade": 0}
 {"id": "saf-013", "title": "Par", "grade": 0}
+{"id": "saf-013", "title": "Pensacola Beach", "grade": 0}
+{"id": "saf-013", "title": "Port Stephens", "grade": 0}
 {"id": "saf-013", "title": "Saint Helena (island)", "grade": 0}
 {"id": "saf-013", "title": "Saint-Louis", "grade": 0}
 {"id": "saf-013", "title": "Skyros", "grade": 0}
@@ -1729,19 +2012,25 @@
 {"id": "saf-014", "title": "Gabon", "grade": 0}
 {"id": "saf-014", "title": "Gorongosa National Park", "grade": 0}
 {"id": "saf-014", "title": "Guatemala", "grade": 0}
+{"id": "saf-014", "title": "Hemmingford", "grade": 0}
 {"id": "saf-014", "title": "Kahuzi-Biéga National Park", "grade": 0}
 {"id": "saf-014", "title": "Kalaw", "grade": 0}
 {"id": "saf-014", "title": "Kaziranga National Park", "grade": 0}
 {"id": "saf-014", "title": "Kelabit Highlands", "grade": 0}
 {"id": "saf-014", "title": "Kruger National Park", "grade": 0}
 {"id": "saf-014", "title": "Mabaruma", "grade": 0}
+{"id": "saf-014", "title": "Manaus", "grade": 0}
 {"id": "saf-014", "title": "Manhattan/Central Park", "grade": 0}
 {"id": "saf-014", "title": "Mauritius", "grade": 0}
+{"id": "saf-014", "title": "Mombasa", "grade": 0}
 {"id": "saf-014", "title": "Mongomo", "grade": 0}
 {"id": "saf-014", "title": "Moremi Game Reserve", "grade": 0}
+{"id": "saf-014", "title": "Moshi", "grade": 0}
 {"id": "saf-014", "title": "Mpumalanga", "grade": 0}
+{"id": "saf-014", "title": "Mtwapa", "grade": 0}
 {"id": "saf-014", "title": "Mudumu National Park", "grade": 0}
 {"id": "saf-014", "title": "Nairobi", "grade": 0}
+{"id": "saf-014", "title": "Namanga", "grade": 0}
 {"id": "saf-014", "title": "Nampula", "grade": 0}
 {"id": "saf-014", "title": "Ngoketunjia", "grade": 0}
 {"id": "saf-014", "title": "Niue", "grade": 0}
@@ -1756,9 +2045,12 @@
 {"id": "saf-014", "title": "Tanzania", "grade": 0}
 {"id": "saf-014", "title": "Tsavo East National Park", "grade": 0}
 {"id": "saf-014", "title": "Tsavo West National Park", "grade": 0}
+{"id": "saf-014", "title": "Waikanae", "grade": 0}
 {"id": "saf-014", "title": "Walt Disney World/Animal Kingdom", "grade": 0}
+{"id": "saf-014", "title": "Western Kenya", "grade": 0}
 {"id": "saf-016", "title": "Alajuela", "grade": 0}
 {"id": "saf-016", "title": "Capital Region (Nicaragua)", "grade": 0}
+{"id": "saf-016", "title": "Celaque National Park", "grade": 0}
 {"id": "saf-016", "title": "Central America", "grade": 0}
 {"id": "saf-016", "title": "Central Java", "grade": 0}
 {"id": "saf-016", "title": "Chile", "grade": 0}
@@ -1774,12 +2066,14 @@
 {"id": "saf-016", "title": "Lima", "grade": 0}
 {"id": "saf-016", "title": "Maitland (Florida)", "grade": 0}
 {"id": "saf-016", "title": "Managua", "grade": 1, "section": "Stay safe", "quote": "Crime is relatively low, and the country has been historically ranked as the safest country by INTERPOL and has been ranked as one of Latin America's top 5 safest countries by the Vision of Humanity project."}
+{"id": "saf-016", "title": "Nicoya Peninsula", "grade": 0}
 {"id": "saf-016", "title": "Northern Lowlands (Guatemala)", "grade": 0}
 {"id": "saf-016", "title": "Pacific Crest Trail", "grade": 0}
 {"id": "saf-016", "title": "Pacific West", "grade": 0}
 {"id": "saf-016", "title": "Panama", "grade": 2, "section": "Stay safe", "quote": "Most of Panama is very safe."}
 {"id": "saf-016", "title": "Panama City", "grade": 0}
 {"id": "saf-016", "title": "Rio San Juan Region", "grade": 1, "section": "Stay safe", "quote": "Since the construction of the new carretera from San Carlos to Managua crime has risen somewhat, still the area is not less safe than most of Nicaragua and probably safer than the big cities."}
+{"id": "saf-016", "title": "Ruta Misiones de la Sierra Gorda", "grade": 0}
 {"id": "saf-016", "title": "Ruta de las Flores", "grade": 0}
 {"id": "saf-016", "title": "Río Plátano Biosphere Reserve", "grade": 0}
 {"id": "saf-016", "title": "San Ignacio (Belize)", "grade": 0}
@@ -1808,6 +2102,7 @@
 {"id": "saf-017", "title": "Saint John (U.S. Virgin Islands)", "grade": 1, "section": "Stay safe", "quote": "Crime is not a major problem in St. John."}
 {"id": "saf-017", "title": "Saint Kitts", "grade": 0}
 {"id": "saf-017", "title": "Salvation's Islands", "grade": 0}
+{"id": "saf-017", "title": "Trinidad", "grade": 0}
 {"id": "saf-017", "title": "Turks and Caicos Islands", "grade": 2, "section": "Stay safe", "quote": "Turks and Caicos have one of the lowest crime rates and highest crime-solved rates in the Caribbean."}
 {"id": "saf-017", "title": "Upper Franconia", "grade": 0}
 {"id": "saf-018", "title": "Aleppo", "grade": 0}
@@ -1820,6 +2115,7 @@
 {"id": "saf-018", "title": "Fertile Crescent", "grade": 0}
 {"id": "saf-018", "title": "Gaborone", "grade": 0}
 {"id": "saf-018", "title": "Győr", "grade": 0}
+{"id": "saf-018", "title": "Houston", "grade": 0}
 {"id": "saf-018", "title": "Iran", "grade": 1, "section": "Stay safe", "quote": "Iran is still a relatively low-crime country, although thefts and muggings occur."}
 {"id": "saf-018", "title": "Iraq", "grade": 0}
 {"id": "saf-018", "title": "Iraqi Kurdistan", "grade": 0}
@@ -1830,6 +2126,8 @@
 {"id": "saf-018", "title": "Lebanon", "grade": 0}
 {"id": "saf-018", "title": "Levant", "grade": 0}
 {"id": "saf-018", "title": "Maio", "grade": 0}
+{"id": "saf-018", "title": "Malacca", "grade": 0}
+{"id": "saf-018", "title": "Malacca (state)", "grade": 0}
 {"id": "saf-018", "title": "Medina", "grade": 0}
 {"id": "saf-018", "title": "Mid-Atlantic", "grade": 0}
 {"id": "saf-018", "title": "Middle East", "grade": 0}
@@ -1843,6 +2141,7 @@
 {"id": "saf-018", "title": "Saudi Arabia", "grade": 2, "section": "Stay safe", "quote": "Saudi Arabia is a safe country crime-wise; the country has one of the lowest crime rates in the world and you are unlikely to encounter problems."}
 {"id": "saf-018", "title": "Shfelah", "grade": 1, "section": "Stay safe", "quote": "The Shfela is very safe to travel in."}
 {"id": "saf-018", "title": "Texas", "grade": 0}
+{"id": "saf-018", "title": "United States", "grade": 0}
 {"id": "saf-018", "title": "Varzaneh", "grade": 0}
 {"id": "saf-018", "title": "West Bank", "grade": 0}
 {"id": "saf-020", "title": "Banana Islands", "grade": 0}
@@ -1851,12 +2150,16 @@
 {"id": "saf-020", "title": "Cat Island", "grade": 0}
 {"id": "saf-020", "title": "Channel Islands National Park", "grade": 1, "section": "Get around", "quote": "No bikes and no cars."}
 {"id": "saf-020", "title": "Chincoteague", "grade": 0}
+{"id": "saf-020", "title": "Decatur Island", "grade": 0}
 {"id": "saf-020", "title": "Ellmau", "grade": 0}
 {"id": "saf-020", "title": "Faroe Islands", "grade": 0}
 {"id": "saf-020", "title": "Gili Trawangan", "grade": 2, "section": "Lead", "quote": "Despite these developments, Gili T has retained its small scale charm and has no high rises and remains free of motorized traffic."}
+{"id": "saf-020", "title": "Gotska Sandön", "grade": 1, "section": "Get around", "quote": "Motor vehicles and bicycles are disallowed on the island."}
 {"id": "saf-020", "title": "Isla Carenero", "grade": 1, "section": "Get around", "quote": "There are no cars on the island, and many of the paths would be pretty rough going on a bicycle."}
 {"id": "saf-020", "title": "Isle Royale National Park", "grade": 0}
 {"id": "saf-020", "title": "Isle of Wight", "grade": 0}
+{"id": "saf-020", "title": "Jomalig", "grade": 0}
+{"id": "saf-020", "title": "Jost Van Dyke", "grade": 0}
 {"id": "saf-020", "title": "King Island", "grade": 0}
 {"id": "saf-020", "title": "Ko Samet", "grade": 0}
 {"id": "saf-020", "title": "Little Corn Island", "grade": 0}
@@ -1871,14 +2174,17 @@
 {"id": "saf-020", "title": "South Stradbroke Island", "grade": 0}
 {"id": "saf-020", "title": "Stromboli", "grade": 1, "section": "Get in", "quote": "Don't even think of bringing a full-sized car with you, as you'll have no place to use it."}
 {"id": "saf-020", "title": "Tupelo", "grade": 0}
+{"id": "saf-020", "title": "Waya Lailai", "grade": 1, "section": "Get around", "quote": "Walking is the only form of land transportation."}
 {"id": "saf-020", "title": "Westkapelle (Netherlands)", "grade": 0}
 {"id": "saf-020", "title": "Zona Volcànica de la Garrotxa Natural Park", "grade": 0}
 {"id": "saf-020", "title": "Ōkunoshima", "grade": 2, "section": "Get around", "quote": "There are no cars on the island but you should be able to rent a bike from the only hotel on the island."}
 {"id": "saf-021", "title": "Bansko", "grade": 1, "section": "Do > Skiing", "quote": "The resort is mainly suited to beginners, with few black runs, and those more advanced will get bored quite quickly."}
 {"id": "saf-021", "title": "Cerro Castor", "grade": 0}
+{"id": "saf-021", "title": "Finnish Lapland", "grade": 0}
 {"id": "saf-021", "title": "Hemsedal", "grade": 2, "section": "Do > Winter", "quote": "The area is also perfect for beginners."}
 {"id": "saf-021", "title": "Igls", "grade": 2, "section": "Do > Winter sports", "quote": "With 18 km easy and intermediate slopes, the Patscherkofel ski area is ideal for beginners."}
 {"id": "saf-021", "title": "Interlaken", "grade": 1, "section": "Do > Winter activities", "quote": "Beatenberg-Niederhorn and Habkern are two smaller, family-friendly ski areas with easy lifts and slopes for beginners."}
+{"id": "saf-021", "title": "La Toussuire", "grade": 0}
 {"id": "saf-021", "title": "Las Leñas", "grade": 2, "section": "Understand > Beginner and intermediate terrain", "quote": "The easiest area for beginning (or less confident) skiers is the wide, gentle slopes near the Poma lifts close to the ski village."}
 {"id": "saf-021", "title": "Lermoos", "grade": 2, "section": "Do > Skiing", "quote": "Around 10.8 km is graded easy and 12.6 km intermediate, with a bit over 3 km of black runs and some mogul terrain for anyone who wants it."}
 {"id": "saf-021", "title": "Mayrhofen", "grade": 1, "section": "Cope > With children", "quote": "Ski kindergarten at Penken, by Total SMT ski school."}
@@ -1886,6 +2192,7 @@
 {"id": "saf-021", "title": "Mount Buller", "grade": 2, "section": "Do > In Winter > Skiing and snowboarding", "quote": "The slopes on these runs are gentle and easy to slide down on."}
 {"id": "saf-021", "title": "North Conway", "grade": 2, "section": "Do", "quote": "Cranmore Mountain is a great beginner mountain, for those with small children learning how to ski or snowboard."}
 {"id": "saf-021", "title": "Norway", "grade": 1, "section": "Do > Skiing", "quote": "Myrkdalen - offers everything, somewhat limited range for cross country Hovden - cross country and alpine slopes (not ranked in 2014) Geilo - perfect for cross-country skiing and for families, limited off-piste options Oppdal - all"}
+{"id": "saf-021", "title": "Otjozondjupa", "grade": 0}
 {"id": "saf-021", "title": "Plitvice Lakes National Park", "grade": 1, "section": "Do > Skiing", "quote": "Primarily targeted at beginners, the lift is located in the center of the town."}
 {"id": "saf-021", "title": "Rauland", "grade": 2, "section": "Understand", "quote": "There are four diverse, good children's areas with both ski bands and ski lifts, shapes, tunnels and igloos, guaranteeing you challenges no matter how good they are with skis or snowboards on their feet."}
 {"id": "saf-021", "title": "Risoul", "grade": 1, "section": "Lead", "quote": "It's tucked away in a rather remote spot of the French Alps, making it one of the cheaper winter sports destinations and a popular pick among young people and families."}
@@ -1899,10 +2206,15 @@
 {"id": "saf-021", "title": "Turku", "grade": 0}
 {"id": "saf-021", "title": "Uludağ", "grade": 2, "section": "Do > Skiing", "quote": "This ski area is for beginners and nervous intermediates, with broad easy pistes between the forests, and snow cover from mid-Dec through March."}
 {"id": "saf-021", "title": "Vail", "grade": 1, "section": "Do > Winter sports", "quote": "As young as 3 years old the Ski School can really teach your kids to ski and give them a fun day too (and free you up to ski with your spouse)."}
+{"id": "saf-021", "title": "Verbier", "grade": 0}
 {"id": "saf-023", "title": "Baja Whale Trail", "grade": 0}
 {"id": "saf-023", "title": "Bethlehem (Pennsylvania)", "grade": 0}
+{"id": "saf-023", "title": "Bonghwa", "grade": 1, "section": "See > Santa Village", "quote": "Christmas-themed village around Buncheon Station, created in 2014 by the county, Korail and local residents, with Santa statues, a tree observation deck, Christmas street, Santa's post office, a food court and a farmers' market."}
+{"id": "saf-023", "title": "Demre", "grade": 0}
 {"id": "saf-023", "title": "Finland", "grade": 1, "section": "Cities", "quote": "the Gulf of Bothnia Rauma — largest wooden old town in the Nordics and a UNESCO World Heritage site Rovaniemi — gateway to Lapland and home of Santa Claus Village Savonlinna — a small lakeside town"}
+{"id": "saf-023", "title": "Föglö", "grade": 0}
 {"id": "saf-023", "title": "Highway 4 (Finland)", "grade": 0}
+{"id": "saf-023", "title": "Lucan", "grade": 0}
 {"id": "saf-023", "title": "Mohe", "grade": 1, "section": "See", "quote": "The Santa Claus Village Scenic Area is a themed park inspired by Christmas traditions, featuring attractions like Santa’s House, reindeer sleds, and a snow-themed playground."}
 {"id": "saf-023", "title": "North Pole", "grade": 0}
 {"id": "saf-023", "title": "North Pole (Alaska)", "grade": 2, "section": "See", "quote": "The most obvious sight in the city is the \"Santa Claus House,\" a Christmas-themed gift shop with live reindeer next door and appearances by Santa himself."}
@@ -1920,6 +2232,7 @@
 {"id": "saf-023", "title": "Urho Kekkonen National Park", "grade": 0}
 {"id": "saf-023", "title": "Valles Caldera National Preserve", "grade": 0}
 {"id": "saf-023", "title": "Ylläs", "grade": 1, "section": "See and Do > Snow safari", "quote": "Ylläs travel agencies offer Lappish activities like husky or reindeer sleigh trips, visits to reindeer farms and traditional Sami lávvus, as well as snowmobile safaris."}
+{"id": "sea-001", "title": "Banggai Islands", "grade": 0}
 {"id": "sea-001", "title": "Belitung", "grade": 0}
 {"id": "sea-001", "title": "Belle Île", "grade": 0}
 {"id": "sea-001", "title": "Bolinao", "grade": 0}
@@ -1930,12 +2243,16 @@
 {"id": "sea-001", "title": "East Coast (Malaysia)", "grade": 0}
 {"id": "sea-001", "title": "Indonesia", "grade": 0}
 {"id": "sea-001", "title": "Iskandar Puteri", "grade": 0}
+{"id": "sea-001", "title": "Kamala", "grade": 0}
+{"id": "sea-001", "title": "Kei Islands", "grade": 0}
 {"id": "sea-001", "title": "Komodo National Park", "grade": 0}
 {"id": "sea-001", "title": "Kuala Lumpur", "grade": 0}
 {"id": "sea-001", "title": "Laos", "grade": 0}
 {"id": "sea-001", "title": "Liu'ao", "grade": 0}
 {"id": "sea-001", "title": "Mae Salong", "grade": 0}
 {"id": "sea-001", "title": "Mai Khao", "grade": 0}
+{"id": "sea-001", "title": "Mui Ne", "grade": 0}
+{"id": "sea-001", "title": "Nagara", "grade": 0}
 {"id": "sea-001", "title": "Philippines", "grade": 1, "section": "Understand > Climate", "quote": "Philippines is often described as only having two seasons, but in the northern part of the country, there are actually three: The dry season generally runs from November to May, and in parts of the country,"}
 {"id": "sea-001", "title": "Phuket", "grade": 0}
 {"id": "sea-001", "title": "Puerto Jimenez", "grade": 0}
@@ -1949,22 +2266,26 @@
 {"id": "sea-001", "title": "Ternate", "grade": 0}
 {"id": "sea-001", "title": "Thailand", "grade": 1, "section": "Understand > Climate", "quote": "There are, however, three seasons: Cool: From Nov to the end of Feb, it doesn't rain much and temperatures are at their lowest, although you will barely notice the difference in the south and will only"}
 {"id": "sea-001", "title": "Timor-Leste", "grade": 1, "section": "Understand > Climate", "quote": "The rainy season generally lasts from December to May, while the dry season usually extends from June to November."}
+{"id": "sea-001", "title": "Tobelo", "grade": 0}
 {"id": "sea-001", "title": "Tuguegarao", "grade": 0}
 {"id": "sea-001", "title": "West Bali National Park", "grade": 0}
 {"id": "sea-002", "title": "Bako National Park", "grade": 0}
 {"id": "sea-002", "title": "Bali", "grade": 2, "section": "Understand > Climate", "quote": "From June to September, the humidity is low and it can be quite cool in the evenings."}
+{"id": "sea-002", "title": "Ban Phe", "grade": 0}
 {"id": "sea-002", "title": "Bangka-Belitung", "grade": 0}
 {"id": "sea-002", "title": "Batu Ferringhi", "grade": 0}
 {"id": "sea-002", "title": "Belitung", "grade": 0}
 {"id": "sea-002", "title": "Boyolali", "grade": 0}
 {"id": "sea-002", "title": "Cherating", "grade": 2, "section": "Do > Surf", "quote": "Cherating beach, during the monsoon season (November–March but surfing is recommended during high-peak season from December–February), is one of the only beaches in Peninsula Malaysia with waves good enough for surfing."}
 {"id": "sea-002", "title": "Desaru", "grade": 2, "section": "Understand > Climate", "quote": "Like all of Malaysia's east coast, Desaru is highly seasonal, with monsoon winds and rains lashing the coast between November and February."}
+{"id": "sea-002", "title": "Eastern Gulf Coast", "grade": 0}
 {"id": "sea-002", "title": "Gili Trawangan", "grade": 0}
 {"id": "sea-002", "title": "Hat Yai", "grade": 0}
 {"id": "sea-002", "title": "Havelock Island", "grade": 0}
 {"id": "sea-002", "title": "Indonesia", "grade": 1, "section": "Understand > Climate", "quote": "While there is significant regional variation, in most of the country (including Java and Bali) the dry season is April to October, while the wet season is November to March."}
 {"id": "sea-002", "title": "Isaan", "grade": 0}
 {"id": "sea-002", "title": "Kanawa", "grade": 1, "section": "Understand > Climate", "quote": "July and August are crowded."}
+{"id": "sea-002", "title": "Karon", "grade": 0}
 {"id": "sea-002", "title": "Kerinci Seblat National Park", "grade": 0}
 {"id": "sea-002", "title": "Klaten", "grade": 0}
 {"id": "sea-002", "title": "Ko Adang", "grade": 0}
@@ -1977,6 +2298,7 @@
 {"id": "sea-002", "title": "Mersing", "grade": 0}
 {"id": "sea-002", "title": "Phuket", "grade": 0}
 {"id": "sea-002", "title": "Raja Ampat", "grade": 0}
+{"id": "sea-002", "title": "Sa Pa", "grade": 0}
 {"id": "sea-002", "title": "Socotra", "grade": 0}
 {"id": "sea-002", "title": "Southeast Asia", "grade": 0}
 {"id": "sea-002", "title": "Southern Thailand", "grade": 0}
@@ -1990,6 +2312,7 @@
 {"id": "sea-003", "title": "Bansko", "grade": 0}
 {"id": "sea-003", "title": "Canada", "grade": 0}
 {"id": "sea-003", "title": "Catedral Alta Patagonia", "grade": 0}
+{"id": "sea-003", "title": "Charlotte Pass", "grade": 0}
 {"id": "sea-003", "title": "Chile", "grade": 0}
 {"id": "sea-003", "title": "Dizin", "grade": 0}
 {"id": "sea-003", "title": "Finnish Lapland", "grade": 1, "section": "Understand > When to go", "quote": "It takes quite some time for the accumulated snow (often more than a metre) to melt off, and skiing may be possible as late as May."}
@@ -2006,7 +2329,10 @@
 {"id": "sea-003", "title": "New Mexico", "grade": 0}
 {"id": "sea-003", "title": "Norway", "grade": 1, "section": "Do > Skiing", "quote": "In Stryn, at Galdhøpiggen and at Folgefonna there alpine ski centres that are open in summer only (May–September), offering unique opportunities for alpine skiing in T-shirt and short pants."}
 {"id": "sea-003", "title": "Oslo", "grade": 0}
+{"id": "sea-003", "title": "Perisher", "grade": 0}
+{"id": "sea-003", "title": "Portillo", "grade": 0}
 {"id": "sea-003", "title": "Sangre de Cristo Mountains", "grade": 0}
+{"id": "sea-003", "title": "Schwaz", "grade": 0}
 {"id": "sea-003", "title": "Seiser Alm", "grade": 0}
 {"id": "sea-003", "title": "Sicily", "grade": 0}
 {"id": "sea-003", "title": "SkiWelt", "grade": 0}
@@ -2015,6 +2341,7 @@
 {"id": "sea-003", "title": "Surselva", "grade": 0}
 {"id": "sea-003", "title": "Thredbo", "grade": 0}
 {"id": "sea-003", "title": "Tsaghkadzor", "grade": 0}
+{"id": "sea-003", "title": "Val Mesolcina", "grade": 0}
 {"id": "sea-003", "title": "Vorarlberg", "grade": 0}
 {"id": "sea-003", "title": "Warth and Schröcken", "grade": 0}
 {"id": "sea-003", "title": "Wengen", "grade": 0}
@@ -2032,6 +2359,7 @@
 {"id": "sea-004", "title": "Japan", "grade": 0}
 {"id": "sea-004", "title": "Kansai", "grade": 0}
 {"id": "sea-004", "title": "Kobe", "grade": 0}
+{"id": "sea-004", "title": "Koganei", "grade": 0}
 {"id": "sea-004", "title": "Kunitachi", "grade": 1, "section": "See", "quote": "Kunitachi is famous for its cherry blossoms in late March to early April."}
 {"id": "sea-004", "title": "Kyoto", "grade": 0}
 {"id": "sea-004", "title": "Kyoto (prefecture)", "grade": 0}
@@ -2045,6 +2373,7 @@
 {"id": "sea-004", "title": "Osaka (prefecture)", "grade": 0}
 {"id": "sea-004", "title": "Osaka/Osaka castle", "grade": 0}
 {"id": "sea-004", "title": "Sakura", "grade": 0}
+{"id": "sea-004", "title": "Sanyo-Onoda", "grade": 0}
 {"id": "sea-004", "title": "Shinhidaka", "grade": 2, "section": "See", "quote": "This 120-foot-wide avenue, lined with Ezo mountain cherry trees listed as one of Japan's top 100 cherry blossom spots, is the major attraction here."}
 {"id": "sea-004", "title": "Suita", "grade": 1, "section": "See", "quote": "The park is popular among Japanese people viewing cherry blossoms in spring and momiji (the color changing of maple leaves) in autumn."}
 {"id": "sea-004", "title": "Takatsuki", "grade": 0}
@@ -2053,13 +2382,16 @@
 {"id": "sea-004", "title": "Tokyo/Gotanda", "grade": 0}
 {"id": "sea-004", "title": "Tokyo/Harajuku", "grade": 0}
 {"id": "sea-004", "title": "Tokyo/Meguro", "grade": 0}
+{"id": "sea-004", "title": "Tokyo/Sumida", "grade": 0}
 {"id": "sea-004", "title": "Tokyo/Ueno", "grade": 0}
 {"id": "sea-004", "title": "Ushiku", "grade": 0}
 {"id": "sea-005", "title": "Apizaco", "grade": 0}
 {"id": "sea-005", "title": "Argentina", "grade": 0}
 {"id": "sea-005", "title": "Asunción", "grade": 0}
 {"id": "sea-005", "title": "Atenas", "grade": 2, "section": "Understand", "quote": "The elevation of Atenas, 600 m to 1,000 m, is perfect for spring-like weather throughout the year."}
+{"id": "sea-005", "title": "Bajawa", "grade": 0}
 {"id": "sea-005", "title": "Bogotá", "grade": 1, "section": "Understand", "quote": "Its climate is cool year-round."}
+{"id": "sea-005", "title": "Boston", "grade": 0}
 {"id": "sea-005", "title": "Buenos Aires", "grade": 0}
 {"id": "sea-005", "title": "Camaná", "grade": 0}
 {"id": "sea-005", "title": "Chihuahua", "grade": 0}
@@ -2109,10 +2441,12 @@
 {"id": "sea-006", "title": "Enontekiö", "grade": 2, "section": "See", "quote": "The midnight sun is shining from mid-May to mid-July."}
 {"id": "sea-006", "title": "Finnish Lapland", "grade": 1, "section": "Understand > When to go", "quote": "On the upside, the famous midnight sun is visible in Midsummer in large parts of Lapland (Rovaniemi is at the Arctic Circle, but it can be seen also a tad southward from there) – and middle"}
 {"id": "sea-006", "title": "Iceland", "grade": 0}
+{"id": "sea-006", "title": "Jokkmokk", "grade": 1, "section": "See", "quote": "Midnight sun"}
 {"id": "sea-006", "title": "Karasjok", "grade": 0}
 {"id": "sea-006", "title": "Kevo Strict Nature Reserve", "grade": 1, "section": "Understand", "quote": "The midnight sun is shining from late May to late July."}
 {"id": "sea-006", "title": "Kirkenes", "grade": 2, "section": "See", "quote": "The midnight sun in summer The Aurora Borealis in winter."}
 {"id": "sea-006", "title": "Listed", "grade": 0}
+{"id": "sea-006", "title": "Minnesota", "grade": 0}
 {"id": "sea-006", "title": "Muonio", "grade": 2, "section": "See", "quote": "The midnight sun is visible from May 25th until July 19th in the Muonio village."}
 {"id": "sea-006", "title": "Norrland", "grade": 1, "section": "See", "quote": "Midnight sun in Norrbotten County Northern Lights Sami culture at villages, and museums such as Ájtte in Jokkmokk"}
 {"id": "sea-006", "title": "North-east Lapland", "grade": 1, "section": "See and do", "quote": "The region is above the Arctic Circle, so you have midnight sun most of the summer and polar night in midwinter."}
@@ -2131,13 +2465,16 @@
 {"id": "sea-008", "title": "Fukushima (prefecture)", "grade": 1, "section": "Other destinations", "quote": "Mount Bandai — home to the Bandai-Asahi National Park and numerous snow and hot springs resorts Mount Adatara — stratovolcano with a ski resort on its slopes."}
 {"id": "sea-008", "title": "Gokseong", "grade": 0}
 {"id": "sea-008", "title": "Goranboy", "grade": 0}
+{"id": "sea-008", "title": "Hakodate", "grade": 0}
 {"id": "sea-008", "title": "Hiroshima", "grade": 0}
 {"id": "sea-008", "title": "Hokkaido", "grade": 1, "section": "Other destinations", "quote": "Biei – the land of beautiful patchwork hills Niseko – trendy ski destination Noboribetsu – Hokkaido's largest hot spring resort Rusutsu – Hokkaido's largest ski resort Shinhidaka – thoroughbreds and beautiful cherry blossoms"}
 {"id": "sea-008", "title": "Ishikawa", "grade": 1, "section": "Do", "quote": "(If you get too cold, you can always hop into a hot spring to heat up again)."}
 {"id": "sea-008", "title": "Island Peak Trek", "grade": 0}
 {"id": "sea-008", "title": "Japan", "grade": 0}
+{"id": "sea-008", "title": "Kyoto/North", "grade": 0}
 {"id": "sea-008", "title": "Minakami", "grade": 2, "section": "Do", "quote": "Traditionally a hot spring town, Minakami has over 120 onsen, or hot spring baths."}
 {"id": "sea-008", "title": "Nashville", "grade": 0}
+{"id": "sea-008", "title": "Niseko", "grade": 0}
 {"id": "sea-008", "title": "Odate", "grade": 1, "section": "Do", "quote": "Remote mountain hot spring."}
 {"id": "sea-008", "title": "Okinawa", "grade": 0}
 {"id": "sea-008", "title": "Qingdao", "grade": 0}
@@ -2149,6 +2486,7 @@
 {"id": "sea-008", "title": "Tohoku", "grade": 1, "section": "Lead", "quote": "the western Japan Sea coast racks up some of the highest snowfall figures in the world, which also means great skiing and lots of hot springs to warm up in."}
 {"id": "sea-008", "title": "Tokamachi", "grade": 1, "section": "Do", "quote": "Head to nearby Matsunoyama for one of the best medicinal onsens in all of Japan!."}
 {"id": "sea-008", "title": "Tokyo", "grade": 0}
+{"id": "sea-008", "title": "Tottori", "grade": 0}
 {"id": "sea-008", "title": "Towada-Hachimantai National Park", "grade": 1, "section": "Sleep > Lodging", "quote": "Serious hikers can relax in this onsen after walking the Hakoda mountain."}
 {"id": "sea-008", "title": "Universal Studios Japan", "grade": 0}
 {"id": "sea-008", "title": "Wakkanai", "grade": 1, "section": "Do > Onsen", "quote": "The most expensive and exclusive of the options, boasts some large open-air baths overlooking the sea."}
@@ -2162,6 +2500,7 @@
 {"id": "sea-009", "title": "Hetta", "grade": 1, "section": "Do", "quote": "Hetta Huskies is Enontekiö's only husky farm."}
 {"id": "sea-009", "title": "Inari", "grade": 2, "section": "See", "quote": "You can observe the northern lights dancing across the dark sky between September and March, during your night walk if the sky is clear."}
 {"id": "sea-009", "title": "Ivalo", "grade": 0}
+{"id": "sea-009", "title": "Karigasniemi", "grade": 0}
 {"id": "sea-009", "title": "Levi", "grade": 1, "section": "See and do > Köngäs", "quote": "Levi Huskypark."}
 {"id": "sea-009", "title": "Luosto", "grade": 2, "section": "Do", "quote": "Luosto offers activities from ice climbing and snow sculpting to reindeer, husky and snowmobile safaris."}
 {"id": "sea-009", "title": "Munnar", "grade": 0}
@@ -2195,6 +2534,7 @@
 {"id": "sea-010", "title": "Michelstadt", "grade": 0}
 {"id": "sea-010", "title": "Montreux", "grade": 2, "section": "Buy", "quote": "Every Christmas Montreux hosts an excellent Christmas market for several weeks over the holiday period."}
 {"id": "sea-010", "title": "Munich", "grade": 0}
+{"id": "sea-010", "title": "Nienburg", "grade": 0}
 {"id": "sea-010", "title": "Nuremberg", "grade": 0}
 {"id": "sea-010", "title": "Oberndorf bei Salzburg and Laufen (Bavaria)", "grade": 0}
 {"id": "sea-010", "title": "Pinswang", "grade": 0}
@@ -2208,6 +2548,8 @@
 {"id": "sea-010", "title": "Turku", "grade": 0}
 {"id": "sea-010", "title": "Tübingen", "grade": 0}
 {"id": "sea-010", "title": "Ukraine", "grade": 0}
+{"id": "sea-011", "title": "Agumbe", "grade": 1, "section": "See", "quote": "Agumbe is well known for its scenic beauty and rain forest with many beautiful falls."}
+{"id": "sea-011", "title": "Ahwa", "grade": 1, "section": "See", "quote": "A small waterfall that comes to life during the monsoon season."}
 {"id": "sea-011", "title": "Alappuzha", "grade": 0}
 {"id": "sea-011", "title": "Augrabies", "grade": 0}
 {"id": "sea-011", "title": "Cagayan de Oro", "grade": 0}
@@ -2222,12 +2564,18 @@
 {"id": "sea-011", "title": "Lonavala", "grade": 2, "section": "Do", "quote": "When visiting the place in monsoon, it is fun to get drenched and play in the waterfalls near Tiger's Leap."}
 {"id": "sea-011", "title": "Madikeri", "grade": 0}
 {"id": "sea-011", "title": "Mekedatu", "grade": 1, "section": "See", "quote": "You would not find much water most of the year except in the monsoons."}
+{"id": "sea-011", "title": "Meppadi", "grade": 0}
+{"id": "sea-011", "title": "Mirzapur", "grade": 2, "section": "Get around", "quote": "The best season to enjoy it is during monsoon rains (July–August)."}
 {"id": "sea-011", "title": "Narsipatnam", "grade": 0}
+{"id": "sea-011", "title": "Pachmarhi", "grade": 1, "section": "Do", "quote": "Don't forget to bring clothes while visiting the falls."}
+{"id": "sea-011", "title": "Rewa", "grade": 1, "section": "Do", "quote": "Waterfalls: Rewa is renowned for its stunning waterfalls, including Bahuti Falls, Keoti Falls, Purwa Falls, and Chachai Falls."}
 {"id": "sea-011", "title": "Sagara", "grade": 2, "section": "See > Jog Falls", "quote": "During the monsoons the 4 jets of water named Raja, Rani, Rocket, and Roarer gush in full strength."}
 {"id": "sea-011", "title": "Shivanasamudram", "grade": 2, "section": "Do", "quote": "The water flow here is quite rapid and it is dangerous to swim here, especially during monsoon season when the river is in its fullest."}
 {"id": "sea-011", "title": "Socotra", "grade": 0}
 {"id": "sea-011", "title": "Tamil Nadu", "grade": 1, "section": "See > Waterfalls", "quote": "the \"Spa of South India\", located in the Tenkasi district, is a cluster of mineral-rich falls on the Chittar River is celebrated for its therapeutic properties and vibrant monsoon flows."}
 {"id": "sea-011", "title": "Thiruvananthapuram", "grade": 0}
+{"id": "sea-011", "title": "Varanasi", "grade": 0}
+{"id": "sea-013", "title": "Bucheon", "grade": 0}
 {"id": "sea-013", "title": "Busan/Haeundae", "grade": 0}
 {"id": "sea-013", "title": "Canada", "grade": 0}
 {"id": "sea-013", "title": "Daegu", "grade": 0}
@@ -2239,6 +2587,8 @@
 {"id": "sea-013", "title": "Gwangju", "grade": 0}
 {"id": "sea-013", "title": "Haenam", "grade": 0}
 {"id": "sea-013", "title": "Hampyeong", "grade": 0}
+{"id": "sea-013", "title": "Iya Valley", "grade": 0}
+{"id": "sea-013", "title": "Jeju City", "grade": 0}
 {"id": "sea-013", "title": "Karkaraly National Park", "grade": 0}
 {"id": "sea-013", "title": "Kerinci Seblat National Park", "grade": 0}
 {"id": "sea-013", "title": "London", "grade": 0}
@@ -2250,6 +2600,7 @@
 {"id": "sea-013", "title": "Seoul", "grade": 0}
 {"id": "sea-013", "title": "Seoul/East", "grade": 0}
 {"id": "sea-013", "title": "Seoul/Gangnam-Seocho", "grade": 0}
+{"id": "sea-013", "title": "Seoul/Jongno", "grade": 0}
 {"id": "sea-013", "title": "Seoul/Seodaemun-Mapo", "grade": 0}
 {"id": "sea-013", "title": "Seoul/Songpa", "grade": 0}
 {"id": "sea-013", "title": "Songnisan National Park", "grade": 0}
@@ -2278,23 +2629,32 @@
 {"id": "sea-014", "title": "Glasgow", "grade": 0}
 {"id": "sea-014", "title": "Levant", "grade": 0}
 {"id": "sea-014", "title": "London/East", "grade": 0}
+{"id": "sea-014", "title": "Longyearbyen", "grade": 0}
 {"id": "sea-014", "title": "Marmara (region)", "grade": 0}
 {"id": "sea-014", "title": "Maroneia", "grade": 0}
 {"id": "sea-014", "title": "Middle East", "grade": 0}
+{"id": "sea-014", "title": "Minya", "grade": 0}
 {"id": "sea-014", "title": "Occitanie", "grade": 0}
+{"id": "sea-014", "title": "Pamphylia", "grade": 0}
+{"id": "sea-014", "title": "Port Ghalib", "grade": 0}
 {"id": "sea-014", "title": "Port Suez", "grade": 0}
 {"id": "sea-014", "title": "Prestwick", "grade": 0}
 {"id": "sea-014", "title": "Red Sea Coast", "grade": 0}
+{"id": "sea-014", "title": "Resolute", "grade": 0}
 {"id": "sea-014", "title": "Saint-Malo", "grade": 0}
 {"id": "sea-014", "title": "Santorini", "grade": 0}
 {"id": "sea-014", "title": "Sinai", "grade": 0}
 {"id": "sea-014", "title": "Soma Bay", "grade": 0}
+{"id": "sea-014", "title": "St Kilda (Scotland)", "grade": 0}
 {"id": "sea-014", "title": "Stirling", "grade": 0}
 {"id": "sea-014", "title": "Upper Egypt", "grade": 0}
 {"id": "sea-014", "title": "Ust-Nera", "grade": 0}
 {"id": "sea-014", "title": "Wadi Allaqi", "grade": 0}
+{"id": "sea-014", "title": "West Antarctica", "grade": 0}
 {"id": "sea-014", "title": "West Country", "grade": 0}
 {"id": "sea-014", "title": "Western Sahara", "grade": 0}
+{"id": "sea-016", "title": "Annapurna Circuit", "grade": 1, "section": "Walk", "quote": "Continue 2 km through rhododendron forest to Bagarchhap (2,160 m), the first visibly Tibetan-style village on the route, with flat-roofed stone houses and a small monastery, then a further 2 km to Danaqyu (2,200 m)."}
+{"id": "sea-016", "title": "Annapurna Sanctuary trek", "grade": 1, "section": "Introduction", "quote": "The route follows old paths along the Modi Khola, passes bamboo and rhododendron forest, and has teahouses throughout."}
 {"id": "sea-016", "title": "Arang Kel", "grade": 0}
 {"id": "sea-016", "title": "Binsar", "grade": 0}
 {"id": "sea-016", "title": "Chakrata", "grade": 1, "section": "Understand", "quote": "Virgin forests of conifers, rhododendrons and oaks are well suited for long walks."}
@@ -2302,11 +2662,13 @@
 {"id": "sea-016", "title": "Darjeeling", "grade": 0}
 {"id": "sea-016", "title": "Dharamsala", "grade": 0}
 {"id": "sea-016", "title": "Everest Base Camp Trek", "grade": 2, "section": "Prepare > Climate", "quote": "Spring offers blooming rhododendrons but can be dusty, while autumn provides the clearest views after the monsoon rains."}
+{"id": "sea-016", "title": "Ghangaria", "grade": 0}
 {"id": "sea-016", "title": "Indigenous Peoples Trail", "grade": 2, "section": "Sleep > Climate", "quote": "The Indigenous Peoples Trail is possible throughout the year, although the best season is October to December and March to April when the rhododendrons are in bloom The highest elevation reached is 3146 m making the"}
 {"id": "sea-016", "title": "Island Peak Trek", "grade": 1, "section": "Prepare > Climate", "quote": "Spring brings warmer days, blooming rhododendrons at lower elevations, and generally stable skies, though afternoon cloud build-up becomes more common toward late May as the monsoon approaches."}
 {"id": "sea-016", "title": "Jiaozi Xueshan", "grade": 0}
 {"id": "sea-016", "title": "Jigme Singye Wangchuck National Park", "grade": 0}
 {"id": "sea-016", "title": "Joshimath", "grade": 0}
+{"id": "sea-016", "title": "Jyamrung Trek", "grade": 2, "section": "Prepare", "quote": "Spring adds rhododendron flowers on the lower slopes."}
 {"id": "sea-016", "title": "Kashmir Valley", "grade": 0}
 {"id": "sea-016", "title": "Mardi Himal trek", "grade": 1, "section": "Lead", "quote": "This compact teahouse route climbs from the Pokhara foothills through rhododendron forest onto open ridges below Machhapuchhre and Mardi Himal, covering roughly 45–55 km depending on where you start and finish."}
 {"id": "sea-016", "title": "Numbur Cheese Circuit", "grade": 2, "section": "Prepare > Climate", "quote": "In April and May rhododendrons bloom in profusion, you may also see eagles, musk deer, and Himalayan tahr, a species of goat antelope."}
@@ -2328,18 +2690,23 @@
 {"id": "sea-020", "title": "Tsetserleg", "grade": 0}
 {"id": "sea-020", "title": "Xilinhot", "grade": 0}
 {"id": "sea-022", "title": "Arnhem Land", "grade": 0}
+{"id": "sea-022", "title": "Awash National Park", "grade": 0}
 {"id": "sea-022", "title": "Buffalo Springs National Reserve", "grade": 0}
 {"id": "sea-022", "title": "Bundi", "grade": 0}
 {"id": "sea-022", "title": "Bwabwata National Park", "grade": 2, "section": "See > Wildlife", "quote": "Once the water evaporates completely, the game moves to the Kwando and Kavango rivers."}
 {"id": "sea-022", "title": "Garamba National Park", "grade": 0}
 {"id": "sea-022", "title": "Hemmingford", "grade": 0}
+{"id": "sea-022", "title": "Itsamia", "grade": 0}
 {"id": "sea-022", "title": "Kaziranga National Park", "grade": 0}
 {"id": "sea-022", "title": "Kenya", "grade": 1, "section": "Understand > Climate", "quote": "The annual animal migration – especially migration of the wildebeest – occurs between June and September, with millions of animals taking part."}
 {"id": "sea-022", "title": "Kruger National Park", "grade": 1, "section": "See > Wildlife", "quote": "Sightings are also likely easier during the dry winter season when veld foliage is less dense and animals are likely to congregate around water sources."}
 {"id": "sea-022", "title": "Lake Victoria", "grade": 0}
+{"id": "sea-022", "title": "Langue de Barbarie National Park", "grade": 0}
 {"id": "sea-022", "title": "Lower Zambezi National Park", "grade": 1, "section": "See", "quote": "The best months to see game is July through September."}
 {"id": "sea-022", "title": "Maasai Mara National Reserve", "grade": 1, "section": "Understand", "quote": "It typically starts off some time between July to early August and begins to tail off by mid September when most of the splinter groups within the large wildebeest herds will have crossed over into Masai"}
 {"id": "sea-022", "title": "Mariscal Estigarribia", "grade": 0}
+{"id": "sea-022", "title": "Menzies", "grade": 0}
+{"id": "sea-022", "title": "Murchison Falls National Park", "grade": 0}
 {"id": "sea-022", "title": "Naboisho Conservancy", "grade": 2, "section": "See > Scenic viewpoints and landscapes", "quote": "Seasonal waterholes — Attract wildlife during the dry season and serve as excellent all-day viewing locations."}
 {"id": "sea-022", "title": "Nagarhole National Park", "grade": 0}
 {"id": "sea-022", "title": "Nairobi", "grade": 0}
@@ -2356,6 +2723,8 @@
 {"id": "sea-022", "title": "Udawalawe National Park", "grade": 0}
 {"id": "sea-022", "title": "Victoria Falls", "grade": 0}
 {"id": "sea-022", "title": "W National Park", "grade": 0}
+{"id": "sea-022", "title": "Walt Disney World/Animal Kingdom", "grade": 0}
+{"id": "sea-022", "title": "Wayanad Wildlife Sanctuary", "grade": 0}
 {"id": "sea-024", "title": "Along the coast of Uruguay", "grade": 0}
 {"id": "sea-024", "title": "Andes", "grade": 1, "section": "Do > Skiing", "quote": "Many ski centers operate in the Andes during the winter months, June through October."}
 {"id": "sea-024", "title": "Angel Fire", "grade": 0}
@@ -2364,20 +2733,28 @@
 {"id": "sea-024", "title": "Bourg-Saint-Maurice", "grade": 0}
 {"id": "sea-024", "title": "Catedral Alta Patagonia", "grade": 1, "section": "Understand", "quote": "The ski resort is one of the largest in the Southern Hemisphere with a skiable area if 6 km² and a trail network of 120 km of ski runs."}
 {"id": "sea-024", "title": "Cerro Castor", "grade": 1, "section": "Do", "quote": "Night skiing - this is not skiing on lighted slopes, it is a unique experience for advanced skiers."}
+{"id": "sea-024", "title": "Chile", "grade": 1, "section": "Do", "quote": "Skiing and snowboarding draw an international crowd between June and October."}
 {"id": "sea-024", "title": "Cochamó Valley", "grade": 0}
 {"id": "sea-024", "title": "Cooma", "grade": 1, "section": "Go next", "quote": "You can base yourself in Cooma as an alternative to Jindabyne when skiing, and maybe save some money on accommodation and food."}
 {"id": "sea-024", "title": "Eastern Cape", "grade": 0}
+{"id": "sea-024", "title": "Eastern Townships", "grade": 0}
+{"id": "sea-024", "title": "El Colorado (Chile)", "grade": 1, "section": "Introduction", "quote": "El Colorado is a ski resort about 40 km outside of Santiago, Chile."}
 {"id": "sea-024", "title": "Gangwon", "grade": 0}
+{"id": "sea-024", "title": "Gaspé Peninsula", "grade": 0}
 {"id": "sea-024", "title": "Jindabyne", "grade": 1, "section": "Go next", "quote": "The closest ski fields are: Perisher to the west, which can be reached by road on Alpine Way and Kosciuszko Road or by the ski tube from Bullocks Flat on Alpine Way Thredbo to the south-west,"}
 {"id": "sea-024", "title": "Kosciuszko National Park", "grade": 1, "section": "Do > Skiing", "quote": "Kosciuszko contains 100 percent of all ski resorts in New South Wales."}
 {"id": "sea-024", "title": "La Toussuire", "grade": 0}
 {"id": "sea-024", "title": "Lake Nakuru National Park", "grade": 0}
 {"id": "sea-024", "title": "Lappeenranta", "grade": 0}
+{"id": "sea-024", "title": "Limone Piemonte", "grade": 0}
 {"id": "sea-024", "title": "Low Tatras", "grade": 0}
+{"id": "sea-024", "title": "Messina (province)", "grade": 0}
 {"id": "sea-024", "title": "Morzine", "grade": 0}
 {"id": "sea-024", "title": "Norway", "grade": 0}
+{"id": "sea-024", "title": "Oppland", "grade": 0}
 {"id": "sea-024", "title": "Oxbow (Lesotho)", "grade": 1, "section": "Do", "quote": "Afriski is one of the few ski resorts in Africa."}
 {"id": "sea-024", "title": "Perisher", "grade": 1, "section": "Lead", "quote": "Perisher (formerly Perisher Blue) is New South Wales' and the Southern Hemisphere's largest ski resort."}
+{"id": "sea-024", "title": "Pyeongchang", "grade": 0}
 {"id": "sea-024", "title": "Queenstown-Lakes", "grade": 2, "section": "Do", "quote": "Skiing is the main winter pastime at a number of ski fields in this region."}
 {"id": "sea-024", "title": "San Fili", "grade": 0}
 {"id": "sea-024", "title": "Semmering", "grade": 0}
@@ -2388,8 +2765,11 @@
 {"id": "sea-024", "title": "Southern New England", "grade": 0}
 {"id": "sea-024", "title": "Southern Tier", "grade": 0}
 {"id": "sea-024", "title": "Thredbo", "grade": 2, "section": "Understand", "quote": "It lies just on the snowline, and has a variety of accommodation, ski lodges, restaurants, and even a heated swimming pool."}
+{"id": "sea-024", "title": "Upper Peninsula", "grade": 0}
 {"id": "sea-024", "title": "Villa la Angostura", "grade": 2, "section": "Do > Skiing", "quote": "Skiing, snowboarding, snow tubing, ski school, a freestyle class for teenagers, and an adaptive skiing program for disabled persons."}
+{"id": "sea-024", "title": "Woodstock (Vermont)", "grade": 0}
 {"id": "sea-024", "title": "Äkäslompolo", "grade": 0}
+{"id": "sea-024", "title": "Åre", "grade": 0}
 {"id": "sea-024", "title": "ǁKaras", "grade": 0}
 {"id": "sea-025", "title": "Albany (New York)", "grade": 0}
 {"id": "sea-025", "title": "Alphen aan den Rijn", "grade": 0}
@@ -2399,6 +2779,7 @@
 {"id": "sea-025", "title": "Canada", "grade": 1, "section": "Do > Spring", "quote": "Halifax showcases chamber music with the Scotia Festival of Music, and Ottawa celebrates the arrival of spring at the Canadian Tulip Festival."}
 {"id": "sea-025", "title": "Eastern Netherlands", "grade": 0}
 {"id": "sea-025", "title": "Eastern Ontario", "grade": 0}
+{"id": "sea-025", "title": "Epen", "grade": 0}
 {"id": "sea-025", "title": "Franeker", "grade": 0}
 {"id": "sea-025", "title": "Gouda", "grade": 0}
 {"id": "sea-025", "title": "Helsinki", "grade": 0}
@@ -2415,6 +2796,7 @@
 {"id": "sea-025", "title": "Sakura", "grade": 1, "section": "Lead", "quote": "Sakura (佐倉) is a city in the Chiba prefecture known for its large history museum and yearly tulip festival."}
 {"id": "sea-025", "title": "Shanghai/Zhabei", "grade": 2, "section": "Do", "quote": "Has a tulip festival and a peach blossom festival in Spring."}
 {"id": "sea-025", "title": "Skövde", "grade": 1, "section": "See", "quote": "Tulips are ubiquitous but there are many others beside."}
+{"id": "sea-025", "title": "Southern Netherlands", "grade": 0}
 {"id": "sea-025", "title": "The Hague", "grade": 0}
 {"id": "sea-025", "title": "Trevelin", "grade": 0}
 {"id": "sea-025", "title": "Vijfheerenlanden", "grade": 0}

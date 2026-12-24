@@ -136,7 +136,8 @@ Written before the first judgment.
 6. **The quote must carry the grade** when read alone with the question.
 7. **When in doubt, the lower grade.**
 
-There are 2,421 judgments: 154 of grade 2, 306 of grade 1, and 1,961 of grade 0. A random 10% was
+There are 2,803 judgments: 172 of grade 2, 349 of grade 1, and 2,282 of grade 0. 382 of them were added on
+24 December 2026 for the [second model](../docs/model-switch.md). Of the first 2,421, a random 10% was
 judged a second time, without the first grade in sight. The grade was the same for 95.5%.
 [`docs/search-quality.md`](../docs/search-quality.md) has the details and all results.
 

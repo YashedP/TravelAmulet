@@ -250,7 +250,7 @@ other work, and PostgreSQL 19 in a container with its data in memory.
 | --- | --- |
 | Apple GPU (`--coreml`) | 402,831 passages in 1,909 s, 211 per second. The first and longest passages ran at 122 per second |
 | CPU of the same Mac, while busy | 32 per second |
-| Index build, one process | 583 s with 512 MB, and 219 s with 640 MB, which holds the whole graph |
+| Index build, one process | 583 s with 512 MB, and 219 s with 640 MB, which holds the whole graph. On the cluster, with 256 MB and edits going on, 2,721 s |
 
 | Size | Total | Per 1,000 passages |
 | --- | --- | --- |
