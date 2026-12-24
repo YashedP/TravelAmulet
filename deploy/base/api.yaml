@@ -1,5 +1,6 @@
-apiVersion: apps/v1
-kind: Deployment
+# Released gradually: docs/releases.md.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   name: api
   labels:
@@ -7,7 +8,32 @@ metadata:
 spec:
   # The rate limits for sign-in and API keys are held in memory, and migrations
   # run at start-up without a lock, so keep one copy until both are changed.
+  # During a release two run for some minutes: docs/releases.md says why that is fine.
   replicas: 1
+  revisionHistoryLimit: 3
+  # A version that is not ready after five minutes is given up.
+  progressDeadlineSeconds: 300
+  progressDeadlineAbort: true
+  strategy:
+    canary:
+      stableService: api
+      canaryService: api-canary
+      trafficRouting:
+        traefik:
+          weightedTraefikServiceName: api
+      # A tenth of the requests, then half, then all. Before each step the version
+      # is judged (releases.yaml). A bad one loses its requests at once.
+      steps:
+        - setWeight: 10
+        - analysis: &judged
+            templates:
+              - templateName: api-release
+            args:
+              - name: version
+                valueFrom:
+                  podTemplateHashValue: Latest
+        - setWeight: 50
+        - analysis: *judged
   selector:
     matchLabels:
       app.kubernetes.io/name: api
@@ -86,6 +112,8 @@ spec:
             capabilities:
               drop: [ALL]
 ---
+# The version that visitors know. During a release the controller adds the label
+# of the one version to the selector of each Service.
 apiVersion: v1
 kind: Service
 metadata:
@@ -99,3 +127,32 @@ spec:
     - name: http
       port: 8080
       targetPort: http
+---
+# The new version. Between releases it leads to the same pod as the one above.
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-canary
+  labels:
+    app.kubernetes.io/name: api
+spec:
+  selector:
+    app.kubernetes.io/name: api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+# How Traefik shares the requests between the two. The controller writes the
+# weights, so they are not here.
+apiVersion: traefik.io/v1alpha1
+kind: TraefikService
+metadata:
+  name: api
+spec:
+  weighted:
+    services:
+      - name: api
+        port: 8080
+      - name: api-canary
+        port: 8080

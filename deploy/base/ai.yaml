@@ -1,11 +1,36 @@
-apiVersion: apps/v1
-kind: Deployment
+# Released gradually: docs/releases.md.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   name: ai
   labels:
     app.kubernetes.io/name: ai
 spec:
   replicas: 1
+  revisionHistoryLimit: 3
+  # A version that is not ready after five minutes is given up.
+  progressDeadlineSeconds: 300
+  progressDeadlineAbort: true
+  strategy:
+    canary:
+      stableService: ai
+      canaryService: ai-canary
+      trafficRouting:
+        traefik:
+          weightedTraefikServiceName: ai
+      # A tenth of the requests, then half, then all. Before each step the version
+      # is judged (releases.yaml). A bad one loses its requests at once.
+      steps:
+        - setWeight: 10
+        - analysis: &judged
+            templates:
+              - templateName: ai-release
+            args:
+              - name: version
+                valueFrom:
+                  podTemplateHashValue: Latest
+        - setWeight: 50
+        - analysis: *judged
   selector:
     matchLabels:
       app.kubernetes.io/name: ai
@@ -76,7 +101,9 @@ spec:
             timeoutSeconds: 3
           resources:
             requests:
-              cpu: 50m
+              # When the laptop is busy, its processor is shared in the ratio of these
+              # numbers. The embedding workers ask for 50m: visitors come first.
+              cpu: 500m
               # 508 MiB after the first answers, 634 with eight visitors at once.
               memory: 650Mi
             limits:
@@ -87,6 +114,8 @@ spec:
             capabilities:
               drop: [ALL]
 ---
+# The version that visitors know. During a release the controller adds the label
+# of the one version to the selector of each Service.
 apiVersion: v1
 kind: Service
 metadata:
@@ -100,3 +129,60 @@ spec:
     - name: http
       port: 8000
       targetPort: http
+---
+# The new version. Between releases it leads to the same pod as the one above.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-canary
+  labels:
+    app.kubernetes.io/name: ai
+spec:
+  selector:
+    app.kubernetes.io/name: ai
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+# How Traefik shares the requests between the two. The controller writes the
+# weights, so they are not here.
+apiVersion: traefik.io/v1alpha1
+kind: TraefikService
+metadata:
+  name: ai
+spec:
+  weighted:
+    services:
+      - name: ai
+        port: 8000
+      - name: ai-canary
+        port: 8000
+---
+# The API's way to the AI service. A Service of Kubernetes shares requests only by
+# the number of pods, so it goes through Traefik: this name leads there, and the
+# rule below recognises it.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-split
+  labels:
+    app.kubernetes.io/name: ai
+spec:
+  type: ExternalName
+  externalName: traefik.kube-system.svc.cluster.local
+---
+# Traefik also serves the internet. Cloudflare only sends it the public names, and
+# writes CF-Connecting-IP into every request: one that has it is not from the API.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ai
+spec:
+  entryPoints: [web]
+  routes:
+    - kind: Rule
+      match: Host(`ai-split`) && !HeaderRegexp(`CF-Connecting-IP`, `.`)
+      services:
+        - kind: TraefikService
+          name: ai

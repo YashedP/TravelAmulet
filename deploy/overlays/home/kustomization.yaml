@@ -8,12 +8,13 @@ resources:
   - api-secrets.sealed.yaml
   - ingress.yaml
   - network-policy.yaml
+  - release-prometheus.sealed.yaml
 
 # The network policies let a new pod's address in only a second or so after it
 # starts. The API exits when it cannot reach its database, so without this wait
 # every release would begin with one crash.
 patches:
-  - target: {kind: Deployment, name: api}
+  - target: {kind: Rollout, name: api}
     patch: |
       - op: add
         path: /spec/template/spec/initContainers
@@ -31,9 +32,9 @@ patches:
 # branch deployed. Keep the quotes: a commit SHA can look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "0b5d568a60aed29c13525ad06b91ae60095c79d0"
+    newTag: "4e20cc88ab46991e4fab1f8ea58c9a6d0ef57b44"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "0b5d568a60aed29c13525ad06b91ae60095c79d0"
+    newTag: "4e20cc88ab46991e4fab1f8ea58c9a6d0ef57b44"
 
 configMapGenerator:
   - name: telemetry

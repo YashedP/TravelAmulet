@@ -1,0 +1,299 @@
+# How a new version is judged. docs/releases.md has the limits and the reasons.
+#
+# The queries count everything since the new version's pod started. Under the least
+# number of requests, the number after ">=", they return nothing.
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: ai-release
+spec:
+  args:
+    # The hash in the names of the new version's pods, which are the label "instance".
+    - name: version
+    # The monitoring stack's private address, so it is encrypted in Git.
+    - name: prometheus
+      valueFrom:
+        secretKeyRef:
+          name: release-prometheus
+          key: address
+  metrics:
+    # The site has few visitors, so these are requests to the new version alone, at a
+    # steady pace, however slow the replies are. The numbers below mostly count them.
+    # Their sender judges too: it also sees a version that is too broken to count.
+    - name: checks
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            activeDeadlineSeconds: 240
+            template:
+              metadata:
+                labels:
+                  app.kubernetes.io/name: release-check
+              spec:
+                restartPolicy: Never
+                automountServiceAccountToken: false
+                enableServiceLinks: false
+                nodeSelector:
+                  travelamulet.dev/role: stateless
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  runAsGroup: 10001
+                  seccompProfile:
+                    type: RuntimeDefault
+                containers:
+                  - name: checks
+                    image: curlimages/curl:8.16.0
+                    command: [sh, -c]
+                    args:
+                      - |
+                        touch /tmp/ok /tmp/failed
+                        # The network policy lets a new pod in only a second or so after it starts.
+                        for _ in 1 2 3 4 5 6 7 8 9 10; do
+                          curl -s -o /dev/null -m 2 http://ai-canary:8000/healthz && break
+                          sleep 1
+                        done
+                        end=$(($(date +%s) + 150))
+                        i=0
+                        answer() {
+                          # A stream that broke has status 200 too, so the last event decides.
+                          if curl -s -m 15 -H 'content-type: application/json' \
+                            -d "{\"question\": \"$1\", \"write\": false}" \
+                            http://ai-canary:8000/v2/answers | grep -q '^event: done'
+                          then echo answer >> /tmp/ok
+                          else echo answer >> /tmp/failed
+                          fi
+                        }
+                        fact() {
+                          if curl -sf -m 5 -o /dev/null "http://ai-canary:8000/v1/places/$1"
+                          then echo "$1" >> /tmp/ok
+                          else echo "$1" >> /tmp/failed
+                          fi
+                        }
+                        while [ "$(date +%s)" -lt "$end" ]; do
+                          case $((i % 5)) in
+                            0) q="Where can I see the northern lights?" ;;
+                            1) q="A small town in Portugal with good seafood" ;;
+                            2) q="Limestone climbing by the sea in Greece" ;;
+                            3) q="Old temples in Japan without the crowds" ;;
+                            4) q="Quiet beaches in Thailand" ;;
+                          esac
+                          answer "$q" &
+                          fact wv-19798/climate &
+                          fact wv-19798/advisory &
+                          i=$((i + 1))
+                          sleep 4
+                        done
+                        wait
+                        sent=$(cat /tmp/ok /tmp/failed | wc -l)
+                        failed=$(wc -l < /tmp/failed)
+                        echo "sent $sent, failed $failed"
+                        sort /tmp/failed | uniq -c
+                        # Bad: two or more, and over 5%.
+                        [ "$failed" -lt 2 ] || [ $((failed * 20)) -le "$sent" ]
+                    resources:
+                      requests:
+                        cpu: 20m
+                        memory: 16Mi
+                      limits:
+                        memory: 64Mi
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      readOnlyRootFilesystem: true
+                      capabilities:
+                        drop: [ALL]
+                    volumeMounts:
+                      - name: tmp
+                        mountPath: /tmp
+                volumes:
+                  - name: tmp
+                    emptyDir: {}
+
+    # Answers that ended in an error, before or after the first byte.
+    - name: failed-answers
+      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # One bad look ends the release. With under two good ones it stops where it is.
+      initialDelay: 60s
+      interval: 20s
+      count: 8
+      failureLimit: 0
+      inconclusiveLimit: 6
+      successCondition: len(result) > 0 && result[0] <= 0.05
+      failureCondition: len(result) > 0 && result[0] > 0.05
+      provider:
+        prometheus:
+          address: "{{args.prometheus}}"
+          query: |
+            (
+              (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."}) or vector(0))
+              + (sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.version}}-.+", travelamulet_ending="error"}) or vector(0))
+            )
+            / (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers"}) >= 20)
+
+    # Answers whose places took over 3 seconds.
+    - name: slow-answers
+      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # One bad look ends the release. With under two good ones it stops where it is.
+      initialDelay: 60s
+      interval: 20s
+      count: 8
+      failureLimit: 0
+      inconclusiveLimit: 6
+      successCondition: len(result) > 0 && result[0] <= 0.10
+      failureCondition: len(result) > 0 && result[0] > 0.10
+      provider:
+        prometheus:
+          address: "{{args.prometheus}}"
+          query: |
+            1 - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", le="3"}) or vector(0))
+            / (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+"}) >= 20)
+
+    # Climates and advisories that failed.
+    - name: failed-facts
+      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # One bad look ends the release. With under two good ones it stops where it is.
+      initialDelay: 60s
+      interval: 20s
+      count: 8
+      failureLimit: 0
+      inconclusiveLimit: 6
+      successCondition: len(result) > 0 && result[0] <= 0.05
+      failureCondition: len(result) > 0 && result[0] > 0.05
+      provider:
+        prometheus:
+          address: "{{args.prometheus}}"
+          query: |
+            (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+", http_response_status_code=~"5.."}) or vector(0))
+            / (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+"}) >= 20)
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: api-release
+spec:
+  args:
+    # The hash in the names of the new version's pods, which are the label "instance".
+    - name: version
+    # The monitoring stack's private address, so it is encrypted in Git.
+    - name: prometheus
+      valueFrom:
+        secretKeyRef:
+          name: release-prometheus
+          key: address
+  metrics:
+    # The site has few visitors, so these are requests to the new version alone, at a
+    # steady pace, however slow the replies are. The numbers below mostly count them.
+    # Their sender judges too: it also sees a version that is too broken to count.
+    - name: checks
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            activeDeadlineSeconds: 240
+            template:
+              metadata:
+                labels:
+                  app.kubernetes.io/name: release-check
+              spec:
+                restartPolicy: Never
+                automountServiceAccountToken: false
+                enableServiceLinks: false
+                nodeSelector:
+                  travelamulet.dev/role: stateless
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 10001
+                  runAsGroup: 10001
+                  seccompProfile:
+                    type: RuntimeDefault
+                containers:
+                  - name: checks
+                    image: curlimages/curl:8.16.0
+                    command: [sh, -c]
+                    args:
+                      - |
+                        touch /tmp/ok /tmp/failed
+                        # The network policy lets a new pod in only a second or so after it starts.
+                        for _ in 1 2 3 4 5 6 7 8 9 10; do
+                          curl -s -o /dev/null -m 2 http://api-canary:8080/health && break
+                          sleep 1
+                        done
+                        end=$(($(date +%s) + 150))
+                        i=0
+                        page() {
+                          if curl -sf -m 10 -o /dev/null "http://api-canary:8080/v1/$1"
+                          then echo "$1" >> /tmp/ok
+                          else echo "$1" >> /tmp/failed
+                          fi
+                        }
+                        while [ "$(date +%s)" -lt "$end" ]; do
+                          case $((i % 4)) in
+                            0) page places/featured & ;;
+                            1) page changes & ;;
+                            2) page places/lisbon & ;;
+                            3) page places/bangkok & ;;
+                          esac
+                          i=$((i + 1))
+                          sleep 1
+                        done
+                        wait
+                        sent=$(cat /tmp/ok /tmp/failed | wc -l)
+                        failed=$(wc -l < /tmp/failed)
+                        echo "sent $sent, failed $failed"
+                        sort /tmp/failed | uniq -c
+                        # Bad: two or more, and over 5%.
+                        [ "$failed" -lt 2 ] || [ $((failed * 20)) -le "$sent" ]
+                    resources:
+                      requests:
+                        cpu: 20m
+                        memory: 16Mi
+                      limits:
+                        memory: 64Mi
+                    securityContext:
+                      allowPrivilegeEscalation: false
+                      readOnlyRootFilesystem: true
+                      capabilities:
+                        drop: [ALL]
+                    volumeMounts:
+                      - name: tmp
+                        mountPath: /tmp
+                volumes:
+                  - name: tmp
+                    emptyDir: {}
+
+    # Replies from 500 to 599.
+    - name: failed-requests
+      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # One bad look ends the release. With under two good ones it stops where it is.
+      initialDelay: 60s
+      interval: 20s
+      count: 8
+      failureLimit: 0
+      inconclusiveLimit: 6
+      successCondition: len(result) > 0 && result[0] <= 0.05
+      failureCondition: len(result) > 0 && result[0] > 0.05
+      provider:
+        prometheus:
+          address: "{{args.prometheus}}"
+          query: |
+            (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_response_status_code=~"5.."}) or vector(0))
+            / (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+"}) >= 40)
+
+    # Pages that took over a second. Questions take longer and are not counted.
+    - name: slow-reads
+      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # One bad look ends the release. With under two good ones it stops where it is.
+      initialDelay: 60s
+      interval: 20s
+      count: 8
+      failureLimit: 0
+      inconclusiveLimit: 6
+      successCondition: len(result) > 0 && result[0] <= 0.10
+      failureCondition: len(result) > 0 && result[0] > 0.10
+      provider:
+        prometheus:
+          address: "{{args.prometheus}}"
+          query: |
+            1 - (sum(http_server_request_duration_seconds_bucket{instance=~"api-{{args.version}}-.+", http_request_method="GET", le="1"}) or vector(0))
+            / (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_request_method="GET"}) >= 40)
