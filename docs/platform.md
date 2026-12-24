@@ -55,6 +55,9 @@ kubectl -n argocd port-forward svc/argocd-server 8443:443 # the web page: https:
 The web page's user is `admin`. The first password is in the Secret
 `argocd-initial-admin-secret`.
 
+A sync that fails is tried ten times. `retry.refresh` makes each try use the newest commit. Without it,
+on 24 December 2026, Argo CD kept repeating an old commit for over an hour while the fix was on `main`.
+
 To check Git now instead of within a minute:
 
 ```bash
@@ -204,7 +207,10 @@ It has no password, so it works only from inside the pod, which is where `kubect
   as all three roles: "out of memory" after 0.3 seconds, and no restart.
 - **It holds for one process at a time.** Two such queries at the same moment can still pass 1 GiB.
 - **The roles' limits are in `deploy/platform/postgres/roles.sql`.** The Job `postgres-roles` runs it
-  after each sync, so an existing and a rebuilt database get the same.
+  after each sync, so an existing and a rebuilt database get the same. Is it done?
+  `kubectl -n platform get job postgres-roles`. **Argo CD can show `Synced` and `Healthy` while this Job
+  fails,** because neither word covers hooks. `kubectl -n argocd get application postgres -o
+  jsonpath='{.status.operationState.phase}'` does.
 - **A job that needs longer says so itself:** the commands for loading and embedding do, and
   [migrations](guides/postgresql.md) have to.
 - **The container's limit stays at 1 GiB.** Measured on 24 December 2026: 430 MB shared, 40 MB of

@@ -1,6 +1,7 @@
 -- What each role may use. The Job "postgres-roles" runs this after every sync, so an old and a
 -- rebuilt database end up the same. Every statement can be run again.
--- docs/platform.md, "Limits in the database", gives the reasons.
+-- A change to this file starts a sync, and with it the Job. A change to the Job alone does not:
+-- Argo CD does not compare hooks. docs/platform.md, "Limits in the database", gives the reasons.
 
 -- The API, the pipeline, the AI service, and the workers. A job that needs longer, such as an index
 -- build, says so itself with SET statement_timeout.
