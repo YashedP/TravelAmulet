@@ -309,8 +309,8 @@ func TestMigrateDownSQLiteLatestMigrationAndBackUp(t *testing.T) {
 		t.Fatal("users.onboarded_at survived migration 007")
 	}
 
-	// 018 to 009 change nothing in SQLite.
-	for _, version := range []string{"018", "017", "016", "015", "014", "013", "012", "011", "010", "009"} {
+	// 019 to 009 change nothing in SQLite.
+	for _, version := range []string{"019", "018", "017", "016", "015", "014", "013", "012", "011", "010", "009"} {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown(%s) error = %v", version, err)
 		}
@@ -877,7 +877,7 @@ func TestMigrateDownSQLiteInitialSchemaWithChallengeAndSession(t *testing.T) {
 		t.Fatalf("seed challenge and session: %v", err)
 	}
 
-	for version := 18; version >= 1; version-- {
+	for version := 19; version >= 1; version-- {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown() version %d error = %v", version, err)
 		}
@@ -1059,7 +1059,7 @@ func TestSearchDataMigrationPostgresDownAndUp(t *testing.T) {
 		t.Fatalf("seed search data: %v", err)
 	}
 
-	for _, version := range []string{"018", "017", "016", "015", "014", "013", "012", "011"} {
+	for _, version := range []string{"019", "018", "017", "016", "015", "014", "013", "012", "011"} {
 		if err := MigrateDown(database, "pgx"); err != nil {
 			t.Fatalf("MigrateDown(postgres %s) error = %v", version, err)
 		}

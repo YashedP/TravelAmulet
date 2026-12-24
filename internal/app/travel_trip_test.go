@@ -44,6 +44,9 @@ func TestTrips(t *testing.T) {
 	ana.json(api, http.MethodGet, path, "", http.StatusOK, &before)
 	ana.json(api, http.MethodGet, "/v1/answers/"+answer, "", http.StatusOK, &shown)
 
+	// The trip stays when the answer goes.
+	delete(shown, "expires_at")
+
 	if !reflect.DeepEqual(before["answer"], any(shown)) {
 		t.Errorf("trip's answer = %v, want what was shown", before["answer"])
 	}

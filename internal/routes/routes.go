@@ -73,6 +73,7 @@ func SetupRoutes(app *app.App) http.Handler {
 	router.HandleAPI("GET /v1/places/{id}", places.APIGet, needsTravelData)
 	router.HandleAPI("GET /v1/changes", places.APIChanges, needsTravelData)
 	router.HandleAPI("POST /v1/answers", answers.APIAsk, needsTravelData)
+	router.HandleAPI("GET /v1/answers/example", answers.APIExample, needsTravelData)
 	router.HandleAPI("GET /v1/answers/{id}", answers.APIGet, needsTravelData)
 	router.HandleBearer("GET /v1/trips", model.APIActionTripsRead, trips.APIList, needsTravelData, middleware.RequireAPIAuth)
 	router.HandleBearer("POST /v1/trips", model.APIActionTripsWrite, trips.APICreate, needsTravelData, middleware.RequireAPIAuth)

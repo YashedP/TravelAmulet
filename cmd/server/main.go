@@ -85,6 +85,7 @@ func runMain() error {
 
 	if application.HasTravelData() {
 		go application.TravelCleanup.Run(ctx)
+		go application.ExampleRefresh.Run(ctx)
 	}
 
 	handler := routes.SetupRoutes(application)

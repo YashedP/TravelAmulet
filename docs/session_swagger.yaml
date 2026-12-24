@@ -421,69 +421,6 @@ components:
       - AdvisoryNoCountry
       - AdvisoryNoneFound
       - AdvisoryUnavailable
-    model.Answer:
-      properties:
-        claims:
-          items:
-            $ref: '#/components/schemas/model.Claim'
-          type: array
-          uniqueItems: false
-        created_at:
-          type: string
-        decline_reason:
-          $ref: '#/components/schemas/model.DeclineReason'
-          description: |-
-            DeclineReason is null when there is an answer, and when nobody said why there is none.
-            Answers stored before 24 December 2026 do not have it.
-        id:
-          type: string
-        lead:
-          items:
-            $ref: '#/components/schemas/model.LeadSegment'
-          type: array
-          uniqueItems: false
-        mode:
-          $ref: '#/components/schemas/model.AnswerMode'
-        month:
-          type: integer
-        needs:
-          items:
-            $ref: '#/components/schemas/model.Need'
-          type: array
-          uniqueItems: false
-        not_checked:
-          description: |-
-            NotChecked is a sentence for the visitor: what the sources could not decide,
-            or, with no_information, why there is no answer.
-          type: string
-        outcome:
-          $ref: '#/components/schemas/model.AnswerOutcome'
-        passages:
-          additionalProperties:
-            $ref: '#/components/schemas/model.Passage'
-          type: object
-        phrases:
-          items:
-            $ref: '#/components/schemas/model.Phrase'
-          type: array
-          uniqueItems: false
-        places:
-          items:
-            $ref: '#/components/schemas/model.RankedPlace'
-          type: array
-          uniqueItems: false
-        question:
-          type: string
-        reason:
-          $ref: '#/components/schemas/model.LimitReason'
-        resets_at:
-          type: string
-        suggested_question:
-          description: |-
-            SuggestedQuestion is the question with its one misspelled place name put right.
-            Only with unknown_place, and null when it is not clear which place was meant.
-          type: string
-      type: object
     model.AnswerMode:
       enum:
       - written
@@ -699,6 +636,76 @@ components:
         email:
           type: string
       type: object
+    model.ExampleAnswer:
+      properties:
+        claims:
+          items:
+            $ref: '#/components/schemas/model.Claim'
+          type: array
+          uniqueItems: false
+        created_at:
+          type: string
+        decline_reason:
+          $ref: '#/components/schemas/model.DeclineReason'
+          description: |-
+            DeclineReason is null when there is an answer, and when nobody said why there is none.
+            Answers stored before 24 December 2026 do not have it.
+        expires_at:
+          description: ExpiresAt is until when the answer can be read by its id.
+          type: string
+        generated_at:
+          description: GeneratedAt is when the answer was made, which is also its
+            created_at.
+          type: string
+        id:
+          type: string
+        lead:
+          items:
+            $ref: '#/components/schemas/model.LeadSegment'
+          type: array
+          uniqueItems: false
+        mode:
+          $ref: '#/components/schemas/model.AnswerMode'
+        month:
+          type: integer
+        needs:
+          items:
+            $ref: '#/components/schemas/model.Need'
+          type: array
+          uniqueItems: false
+        not_checked:
+          description: |-
+            NotChecked is a sentence for the visitor: what the sources could not decide,
+            or, with no_information, why there is no answer.
+          type: string
+        outcome:
+          $ref: '#/components/schemas/model.AnswerOutcome'
+        passages:
+          additionalProperties:
+            $ref: '#/components/schemas/model.Passage'
+          type: object
+        phrases:
+          items:
+            $ref: '#/components/schemas/model.Phrase'
+          type: array
+          uniqueItems: false
+        places:
+          items:
+            $ref: '#/components/schemas/model.RankedPlace'
+          type: array
+          uniqueItems: false
+        question:
+          type: string
+        reason:
+          $ref: '#/components/schemas/model.LimitReason'
+        resets_at:
+          type: string
+        suggested_question:
+          description: |-
+            SuggestedQuestion is the question with its one misspelled place name put right.
+            Only with unknown_place, and null when it is not clear which place was meant.
+          type: string
+      type: object
     model.FeaturedPlace:
       properties:
         climate:
@@ -722,6 +729,72 @@ components:
           $ref: '#/components/schemas/model.ServiceInfo'
         api:
           $ref: '#/components/schemas/model.ServiceInfo'
+      type: object
+    model.KeptAnswer:
+      properties:
+        claims:
+          items:
+            $ref: '#/components/schemas/model.Claim'
+          type: array
+          uniqueItems: false
+        created_at:
+          type: string
+        decline_reason:
+          $ref: '#/components/schemas/model.DeclineReason'
+          description: |-
+            DeclineReason is null when there is an answer, and when nobody said why there is none.
+            Answers stored before 24 December 2026 do not have it.
+        expires_at:
+          description: ExpiresAt is until when the answer can be read by its id.
+          type: string
+        id:
+          type: string
+        lead:
+          items:
+            $ref: '#/components/schemas/model.LeadSegment'
+          type: array
+          uniqueItems: false
+        mode:
+          $ref: '#/components/schemas/model.AnswerMode'
+        month:
+          type: integer
+        needs:
+          items:
+            $ref: '#/components/schemas/model.Need'
+          type: array
+          uniqueItems: false
+        not_checked:
+          description: |-
+            NotChecked is a sentence for the visitor: what the sources could not decide,
+            or, with no_information, why there is no answer.
+          type: string
+        outcome:
+          $ref: '#/components/schemas/model.AnswerOutcome'
+        passages:
+          additionalProperties:
+            $ref: '#/components/schemas/model.Passage'
+          type: object
+        phrases:
+          items:
+            $ref: '#/components/schemas/model.Phrase'
+          type: array
+          uniqueItems: false
+        places:
+          items:
+            $ref: '#/components/schemas/model.RankedPlace'
+          type: array
+          uniqueItems: false
+        question:
+          type: string
+        reason:
+          $ref: '#/components/schemas/model.LimitReason'
+        resets_at:
+          type: string
+        suggested_question:
+          description: |-
+            SuggestedQuestion is the question with its one misspelled place name put right.
+            Only with unknown_place, and null when it is not clear which place was meant.
+          type: string
       type: object
     model.LeadSegment:
       properties:
@@ -2122,7 +2195,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/model.Answer'
+                $ref: '#/components/schemas/model.KeptAnswer'
           description: OK
         "404":
           content:
@@ -2143,6 +2216,40 @@ paths:
                 $ref: '#/components/schemas/api.Problem'
           description: Service Unavailable
       summary: Read an answer again
+      tags:
+      - answers
+  /v1/answers/example:
+    get:
+      description: Returns a real answer to one of a few fixed questions, made anew
+        about once a day. The last good one stays until there is a better one, so
+        `generated_at` can be older than a day. `mode` says whether the model wrote
+        it. Its `id` can be read like that of any other answer.
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/model.ExampleAnswer'
+          description: OK
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Not Found
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Internal Server Error
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/api.Problem'
+          description: Service Unavailable
+      summary: Read the example answer
       tags:
       - answers
   /v1/auth/email-challenges:

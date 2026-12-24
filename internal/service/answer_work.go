@@ -47,6 +47,8 @@ type answerWork struct {
 	slugs      map[string]string
 	begun      time.Time
 	placesSent bool
+	// usedModel stays true when the model failed later.
+	usedModel bool
 	// complete is false when a climate or an advisory was missing for now.
 	complete bool
 }
@@ -232,8 +234,9 @@ func (w *answerWork) start(start *aiservice.AnswerStart) error {
 	}
 
 	head.Mode = start.Mode
+	w.usedModel = start.Mode == model.AnswerModeWritten
 
-	return w.send("answer", model.AnswerStart{AnswerHead: *head})
+	return w.send("answer", model.AnswerStart{AnswerHead: *head, ExpiresAt: w.service.expiry(&w.answer)})
 }
 
 func (w *answerWork) sendPlaces(ctx context.Context, found *aiservice.AnswerPlaces) error {

@@ -57,6 +57,7 @@ type App struct {
 	AnswerService      *service.AnswerService
 	TripService        *service.TripService
 	TravelCleanup      *service.TravelCleanup
+	ExampleRefresh     *service.ExampleRefresh
 }
 
 func New(ctx context.Context, cfg *config.Config) (*App, error) {
@@ -178,7 +179,8 @@ func New(ctx context.Context, cfg *config.Config) (*App, error) {
 		PlaceService:       placeService,
 		AnswerService:      answerService,
 		TripService:        service.NewTripService(tripRepository, answerService, cfg.TripsPerUser),
-		TravelCleanup:      service.NewTravelCleanup(answerRepository, askLimitRepository, tripRepository),
+		TravelCleanup:      service.NewTravelCleanup(answerRepository, askLimitRepository, tripRepository, cfg.AskRetention),
+		ExampleRefresh:     service.NewExampleRefresh(answerService),
 	}, nil
 }
 

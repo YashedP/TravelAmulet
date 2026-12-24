@@ -120,6 +120,8 @@ type AnswerStart struct {
 
 	// Cached is true when an earlier visitor's answer to the same question is sent again.
 	Cached bool `json:"cached"`
+	// ExpiresAt is until when the answer can be read again by its id.
+	ExpiresAt timestamp.Time `json:"expires_at"`
 }
 
 type RankedPlace struct {
@@ -186,6 +188,23 @@ type Answer struct {
 
 	Lead   []LeadSegment `json:"lead"`
 	Claims []Claim       `json:"claims"`
+}
+
+// KeptAnswer is an answer read again. When it expires is not a part of the
+// answer: a saved trip holds the same answer and keeps it.
+type KeptAnswer struct {
+	Answer
+
+	// ExpiresAt is until when the answer can be read by its id.
+	ExpiresAt timestamp.Time `json:"expires_at"`
+}
+
+// ExampleAnswer is the answer that the home page shows.
+type ExampleAnswer struct {
+	KeptAnswer
+
+	// GeneratedAt is when the answer was made, which is also its created_at.
+	GeneratedAt timestamp.Time `json:"generated_at"`
 }
 
 // AnswerVersions names what produced an answer.
