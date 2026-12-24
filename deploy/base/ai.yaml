@@ -54,6 +54,11 @@ spec:
                   - key: travelamulet.dev/role
                     operator: In
                     values: [stateless]
+      # The default is five minutes without answers. A lost node counts as lost after
+      # about 45 seconds, so a short pause of the Wi-Fi moves nothing.
+      tolerations:
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30}
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30}
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
