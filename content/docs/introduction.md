@@ -1,5 +1,5 @@
 ---
-title: "Introduction"
+title: "Using TravelAmulet"
 description: "What you can do here today"
 order: 1
 ---

@@ -23,6 +23,7 @@ type Refusal = Literal[
     "personal_advice",  # Medical, legal, or visa decisions about one person.
     "not_travel",
     "impossible",  # The question contradicts itself or the world.
+    "too_vague",  # Nothing in it tells one place from another: "somewhere nice".
     "unknown_place",  # It is about a place no article mentions.
     "limits_not_met",  # Places were found, and none keeps to the limits.
     "not_in_guide",  # The passages do not answer it.
@@ -259,6 +260,32 @@ _NOW = re.compile(
 )
 
 
+# Words that fit every place and every trip. A question of nothing else fits them all. Kept to words
+# without any doubt: "cheap", "warm", and "quiet" already say something.
+_SAY_NOTHING = frozenset(
+    (
+        *("a", "an", "the", "this", "that", "it", "there", "some", "any", "all", "one", "new"),
+        *("i", "we", "me", "my", "us", "our", "you", "your", "s", "d", "m", "re", "ve", "ll", "t"),
+        *("is", "are", "am", "be", "do", "does", "don", "can", "could", "should", "would", "will"),
+        *("where", "what", "which", "when", "how", "who", "to", "for", "of", "in", "on", "at"),
+        *("and", "or", "with", "about", "go", "going", "see", "visit", "visiting", "travel"),
+        *("traveling", "travelling", "trip", "trips", "holiday", "holidays", "vacation"),
+        *("vacations", "destination", "destinations", "place", "places", "somewhere", "anywhere"),
+        *("everywhere", "something", "anything", "world", "next", "time", "good", "nice", "great"),
+        *("best", "better", "top", "beautiful", "lovely", "amazing", "wonderful", "perfect"),
+        *("ideal", "interesting", "fun", "pretty", "popular", "favorite", "favourite", "cool"),
+        *("really", "very", "most", "recommend", "recommendation", "recommendations", "suggest"),
+        *("suggestion", "suggestions", "idea", "ideas", "please", "tell", "show", "give", "find"),
+        *("help", "looking", "want", "need", "like", "love", "surprise", "special", "spend"),
+    )
+)
+
+
+def _fits_anywhere(question: str, mentions: Sequence[Mention]) -> bool:
+    words = normalize(question).replace("'", " ").split()
+    return not mentions and bool(words) and all(word in _SAY_NOTHING for word in words)
+
+
 def read_with_rules(question: str, regions: Regions) -> Reading:
     """Read a question without a model. Unsure means unset: a wrong limit hides good places."""
     mentions = regions.mentions(question)
@@ -266,6 +293,9 @@ def read_with_rules(question: str, regions: Regions) -> Reading:
     amount, currency, period = _budget(question)
     traveller = next((name for p, name in _TRAVELLERS if re.search(p, question, re.I)), None)
     weather = _asks_for_warmth(question)
+    refusal = next((name for name, p in _REFUSALS if p.search(question)), None)
+    if refusal is None and _fits_anywhere(question, mentions):
+        refusal = "too_vague"
     return Reading(
         months=_months(question),
         region_in=region_in,
@@ -281,7 +311,7 @@ def read_with_rules(question: str, regions: Regions) -> Reading:
         temperature="warm" if weather else None,
         dry=_DRY.search(question) is not None,
         safety=_SAFETY.search(question) is not None,
-        refusal=next((name for name, p in _REFUSALS if p.search(question)), None),
+        refusal=refusal,
         search_text=_without_origins(question, mentions),
     )
 

@@ -47,6 +47,8 @@ and `done`. `mode` before `done` means that the model failed and that the writte
 
 - **Show the sentence, and use the category** only to offer something fitting. A new category may
   appear, and it is `null` when it is not known.
+- **`suggested_question`** comes with `unknown_place` when one place name looks misspelled: the same question with
+  that name put right. Offer it, and do not ask it by yourself. Otherwise it is `null`.
 - **A place in a written answer without any claim** has nothing said about it. Compare `places` with
   `claims`, and show such places last or smaller.
 - **`decline_reason`, `not_checked` in search-only mode, and places with `no_information`** are new on

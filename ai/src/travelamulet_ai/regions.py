@@ -104,6 +104,9 @@ _WIDE = 5
 # A region with fewer places below it has an article and no hierarchy.
 _HOLLOW = 3
 
+_SHORTEST_MISSPELLED = 5
+_TWO_MISTAKES = 9
+
 # Words before a name that say "not there" and "I am only coming from there".
 _NOT = re.compile(
     r"\b(?:not|no|never|except(?:\s+for)?|excluding|outside(?:\s+of)?|avoid(?:ing)?|without"
@@ -219,6 +222,32 @@ class Regions:
                 return found[0].title
         return None
 
+    def closest(self, name: str) -> str | None:
+        """How the one place is written that this misspelled name can mean. None when unsure.
+
+        One wrong letter is allowed, and two from nine letters on, but never the first: people get
+        that one right. Short names are close to too many others.
+        """
+        plain = normalize(name)
+        if len(plain) < _SHORTEST_MISSPELLED:
+            return None
+        most = 1 if len(plain) < _TWO_MISTAKES else 2
+        letters = set(plain)
+        found: dict[int, list[str]] = defaultdict(list)
+        for known in (*self._by_name, *_GROUP_NAMES):
+            if known[:1] != plain[0] or abs(len(known) - len(plain)) > most:
+                continue
+            # Comparing two sets is cheap and rules nearly every name out.
+            if len(letters ^ set(known)) <= 2 * most:
+                distance = _mistakes(plain, known)
+                if distance <= most:
+                    found[distance].append(known)
+        if not found:
+            return None
+        best = set(found[min(found)])
+        title = self.resolve(best.pop()) if len(best) == 1 else None
+        return re.sub(r"\s*\(.*\)$", "", title).rsplit("/", 1)[-1] if title else None
+
     def can_limit(self, title: str) -> bool:
         """Whether places are filed below this region. "The Sahel" has an article and is empty."""
         if title in GROUPS:
@@ -314,6 +343,20 @@ class Regions:
             return None
         above = self._by_title.get(region.parent)
         return above.title if above and above.kind != "continent" else None
+
+
+def _mistakes(one: str, other: str) -> int:
+    """Letters to add, drop, change, or swap with their neighbour to get from one to the other."""
+    before: list[int] = []
+    row = list(range(len(other) + 1))
+    for i, a in enumerate(one, 1):
+        last, before, row = before, row, [i]
+        for j, b in enumerate(other, 1):
+            cost = min(before[j] + 1, row[j - 1] + 1, before[j - 1] + (a != b))
+            if i > 1 and j > 1 and a == other[j - 2] and one[i - 2] == b:
+                cost = min(cost, last[j - 2] + 1)
+            row.append(cost)
+    return row[-1]
 
 
 def _role(before: str, after: str) -> Literal["in", "out", "origin"]:

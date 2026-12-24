@@ -178,6 +178,7 @@ func TestAskSaysWhy(t *testing.T) {
 
 	places := sse("places", oneLine(placesJSON()))
 	unknown := strings.Replace(doneNothing, "unknown_place", "a new reason", 1)
+	vague := strings.Replace(doneNothing, "unknown_place", "too_vague", 1)
 	tests := []struct {
 		question, start, places, done string
 		outcome, sentence             string
@@ -186,6 +187,7 @@ func TestAskSaysWhy(t *testing.T) {
 		{"declined", startWritten, "", doneNothing, "no_information", "Nobody knows it.", "unknown_place"},
 		{"declined without a model", startNoModel, "", doneNothing, "no_information", "Nobody knows it.", "unknown_place"},
 		{"a reason of a later version", startNoModel, "", unknown, "no_information", "Nobody knows it.", nil},
+		{"somewhere nice", startNoModel, "", vague, "no_information", "Nobody knows it.", "too_vague"},
 		{"too little held", startWritten, places, doneUnsupported, "no_information", "Not clearly answered.", "not_supported"},
 		{"search only", startNoModel, places, doneSearch, "answered", "Prices are not checked.", nil},
 	}
@@ -211,6 +213,45 @@ func TestAskSaysWhy(t *testing.T) {
 
 		if found := len(whole["places"].([]any)); (found > 0) != (test.places != "") {
 			t.Errorf("%s: %d places are kept", test.question, found)
+		}
+	}
+}
+
+func TestAskSuggestsTheRightSpelling(t *testing.T) {
+	t.Parallel()
+
+	suggest := func(reason, question string) string {
+		return strings.Replace(doneNothing, `"unknown_place"`, `"`+reason+`","suggested_question":`+question, 1)
+	}
+	tests := []struct {
+		question, done string
+		want           any
+	}{
+		{"Food in Lisabon", suggest("unknown_place", `"Food in Lisbon"`), "Food in Lisbon"},
+		{"Food in Atlantis", suggest("unknown_place", `null`), nil},
+		{"Food from an older service", doneNothing, nil},
+		// What the visitor could not ask, and what belongs to no misspelled name.
+		{"Food in Lissabon", suggest("unknown_place", `"Food in\u0007 Lisbon"`), nil},
+		{"Food in Lisbonn", suggest("not_in_guide", `"Food in Lisbon"`), nil},
+	}
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.41")
+
+	for _, test := range tests {
+		ai.script(test.question, events(sse("start", startNoModel), sse("done", test.done)))
+
+		got := v.ask(api, test.question)
+
+		var whole map[string]any
+
+		v.json(api, http.MethodGet, "/v1/answers/"+got[0].data["id"].(string), "", http.StatusOK, &whole)
+
+		for from, done := range map[string]map[string]any{"stream": got[len(got)-1].data, "stored": whole} {
+			if suggested, there := done["suggested_question"]; !there || suggested != test.want {
+				t.Errorf("%s, %s: %v", test.question, from, suggested)
+			}
 		}
 	}
 }

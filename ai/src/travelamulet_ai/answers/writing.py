@@ -17,6 +17,7 @@ from travelamulet_ai.answers.verify import (
     quote_problem,
     same_name,
 )
+from travelamulet_ai.regions import Regions
 from travelamulet_ai.scan import suspicious
 from travelamulet_ai.search.engine import FoundPlace
 
@@ -38,7 +39,8 @@ REFUSED: dict[Refusal, str] = {
     ),
     "not_travel": "This is not a question about where to travel.",
     "impossible": "As asked, no place can fit: parts of the question rule each other out.",
-    "unknown_place": "The travel guide has no article that mentions this place.",
+    "too_vague": "That fits almost anywhere. Add a month, an activity or a region.",
+    "unknown_place": ("We could not match a place name in your question. Check the spelling."),
     "limits_not_met": "Places were found, but none of them keeps to the limits in the question.",
     "not_in_guide": "The travel guide has no passage that answers this.",
     "not_supported": (
@@ -227,15 +229,23 @@ def advisory_level(advisory: dict[str, Any] | None) -> int | None:
     return advisory["level"] if advisory and advisory.get("status") == "ok" else None
 
 
-def nobody_knows(reading: Reading, candidates: Sequence[Candidate]) -> bool:
-    """The question is about a named place, and no passage found has the name.
+def unmatched_names(reading: Reading, candidates: Sequence[Candidate]) -> list[str]:
+    """Names the question is about that are in no passage found. With one there is no answer.
 
     Beside a known region only a longer name counts. "In Italy, near Foo" can do without Foo, and
     "a village called San Lorenzo de Vistamar in Ecuador" cannot.
     """
     names = [n for n in reading.unknown_regions if not reading.region_in or len(n.split()) > 1]
     texts = [f"{c.title} {c.breadcrumb} {p.text}" for c in candidates for p in c.passages]
-    return any(not any(same_name(name, text) for text in texts) for name in names)
+    return [name for name in names if not any(same_name(name, text) for text in texts)]
+
+
+def corrected(question: str, names: Sequence[str], regions: Regions) -> str | None:
+    """The question with its one misspelled name put right, when only one place can be meant."""
+    if len(names) != 1 or question.count(names[0]) != 1:
+        return None
+    title = regions.closest(names[0])
+    return question.replace(names[0], title) if title else None
 
 
 def candidate_of(place: FoundPlace) -> Candidate:

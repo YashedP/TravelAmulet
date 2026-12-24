@@ -436,6 +436,31 @@ async def test_an_invented_place_has_no_answer(kit: Kit) -> None:
     assert events[-1].data["decline_reason"] == "unknown_place"
 
 
+@pytest.mark.parametrize(
+    ("question", "suggested"),
+    [
+        ("What are the best sights in Wakanda?", None),
+        ("Temples in Thialand", "Temples in Thailand"),
+        # Two unknown names: which of them is wrong?
+        ("Temples in Thialand or in Wakanda", None),
+    ],
+)
+async def test_a_misspelled_place_is_put_right(
+    kit: Kit, question: str, suggested: str | None
+) -> None:
+    done = (await ask(kit.deps(FakeWorld()), question))[-1].data
+    assert (done["decline_reason"], done["suggested_question"]) == ("unknown_place", suggested)
+
+
+@pytest.mark.parametrize("script", [None, []])
+async def test_a_question_that_fits_everywhere_costs_nothing(kit: Kit, script: list | None) -> None:
+    world = FakeWorld()
+    events = await ask(kit.deps(world, script), "somewhere nice")
+    assert names(events) == "start done"
+    assert events[-1].data["decline_reason"] == "too_vague"
+    assert not world.queries
+
+
 async def test_no_place_keeps_to_the_limits(kit: Kit) -> None:
     world = FakeWorld()
     world.highs = dict.fromkeys(world.highs, 5.0)

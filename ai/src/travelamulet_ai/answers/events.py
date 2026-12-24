@@ -131,6 +131,7 @@ def done(
     versions: Versions,
     not_checked: str | None = None,
     refusal: Refusal | None = None,
+    suggested_question: str | None = None,
 ) -> Event:
     return Event(
         "done",
@@ -143,6 +144,7 @@ def done(
                 "index_version": versions.index_version,
             },
             "decline_reason": refusal,
+            "suggested_question": suggested_question,
         },
     )
 
