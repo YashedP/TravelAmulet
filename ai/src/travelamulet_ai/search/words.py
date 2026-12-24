@@ -28,6 +28,9 @@ RARE_WORD = 0.001
 # Two words make one together when chance alone would put both in at most this share. Beach and
 # town do not. A higher limit reads more passages and does not find more.
 RARE_PAIR = 0.0003
+# About how many passages are worth reading. Each costs one or two reads from the disk when it is
+# not in memory. The rarest words and pairs come first, until chance alone would find this many.
+MOST_CANDIDATES = 0.01
 # A question of 500 characters has more words than are worth the time. The rarest ones stay.
 MOST_WORDS = 30
 # Every part of a passage counts the same. The stored weights favour titles, which lets "Safari
@@ -94,13 +97,15 @@ async def search_words(
             f"ts_rank('{_WEIGHTS}', words, %(word_{number})s::tsquery, {_NORMALIZATION})"
         )
     # Every passage of a small region is read by its place, so common words can count there too.
-    # In a large one the words come first, and the region only drops rows.
+    # In a large one the words come first, and the region only drops rows. It is a plain array, so
+    # the planner sees how large it is. From a subquery it expects 200 places, and then reads every
+    # passage of 9,000: a second from memory, and more than five from the disk.
     if small:
         source = "unnest(%(places)s::text[]) AS inside(id) JOIN passages ON place_id = inside.id"
         inside = "TRUE"
     else:
         source = "passages"
-        inside = "TRUE" if places is None else "place_id IN (SELECT unnest(%(places)s::text[]))"
+        inside = "TRUE" if places is None else "place_id = ANY(%(places)s::text[])"
     # A long search_text is stored compressed, and every ts_rank would unpack it again. Adding
     # nothing to it unpacks it once, and OFFSET 0 keeps the planner from undoing that.
     cursor = await connection.execute(
@@ -120,16 +125,27 @@ async def search_words(
 
 
 def _candidates(share: Mapping[str, float]) -> str:
-    """The query that chooses which passages are worth ranking. The rarest word comes first."""
-    words = list(share)
-    alone = [_quote(word) for word in words if share[word] <= RARE_WORD]
+    """The query that chooses which passages are worth ranking.
+
+    Rare words come first, and then pairs, the rarest first.
+    """
+    alone = [(share[word], _quote(word)) for word in share if share[word] <= RARE_WORD]
     pairs = [
-        f"({_quote(first)} & {_quote(second)})"
-        for first, second in combinations(words, 2)
-        if share[first] > RARE_WORD and share[first] * share[second] <= RARE_PAIR
+        (share[first] * share[second], f"({_quote(first)} & {_quote(second)})")
+        for first, second in combinations(share, 2)
+        if share[first] > RARE_WORD
     ]
-    # Only common words: the rarest of them has to do.
-    return " | ".join(alone + pairs) or _quote(words[0])
+    # Only common words, such as "northern lights without driving": the rarest pairs have to do.
+    worth = sorted(alone) + sorted(pair for pair in pairs if pair[0] <= RARE_PAIR) or sorted(pairs)
+    chosen: list[str] = []
+    found = 0.0
+    for chance, part in worth:
+        found += chance
+        if chosen and found > MOST_CANDIDATES:
+            break
+        chosen.append(part)
+    # One common word has no pair.
+    return " | ".join(chosen) or _quote(next(iter(share)))
 
 
 def _quote(word: str) -> str:

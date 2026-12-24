@@ -37,6 +37,20 @@ func (r *answerResult) outcome(err error) string {
 	}
 }
 
+// failure says why a question failed, for the metric.
+func failure(err error) string {
+	switch {
+	case err == nil, errors.Is(err, errClientGone):
+		return noLabel
+	case errors.Is(err, ErrSearchTimeout):
+		return "timeout"
+	case errors.Is(err, ErrSearchUnavailable):
+		return "search_unavailable"
+	default:
+		return "internal"
+	}
+}
+
 func (r *answerResult) mode() string {
 	if r.answer.Mode == "" {
 		return noLabel
@@ -82,6 +96,8 @@ func (m *answerMetrics) finished(ctx context.Context, result answerResult, err e
 		attribute.String("outcome", result.outcome(err)),
 		attribute.String("reason", result.reason()),
 		attribute.String("cache", result.cache),
+		attribute.String("failure", failure(err)),
+		attribute.Bool("partial", result.answer.Partial),
 	)
 	m.answers.Add(ctx, 1, labels)
 	m.duration.Record(ctx, duration.Seconds(), labels)

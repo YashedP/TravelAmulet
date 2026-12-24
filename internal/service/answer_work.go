@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strings"
 	"time"
 
@@ -110,6 +111,10 @@ func (w *answerWork) fail(ctx context.Context, cause error) error {
 	}
 
 	if !w.placesSent {
+		if tookTooLong(cause) {
+			return fmt.Errorf("%w: %w", ErrSearchTimeout, cause)
+		}
+
 		return fmt.Errorf("%w: %w", ErrSearchUnavailable, cause)
 	}
 
@@ -122,6 +127,10 @@ func (w *answerWork) fail(ctx context.Context, cause error) error {
 	}
 
 	return w.finish(ctx, model.AnswerDone{Outcome: model.AnswerOutcomeAnswered})
+}
+
+func tookTooLong(cause error) bool {
+	return errors.Is(cause, aiservice.ErrTimeout) || errors.Is(cause, aiservice.ErrSilent) || errors.Is(cause, errAnswerTimeout)
 }
 
 // search answers without the model, for an AI service that cannot write yet.
@@ -181,8 +190,17 @@ func (w *answerWork) take(ctx context.Context, event aiservice.AnswerEvent) erro
 	case event.Done != nil:
 		return w.done(ctx, event.Done)
 	default:
-		return fmt.Errorf("%w: it reported %q", aiservice.ErrUnavailable, failureCode(event.Error))
+		return reported(event.Error)
 	}
+}
+
+func reported(failure *aiservice.AnswerFailure) error {
+	code := failureCode(failure)
+	if code == "timeout" {
+		return fmt.Errorf("%w: it reported %q", aiservice.ErrTimeout, code)
+	}
+
+	return fmt.Errorf("%w: it reported %q", aiservice.ErrUnavailable, code)
 }
 
 // failureCode keeps free text of another service out of the logs.
@@ -356,6 +374,7 @@ func (w *answerWork) done(ctx context.Context, done *aiservice.AnswerDone) error
 		NotChecked:        done.NotChecked,
 		DeclineReason:     reason,
 		SuggestedQuestion: w.suggestion(reason, done.SuggestedQuestion),
+		Partial:           slices.Contains(done.LeftOut, "words") || slices.Contains(done.LeftOut, "vectors"),
 	})
 }
 

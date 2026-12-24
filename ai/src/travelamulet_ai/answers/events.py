@@ -1,7 +1,7 @@
 """The events of `POST /v2/answers`. docs/internal-api.md is the contract."""
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Literal
@@ -132,6 +132,7 @@ def done(
     not_checked: str | None = None,
     refusal: Refusal | None = None,
     suggested_question: str | None = None,
+    left_out: Sequence[str] = (),
 ) -> Event:
     return Event(
         "done",
@@ -145,6 +146,7 @@ def done(
             },
             "decline_reason": refusal,
             "suggested_question": suggested_question,
+            "left_out": list(left_out),
         },
     )
 

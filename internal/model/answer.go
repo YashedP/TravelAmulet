@@ -171,13 +171,20 @@ type AnswerDone struct {
 	// SuggestedQuestion is the question with its one misspelled place name put right.
 	// Only with unknown_place, and null when it is not clear which place was meant.
 	SuggestedQuestion *string `json:"suggested_question"`
+	// Partial is true when a part of the search was too slow or failed and was left out. The
+	// places were found, and asking again may find better ones. Answers stored before 25 December
+	// 2026 do not have it.
+	Partial bool `json:"partial"`
 }
 
 // AnswerFailure is the last event of a stream that ended with an error.
 type AnswerFailure struct {
+	// Code is search_timeout, search_unavailable, or internal_error.
 	Code   string `json:"code"`
 	Title  string `json:"title"`
 	Status int    `json:"status"`
+	// Counted is false when the visitor got the question back, so asking again costs nothing.
+	Counted bool `json:"counted"`
 }
 
 // Answer is a whole answer in one piece.

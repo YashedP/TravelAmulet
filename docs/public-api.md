@@ -35,7 +35,7 @@ They need PostgreSQL. With SQLite they answer `503 search_unavailable`.
 
 `POST /v1/answers` replies with server-sent events: `answer`, `places`, `lead`..., `claim`...,
 and `done`. `mode` before `done` means that the model failed and that the written text is gone.
-`error` ends the stream instead of `done`.
+`error` ends the stream instead of `done`: [nothing could be shown](#when-nothing-could-be-shown).
 
 **`done` says how it ended:**
 
@@ -59,10 +59,38 @@ and `done`. `mode` before `done` means that the model failed and that the writte
 | --- | --- |
 | `422 validation_error`, with `fields.question` | Empty, over 400 characters, or with control characters |
 | `429 rate_limited`, with `Retry-After` | Too many questions in a short time |
-| `503 search_unavailable` | Search does not work, and nothing was sent yet |
+| `503 search_timeout`, `503 search_unavailable`, with `Retry-After` | [Nothing could be shown](#when-nothing-could-be-shown), and nothing was sent yet |
 | `200` with `mode: "search_only"` | No written answer: `model_unavailable`, `daily_limit`, or `visitor_limit` |
 
 **An answer without the model is not an error.** It is search results, and today every answer is.
+
+**`partial` in `done`** is `true` when word search or vector search was too slow or failed, and the other one found the
+places alone. They are real results, and asking again may find better ones. Say so in a quiet line and offer it.
+With `no_information` it matters more: the part that is missing may have found something. Such an answer is not cached. The
+field is new on 25 December 2026, and missing means `false`.
+
+### When Nothing Could Be Shown
+
+The event `error`, or a `503` when nothing was sent yet:
+
+```json
+{"code": "search_timeout", "title": "Search took too long", "status": 503, "counted": false}
+```
+
+| `code` | What happened | Say |
+| --- | --- | --- |
+| `search_timeout` | The search took too long | "The search took too long." The same question often works at once |
+| `search_unavailable` | Search does not work | "Search does not work right now." |
+| `internal_error`, and any other | A fault of ours | "Something went wrong on our side." |
+
+- **It is not the visitor's connection.** Say that only when the stream ends without `done` or `error`, or the request itself fails.
+- **The question is given back.** A question that ended without places by our fault does not count, so one more try is free,
+  also for a visitor who had just one question left. `counted` in the event says whether that was so. In the `503` it follows the same rule and is not said.
+- **At most one a minute.** That is how often a question becomes free anyway. Without that limit, somebody with a question
+  that always fails could ask it without end, and such questions are the dearest. A second failure within the minute has `counted: true`.
+- **Offer a button, and do not try again by yourself.** When the service is slow for everybody, automatic repeats double its work.
+- **"No good information" counts.** It is an answer.
+- **A connection that breaks counts too.** From here it looks the same as a visitor who left.
 
 ### Limits
 
@@ -215,14 +243,15 @@ hour. Several copies may do it at once.
 
 | Metric | Labels |
 | --- | --- |
-| `travelamulet.answers`, `travelamulet.answer.duration` | `mode`, `outcome`, `reason`, `cache` |
+| `travelamulet.answers`, `travelamulet.answer.duration` | `mode`, `outcome`, `reason`, `cache`, `failure`, `partial` |
 | `travelamulet.answer.time_to_places` | none |
 | `travelamulet.answer.cache` | `result`: `hit` or `miss` |
 | `travelamulet.answer.example` | `result`: `replaced`, `kept`, or `none` |
 | `travelamulet.answer.limited` | `limit`: `rate` or `visitor_daily` |
 | `travelamulet.trips` | `action` |
 
-`outcome` is `answered`, `no_information`, `failed`, or `cancelled` when the visitor left. The span
+`outcome` is `answered`, `no_information`, `failed`, or `cancelled` when the visitor left. `failure` is `timeout`,
+`search_unavailable`, `internal`, or `none`. The target for answers counts every `failed` one, also a question that got no further than its limit. The span
 `answer question` holds the same facts and the answer's id. The trace continues in the AI service.
 
 **Questions are in no log, label, or span.** `ASK_DEBUG_TRACE_QUESTIONS=true` puts them on the

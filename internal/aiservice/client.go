@@ -26,6 +26,9 @@ const (
 // did not give a usable answer.
 var ErrUnavailable = errors.New("ai service unavailable")
 
+// ErrTimeout is an ErrUnavailable: the service answers, and its search took too long.
+var ErrTimeout = fmt.Errorf("%w: search timed out", ErrUnavailable)
+
 var (
 	errUnexpectedStatus = errors.New("unexpected status")
 	errIncompleteAnswer = errors.New("answer has no name or version")

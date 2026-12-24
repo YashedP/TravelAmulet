@@ -22,8 +22,13 @@ import (
 	"github.com/YashedP/TravelAmulet/internal/timestamp"
 )
 
-// ErrSearchUnavailable reports that not even search results could be found.
-var ErrSearchUnavailable = errors.New("search unavailable")
+var (
+	// ErrSearchUnavailable reports that not even search results could be found.
+	ErrSearchUnavailable = errors.New("search unavailable")
+	// ErrSearchTimeout is the same, because the search took too long. The same
+	// question often works a moment later.
+	ErrSearchTimeout = errors.New("search took too long")
+)
 
 const (
 	storeTimeout = 5 * time.Second
@@ -38,6 +43,21 @@ type RateLimitedError struct {
 
 func (e *RateLimitedError) Error() string {
 	return "too many questions"
+}
+
+// UnansweredError reports a question that ended without places, by our fault.
+type UnansweredError struct {
+	Cause error
+	// Counted is false when the visitor got the question back.
+	Counted bool
+}
+
+func (e *UnansweredError) Error() string {
+	return e.Cause.Error()
+}
+
+func (e *UnansweredError) Unwrap() error {
+	return e.Cause
 }
 
 // AnswerSettings are the limits on asking and how long answers are kept.
@@ -122,7 +142,15 @@ func (s *AnswerService) Ask(ctx context.Context, question, visitorIP string, sin
 
 	wait, err := s.limits.Take(ctx, visitor, s.settings.RateLimit, s.settings.RateWindow)
 	if err != nil {
-		return fmt.Errorf("check question limit: %w", err)
+		err = fmt.Errorf("check question limit: %w", err)
+		if ctx.Err() != nil {
+			err = clientGone(err)
+		}
+
+		// A question that fails here fails for the visitor too, so it is counted like the others.
+		s.finished(ctx, span, answerResult{answer: &model.Answer{}, cache: cacheMiss}, err, started)
+
+		return err
 	}
 
 	if wait > 0 {
@@ -141,10 +169,18 @@ func (s *AnswerService) Ask(ctx context.Context, question, visitorIP string, sin
 		result.answer, err = s.write(ctx, question, key, visitor, sink)
 	}
 
-	result.describe(span, err)
-	s.metrics.finished(ctx, result, err, time.Since(started))
+	s.finished(ctx, span, result, err, started)
+
+	if errors.Is(err, ErrSearchUnavailable) || errors.Is(err, ErrSearchTimeout) {
+		return &UnansweredError{Cause: err, Counted: !s.giveQuestionBack(ctx, visitor)}
+	}
 
 	return err
+}
+
+func (s *AnswerService) finished(ctx context.Context, span trace.Span, result answerResult, err error, started time.Time) {
+	result.describe(span, err)
+	s.metrics.finished(ctx, result, err, time.Since(started))
 }
 
 // Stored returns a finished answer by its id, or repository.ErrAnswerNotFound.
@@ -310,6 +346,19 @@ func (s *AnswerService) newWork(question string, key []byte, mayWrite bool, now 
 	}
 }
 
+// giveQuestionBack reports whether the visitor may ask once more for it.
+func (s *AnswerService) giveQuestionBack(ctx context.Context, visitor []byte) bool {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), storeTimeout)
+	defer cancel()
+
+	returned, err := s.limits.Return(ctx, visitor, s.settings.RateLimit, s.settings.RateWindow)
+	if err != nil {
+		slog.WarnContext(ctx, "question not given back", "error", err)
+	}
+
+	return returned
+}
+
 func (s *AnswerService) giveBack(ctx context.Context, visitor []byte, day time.Time) {
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), storeTimeout)
 	defer cancel()
@@ -331,7 +380,7 @@ func (s *AnswerService) store(ctx context.Context, work *answerWork) {
 			AnswerVersions: versions,
 			ID:             work.answer.ID,
 			QuestionKey:    work.key,
-			Cacheable: work.answer.Mode == model.AnswerModeWritten && work.complete && !work.unsupported() &&
+			Cacheable: work.answer.Mode == model.AnswerModeWritten && work.complete && !work.answer.Partial && !work.unsupported() &&
 				versions.Prompt != nil && versions.Model != nil && versions.Index != nil,
 			Body:      body,
 			CreatedAt: work.answer.CreatedAt,
@@ -384,6 +433,8 @@ func (r *answerResult) describe(span trace.Span, err error) {
 		attribute.String("travelamulet.answer.mode", r.mode()),
 		attribute.String("travelamulet.answer.reason", r.reason()),
 		attribute.String("travelamulet.answer.cache", r.cache),
+		attribute.String("travelamulet.answer.failure", failure(err)),
+		attribute.Bool("travelamulet.answer.partial", r.answer.Partial),
 		attribute.Int("travelamulet.answer.places", len(r.answer.Places)),
 		attribute.Int("travelamulet.answer.claims", len(r.answer.Claims)),
 	)

@@ -61,7 +61,8 @@ So **do not send climates or advisories**. Go reads them when `places` arrives.
 | Status | When | The visitor sees |
 | --- | --- | --- |
 | `200` | The stream starts. Send it even when nothing is found or no model is configured | |
-| `503`, `504`, `500` | Not even search works | "Could not be loaded", with a retry |
+| `504` | The database took too long | `search_timeout`, with a retry |
+| `503`, `500` | Not even search works | `search_unavailable`, with a retry |
 | `404`, `405`, `501` | This version has no answers | Search results through `POST /v1/search` |
 
 The body of an error is not read. A model that is missing, slow, over budget, or broken is
@@ -198,7 +199,8 @@ If writing fails **before** `places`, send `places` first, then `mode`, then `do
 {
   "outcome": "answered",
   "not_checked": "Flight prices are not in these sources, so the $1,500 limit is not checked.",
-  "versions": {"prompt_version": "1-4be1c02a", "model": "qwen3.5:4b", "index_version": 1}
+  "versions": {"prompt_version": "1-4be1c02a", "model": "qwen3.5:4b", "index_version": 1},
+  "left_out": []
 }
 ```
 
@@ -209,6 +211,10 @@ If writing fails **before** `places`, send `places` first, then `mode`, then `do
 | `suggested_question` | With `unknown_place`, the question with its one misspelled place name put right, or `null`. Go drops one that could not be asked as it is |
 | `not_checked` | A sentence for the visitor, in both modes. With `answered`, what the sources could not decide, or `null`. With `no_information`, why |
 | `versions` | What made the answer. `prompt_version` and `model` are `null` in search-only mode. **All three are needed for the answer to be cached** |
+| `left_out` | Stages that the search went on without, because they were [slow or failed](answering.md#when-a-part-of-the-search-is-slow): `words`, `vectors`, `rerank`. New on 25 December 2026; missing means none |
+
+**What Go makes of `left_out`:** with `words` or `vectors` in it the answer is `partial` for the visitor and is not cached.
+`rerank` alone only changes the order a little, so nobody is told.
 
 An `answered` written answer needs at least one `lead` or `claim`. When the model wrote and too little
 of it is true, end with `no_information`. When it could not write, send `mode` before `done`.
@@ -229,7 +235,8 @@ in answers that were stored before anybody asked.
 ```
 
 `search_unavailable`, `timeout`, or `internal`. Use it only when search itself fails after
-`start`. After `places`, prefer `mode` and `done`; Go treats an `error` there the same way.
+`start`, and there is nothing to show. `timeout` means that the search took too long: the visitor is told so and may
+[try again for free](public-api.md#when-nothing-could-be-shown). A `504` before the stream means the same. After `places`, prefer `mode` and `done`; Go treats an `error` there the same way.
 
 ### Which Reason
 
@@ -251,6 +258,7 @@ in answers that were stored before anybody asked.
 | Model fails midway | `start` written, `places`, `lead`..., `mode` `model_unavailable`, `done` answered |
 | No good information | `start` in either mode, `done` no_information |
 | Too little of the text is true | `start` written, `places`, `done` no_information, `not_supported` |
+| Word or vector search is slow or fails, and the other one works | As above, with `left_out` in `done` |
 | Search fails after the start | `start`, `error` |
 
 ## What Go Does When The Contract Is Broken

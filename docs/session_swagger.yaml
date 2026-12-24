@@ -680,6 +680,12 @@ components:
           type: string
         outcome:
           $ref: '#/components/schemas/model.AnswerOutcome'
+        partial:
+          description: |-
+            Partial is true when a part of the search was too slow or failed and was left out. The
+            places were found, and asking again may find better ones. Answers stored before 25 December
+            2026 do not have it.
+          type: boolean
         passages:
           additionalProperties:
             $ref: '#/components/schemas/model.Passage'
@@ -770,6 +776,12 @@ components:
           type: string
         outcome:
           $ref: '#/components/schemas/model.AnswerOutcome'
+        partial:
+          description: |-
+            Partial is true when a part of the search was too slow or failed and was left out. The
+            places were found, and asking again may find better ones. Answers stored before 25 December
+            2026 do not have it.
+          type: boolean
         passages:
           additionalProperties:
             $ref: '#/components/schemas/model.Passage'
@@ -2120,8 +2132,10 @@ paths:
         any number of `lead` (model.LeadSegment) and then `claim` (model.Claim), and
         `done` (model.AnswerDone). `mode` (model.AnswerModeChange) before `done` means
         that the model failed: drop what was written. `error` (model.AnswerFailure)
-        ends the stream instead of `done`. Comment lines keep a quiet stream open.
-        Open to visitors who are not signed in.'
+        ends the stream instead of `done`: `search_timeout` and `search_unavailable`
+        are worth another try, and `counted` says whether this one used up a question.
+        Comment lines keep a quiet stream open. Open to visitors who are not signed
+        in.'
       requestBody:
         content:
           application/json:

@@ -74,6 +74,10 @@ func (c *Client) Search(ctx context.Context, question string, places, passagesPe
 
 	defer func() { _ = response.Body.Close() }()
 
+	if response.StatusCode == http.StatusGatewayTimeout {
+		return found, nil, fmt.Errorf("%w: search", ErrTimeout)
+	}
+
 	if response.StatusCode != http.StatusOK {
 		return found, nil, fmt.Errorf("%w: search: %w: %d", ErrUnavailable, errUnexpectedStatus, response.StatusCode)
 	}
