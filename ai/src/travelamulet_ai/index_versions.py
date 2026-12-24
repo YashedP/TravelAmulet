@@ -166,7 +166,7 @@ def _save_vectors(
 
 
 def finish_build(
-    connection: psycopg.Connection, version: IndexVersion, index_memory: str = "512MB"
+    connection: psycopg.Connection, version: IndexVersion, index_memory: str = "256MB"
 ) -> None:
     """Build the HNSW index if it is not there yet, and mark a complete version ready."""
     if missing := count_missing(connection, version):

@@ -21,6 +21,11 @@ database. Where the API's user is not one, as in the cluster, a superuser runs
 `CREATE EXTENSION vector` before the API's first start; the migration then finds it
 and goes on. The cluster's first start already does this.
 
+**In the cluster a statement may take a minute.** The role has limits:
+[Limits in the database](../platform.md#limits-in-the-database). A migration that can take longer on
+the full data begins with `SET LOCAL statement_timeout = 0;`. Otherwise it is undone after a minute,
+and the API starts again and again.
+
 ## Tests
 
 Tests that need PostgreSQL read `TRAVELAMULET_POSTGRES_TEST_DSN` and are skipped

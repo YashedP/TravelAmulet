@@ -6,6 +6,7 @@ resources:
   - credentials.sealed.yaml
   - postgres.yaml
   - network-policy.yaml
+  - roles-job.yaml
 configMapGenerator:
   # Run once, when the data folder is empty. Editing the file later changes
   # nothing in an existing database, so its name carries no hash: a changed
@@ -15,3 +16,7 @@ configMapGenerator:
       - init-app-database.sh
     options:
       disableNameSuffixHash: true
+  # Run by the Job after every sync, so an edit does reach an existing database.
+  - name: postgres-roles
+    files:
+      - roles.sql

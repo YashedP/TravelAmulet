@@ -11,6 +11,10 @@ from travelamulet_ai.scan import SCANNER_VERSION
 from travelamulet_ai.wikivoyage.article import Article
 from travelamulet_ai.wikivoyage.places import Location, Place
 
+# For the commands that a person starts and watches. The role in the cluster stops every statement
+# after a minute, and an index build takes ten.
+NO_TIME_LIMIT = "-c statement_timeout=0"
+
 
 @dataclass(slots=True)
 class Saved:
