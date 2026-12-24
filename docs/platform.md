@@ -27,7 +27,7 @@ The nodes talk over a private encrypted network. No port is open to the internet
 | `deploy/platform/postgres` | `postgres` | PostgreSQL 19 with pgvector, one copy, 20 GB volume | `amulet` |
 | `deploy/platform/kafka` | `kafka` | [Kafka](live-updates.md#kafka), one broker, 8 GB volume | `amulet` |
 | `deploy/platform/keda` | `keda` | KEDA, which runs the [embedding workers](live-updates.md) only while there is work | `arch` |
-| `deploy/platform/telemetry` | `telemetry` | An OpenTelemetry Collector per node | both |
+| `deploy/platform/telemetry` | `telemetry` | An OpenTelemetry Collector per node, and one for the state of the cluster | both |
 | `deploy/overlays/home` | `travelamulet` | The API, the AI service, the ingress rule | both |
 | `deploy` in [TravelAmulet-Frontend](https://github.com/YashedP/TravelAmulet-Frontend) | `website` | The website and its ingress rule. Its own workflow writes its image tag there | `arch` |
 | `deploy/platform/cloudflared` | `cloudflared` | The Cloudflare Tunnel | `amulet` |
@@ -196,10 +196,12 @@ own node.
 | Logs (Loki) | `{service_name="travelamulet-api"}`, `{service_namespace="platform"}`; `pod` is a field of each line, not a label |
 | Traces (Tempo) | `{resource.service.name="travelamulet-ai"}` |
 | App metrics (Prometheus) | `http_server_request_duration_seconds_count{service_name="travelamulet-api"}` |
+| State of the cluster (Prometheus) | `{service_name="k8s-cluster"}`: `k8s_node_condition_ready`, `k8s_container_restarts` (its label `last_end` says `OOMKilled` after a memory kill), `k8s_deployment_available`, `k8s_statefulset_ready_pods`; also `argocd_app_info` and `cloudflared_tunnel_ha_connections` |
 | Pod metrics (Prometheus) | `k8s_pod_memory_working_set_bytes{k8s_namespace_name="travelamulet"}`; also `k8s_container_*` and `k8s_node_*` |
 
 - `host` is the node. `service_namespace` is the Kubernetes namespace.
 - Each agent keeps its place in the logs and its unsent data in `/var/lib/travelamulet-otel-agent` on the node, so a restart loses nothing.
+- **One more Collector, `otel-cluster`,** asks the control plane how things are, and reads the numbers of Argo CD and `cloudflared`. It runs once, beside the control plane, because an agent on a node that is gone says nothing. It reads no Secrets.
 - The agents do not send their own logs: `kubectl -n platform logs daemonset/otel-agent`.
 
 ## Memory
