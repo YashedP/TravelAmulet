@@ -1,66 +1,51 @@
 ---
 title: Terms of Service
-description: Terms and conditions for using our service
-lastUpdated: 2024-01-15
+description: What you can expect from this site, and what it expects from you
+lastUpdated: 2026-12-24
 ---
 
-**Effective Date: [TODO: Add Date]**
+TravelAmulet is a free personal project, not a company or a travel agency. It sells nothing and books nothing.
 
-## Important Notice
+## Check before you travel
 
-[TODO: Add your customized Terms of Service here. Consult with legal counsel for your jurisdiction.]
+- **The travel text comes from Wikivoyage**, which anybody can edit. It can be wrong or out of date.
+- **The weather is an average of past years**, not a forecast.
+- **The advisories are copies.** Read the original at [travel.state.gov](https://travel.state.gov) before you decide, and what your own government says.
+- **Search can miss good places** and show ones that do not fit.
 
-## 1. Acceptance of Terms
+Follow the links to the sources, and do not rely on this site for your safety, your health, or your money.
 
-[TODO: Add acceptance terms]
+## Fair use
 
-## 2. Description of Service
+- Ask as much as the limits allow, and do not try to get around them.
+- Do not try to break the site, or to reach other people's data.
+- Do not put anything unlawful, or anybody's private details, into a question.
 
-[TODO: Describe your service]
+A visitor who does may be blocked.
 
-## 3. User Accounts
+## No guarantee
 
-[TODO: Add account terms]
+The site is offered as it is. It runs on a few machines at home, so it can be slow, change, lose data, or go away without notice.
 
-## 4. Acceptable Use
+## Who owns what
 
-[TODO: Add acceptable use policy]
+- **The travel text** belongs to its authors on Wikivoyage. You may reuse it under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with credit and under the same licence.
+- **The weather numbers** come from Open-Meteo under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## 5. Intellectual Property
+All sources are listed in [Credits](/credits).
 
-[TODO: Add IP terms]
+## Accounts
 
-## 6. Privacy
+Sign-in is not open yet. When it is, keep your account to yourself. You will be able to delete it at any time.
 
-Your use of our Service is governed by our [Privacy Policy](/legal/privacy).
+## Privacy
 
-## 7. Disclaimers
+What the site stores is in the [Privacy Policy](/legal/privacy).
 
-[TODO: Add disclaimers]
+## Questions
 
-## 8. Limitation of Liability
+Open an issue at [GitHub](https://github.com/YashedP/TravelAmulet/issues). Issues are public.
 
-[TODO: Add liability limitations]
+## Changes
 
-## 9. Termination
-
-[TODO: Add termination terms]
-
-## 10. Changes to Terms
-
-[TODO: Add change notification process]
-
-## 11. Governing Law
-
-[TODO: Specify governing law and jurisdiction]
-
-## 12. Contact Information
-
-[TODO: Add contact information]
-
----
-
-### Resources
-
-- [Terms of Service Generator](https://www.termsfeed.com/terms-service-generator/)
-- [Termly](https://termly.io/products/terms-and-conditions-generator/)
+The date at the top is the day of the last change. Every earlier version is in the [history of this page](https://github.com/YashedP/TravelAmulet/commits/main/content/legal/terms.md).
