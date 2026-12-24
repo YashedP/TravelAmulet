@@ -139,6 +139,7 @@ func (e *ExampleRefresh) once(ctx context.Context, job *telemetry.Job) error {
 func (e *ExampleRefresh) replace(ctx context.Context, pinned *model.ExampleAnswer, now timestamp.Time) (string, timestamp.Time) {
 	for _, question := range exampleQuestions() {
 		work := e.service.newWork(question, questionKey(question), true, now.Time, discard{})
+		work.unattended = true
 
 		if err := work.run(ctx); err != nil {
 			// The AI service is away, so the other questions would fail as well.

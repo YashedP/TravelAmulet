@@ -41,6 +41,8 @@ type answerWork struct {
 	sink     AnswerSink
 	key      []byte
 	mayWrite bool
+	// unattended work has no visitor who waits, so it is not in the numbers that say how long they do.
+	unattended bool
 
 	answer     model.Answer
 	versions   model.AnswerVersions
@@ -254,7 +256,10 @@ func (w *answerWork) sendPlaces(ctx context.Context, found *aiservice.AnswerPlac
 	}
 
 	w.placesSent = true
-	w.service.metrics.places.Record(ctx, time.Since(w.begun).Seconds())
+
+	if !w.unattended {
+		w.service.metrics.places.Record(ctx, time.Since(w.begun).Seconds())
+	}
 
 	return nil
 }
