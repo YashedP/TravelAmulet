@@ -132,7 +132,8 @@ topic gets, and how many must be in sync, is the broker's setting and not the ap
   for ever. The database already holds each page's newest state.
 
 **One broker means no failover.** While it is down nothing moves, and afterwards everything
-continues where it was. Losing its disk loses what was not processed yet.
+continues where it was. Losing its disk loses what was not processed yet. What would change with three is
+tested, on a laptop only: [Kafka failover test](kafka-failover-test.md).
 
 ## Reading The Feed
 
@@ -332,7 +333,8 @@ from normal restarts. The hole at a reconnect, [described above](#reading-the-fe
 - **The loss of a machine or a disk.** Everything ran on one broker and one database, and a killed
   process leaves the system's file cache alone. A power cut does not. The settings for that case are
   explained above and were not tested.
-- **A broker's failover.** There is no second broker.
+- **A broker's failover.** There is no second broker. [A test with three temporary brokers](kafka-failover-test.md)
+  shows what the pipeline's settings would do.
 - **A long outage.** Kafka was away for seconds, and Wikimedia and Wikivoyage never were.
 - **An end without any notice on the cluster.** The reader was ended with `kill -9` on a developer's
   machine, against the real feed: it repeated a few seconds and had no hole. For the relay and the worker,
