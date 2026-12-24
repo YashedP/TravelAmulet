@@ -101,6 +101,16 @@ def test_text_for_a_model_is_flagged_and_flags_leave_with_it(
     assert (section, "override" in reasons) == ("Tips", True)
     assert [title for _, title, _ in rescan.find(database)] == ["Bauchi"]
 
+    # A pointer to another article is flagged too.
+    pointer = replace(
+        edited,
+        revision_id=edited.revision_id + 1,
+        text=edited.text.replace(attack, "See city articles for listings."),
+    )
+    save_articles(database, [build(pointer)])
+    assert rows(database, flags) == [("Tips", ["stub"])]
+    assert [reasons for _, _, reasons in rescan.find(database)] == [("stub",)]
+
     # A scanner that no longer minds this text takes its flag away.
     rescan.replace_flags(database, [])
     assert rows(database, flags) == []

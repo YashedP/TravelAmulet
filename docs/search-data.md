@@ -147,7 +147,13 @@ found, with the reasons and the scanner's version. The row leaves with its passa
 scan again what they are about to read, so a passage that was stored before the scanner
 existed is caught too: [Answering](answering.md#text-that-speaks-to-a-model).
 
-After a change to the scanner, raise `SCANNER_VERSION` and scan what is stored:
+**The same table holds passages that only point elsewhere,** such as "See the Districts articles for
+listings.", with the reason `stub`. A question about hotels matches their heading, and they say
+nothing about hotels. `wikivoyage/stubs.py` has the patterns, and every sentence of a passage has to fit
+one. "See the warning on the Mali page" is not a stub. The passages stay in the database. There are
+138 among 402,972: [what leaving them out does](search-quality.md#passages-that-only-point-elsewhere).
+
+After a change to the scanner or these patterns, raise `SCANNER_VERSION` and scan what is stored:
 
 ```bash
 uv run python -I -m travelamulet_ai.rescan            # counts, and names what it found
@@ -208,7 +214,8 @@ left out. Many sections are short, so the average passage is well under 200 word
 - **Templates in the middle of a sentence** that are not in `clean.py` leave a gap.
 - **Wide tables with merged cells** lose the link between a value and its column.
 - **Median coordinates** of a region or itinerary can lie where nothing is.
-- **Very short sections** ("Buy: local handicrafts.") are passages too.
+- **Very short sections** ("Buy: local handicrafts.") are passages too. Only those that merely
+  [point elsewhere](#text-that-speaks-to-a-model) are left out of search.
 
 ## Measured
 

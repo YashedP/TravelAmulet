@@ -1,4 +1,4 @@
-"""Scan the stored passages again, after a change to the scanner.
+"""Flag the stored passages again, after a change to the scanner or to the patterns of stubs.
 
 export DATABASE_URL=postgres://...
 uv run python -I -m travelamulet_ai.rescan            # counts, and shows what it found
@@ -15,17 +15,17 @@ from uuid import UUID
 import psycopg
 
 from travelamulet_ai.corpus import NO_TIME_LIMIT, save_flags
-from travelamulet_ai.scan import scan
+from travelamulet_ai.wikivoyage.article import flags_of
 
 
 def find(connection: psycopg.Connection) -> Iterator[tuple[UUID, str, tuple[str, ...]]]:
-    """Every passage the scanner does not trust: id, article title, and reasons."""
+    """Every passage that search has to leave out: id, article title, and reasons."""
     # A named cursor reads in pieces, so the passages do not have to fit in memory.
     with connection.transaction(), connection.cursor("rescan") as cursor:
         cursor.itersize = 5000
         cursor.execute("SELECT id, title, text FROM passages")
         for id_, title, text in cursor:
-            if reasons := scan(text):
+            if reasons := flags_of(text):
                 yield id_, title, reasons
 
 
