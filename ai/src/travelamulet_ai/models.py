@@ -26,6 +26,12 @@ SOURCES = {
         "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
         "model_optimized.onnx",
     ),
+    # The second model of docs/model-switch.md. A version is useless without its model.
+    "snowflake/snowflake-arctic-embed-s": Source(
+        "Snowflake/snowflake-arctic-embed-s",
+        "e596f507467533e48a2e17c007f0e1dacc837b33",
+        "onnx/model.onnx",
+    ),
     RERANKER: Source(
         "Xenova/ms-marco-MiniLM-L-6-v2",
         "a09144355adeed5f58c8ed011d209bf8ee5a1fec",

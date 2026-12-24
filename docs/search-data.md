@@ -49,12 +49,23 @@ passage is a new one.
 
 ```text
 building -> ready -> active -> retired -> (build again) -> ready
+              ^        |
+              +--------+  activate NEW --keep-old
 ```
 
 The schema holds the rule. A unique index allows one active version at most, and a
 trigger refuses a commit that leaves none once one was active. `activate` also refuses
 a version with missing vectors. A retired version stops receiving updates, so `build`
-completes it before it can be active again.
+completes it before it can be active again. With `--keep-old` the version that was replaced stays
+`ready` instead: live updates go on filling it, and switching back takes no build.
+
+**Nothing is written past a switch.** A page's transaction locks `index_versions` in `SHARE` mode, and so
+waits for a switch and is waited for by one. Under that lock it looks at the versions again. When one has
+joined while the model ran, the page is done again with it. `activate` counts the missing vectors
+under its own lock, after every page that was being written.
+
+**The index is built with `CREATE INDEX CONCURRENTLY`.** A plain one lets nobody write to the table until it
+is done. A page is written to all versions at once, so every edit would wait, also in the active version.
 
 ### The Vector Index
 
@@ -93,6 +104,8 @@ uv run python -I -m travelamulet_ai.load DUMP.xml.bz2 --apply
 uv run python -I -m travelamulet_ai.embed build --coreml    # the GPU of a Mac
 uv run python -I -m travelamulet_ai.embed list
 uv run python -I -m travelamulet_ai.embed activate 1
+uv run python -I -m travelamulet_ai.embed activate 2 --keep-old  # the old one stays ready
+uv run python -I -m travelamulet_ai.embed retire 1          # live updates stop filling it
 uv run python -I -m travelamulet_ai.embed drop 1            # not the active one
 ```
 

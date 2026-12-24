@@ -195,6 +195,44 @@ def test_every_live_version_gets_the_vectors(desk: Desk) -> None:
     assert counts == [applied.passages_written, applied.passages_written, 0]
 
 
+def test_a_version_that_joins_during_the_model_run_gets_the_vectors(desk: Desk) -> None:
+    retired = build(desk.connection, LARGE)
+    iv.retire(desk.connection, retired.id)
+    embedder = desk.embedders[SMALL.name]
+    embed = embedder.embed
+
+    def interrupted(texts: Sequence[str]) -> Iterator[np.ndarray]:
+        # The worker has already read the list of versions. This one was not to be filled then.
+        embedder.embed = embed
+        iv.finish_build(desk.connection, retired, "32MB")
+        iv.activate(desk.connection, retired.id)
+        return embed(texts)
+
+    desk.edit()
+    embedder.embed = interrupted
+    assert desk.apply().outcome == "updated"
+    assert iv.active_version(desk.connection).id == retired.id
+    assert iv.count_missing(desk.connection, retired) == 0
+
+
+def test_a_switch_waits_for_the_page_that_is_being_written(desk: Desk) -> None:
+    second = build(desk.connection, LARGE)
+    schema = desk.one("SELECT current_schema()")[0]
+    with psycopg.connect(
+        desk.connection.info.dsn,
+        password=desk.connection.info.password,
+        options=f"-c search_path={schema},public -c lock_timeout=200",
+        autocommit=True,
+    ) as operator:
+        with desk.connection.transaction():
+            assert updates._lock_versions(desk.connection, updates._Vectors(considered={1, 2}))
+            with pytest.raises(psycopg.errors.LockNotAvailable):
+                iv.activate(operator, second.id)
+            # Search only reads, and goes on.
+            assert iv.active_version(operator).id == desk.active.id
+        iv.activate(operator, second.id)
+
+
 def test_a_missing_model_stops_only_the_active_version(desk: Desk) -> None:
     iv.create_version(desk.connection, LARGE)
     del desk.embedders[LARGE.name]

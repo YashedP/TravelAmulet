@@ -84,7 +84,7 @@ A quiet evening before a holiday: about 15 edits an hour. The target is 10 minut
 | Kafka | 421, and 405 of it cannot be taken back | 900 | `amulet` |
 | Reader, filter, relay | 26 + 34 + 28 | 60 + 60 + 50 | `amulet` |
 | KEDA, two parts | 96 + 73 | 150 + 100 | `arch` |
-| A worker | 369 with the model, 65 without | 600 | `arch` |
+| A worker | 369 with the model, 65 without | 600 then, 800 since it can hold two models | `arch` |
 
 Of `amulet`'s 4.9 GB, 2.2 were available at the end.
 
@@ -252,7 +252,8 @@ and embedded by the same code as the full load. For each request it:
 It commits its place in Kafka after that. The model runs before the transaction, because locks
 should not wait for it.
 
-- **Which index versions:** every one that is `building`, `ready`, or `active`. A version whose model
+- **Which index versions:** every one that is `building`, `ready`, or `active`. Before it writes, the worker
+  looks again whether [a version has joined](search-data.md#one-table-per-index-version). A version whose model
   is not in the image is skipped with an error in the log, except the active one. `embed build` fills
   the gaps before it can be activated.
 - **A page that is no article any more** (deleted, a redirect, a disambiguation page, moved to a

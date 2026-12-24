@@ -30,6 +30,8 @@ MODELS = {
         Model("BAAI/bge-small-en-v1.5", 384, _BGE_QUERY),
         Model("BAAI/bge-base-en-v1.5", 768, _BGE_QUERY),
         Model("BAAI/bge-large-en-v1.5", 1024, _BGE_QUERY),
+        # The same vocabulary, size, and instruction as bge-small.
+        Model("snowflake/snowflake-arctic-embed-s", 384, _BGE_QUERY),
     )
 }
 

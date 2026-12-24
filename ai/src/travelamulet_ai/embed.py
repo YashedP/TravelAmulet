@@ -2,6 +2,7 @@
 
 build     embed every passage that has no vector yet, index them, and mark the version ready
 activate  make search read a version
+retire    stop filling a version that search does not read
 list      show every version
 drop      delete a version and its vectors
 """
@@ -26,6 +27,7 @@ from travelamulet_ai.index_versions import (
     embed_missing,
     finish_build,
     list_versions,
+    retire,
 )
 
 
@@ -95,8 +97,15 @@ def main() -> None:
         "--index-memory", default="256MB", help="maintenance_work_mem while indexing"
     )
     commands.add_parser("list")
-    for name in ("activate", "drop"):
-        commands.add_parser(name).add_argument("version", type=int)
+    for name in ("activate", "retire", "drop"):
+        command = commands.add_parser(name)
+        command.add_argument("version", type=int)
+        if name == "activate":
+            command.add_argument(
+                "--keep-old",
+                action="store_true",
+                help="go on filling the version it replaces, for the way back",
+            )
     options = parser.parse_args()
 
     url = os.environ.get("DATABASE_URL")
@@ -108,8 +117,11 @@ def main() -> None:
                 case "build":
                     build(connection, options)
                 case "activate":
-                    activate(connection, options.version)
+                    activate(connection, options.version, keep_old=options.keep_old)
                     say(f"version {options.version} is active")
+                case "retire":
+                    retire(connection, options.version)
+                    say(f"version {options.version} is retired")
                 case "drop":
                     drop_version(connection, options.version)
                     say(f"version {options.version} is gone")

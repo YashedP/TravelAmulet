@@ -26,7 +26,7 @@ from travelamulet_ai.llm.provider import ProviderCall, ProviderError, Reply
 from travelamulet_ai.llm.types import ToolCall
 from travelamulet_ai.regions import Regions
 from travelamulet_ai.search.engine import FoundPassage, FoundPlace, Query, Result
-from travelamulet_ai.search.vectors import ActiveIndex
+from travelamulet_ai.search.vectors import Index
 
 pytestmark = pytest.mark.anyio
 
@@ -63,7 +63,7 @@ class FakeWorld:
         self.queries.append(query)
         if self.error:
             raise self.error
-        return Result(self.places[: query.places], ActiveIndex(7, "test-model", 3), {})
+        return Result(self.places[: query.places], Index(7, "test-model", 3), {})
 
     async def run(self, call: ToolCall) -> str:
         self.calls.append(call)

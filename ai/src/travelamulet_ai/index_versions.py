@@ -4,6 +4,10 @@ Each version keeps its vectors in a table of its own, passage_vectors_<id>. A ne
 beside the old one, and activating it changes one row, so no search ever sees half an index.
 
     building -> ready -> active -> retired -> (build again) -> ready
+                  ^        |
+                  +--------+  when it is kept for the way back
+
+Live updates write to every version that is not retired.
 """
 
 from collections.abc import Callable, Sequence
@@ -171,17 +175,8 @@ def finish_build(
     """Build the HNSW index if it is not there yet, and mark a complete version ready."""
     if missing := count_missing(connection, version):
         raise IndexVersionError(f"version {version.id} still lacks {missing:,} vectors")
-    index = sql.Identifier(f"passage_vectors_{version.id}_hnsw")
-    with connection.transaction():
-        connection.execute("SELECT set_config('maintenance_work_mem', %s, true)", (index_memory,))
-        # Parallel workers would need that much shared memory, and containers get 64 MB.
-        connection.execute("SET LOCAL max_parallel_maintenance_workers = 0")
-        connection.execute(
-            sql.SQL(
-                """CREATE INDEX IF NOT EXISTS {} ON {} USING hnsw (embedding halfvec_cosine_ops)
-                   WITH (m = {}, ef_construction = {})"""
-            ).format(index, version.table, sql.Literal(HNSW_M), sql.Literal(HNSW_EF_CONSTRUCTION))
-        )
+    if not _index_is_valid(connection, version):
+        _build_index(connection, version, index_memory)
     connection.execute(sql.SQL("ANALYZE {}").format(version.table))
     connection.execute(
         """UPDATE index_versions SET status = 'ready'
@@ -190,8 +185,49 @@ def finish_build(
     )
 
 
-def activate(connection: psycopg.Connection, version_id: int) -> None:
-    """Point search at a ready version, and retire the one it replaces, in one transaction."""
+def _index_name(version: IndexVersion) -> str:
+    return f"passage_vectors_{version.id}_hnsw"
+
+
+def _index_is_valid(connection: psycopg.Connection, version: IndexVersion) -> bool:
+    row = connection.execute(
+        "SELECT indisvalid FROM pg_index WHERE indexrelid = to_regclass(%s)",
+        (_index_name(version),),
+    ).fetchone()
+    return row is not None and row[0]
+
+
+def _build_index(connection: psycopg.Connection, version: IndexVersion, index_memory: str) -> None:
+    """Build it while live updates go on writing to the table.
+
+    A plain CREATE INDEX would make every edit wait until it is done, also in the version that
+    search reads, because a page is written to all versions in one transaction.
+    """
+    index = sql.Identifier(_index_name(version))
+    # A concurrent build that breaks off leaves an index that nobody may use.
+    connection.execute(sql.SQL("DROP INDEX CONCURRENTLY IF EXISTS {}").format(index))
+    connection.execute("SELECT set_config('maintenance_work_mem', %s, false)", (index_memory,))
+    # Parallel workers would need that much shared memory, and containers get 64 MB.
+    connection.execute("SET max_parallel_maintenance_workers = 0")
+    try:
+        connection.execute(
+            sql.SQL(
+                """CREATE INDEX CONCURRENTLY {} ON {} USING hnsw (embedding halfvec_cosine_ops)
+                   WITH (m = {}, ef_construction = {})"""
+            ).format(index, version.table, sql.Literal(HNSW_M), sql.Literal(HNSW_EF_CONSTRUCTION))
+        )
+    finally:
+        if not connection.broken:
+            connection.execute("RESET maintenance_work_mem")
+            connection.execute("RESET max_parallel_maintenance_workers")
+
+
+def activate(connection: psycopg.Connection, version_id: int, *, keep_old: bool = False) -> None:
+    """Point search at a ready version, in one transaction.
+
+    The version it replaces is retired. With keep_old it stays ready: live updates go on filling
+    it, so that switching back needs no build.
+    """
     with connection.transaction():
         connection.execute("LOCK TABLE index_versions IN SHARE ROW EXCLUSIVE MODE")
         version = get_version(connection, version_id)
@@ -203,9 +239,23 @@ def activate(connection: psycopg.Connection, version_id: int) -> None:
             raise IndexVersionError(
                 f"version {version_id} lacks {missing:,} vectors: build it again first"
             )
-        connection.execute("UPDATE index_versions SET status = 'retired' WHERE status = 'active'")
+        connection.execute(
+            "UPDATE index_versions SET status = %s WHERE status = 'active'",
+            ("ready" if keep_old else "retired",),
+        )
         connection.execute(
             "UPDATE index_versions SET status = 'active' WHERE id = %s", (version_id,)
+        )
+
+
+def retire(connection: psycopg.Connection, version_id: int) -> None:
+    """Stop filling a version. `build` completes it when it is needed again."""
+    with connection.transaction():
+        connection.execute("LOCK TABLE index_versions IN SHARE ROW EXCLUSIVE MODE")
+        if get_version(connection, version_id).status == "active":
+            raise IndexVersionError(f"version {version_id} is active: activate another one first")
+        connection.execute(
+            "UPDATE index_versions SET status = 'retired' WHERE id = %s", (version_id,)
         )
 
 

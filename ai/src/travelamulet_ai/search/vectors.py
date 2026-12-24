@@ -1,4 +1,4 @@
-"""Vector search in the active index version."""
+"""Vector search in one index version, usually the active one."""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -20,24 +20,30 @@ EF_SEARCH = 200
 
 
 @dataclass(frozen=True, slots=True)
-class ActiveIndex:
+class Index:
     id: int
     model: str
     dimensions: int
+    active: bool = True
 
 
-async def active_index(connection: psycopg.AsyncConnection) -> ActiveIndex | None:
+async def active_index(connection: psycopg.AsyncConnection) -> Index | None:
     """Read for every search, so activating another version needs no restart."""
+    return next((index for index in await complete_indexes(connection) if index.active), None)
+
+
+async def complete_indexes(connection: psycopg.AsyncConnection) -> list[Index]:
+    """The versions that could answer a search: the active one, and those that are ready."""
     cursor = await connection.execute(
-        "SELECT id, model, dimensions FROM index_versions WHERE status = 'active'"
+        """SELECT id, model, dimensions, status = 'active' FROM index_versions
+           WHERE status IN ('ready', 'active') ORDER BY id"""
     )
-    row = await cursor.fetchone()
-    return ActiveIndex(*row) if row else None
+    return [Index(*row) for row in await cursor.fetchall()]
 
 
 async def search_vectors(
     connection: psycopg.AsyncConnection,
-    index: ActiveIndex,
+    index: Index,
     vector: np.ndarray,
     filters: Filters,
     places: Sequence[str] | None,

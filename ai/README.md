@@ -43,6 +43,7 @@ curl -s localhost:8000/v1/search -H 'Content-Type: application/json' -d '{
 | `limit` | 10 | Places to return, up to 50 |
 | `passages_per_place` | 3 | Up to 10 |
 | `rerank` | 20 | Passages the second model reads, up to 100. The other passages keep their order behind them, with score 0 |
+| `index` | the active one | An [index version](../docs/search-data.md#one-table-per-index-version) that is `ready`, to compare it before it is active. The Go API never sends it |
 | `filters.region_in`, `filters.region_not_in` | none | Article titles. A place is in a region when the region is above it in Wikivoyage's tree |
 | `filters.kinds` | places to go to | `country`, `region`, `city`, `district`, `park`, `itinerary`, and on request `continent`, `topic`, `other` |
 
@@ -51,17 +52,20 @@ answer; it means something else in every version. `stage_seconds` says where the
 
 | Status | When |
 | --- | --- |
-| 422 | The request is malformed, or names regions without an article (`unknown_regions`) |
-| 503 | No database, no active index, or an index of another model |
+| 422 | The request is malformed, names regions without an article (`unknown_regions`), or an index version that is not ready |
+| 503 | No database, no active index, or an index whose model is not in the image |
 | 504 | Longer than `SEARCH_TIMEOUT_SECONDS` |
 
 Passages in `passage_flags` are never found: [`docs/search-data.md`](../docs/search-data.md#text-that-speaks-to-a-model).
 
 Every stage (`limits`, `embed`, `words`, `vectors`, `merge`, `rerank`, `load`) is a span below the
-request's, and a point in the metrics `travelamulet.search.duration` and
+request's, which also names the index version (`search.index.id`, `search.index.model`), and a point in the metrics `travelamulet.search.duration` and
 `travelamulet.search.stage.duration`. The question is in neither.
 
-The image holds both models at pinned revisions (`python -m travelamulet_ai.models FOLDER`
+An embedding model is in memory while an index version of it is `ready` or `active`. The service looks
+every 15 seconds, so a new model is loaded before anyone switches to it.
+
+The image holds the models at pinned revisions (`python -m travelamulet_ai.models FOLDER`
 fetches them), so a pod starts without the internet. [`docs/search-quality.md`](../docs/search-quality.md)
 has the measurements behind the choices, and [`evals/`](../evals) the command that makes them.
 

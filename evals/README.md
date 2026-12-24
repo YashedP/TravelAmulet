@@ -150,6 +150,7 @@ uv run python -I ../evals/run.py --run                   # all four versions on 
 uv run python -I ../evals/run.py --run --kinds --out ../evals/results
 uv run python -I ../evals/run.py --run --limits labelled # with the question's regions as limits
 uv run python -I ../evals/run.py --run --url http://localhost:8000 --concurrency 4
+uv run python -I ../evals/run.py --run --url http://localhost:8000 --index 2   # a version that is ready
 ```
 
 It only reads the database. With `--url` the running service does the searching, which is how its

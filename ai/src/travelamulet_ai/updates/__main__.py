@@ -10,14 +10,8 @@ from opentelemetry import trace
 from pgvector.psycopg import register_vector
 from pydantic import Field
 
-from travelamulet_ai.embedding import (
-    DEFAULT_MODEL,
-    MODELS,
-    Embedder,
-    OnnxEmbedder,
-    load_vocabulary,
-    token_counter,
-)
+from travelamulet_ai.embedding import DEFAULT_MODEL, load_vocabulary, token_counter
+from travelamulet_ai.local_models import LocalModels
 from travelamulet_ai.logs import setup_logging
 from travelamulet_ai.models import folder_of
 from travelamulet_ai.settings import Settings
@@ -36,39 +30,22 @@ class WorkerSettings(Settings):
     model_threads: int = Field(default=2, ge=1, le=64)
 
 
-class Models:
-    """The models of this machine, each loaded when it is first needed."""
+def read_vocabulary(models_dir: str) -> str:
+    """The image has the tokenizer beside the model; elsewhere it is a download.
 
-    def __init__(self, models_dir: str, threads: int) -> None:
-        self._models_dir = models_dir
-        self._threads = threads
-        self._loaded: dict[str, Embedder | None] = {}
-
-    def find(self, name: str) -> Embedder | None:
-        if name not in self._loaded:
-            self._loaded[name] = self._load(name)
-        return self._loaded[name]
-
-    def _load(self, name: str) -> Embedder | None:
-        path = folder_of(self._models_dir, name)
-        if name not in MODELS or (path and not path.is_dir()):
-            logger.error("an index version needs a model that is not here", extra={"model": name})
-            return None
-        return OnnxEmbedder(MODELS[name], path=path, threads=self._threads)
-
-    def vocabulary(self) -> str:
-        """The image has the tokenizer beside the model; elsewhere it is a download."""
-        folder = folder_of(self._models_dir, DEFAULT_MODEL)
-        return Path(folder / "tokenizer.json").read_text() if folder else load_vocabulary()
+    It is always the default model's: passages must not change when the index's model does.
+    """
+    folder = folder_of(models_dir, DEFAULT_MODEL)
+    return Path(folder / "tokenizer.json").read_text() if folder else load_vocabulary()
 
 
 class Pages:
     """Applies pages over one connection, and opens a new one after a failure."""
 
-    def __init__(self, database_url: str, models: Models) -> None:
+    def __init__(self, database_url: str, models: LocalModels, vocabulary: str) -> None:
         self._database_url = database_url
         self._models = models
-        self._count_tokens = token_counter(models.vocabulary())
+        self._count_tokens = token_counter(vocabulary)
         self._connection: psycopg.Connection | None = None
 
     def apply(self, page_id: int, recompute: bool) -> Applied:
@@ -122,12 +99,13 @@ def main() -> None:
     # would be lost with that broker.
     producer = Producer(kafka | {"enable.idempotence": True, "acks": "all"}, logger=logger)
 
-    models = Models(settings.models_dir, settings.model_threads)
+    models = LocalModels(settings.models_dir, settings.model_threads)
+    pages = Pages(settings.database_url, models, read_vocabulary(settings.models_dir))
     deliveries = Deliveries(settings.database_url)
     worker = Worker(
         consumer,
         producer,
-        Pages(settings.database_url, models).apply,
+        pages.apply,
         deliveries,
         telemetry.tracer_provider.get_tracer("travelamulet_ai"),
         telemetry.meter_provider.get_meter("travelamulet_ai"),
