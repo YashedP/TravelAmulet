@@ -46,6 +46,8 @@ spec:
               value: production
             - name: KAFKA_BROKERS
               value: kafka.platform:9092
+            - name: PGAPPNAME
+              value: embedding-worker
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:

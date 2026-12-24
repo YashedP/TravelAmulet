@@ -36,6 +36,8 @@ configMapGenerator:
       - DB_DRIVER=pgx
       - API_KEY_PREFIX=amulet
       - OTEL_SERVICE_NAME=travelamulet-api
+      # The name of its connections in PostgreSQL's pg_stat_activity.
+      - PGAPPNAME=travelamulet-api
   # Read by every process of the live updates.
   - name: pipeline
     literals:
