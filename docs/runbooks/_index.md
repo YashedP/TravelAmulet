@@ -51,4 +51,6 @@ export KUBECONFIG=~/.kube/travelamulet.yaml
 | [The database's connections are nearly used up](connections-nearly-used.md) | `ConnectionsNearlyUsed` | over 85% for 5 minutes |
 | [Most answers are not re-ranked](reranking-skipped.md) | `RerankingSkipped` | over half for 15 minutes |
 
+Changing the embedding model is planned work and has no alert: [its procedure](../model-switch.md#the-procedure).
+
 The alerts' names all start with `TravelAmulet`, which the table leaves out.
