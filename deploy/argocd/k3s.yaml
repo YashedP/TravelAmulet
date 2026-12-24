@@ -24,6 +24,8 @@ spec:
       - ServerSideApply=true
     retry:
       limit: 10
+      # Try the newest commit, or a fix never reaches a sync that keeps failing.
+      refresh: true
       backoff:
         duration: 10s
         factor: 2
