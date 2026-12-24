@@ -49,6 +49,8 @@ spec:
             - configMapRef:
                 name: pipeline
           env:
+            - name: PGAPPNAME
+              value: pipeline-reader
             - name: DB_CONNECTION
               valueFrom:
                 secretKeyRef:
@@ -115,6 +117,8 @@ spec:
             - configMapRef:
                 name: pipeline
           env:
+            - name: PGAPPNAME
+              value: pipeline-filter
             - name: DB_CONNECTION
               valueFrom:
                 secretKeyRef:
@@ -181,6 +185,8 @@ spec:
             - configMapRef:
                 name: pipeline
           env:
+            - name: PGAPPNAME
+              value: pipeline-relay
             - name: DB_CONNECTION
               valueFrom:
                 secretKeyRef:
