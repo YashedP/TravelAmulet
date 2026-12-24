@@ -14,10 +14,10 @@ order: 1
 
 ## First Checks
 
-1. Which route fails? Dashboard TravelAmulet, "API requests per 5 minutes, by status", or:
+1. Which route fails? Dashboard TravelAmulet, "API requests per 5 minutes, by status", or, since the API started:
 
    ```promql
-   sum by (http_route) (increase(http_server_request_duration_seconds_count{service_name="travelamulet-api", http_response_status_code=~"5.."}[1h]))
+   sum by (http_route) (http_server_request_duration_seconds_count{service_name="travelamulet-api", http_response_status_code=~"5.."})
    ```
 
 2. What does the API say?

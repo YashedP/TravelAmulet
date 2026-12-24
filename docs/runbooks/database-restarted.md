@@ -34,12 +34,12 @@ order: 12
 
 ## Likely Causes
 
-- **A query typed by hand** that joined every passage into one text took all of its 1 GiB. Seen on 23 December 2026. The kernel killed it, and it accepted connections again after a second.
+- **A query typed by hand** that joined every passage into one text took all of its 1 GiB. Seen on 23 December 2026. The kernel killed it, and it accepted connections again after a second. Since then each server process has a limit of its own, so such a query should fail alone.
 - **The vector index and a large sort at once.** The index alone holds most of the shared memory.
 
 ## Undo
 
-Stop the query or the job that caused it. For questions typed by hand, limit them: `SET statement_timeout = '15s'`.
+Stop the query or the job that caused it. For questions typed by hand, use the role `travelamulet_reader`, which only reads and has limits ([PostgreSQL](../guides/postgresql.md)).
 
 ## When To Do Nothing
 
