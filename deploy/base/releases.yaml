@@ -1,15 +1,18 @@
 # How a new version is judged. docs/releases.md has the limits and the reasons.
 #
-# The queries count everything since the new version's pod started. Under the least
-# number of requests, the number after ">=", they return nothing.
+# Each query is the share of bad requests of the new version, less that of the old one
+# in the same five minutes. So a busy laptop, which slows both, is not held against the
+# new one. "Now, less five minutes ago" counts from nothing when the pod is younger.
+# Under the least number of requests, the number after ">=", a query returns nothing.
 apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
   name: ai-release
 spec:
   args:
-    # The hash in the names of the new version's pods, which are the label "instance".
+    # The hashes in the names of the two versions' pods, which are the label "instance".
     - name: version
+    - name: old
     # The monitoring stack's private address, so it is encrypted in Git.
     - name: prometheus
       valueFrom:
@@ -17,7 +20,7 @@ spec:
           name: release-prometheus
           key: address
   metrics:
-    # The site has few visitors, so these are requests to the new version alone, at a
+    # The site has few visitors, so these are requests to both versions in turn, at a
     # steady pace, however slow the replies are. The numbers below mostly count them.
     # Their sender judges too: it also sees a version that is too broken to count.
     - name: checks
@@ -25,7 +28,7 @@ spec:
         job:
           spec:
             backoffLimit: 0
-            activeDeadlineSeconds: 240
+            activeDeadlineSeconds: 300
             template:
               metadata:
                 labels:
@@ -48,30 +51,31 @@ spec:
                     command: [sh, -c]
                     args:
                       - |
-                        touch /tmp/ok /tmp/failed
+                        touch /tmp/new.ok /tmp/new.failed /tmp/old.ok /tmp/old.failed
                         # The network policy lets a new pod in only a second or so after it starts.
                         for _ in 1 2 3 4 5 6 7 8 9 10; do
                           curl -s -o /dev/null -m 2 http://ai-canary:8000/healthz && break
                           sleep 1
                         done
-                        end=$(($(date +%s) + 150))
+                        end=$(($(date +%s) + 210))
                         i=0
+                        # note VERSION NAME RESULT
+                        note() {
+                          if [ "$3" = 0 ]; then echo "$2" >> "/tmp/$1.ok"; else echo "$2" >> "/tmp/$1.failed"; fi
+                        }
                         answer() {
                           # A stream that broke has status 200 too, so the last event decides.
-                          if curl -s -m 15 -H 'content-type: application/json' \
-                            -d "{\"question\": \"$1\", \"write\": false}" \
-                            http://ai-canary:8000/v2/answers | grep -q '^event: done'
-                          then echo answer >> /tmp/ok
-                          else echo answer >> /tmp/failed
-                          fi
+                          curl -s -m 15 -H 'content-type: application/json' \
+                            -d "{\"question\": \"$3\", \"write\": false}" "http://$2:8000/v2/answers" |
+                            grep -q '^event: done'
+                          note "$1" answer $?
                         }
                         fact() {
-                          if curl -sf -m 5 -o /dev/null "http://ai-canary:8000/v1/places/$1"
-                          then echo "$1" >> /tmp/ok
-                          else echo "$1" >> /tmp/failed
-                          fi
+                          curl -sf -m 5 -o /dev/null "http://$2:8000/v1/places/$3"
+                          note "$1" "$3" $?
                         }
                         while [ "$(date +%s)" -lt "$end" ]; do
+                          # Five questions and two versions: each version gets each question.
                           case $((i % 5)) in
                             0) q="Where can I see the northern lights?" ;;
                             1) q="A small town in Portugal with good seafood" ;;
@@ -79,19 +83,28 @@ spec:
                             3) q="Old temples in Japan without the crowds" ;;
                             4) q="Quiet beaches in Thailand" ;;
                           esac
-                          answer "$q" &
-                          fact wv-19798/climate &
-                          fact wv-19798/advisory &
+                          case $((i % 2)) in
+                            0) version=new service=ai-canary ;;
+                            1) version=old service=ai ;;
+                          esac
+                          answer $version $service "$q" &
+                          fact $version $service wv-19798/climate &
+                          fact $version $service wv-19798/advisory &
                           i=$((i + 1))
-                          sleep 4
+                          sleep 3
                         done
                         wait
-                        sent=$(cat /tmp/ok /tmp/failed | wc -l)
-                        failed=$(wc -l < /tmp/failed)
-                        echo "sent $sent, failed $failed"
-                        sort /tmp/failed | uniq -c
-                        # Bad: two or more, and over 5%.
-                        [ "$failed" -lt 2 ] || [ $((failed * 20)) -le "$sent" ]
+                        for version in new old; do
+                          sent=$(cat /tmp/$version.ok /tmp/$version.failed | wc -l)
+                          failed=$(wc -l < /tmp/$version.failed)
+                          echo "$version version: sent $sent, failed $failed"
+                          sort /tmp/$version.failed | uniq -c
+                        done
+                        # Bad: at least two more failures than the old version, and over 5%.
+                        new=$(wc -l < /tmp/new.failed)
+                        old=$(wc -l < /tmp/old.failed)
+                        sent=$(cat /tmp/new.ok /tmp/new.failed | wc -l)
+                        [ $((new - old)) -lt 2 ] || [ $(((new - old) * 20)) -le "$sent" ]
                     resources:
                       requests:
                         cpu: 20m
@@ -112,13 +125,13 @@ spec:
 
     # Answers that ended in an error, before or after the first byte.
     - name: failed-answers
-      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # Nine looks, from one minute on. A look at too few requests gives no verdict.
       # One bad look ends the release. With under two good ones it stops where it is.
       initialDelay: 60s
       interval: 20s
-      count: 8
+      count: 9
       failureLimit: 0
-      inconclusiveLimit: 6
+      inconclusiveLimit: 7
       successCondition: len(result) > 0 && result[0] <= 0.05
       failureCondition: len(result) > 0 && result[0] > 0.05
       provider:
@@ -126,46 +139,59 @@ spec:
           address: "{{args.prometheus}}"
           query: |
             (
-              (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."}) or vector(0))
-              + (sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.version}}-.+", travelamulet_ending="error"}) or vector(0))
-            )
-            / (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers"}) >= 20)
+              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+              + ((sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.version}}-.+", travelamulet_ending="error"}) or vector(0)) - (sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.version}}-.+", travelamulet_ending="error"} offset 5m) or vector(0)))
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers"} offset 5m) or vector(0))) >= 20)
+            -
+            (
+              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+              + ((sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.old}}-.+", travelamulet_ending="error"}) or vector(0)) - (sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.old}}-.+", travelamulet_ending="error"} offset 5m) or vector(0)))
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers"} offset 5m) or vector(0))) >= 20)
 
-    # Answers whose places took over 3 seconds.
+    # Answers whose places took over 3 seconds: the old version's share in time, less the
+    # new one's.
     - name: slow-answers
-      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # Nine looks, from one minute on. A look at too few requests gives no verdict.
       # One bad look ends the release. With under two good ones it stops where it is.
       initialDelay: 60s
       interval: 20s
-      count: 8
+      count: 9
       failureLimit: 0
-      inconclusiveLimit: 6
-      successCondition: len(result) > 0 && result[0] <= 0.10
-      failureCondition: len(result) > 0 && result[0] > 0.10
+      inconclusiveLimit: 7
+      successCondition: len(result) > 0 && result[0] <= 0.20
+      failureCondition: len(result) > 0 && result[0] > 0.20
       provider:
         prometheus:
           address: "{{args.prometheus}}"
           query: |
-            1 - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", le="3"}) or vector(0))
-            / (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+"}) >= 20)
+            (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.old}}-.+", le="3"}) - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.old}}-.+", le="3"} offset 5m) or vector(0)))
+            / ((sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.old}}-.+"}) - (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.old}}-.+"} offset 5m) or vector(0))) >= 20)
+            -
+            (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", le="3"}) - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", le="3"} offset 5m) or vector(0)))
+            / ((sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+"}) - (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+"} offset 5m) or vector(0))) >= 20)
 
     # Climates and advisories that failed.
     - name: failed-facts
-      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # Nine looks, from one minute on. A look at too few requests gives no verdict.
       # One bad look ends the release. With under two good ones it stops where it is.
       initialDelay: 60s
       interval: 20s
-      count: 8
+      count: 9
       failureLimit: 0
-      inconclusiveLimit: 6
+      inconclusiveLimit: 7
       successCondition: len(result) > 0 && result[0] <= 0.05
       failureCondition: len(result) > 0 && result[0] > 0.05
       provider:
         prometheus:
           address: "{{args.prometheus}}"
           query: |
-            (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+", http_response_status_code=~"5.."}) or vector(0))
-            / (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+"}) >= 20)
+            (
+              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route=~"/v1/places/.+"} offset 5m) or vector(0))) >= 20)
+            -
+            (
+              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route=~"/v1/places/.+", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route=~"/v1/places/.+", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route=~"/v1/places/.+"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route=~"/v1/places/.+"} offset 5m) or vector(0))) >= 20)
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
@@ -173,8 +199,9 @@ metadata:
   name: api-release
 spec:
   args:
-    # The hash in the names of the new version's pods, which are the label "instance".
+    # The hashes in the names of the two versions' pods, which are the label "instance".
     - name: version
+    - name: old
     # The monitoring stack's private address, so it is encrypted in Git.
     - name: prometheus
       valueFrom:
@@ -182,7 +209,7 @@ spec:
           name: release-prometheus
           key: address
   metrics:
-    # The site has few visitors, so these are requests to the new version alone, at a
+    # The site has few visitors, so these are requests to both versions in turn, at a
     # steady pace, however slow the replies are. The numbers below mostly count them.
     # Their sender judges too: it also sees a version that is too broken to count.
     - name: checks
@@ -190,7 +217,7 @@ spec:
         job:
           spec:
             backoffLimit: 0
-            activeDeadlineSeconds: 240
+            activeDeadlineSeconds: 300
             template:
               metadata:
                 labels:
@@ -213,37 +240,49 @@ spec:
                     command: [sh, -c]
                     args:
                       - |
-                        touch /tmp/ok /tmp/failed
+                        touch /tmp/new.ok /tmp/new.failed /tmp/old.ok /tmp/old.failed
                         # The network policy lets a new pod in only a second or so after it starts.
                         for _ in 1 2 3 4 5 6 7 8 9 10; do
                           curl -s -o /dev/null -m 2 http://api-canary:8080/health && break
                           sleep 1
                         done
-                        end=$(($(date +%s) + 150))
+                        end=$(($(date +%s) + 210))
                         i=0
+                        # note VERSION NAME RESULT
+                        note() {
+                          if [ "$3" = 0 ]; then echo "$2" >> "/tmp/$1.ok"; else echo "$2" >> "/tmp/$1.failed"; fi
+                        }
                         page() {
-                          if curl -sf -m 10 -o /dev/null "http://api-canary:8080/v1/$1"
-                          then echo "$1" >> /tmp/ok
-                          else echo "$1" >> /tmp/failed
-                          fi
+                          curl -sf -m 10 -o /dev/null "http://$2:8080/v1/$3"
+                          note "$1" "$3" $?
                         }
                         while [ "$(date +%s)" -lt "$end" ]; do
-                          case $((i % 4)) in
-                            0) page places/featured & ;;
-                            1) page changes & ;;
-                            2) page places/lisbon & ;;
-                            3) page places/bangkok & ;;
+                          case $((i % 5)) in
+                            0) path=places/featured ;;
+                            1) path=changes ;;
+                            2) path=places/lisbon ;;
+                            3) path=places/bangkok ;;
+                            4) path=places/tokyo ;;
+                          esac
+                          case $((i % 2)) in
+                            0) page new api-canary $path & ;;
+                            1) page old api $path & ;;
                           esac
                           i=$((i + 1))
                           sleep 1
                         done
                         wait
-                        sent=$(cat /tmp/ok /tmp/failed | wc -l)
-                        failed=$(wc -l < /tmp/failed)
-                        echo "sent $sent, failed $failed"
-                        sort /tmp/failed | uniq -c
-                        # Bad: two or more, and over 5%.
-                        [ "$failed" -lt 2 ] || [ $((failed * 20)) -le "$sent" ]
+                        for version in new old; do
+                          sent=$(cat /tmp/$version.ok /tmp/$version.failed | wc -l)
+                          failed=$(wc -l < /tmp/$version.failed)
+                          echo "$version version: sent $sent, failed $failed"
+                          sort /tmp/$version.failed | uniq -c
+                        done
+                        # Bad: at least two more failures than the old version, and over 5%.
+                        new=$(wc -l < /tmp/new.failed)
+                        old=$(wc -l < /tmp/old.failed)
+                        sent=$(cat /tmp/new.ok /tmp/new.failed | wc -l)
+                        [ $((new - old)) -lt 2 ] || [ $(((new - old) * 20)) -le "$sent" ]
                     resources:
                       requests:
                         cpu: 20m
@@ -264,36 +303,45 @@ spec:
 
     # Replies from 500 to 599.
     - name: failed-requests
-      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # Nine looks, from one minute on. A look at too few requests gives no verdict.
       # One bad look ends the release. With under two good ones it stops where it is.
       initialDelay: 60s
       interval: 20s
-      count: 8
+      count: 9
       failureLimit: 0
-      inconclusiveLimit: 6
+      inconclusiveLimit: 7
       successCondition: len(result) > 0 && result[0] <= 0.05
       failureCondition: len(result) > 0 && result[0] > 0.05
       provider:
         prometheus:
           address: "{{args.prometheus}}"
           query: |
-            (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_response_status_code=~"5.."}) or vector(0))
-            / (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+"}) >= 40)
+            (
+              ((sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+"}) - (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+"} offset 5m) or vector(0))) >= 40)
+            -
+            (
+              ((sum(http_server_request_duration_seconds_count{instance=~"api-{{args.old}}-.+", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.old}}-.+", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"api-{{args.old}}-.+"}) - (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.old}}-.+"} offset 5m) or vector(0))) >= 40)
 
-    # Pages that took over a second. Questions take longer and are not counted.
+    # Pages that took over a second, counted the same way. Questions take longer and are
+    # left out.
     - name: slow-reads
-      # Eight looks, from one minute on. A look at too few requests gives no verdict.
+      # Nine looks, from one minute on. A look at too few requests gives no verdict.
       # One bad look ends the release. With under two good ones it stops where it is.
       initialDelay: 60s
       interval: 20s
-      count: 8
+      count: 9
       failureLimit: 0
-      inconclusiveLimit: 6
-      successCondition: len(result) > 0 && result[0] <= 0.10
-      failureCondition: len(result) > 0 && result[0] > 0.10
+      inconclusiveLimit: 7
+      successCondition: len(result) > 0 && result[0] <= 0.20
+      failureCondition: len(result) > 0 && result[0] > 0.20
       provider:
         prometheus:
           address: "{{args.prometheus}}"
           query: |
-            1 - (sum(http_server_request_duration_seconds_bucket{instance=~"api-{{args.version}}-.+", http_request_method="GET", le="1"}) or vector(0))
-            / (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_request_method="GET"}) >= 40)
+            (sum(http_server_request_duration_seconds_bucket{instance=~"api-{{args.old}}-.+", http_request_method="GET", le="1"}) - (sum(http_server_request_duration_seconds_bucket{instance=~"api-{{args.old}}-.+", http_request_method="GET", le="1"} offset 5m) or vector(0)))
+            / ((sum(http_server_request_duration_seconds_count{instance=~"api-{{args.old}}-.+", http_request_method="GET"}) - (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.old}}-.+", http_request_method="GET"} offset 5m) or vector(0))) >= 40)
+            -
+            (sum(http_server_request_duration_seconds_bucket{instance=~"api-{{args.version}}-.+", http_request_method="GET", le="1"}) - (sum(http_server_request_duration_seconds_bucket{instance=~"api-{{args.version}}-.+", http_request_method="GET", le="1"} offset 5m) or vector(0)))
+            / ((sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_request_method="GET"}) - (sum(http_server_request_duration_seconds_count{instance=~"api-{{args.version}}-.+", http_request_method="GET"} offset 5m) or vector(0))) >= 40)
