@@ -130,12 +130,19 @@ hidden characters, and phrases that sound like orders. Losing those is cheap.
 | **An error** | Search itself fails | "Could not be loaded", with a retry |
 
 `done.decline_reason` says which of these it was: `live_information`, `personal_advice`,
-`not_travel`, `impossible`, `unknown_place`, `limits_not_met`, `not_in_guide`, or `not_supported`. The
+`not_travel`, `impossible`, `too_vague`, `unknown_place`, `limits_not_met`, `not_in_guide`, or `not_supported`. The
 sentences for the visitor are in `writing.py`. No model writes them.
 
-**Without a model** only the form of a question can end it, such as "a free table tonight", and an
-invented place. Everything else gets search results: no score separates the questions that have an
+**Without a model** only the form of a question can end it, such as "a free table tonight" or
+"somewhere nice", and an invented place. Everything else gets search results: no score separates the questions that have an
 answer ([Search quality](search-quality.md#questions-without-a-good-answer)).
+
+**Too vague** means that nothing is left once words that fit every trip are taken out. "Somewhere cheap"
+is not too vague. No model is asked, and none of the 84 development questions with an answer is declined.
+
+**A misspelled place** comes back as `suggested_question`, such as "Temples in Thailand" for "Temples in
+Thialand". It needs one unknown name with a capital letter, and one article title that is closest: one letter
+apart, or two from nine letters on, and the same first letter. Of two that are equally close, neither is offered.
 
 A place without any claim that held stays on the page, because the places are sent before the text is
 written. The website shows it last and smaller.

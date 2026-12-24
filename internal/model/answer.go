@@ -43,7 +43,9 @@ const (
 	DeclineReasonPersonalAdvice DeclineReason = "personal_advice"
 	DeclineReasonNotTravel      DeclineReason = "not_travel"
 	// DeclineReasonImpossible is a question that contradicts itself.
-	DeclineReasonImpossible   DeclineReason = "impossible"
+	DeclineReasonImpossible DeclineReason = "impossible"
+	// DeclineReasonTooVague is a question that every place fits, such as "somewhere nice".
+	DeclineReasonTooVague     DeclineReason = "too_vague"
 	DeclineReasonUnknownPlace DeclineReason = "unknown_place"
 	DeclineReasonLimitsNotMet DeclineReason = "limits_not_met"
 	DeclineReasonNotInGuide   DeclineReason = "not_in_guide"
@@ -164,6 +166,9 @@ type AnswerDone struct {
 	// DeclineReason is null when there is an answer, and when nobody said why there is none.
 	// Answers stored before 24 December 2026 do not have it.
 	DeclineReason *DeclineReason `json:"decline_reason"`
+	// SuggestedQuestion is the question with its one misspelled place name put right.
+	// Only with unknown_place, and null when it is not clear which place was meant.
+	SuggestedQuestion *string `json:"suggested_question"`
 }
 
 // AnswerFailure is the last event of a stream that ended with an error.

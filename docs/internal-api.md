@@ -206,6 +206,7 @@ If writing fails **before** `places`, send `places` first, then `mode`, then `do
 | --- | --- |
 | `outcome` | `answered` after `places`. `no_information` when no passage was good enough: without `places`, or, in a written answer, after `places` when too little of what the model wrote passed the check. Then there is no `lead` or `claim` |
 | `decline_reason` | With `no_information`, one of the [reasons](#why-there-is-no-good-information). Otherwise `null` |
+| `suggested_question` | With `unknown_place`, the question with its one misspelled place name put right, or `null`. Go drops one that could not be asked as it is |
 | `not_checked` | A sentence for the visitor, in both modes. With `answered`, what the sources could not decide, or `null`. With `no_information`, why |
 | `versions` | What made the answer. `prompt_version` and `model` are `null` in search-only mode. **All three are needed for the answer to be cached** |
 
@@ -214,7 +215,7 @@ of it is true, end with `no_information`. When it could not write, send `mode` b
 
 ### Why There Is No Good Information
 
-`live_information`, `personal_advice`, `not_travel`, `impossible`, `unknown_place`, `limits_not_met`,
+`live_information`, `personal_advice`, `not_travel`, `impossible`, `too_vague`, `unknown_place`, `limits_not_met`,
 `not_in_guide`, and `not_supported`. The last is the only one after `places`. Go passes a reason that it
 does not know on as `null`; the sentence in `not_checked` still says why.
 

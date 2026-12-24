@@ -60,7 +60,7 @@ def test_wrong_offsets_fail_the_gate(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_declining_everything_fails_the_gate(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("travelamulet_ai.answers.graph.nobody_knows", lambda *_: True)
+    monkeypatch.setattr("travelamulet_ai.answers.graph.unmatched_names", lambda *_: ["Anywhere"])
     assert "false_declines" in problems()
 
 

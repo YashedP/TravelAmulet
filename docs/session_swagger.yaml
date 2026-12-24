@@ -478,6 +478,11 @@ components:
           $ref: '#/components/schemas/model.LimitReason'
         resets_at:
           type: string
+        suggested_question:
+          description: |-
+            SuggestedQuestion is the question with its one misspelled place name put right.
+            Only with unknown_place, and null when it is not clear which place was meant.
+          type: string
       type: object
     model.AnswerMode:
       enum:
@@ -628,6 +633,7 @@ components:
       - personal_advice
       - not_travel
       - impossible
+      - too_vague
       - unknown_place
       - limits_not_met
       - not_in_guide
@@ -638,6 +644,7 @@ components:
       - DeclineReasonPersonalAdvice
       - DeclineReasonNotTravel
       - DeclineReasonImpossible
+      - DeclineReasonTooVague
       - DeclineReasonUnknownPlace
       - DeclineReasonLimitsNotMet
       - DeclineReasonNotInGuide

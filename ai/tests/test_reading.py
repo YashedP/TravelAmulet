@@ -201,6 +201,44 @@ def test_an_invented_place_is_noticed(regions: Regions) -> None:
     assert read_with_rules("sights in Spain in June", regions).unknown_regions == ()
 
 
+@pytest.mark.parametrize(
+    ("question", "vague"),
+    [
+        ("somewhere nice", True),
+        ("Where should I go on holiday?", True),
+        ("What's a good place to visit?", True),
+        ("Best places in the world!", True),
+        ("somewhere nice in July", False),
+        ("somewhere cheap", False),
+        ("nice beaches", False),
+        ("where to go in Nice", False),
+        ("Где красиво?", False),
+        ("???", False),
+    ],
+)
+def test_only_a_question_without_any_wish_is_too_vague(
+    regions: Regions, question: str, vague: bool
+) -> None:
+    assert (read_with_rules(question, regions).refusal == "too_vague") is vague
+
+
+@pytest.mark.parametrize(
+    ("name", "title"),
+    [
+        ("Thialand", "Thailand"),
+        ("Moroco", "Morocco"),
+        ("Scandanavia", "Scandinavia"),
+        ("Gorgia", "Georgia"),
+        ("Wakanda", None),
+        ("Nise", None),  # Too short to be sure.
+        ("Village", None),
+        ("Beach 7", None),  # As close to six others.
+    ],
+)
+def test_a_misspelled_name_finds_its_place(regions: Regions, name: str, title: str | None) -> None:
+    assert regions.closest(name) == title
+
+
 def _read(**changes: object) -> QuestionRead:
     empty: dict[str, object] = {
         **dict.fromkeys(

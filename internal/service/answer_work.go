@@ -341,11 +341,28 @@ func (w *answerWork) done(ctx context.Context, done *aiservice.AnswerDone) error
 
 	w.versions = model.AnswerVersions(done.Versions)
 
+	reason := declineReason(ctx, done)
+
 	return w.finish(ctx, model.AnswerDone{
-		Outcome:       done.Outcome,
-		NotChecked:    done.NotChecked,
-		DeclineReason: declineReason(ctx, done),
+		Outcome:           done.Outcome,
+		NotChecked:        done.NotChecked,
+		DeclineReason:     reason,
+		SuggestedQuestion: w.suggestion(reason, done.SuggestedQuestion),
 	})
+}
+
+// suggestion passes on only what the visitor could ask as it is.
+func (w *answerWork) suggestion(reason *model.DeclineReason, suggested *string) *string {
+	if reason == nil || *reason != model.DeclineReasonUnknownPlace || suggested == nil {
+		return nil
+	}
+
+	question, err := CleanQuestion(*suggested)
+	if err != nil || question == w.answer.Question {
+		return nil
+	}
+
+	return &question
 }
 
 // declineReason drops a reason that this version does not know. The sentence beside it still says why.
@@ -356,7 +373,7 @@ func declineReason(ctx context.Context, done *aiservice.AnswerDone) *model.Decli
 
 	switch *done.DeclineReason {
 	case model.DeclineReasonLiveInformation, model.DeclineReasonPersonalAdvice, model.DeclineReasonNotTravel,
-		model.DeclineReasonImpossible, model.DeclineReasonUnknownPlace, model.DeclineReasonLimitsNotMet,
+		model.DeclineReasonImpossible, model.DeclineReasonTooVague, model.DeclineReasonUnknownPlace, model.DeclineReasonLimitsNotMet,
 		model.DeclineReasonNotInGuide, model.DeclineReasonNotSupported:
 		return done.DeclineReason
 	default:

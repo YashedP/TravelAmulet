@@ -54,10 +54,11 @@ from travelamulet_ai.answers.writing import (
     advisory_level,
     advisory_passage,
     candidate_of,
+    corrected,
     drop_suspicious,
     lead_events,
-    nobody_knows,
     not_checked,
+    unmatched_names,
     verify_claims,
     weather_fits,
 )
@@ -161,6 +162,7 @@ class State(TypedDict, total=False):
     candidates: list[Candidate]
     widened: list[tuple[str, str]]  # Regions with almost nothing inside, and what was searched.
     refusal: Refusal
+    suggested_question: str | None
     failure: events.FailureCode
     published: bool
     claims: list[Claim]
@@ -187,7 +189,7 @@ async def read(state: State, context: Context, emit: "Emit", span: Span) -> Stat
         fallback = Fallback(reason=None)
     elif deps.model_name is None:
         fallback = Fallback()
-    else:
+    elif reading.refusal != "too_vague":  # For that no model is needed.
         reply = await _ask(context, READ, question_text(context.question), QuestionRead, first=True)
         if isinstance(reply, Unavailable):
             fallback = _fallback(reply)
@@ -255,8 +257,10 @@ async def search(state: State, context: Context, emit: "Emit", span: Span) -> St
     }
     if not candidates:
         update["refusal"] = "not_in_guide"
-    elif nobody_knows(reading, candidates):
+    elif names := unmatched_names(reading, candidates):
+        regions = await _regions(context.deps)
         update["refusal"] = "unknown_place"
+        update["suggested_question"] = corrected(context.question, names, regions)
     return update
 
 
@@ -471,7 +475,7 @@ async def finish(state: State, context: Context, emit: "Emit", span: Span) -> St
         note = REFUSED[refusal]
     else:
         note = not_checked(reading, state["candidates"], state.get("widened", []))
-    emit(events.done(outcome, versions, note, refusal))
+    emit(events.done(outcome, versions, note, refusal, state.get("suggested_question")))
     span.set_attribute("travelamulet.outcome", outcome)
     return {}
 
