@@ -18,9 +18,11 @@ import (
 )
 
 const (
-	dataDirMode             = 0o755
-	maxOpenConns            = 25
-	maxIdleConns            = 5
+	dataDirMode = 0o755
+	// Part of the budget in docs/platform.md, "Connections": two versions of the
+	// API run during a release, and PostgreSQL has 50 for everybody.
+	maxOpenConns            = 7
+	maxIdleConns            = 4
 	connMaxLifetime         = 5 * time.Minute
 	sqliteBusyTimeoutPragma = "_pragma=busy_timeout(5000)"
 	sqliteForeignKeysPragma = "_pragma=foreign_keys(1)"

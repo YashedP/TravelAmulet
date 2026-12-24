@@ -24,6 +24,7 @@ logger = logging.getLogger(__name__)
 KEEP_ALIVE_SECONDS = 5.0  # The contract asks for one every 10.
 REGIONS_SECONDS = 3600
 MAX_QUESTION = 400
+RETRY_AFTER = "2"  # Seconds, when no database connection was free.
 
 
 def _one_line(question: str) -> str:
@@ -135,7 +136,9 @@ def answers_router(model_name: str | None) -> APIRouter:
             async with asyncio.timeout(3):
                 await engine.check()
         except (IndexNotReadyError, PoolTimeout, psycopg.Error):
-            return JSONResponse({"detail": "search is not available"}, 503)
+            return JSONResponse(
+                {"detail": "search is not available"}, 503, {"retry-after": RETRY_AFTER}
+            )
         except TimeoutError:
             return JSONResponse({"detail": "the database took too long"}, 504)
         return StreamingResponse(

@@ -616,7 +616,7 @@ func TestOnlyFullAnswersAreCached(t *testing.T) {
 	}
 
 	ai.mu.Lock()
-	ai.climate = http.StatusServiceUnavailable
+	ai.climate = http.StatusAccepted // Not read yet.
 	ai.mu.Unlock()
 
 	first := v.ask(api, "no climate for now")

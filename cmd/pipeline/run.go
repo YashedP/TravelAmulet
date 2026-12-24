@@ -20,7 +20,7 @@ import (
 
 const (
 	// The database allows 50 connections for everything.
-	databaseConnections = 3
+	databaseConnections = 2
 	startRetry          = 2 * time.Second
 	// maxBufferedBytes is how much a producer holds while Kafka is away.
 	maxBufferedBytes = 16 << 20

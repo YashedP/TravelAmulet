@@ -139,6 +139,12 @@ class SearchEngine:
             explicit_bucket_boundaries_advisory=_SECONDS,
         )
 
+        self.reranks = meter.create_counter(
+            "travelamulet.search.reranks",
+            unit="{search}",
+            description="Searches that were to be re-ranked, by whether they were and why not",
+        )
+
     async def check(self) -> ActiveIndex:
         """Raise unless a search could be answered now."""
         async with self._pool.connection() as connection:
@@ -202,8 +208,16 @@ class SearchEngine:
 
         crowded = query.rerank_only_if_free and self._reranks > 1
         stages.note("search.rerank.skipped", crowded)
-        if query.version is Version.HYBRID_RERANK and not crowded:
-            passages = await self._rerank(query, stages, passages)
+        if query.version is Version.HYBRID_RERANK:
+            if not crowded:
+                passages = await self._rerank(query, stages, passages)
+            self.reranks.add(
+                1,
+                {
+                    "search.reranked": not crowded,
+                    "search.rerank.skip_reason": "busy" if crowded else "",
+                },
+            )
         with stages("load"):
             async with self._pool.connection() as connection:
                 places = group_by_place(passages)[: query.places]

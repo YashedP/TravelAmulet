@@ -14,9 +14,9 @@ import (
 const (
 	searchPath    = "/v1/search"
 	searchTimeout = 8 * time.Second
-	// placeFactTimeout covers a climate that the AI service first has to fetch.
-	// It keeps fetching when we stop waiting, so the next visitor gets it.
-	placeFactTimeout = 3 * time.Second
+	// placeFactTimeout is generous for reading a stored row. An answer's places
+	// wait for it, so it must stay far below the three seconds they have.
+	placeFactTimeout = time.Second
 
 	statusOK = "ok"
 )
@@ -127,6 +127,12 @@ func (c *Client) Climate(ctx context.Context, placeID string) (*model.Climate, m
 	status, err := c.getJSON(ctx, placePath(placeID, "climate"), placeFactTimeout, &result)
 	if err != nil {
 		return nil, model.ClimateUnavailable, fmt.Errorf("%w: climate: %w", ErrUnavailable, err)
+	}
+
+	// Nobody has read this place's climate yet. The AI service does so now, and
+	// the next visitor gets it.
+	if status == http.StatusAccepted {
+		return nil, model.ClimateUnavailable, nil
 	}
 
 	if status != http.StatusOK {

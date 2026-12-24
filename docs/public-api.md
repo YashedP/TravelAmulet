@@ -137,13 +137,17 @@ because two programs write places and only one rule must exist.
 - `region` is the article one step up when that is a region, or the town of a district. It is
   `null` for a country.
 - `climate_status` and `advisory_status` say why something is missing. `none_found` does not mean
-  safe, and `unavailable` can pass.
+  safe, and `unavailable` can pass. A climate that nobody has read yet is `unavailable` too: it is
+  [read in the background](tools.md#nobody-waits-for-it), and a visit a minute later usually finds it.
 - `climate.source` must be shown and linked next to the numbers: the licence asks for it.
 - **Passages:** up to 12. The introduction, what the answer cites, one from each useful section, and
   then more of them.
 - **Kept by browsers and caches** for 5 minutes, with an `ETag`. Not with `answer`, and not while a
   climate or advisory is `unavailable`. These routes set no cookie, because a cache would give one
   visitor's CSRF token to others.
+
+**Too many readers at once.** A request that gets no database connection within a second is answered
+with `503 server_busy` and `Retry-After: 2`, on every route.
 
 `GET /v1/places/featured` is a fixed list in `internal/service/place.go`.
 

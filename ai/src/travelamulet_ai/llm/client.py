@@ -13,7 +13,7 @@ from opentelemetry.metrics import MeterProvider
 from opentelemetry.trace import TracerProvider
 from pydantic import BaseModel, ValidationError
 
-from travelamulet_ai.daily_usage import DailyUsage, connector
+from travelamulet_ai.daily_usage import Connect, DailyUsage
 from travelamulet_ai.llm.breaker import Breaker, BreakerState
 from travelamulet_ai.llm.budget import NANO, Budget, Prices
 from travelamulet_ai.llm.observe import CallObservation, Observer
@@ -75,7 +75,11 @@ class ModelClient:
 
     @classmethod
     def from_settings(
-        cls, settings: ModelSettings, tracer_provider: TracerProvider, meter_provider: MeterProvider
+        cls,
+        settings: ModelSettings,
+        connect: Connect | None,
+        tracer_provider: TracerProvider,
+        meter_provider: MeterProvider,
     ) -> "ModelClient":
         provider = None
         if settings.provider != "none":
@@ -83,8 +87,7 @@ class ModelClient:
             from travelamulet_ai.llm.responses import ResponsesProvider
 
             provider = ResponsesProvider(settings)
-        url = settings.database_url.get_secret_value()
-        usage = DailyUsage(connector(url)) if url else None
+        usage = DailyUsage(connect) if connect else None
         budget = Budget(usage, settings.daily_answers, settings.daily_cost_usd)
         return cls(provider, settings, budget, tracer_provider, meter_provider)
 

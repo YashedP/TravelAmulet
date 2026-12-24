@@ -28,6 +28,11 @@ func SetupRoutes(app *app.App) http.Handler {
 	trips := handler.NewTripHandler(app.TripService)
 
 	router := NewRouter()
+
+	if app.DB != nil {
+		router.UseAPI(middleware.RequireDatabaseConnection(app.DB))
+	}
+
 	router.UseAPI(middleware.EndedSessionGuard(app.IdentityService, app.AuthCookies))
 
 	requireRecentAuth := func(next api.HandlerFunc) api.HandlerFunc {

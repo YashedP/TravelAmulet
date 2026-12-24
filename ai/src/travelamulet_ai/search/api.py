@@ -79,7 +79,8 @@ class Problem(BaseModel):
 
 def problem(status: int, detail: str, unknown_regions: list[str] | None = None) -> JSONResponse:
     body = Problem(detail=detail, unknown_regions=unknown_regions)
-    return JSONResponse(body.model_dump(exclude_none=True), status)
+    headers = {"retry-after": "2"} if status == 503 else None
+    return JSONResponse(body.model_dump(exclude_none=True), status, headers)
 
 
 def search_router(timeout: float) -> APIRouter:

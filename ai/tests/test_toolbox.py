@@ -164,6 +164,7 @@ def test_the_endpoints(toolbox: Toolbox) -> None:
     for reason, status in (
         ("unknown_place", 404),
         ("no_location", 200),
+        ("pending", 202),
         ("source_limit", 503),
         ("storage_unavailable", 503),
     ):
@@ -171,6 +172,7 @@ def test_the_endpoints(toolbox: Toolbox) -> None:
         response = client.get("/v1/places/wv-2/climate")
         assert (response.status_code, response.json()["reason"]) == (status, reason)
         assert response.json()["climate"] is None
+        assert ("retry-after" in response.headers) == (status == 503)
 
 
 def test_the_service_starts_without_a_database() -> None:
