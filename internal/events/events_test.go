@@ -3,6 +3,7 @@ package events_test
 import (
 	"context"
 	"os"
+	"strconv"
 	"testing"
 
 	"github.com/google/uuid"
@@ -75,11 +76,41 @@ func TestEnsureTopicsMakesAndRepairsThem(t *testing.T) {
 		t.Fatalf("ListTopics() error = %v", err)
 	}
 
+	copies := defaultReplicas(t, admin)
+
 	for _, topic := range events.Topics() {
 		if have := len(topics[topic.Name].Partitions); have != int(topic.Partitions) {
 			t.Errorf("%s has %d partitions, want %d", topic.Name, have, topic.Partitions)
 		}
+
+		if have := topics[topic.Name].Partitions.NumReplicas(); have != copies {
+			t.Errorf("%s has %d copies, want the broker's default of %d", topic.Name, have, copies)
+		}
 	}
+}
+
+func defaultReplicas(t *testing.T, admin *kadm.Client) int {
+	t.Helper()
+
+	configs, err := admin.DescribeBrokerConfigs(t.Context(), 1)
+	if err != nil {
+		t.Fatalf("DescribeBrokerConfigs() error = %v", err)
+	}
+
+	for _, config := range configs[0].Configs {
+		if config.Key == "default.replication.factor" {
+			copies, err := strconv.Atoi(config.MaybeValue())
+			if err != nil {
+				t.Fatalf("default.replication.factor: %v", err)
+			}
+
+			return copies
+		}
+	}
+
+	t.Fatal("the broker has no default.replication.factor")
+
+	return 0
 }
 
 // The volume is 8 GiB and nothing else enforces that.

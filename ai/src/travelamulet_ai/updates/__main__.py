@@ -118,7 +118,9 @@ def main() -> None:
         },
         logger=logger,
     )
-    producer = Producer(kafka | {"enable.idempotence": True}, logger=logger)
+    # Idempotence implies "all". It is written down because a dead letter that only one broker had
+    # would be lost with that broker.
+    producer = Producer(kafka | {"enable.idempotence": True, "acks": "all"}, logger=logger)
 
     models = Models(settings.models_dir, settings.model_threads)
     deliveries = Deliveries(settings.database_url)
