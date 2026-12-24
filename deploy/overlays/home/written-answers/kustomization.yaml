@@ -1,0 +1,42 @@
+# The language model of the AI service. Off, until the folder above lists this one under
+# `components`. docs/runbooks/launch-day.md says how to turn it on and off.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+configurations:
+  - rollout-names.yaml
+
+generatorOptions:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+
+configMapGenerator:
+  - name: ai-model
+    literals:
+      - ANSWER_MODEL_PROVIDER=openai
+      # Fill these in from OpenAI's pages on the day: docs/launch-model-choice.md. While the
+      # model or a price is empty, the new version does not start, and the old one stays.
+      - ANSWER_MODEL=
+      - ANSWER_REASONING_EFFORT=
+      # US dollars for a million tokens.
+      - ANSWER_PRICE_INPUT=
+      - ANSWER_PRICE_CACHED_INPUT=
+      - ANSWER_PRICE_CACHE_WRITE=
+      - ANSWER_PRICE_OUTPUT=
+      - ANSWER_MAX_OUTPUT_TOKENS=2000
+      - ANSWER_TIMEOUT_SECONDS=45
+      # For everybody together, by UTC day. The alert for a nearly used budget has $0.80
+      # written into it, in the monitoring stack's repository.
+      - ANSWER_DAILY_LIMIT=200
+      - ANSWER_DAILY_COST_USD=1
+
+patches:
+  - target: {kind: Rollout, name: ai}
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/envFrom/-
+        value: {configMapRef: {name: ai-model}}
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: OPENAI_API_KEY, valueFrom: {secretKeyRef: {name: openai, key: OPENAI_API_KEY}}}
