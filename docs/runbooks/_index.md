@@ -9,6 +9,8 @@ order: 40
 One page for each alert. The rules are in the monitoring stack's own repository, and each alert links
 here. All of them are quiet notices: none makes a sound, by day or by night.
 
+[Launch day](launch-day.md) is not for an alert: it turns written answers on, and off.
+
 **Before you type anything:**
 
 ```bash

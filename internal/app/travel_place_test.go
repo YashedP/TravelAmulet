@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/YashedP/TravelAmulet/internal/model"
 )
@@ -132,6 +133,11 @@ func TestFeaturedPlacesAndChanges(t *testing.T) {
 		var page model.ChangeListResponse
 
 		v.json(api, http.MethodGet, "/v1/changes?limit=2&cursor="+cursor, "", http.StatusOK, &page)
+
+		// The seed's other changes were not read from the live feed.
+		if page.CompleteSince == nil || page.CompleteSince.Format(time.RFC3339) != "2026-12-02T00:00:00Z" {
+			t.Errorf("complete since = %v", page.CompleteSince)
+		}
 
 		for _, change := range page.Items {
 			id := "-"

@@ -84,6 +84,7 @@ type PlaceRepository interface {
 	Passages(ctx context.Context, id string) ([]PassageRow, error)
 	StoredClimates(ctx context.Context, ids []string) (map[string]StoredClimateRow, error)
 	Changes(ctx context.Context, before *ChangeBoundary, limit int) ([]ChangeRow, error)
+	ChangesCompleteSince(ctx context.Context) (*timestamp.Time, error)
 }
 
 type placeRepository struct {
@@ -228,4 +229,23 @@ func (r *placeRepository) Changes(ctx context.Context, before *ChangeBoundary, l
 	}
 
 	return rows, nil
+}
+
+// ChangesCompleteSince is when the first change was made that came from the live
+// feed. Everything older that we keep was put in by a migration, which gave each
+// row one time for reading and storing. The feed's changes always have two.
+func (r *placeRepository) ChangesCompleteSince(ctx context.Context) (*timestamp.Time, error) {
+	var since timestamp.Time
+
+	err := r.db.GetContext(ctx, &since, `
+		SELECT edited_at FROM article_changes WHERE read_at <> stored_at ORDER BY id LIMIT 1`)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil //nolint:nilnil // No live change yet is an answer.
+	}
+
+	if err != nil {
+		return nil, fmt.Errorf("find first live change: %w", err)
+	}
+
+	return &since, nil
 }

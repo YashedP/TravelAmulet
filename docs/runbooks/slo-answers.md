@@ -31,6 +31,7 @@ order: 2
 
 ## Likely Causes
 
+- **Written answers were turned on.** Their places wait for two calls of the model ([the 3 seconds](../reliability.md#written-answers-and-the-3-seconds)). In "Time of each step", `read` and `select` are then the slow ones.
 - **Open-Meteo is slow.** A place that nobody has asked about has no stored climate, and the answer waits for it, up to 3 seconds on top of the search. Seen on 23 December 2026: 1 second of search, 3 of waiting. The log then says `climate source failed`.
 - **Many questions at once.** Re-ranking runs one at a time and manages about 50 a minute. More than that are answered without it, and from about 150 a minute answers are late ([Load test](../load-test.md)).
 - **An embedding run on the same laptop** takes two of its eight threads.

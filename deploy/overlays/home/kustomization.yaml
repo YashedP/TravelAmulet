@@ -10,6 +10,9 @@ resources:
   - network-policy.yaml
   - release-prometheus.sealed.yaml
 
+# Written answers. Without this line the site shows search results only.
+# components: [written-answers]
+
 # The network policies let a new pod's address in only a second or so after it
 # starts. The API exits when it cannot reach its database, so without this wait
 # every release would begin with one crash.

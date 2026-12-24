@@ -393,7 +393,8 @@ were redirects that made room for such moves, and pages we never had. No place w
 - **Redirects and disambiguation pages stay "new to us"** in the count, until their text was fetched
   once. They never become places.
 - **These changes are not in the list of recent changes** that visitors see, and not in the metrics of
-  delay: they are not new, and three weeks are no delay of the pipeline.
+  delay: they are not new, and three weeks are no delay of the pipeline. The list says from when on it is
+  complete ([`complete_since`](public-api.md#recently-changed)).
 - **A dump never overwrites** a page that has a later revision. It does bring back a page that was
   deleted after the dump was made. A catch-up from the dump's date removes it again.
 

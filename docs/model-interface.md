@@ -179,7 +179,7 @@ faster in most runs. Other small models, such as Gemma 4 and Ministral 3, were n
 | Writing, Mac under heavy load | 8 tokens per second |
 | Reading, under heavy load | about 320 tokens per second |
 
-Its numbers say nothing about the quality of the launched product. It is there to build and
+Its numbers say nothing about the quality of the launched product. [Choosing the model](launch-model-choice.md) is about that one. It is there to build and
 test the code without a key.
 
 ### A Real Session

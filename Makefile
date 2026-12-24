@@ -194,7 +194,8 @@ deploy-check: ## Render the Kubernetes files and check them against the API sche
 		rendered="$$($(KUBECTL) kustomize "$$directory")"; \
 		printf '%s\n' "$$rendered" | $(GO) run github.com/yannh/kubeconform/cmd/kubeconform@$(KUBECONFORM_VERSION) \
 			-strict -summary -kubernetes-version $(KUBERNETES_VERSION) -skip $(CUSTOM_KINDS); \
-	done
+	done; \
+	KUBECTL="$(KUBECTL)" scripts/check-written-answers.sh
 
 docs: ## Regenerate OpenAPI documents
 	$(SWAG) --version | grep 'v2\.'

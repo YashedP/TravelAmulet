@@ -25,6 +25,15 @@ All look back 30 days. Where the numbers come from:
   happening. A written answer comes later and has no target yet.
 - **10 minutes** is far above what is measured. It is what a visitor would notice.
 
+### Written Answers And The 3 Seconds
+
+The numbers above are from search results. **A written answer shows its places only after two calls of the model**, so
+with a model many answers will miss the 3 seconds, and the alert for `answers` will speak without a fault.
+[The launch run](../evals/README.md#the-launch-run) says how many: "Places within 3 seconds".
+
+The owner then decides: a target of its own for written answers, or places that come before the model has chosen. The
+API's metric does not say yet which kind an answer was. The AI service's does (`mode`).
+
 ## The Error Budget
 
 A target of 99% allows 1% to go wrong. Of 100,000 requests, 1,000 may fail. That is the budget, and it is
