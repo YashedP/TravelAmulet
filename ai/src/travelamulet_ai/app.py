@@ -18,11 +18,11 @@ from travelamulet_ai.answers.graph import Deps, Limits
 from travelamulet_ai.answers.observe import AnswerObserver
 from travelamulet_ai.daily_usage import connector
 from travelamulet_ai.database import facts_pool, search_pool
-from travelamulet_ai.embedding import DEFAULT_MODEL, MODELS, Embedder, OnnxEmbedder
 from travelamulet_ai.llm import ModelClient, ModelSettings
+from travelamulet_ai.local_models import LocalModels
 from travelamulet_ai.models import folder_of
 from travelamulet_ai.search.api import search_router
-from travelamulet_ai.search.engine import IndexNotReadyError, SearchEngine
+from travelamulet_ai.search.engine import IndexNotReadyError, Models, SearchEngine
 from travelamulet_ai.search.rerank import RERANKER, CrossEncoder, Reranker
 from travelamulet_ai.settings import Settings
 from travelamulet_ai.telemetry import Telemetry
@@ -78,48 +78,48 @@ class RequestLogMiddleware:
             )
 
 
-def load_models(settings: Settings) -> tuple[Embedder, Reranker]:
-    embedder = OnnxEmbedder(
-        MODELS[DEFAULT_MODEL],
-        path=folder_of(settings.models_dir, DEFAULT_MODEL),
-        threads=settings.model_threads,
-    )
+def load_models(settings: Settings) -> tuple[Models, Reranker]:
+    """The re-ranker is loaded now, and the embedding models with the index versions."""
     reranker = CrossEncoder(
         folder_of(settings.models_dir, RERANKER), threads=settings.model_threads
     )
-    return embedder, reranker
+    return LocalModels(settings.models_dir, settings.model_threads), reranker
 
 
 @asynccontextmanager
 async def open_search(
     settings: Settings,
     telemetry: Telemetry,
-    models: Callable[[Settings], tuple[Embedder, Reranker]],
+    models: Callable[[Settings], tuple[Models, Reranker]],
 ) -> AsyncIterator[SearchEngine | None]:
     """Load the models and open the connections, once for the life of the process."""
     if not settings.database_url:
         logger.warning("DATABASE_URL is empty, so search is off")
         yield None
         return
-    embedder, reranker = await asyncio.to_thread(models, settings)
+    embedding_models, reranker = await asyncio.to_thread(models, settings)
 
     pool = search_pool(
         settings.database_url, settings.service_name, settings.search_timeout_seconds
     )
     # It does not wait for the database: readiness says when that is there.
     await pool.open()
+    engine = SearchEngine(
+        pool, embedding_models, reranker, telemetry.tracer_provider, telemetry.meter_provider
+    )
+    preparing = asyncio.create_task(engine.prepare_models_forever())
     try:
-        yield SearchEngine(
-            pool, embedder, reranker, telemetry.tracer_provider, telemetry.meter_provider
-        )
+        yield engine
     finally:
+        preparing.cancel()
+        await asyncio.wait({preparing})
         await pool.close()
 
 
 def create_app(
     settings: Settings,
     telemetry: Telemetry,
-    models: Callable[[Settings], tuple[Embedder, Reranker]] = load_models,
+    models: Callable[[Settings], tuple[Models, Reranker]] = load_models,
 ) -> FastAPI:
     facts = (
         facts_pool(settings.database_url, settings.service_name) if settings.database_url else None

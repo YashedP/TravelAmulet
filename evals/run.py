@@ -29,7 +29,7 @@ import psycopg
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.trace import TracerProvider
 from psycopg_pool import AsyncConnectionPool
-from travelamulet_ai.embedding import DEFAULT_MODEL, MODELS, OnnxEmbedder
+from travelamulet_ai.local_models import LocalModels
 from travelamulet_ai.search.engine import Query, SearchEngine, Version
 from travelamulet_ai.search.filters import Filters, UnknownRegionError
 from travelamulet_ai.search.rerank import CrossEncoder
@@ -148,6 +148,7 @@ async def search_all(
                     Filters(region_in, region_not_in),
                     places=metrics.DEEP_CUT,
                     rerank=options.rerank,
+                    index=options.index,
                 )
                 started = time.perf_counter()
                 try:
@@ -172,6 +173,7 @@ def over_http(url: str) -> Search:
             "version": query.version.value,
             "limit": query.places,
             "rerank": query.rerank,
+            "index": query.index,
             "filters": {
                 "region_in": list(query.filters.region_in),
                 "region_not_in": list(query.filters.region_not_in),
@@ -209,10 +211,12 @@ async def run(options: argparse.Namespace, questions: list[dict], judgments: lis
         )
         parents = dict(await cursor.fetchall())
         cursor = await connection.execute(
-            "SELECT id, model FROM index_versions WHERE status = 'active'"
+            "SELECT id, model FROM index_versions "
+            "WHERE CASE WHEN %(id)s::bigint IS NULL THEN status = 'active' ELSE id = %(id)s END",
+            {"id": options.index},
         )
         index = await cursor.fetchone()
-    say(f"{len(parents):,} places, active index: {index}")
+    say(f"{len(parents):,} places, index: {index}")
     labels = grades(questions, judgments)
     missing = {t for q in questions for t in labels["pooled"][q["id"]] if t not in parents}
     if missing:
@@ -230,7 +234,7 @@ async def run(options: argparse.Namespace, questions: list[dict], judgments: lis
         else:
             engine = SearchEngine(
                 pool,
-                OnnxEmbedder(MODELS[DEFAULT_MODEL]),
+                LocalModels(""),
                 CrossEncoder(),
                 TracerProvider(),
                 MeterProvider(),
@@ -366,6 +370,9 @@ def main() -> None:
     parser.add_argument("--rerank", type=int, default=Query("").rerank)
     parser.add_argument("--concurrency", type=int, default=1)
     parser.add_argument("--url", help="a running AI service, instead of searching in this process")
+    parser.add_argument(
+        "--index", type=int, help="an index version that is ready, instead of the active one"
+    )
     parser.add_argument("--kinds", action="store_true", help="show every kind of question")
     parser.add_argument("--out", type=Path, help="folder for one JSON file per version")
     options = parser.parse_args()

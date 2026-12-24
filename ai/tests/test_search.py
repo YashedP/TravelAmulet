@@ -5,7 +5,8 @@ import asyncio
 import hashlib
 import json
 import socket
-from collections.abc import Awaitable, Callable, Iterator, Sequence
+from collections.abc import Awaitable, Callable, Collection, Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
 import numpy as np
@@ -67,6 +68,30 @@ class WordCounter:
             counts = [text.lower().count(word) for word in VOCABULARY]
             vector = np.array([*counts, 0.1], dtype=np.float32)
             yield vector / np.linalg.norm(vector)
+
+
+class OppositeCounter(WordCounter):
+    """Another model: its vectors have as many numbers, and mean something else."""
+
+    model = Model("opposite", len(VOCABULARY) + 1)
+
+    def embed(self, texts: Sequence[str]) -> Iterator[np.ndarray]:
+        for vector in super().embed(texts):
+            yield -vector[::-1]
+
+
+class Shelf:
+    """The models of this machine, by name."""
+
+    def __init__(self, *embedders: WordCounter) -> None:
+        self.embedders = {embedder.model.name: embedder for embedder in embedders}
+        self.kept: set[str] = set()
+
+    def find(self, name: str) -> WordCounter | None:
+        return self.embedders.get(name)
+
+    def keep(self, names: Collection[str]) -> None:
+        self.kept = set(names)
 
 
 class PrefersDeserts:
@@ -263,12 +288,13 @@ class Service:
         self.spans = InMemorySpanExporter()
         self.metrics = InMemoryMetricReader()
         self.reranker = PrefersDeserts()
+        self.models = Shelf(WordCounter(), OppositeCounter())
         tracer_provider = TracerProvider()
         tracer_provider.add_span_processor(SimpleSpanProcessor(self.spans))
         app = create_app(
             settings_for(connection, settings),
             Telemetry(tracer_provider, MeterProvider(metric_readers=[self.metrics])),
-            lambda _: (WordCounter(), self.reranker),
+            lambda _: (self.models, self.reranker),
         )
         self.client = TestClient(app)
 
@@ -353,6 +379,8 @@ def test_stages_are_spans_and_metrics(service: Service) -> None:
         assert spans[f"search {stage}"].parent.span_id == whole.context.span_id
         assert spans[f"search {stage}"].attributes["search.stage.duration"] > 0
         assert whole.attributes[f"search.{stage}.duration"] > 0
+    assert whole.attributes["search.index.id"] == answer["index"]["id"]
+    assert whole.attributes["search.index.model"] == DEFAULT_MODEL
     # The question can hold personal details, so it is in no span.
     assert "coral" not in str([dict(span.attributes) for span in spans.values()])
 
@@ -418,7 +446,56 @@ def test_ready_needs_an_active_index(world: psycopg.Connection, local_network: N
         assert service.client.get("/readyz").status_code == 200
 
 
-def test_ready_needs_an_index_of_the_loaded_model(
+def second_index(connection: psycopg.Connection) -> iv.IndexVersion:
+    embedder = OppositeCounter()
+    version = iv.create_version(connection, embedder.model)
+    iv.embed_missing(connection, version, embedder)
+    iv.finish_build(connection, version, "32MB")
+    return version
+
+
+def test_a_ready_version_can_be_compared_before_it_is_active(
+    indexed: psycopg.Connection, service: Service
+) -> None:
+    active = service.search(query="coral reef", version="vectors")
+    building = iv.create_version(indexed, OppositeCounter.model)
+    refused = service.client.post("/v1/search", json={"query": "reef", "index": building.id})
+    assert refused.status_code == 422
+
+    second = second_index(indexed)
+    compared = service.search(query="coral reef", version="vectors", index=second.id)
+    assert compared["index"] == {"id": second.id, "model": "opposite"}
+    # The question went through the model of that version, so the best score is still a perfect one.
+    assert compared["places"][0]["score"] == pytest.approx(active["places"][0]["score"], abs=1e-3)
+    assert service.search(query="coral reef", version="vectors")["index"] == active["index"]
+
+
+def test_every_search_during_switches_is_whole(
+    indexed: psycopg.Connection, service: Service
+) -> None:
+    first = iv.active_version(indexed)
+    second = second_index(indexed)
+    expected = {
+        version.id: service.search(query="coral reef", version="vectors", index=version.id)
+        for version in (first, second)
+    }
+    served = []
+    with ThreadPoolExecutor(4) as pool:
+        searches = [
+            pool.submit(service.search, query="coral reef", version="vectors") for _ in range(80)
+        ]
+        for turn in range(10):
+            target = second if turn % 2 == 0 else first
+            iv.activate(indexed, target.id, keep_old=True)
+        for search in searches:
+            answer = search.result()
+            served.append(answer["index"]["id"])
+            assert answer["places"] == expected[answer["index"]["id"]]["places"]
+    assert set(served) <= {first.id, second.id}
+    assert service.search(query="coral reef", version="vectors")["index"]["id"] == first.id
+
+
+def test_ready_needs_the_model_of_the_active_index(
     indexed: psycopg.Connection,
     local_network: None,  # noqa: ARG001
 ) -> None:
@@ -477,7 +554,7 @@ def test_a_crowded_reranker_is_skipped_when_asked(
         async with AsyncConnectionPool(dsn(indexed), max_size=8, open=False) as pool:
             engine = SearchEngine(
                 pool,
-                WordCounter(),
+                Shelf(WordCounter()),
                 PrefersDeserts(),
                 TracerProvider(),
                 MeterProvider(metric_readers=[metrics]),

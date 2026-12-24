@@ -39,7 +39,7 @@ PARENTS = {"Kalymnos": "Dodecanese", "Dodecanese": None, "Leonidio": None, "Athe
 
 
 def options(**changes):
-    defaults = {"split": "dev", "limits": "text", "rerank": 30, "concurrency": 2}
+    defaults = {"split": "dev", "limits": "text", "rerank": 30, "concurrency": 2, "index": None}
     return argparse.Namespace(**defaults | changes)
 
 

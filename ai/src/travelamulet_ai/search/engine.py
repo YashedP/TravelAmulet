@@ -1,23 +1,25 @@
 """One search, stage by stage."""
 
 import asyncio
+import logging
 import time
-from collections.abc import Iterator, Sequence
+from collections.abc import Collection, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from enum import StrEnum
+from typing import Protocol
 
 import psycopg
 from opentelemetry.metrics import MeterProvider
 from opentelemetry.trace import Span, TracerProvider
-from psycopg_pool import AsyncConnectionPool
+from psycopg_pool import AsyncConnectionPool, PoolTimeout
 
 from travelamulet_ai.embedding import Embedder, embed_query
 from travelamulet_ai.regions import Regions, read_regions
 from travelamulet_ai.search.filters import Filters, allowed_places
 from travelamulet_ai.search.ranking import ScoredPassage, ScoredPlace, fuse, group_by_place
 from travelamulet_ai.search.rerank import Reranker
-from travelamulet_ai.search.vectors import ActiveIndex, active_index, search_vectors
+from travelamulet_ai.search.vectors import Index, active_index, complete_indexes, search_vectors
 from travelamulet_ai.search.words import Statistics, read_statistics, search_words
 from travelamulet_ai.wikivoyage.split import embedding_text
 
@@ -25,7 +27,12 @@ from travelamulet_ai.wikivoyage.split import embedding_text
 # 20 places.
 PASSAGES_PER_LIST = 100
 STATISTICS_SECONDS = 600
+# How often the service looks whether an index version with another model is ready.
+MODELS_SECONDS = 15
 _SECONDS = (0.005, 0.01, 0.025, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5)
+
+
+logger = logging.getLogger(__name__)
 
 
 class Version(StrEnum):
@@ -36,7 +43,19 @@ class Version(StrEnum):
 
 
 class IndexNotReadyError(Exception):
-    """There is no active index version, or it was made with another model."""
+    """There is no active index version, or its model is not here."""
+
+
+class UnknownIndexError(Exception):
+    """The search asked for an index version that does not exist or is not complete."""
+
+
+class Models(Protocol):
+    """Finds a model by its name. The first use may take a second, because it loads the model."""
+
+    def find(self, name: str) -> Embedder | None: ...
+
+    def keep(self, names: Collection[str]) -> None: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +69,8 @@ class Query:
     # Keep the merged order when others already wait for the re-ranker. A slightly worse order
     # beats a visitor whose time runs out.
     rerank_only_if_free: bool = False
+    # An index version that is ready, to compare it with the active one.
+    index: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -75,7 +96,7 @@ class FoundPlace:
 @dataclass(frozen=True, slots=True)
 class Result:
     places: list[FoundPlace]
-    index: ActiveIndex | None
+    index: Index | None
     stage_seconds: dict[str, float]
 
 
@@ -103,7 +124,7 @@ class _Stages:
                     seconds, {"search.stage": name, "search.version": self._version.value}
                 )
 
-    def note(self, name: str, value: int | bool) -> None:
+    def note(self, name: str, value: int | bool | str) -> None:
         self._whole.set_attribute(name, value)
 
 
@@ -111,13 +132,13 @@ class SearchEngine:
     def __init__(
         self,
         pool: AsyncConnectionPool,
-        embedder: Embedder,
+        models: Models,
         reranker: Reranker,
         tracer_provider: TracerProvider,
         meter_provider: MeterProvider,
     ) -> None:
         self._pool = pool
-        self._embedder = embedder
+        self._models = models
         self._reranker = reranker
         # The model already uses several cores for one question. Two at once only slow each other.
         self._rerank_turn = asyncio.Semaphore(1)
@@ -145,15 +166,39 @@ class SearchEngine:
             description="Searches that were to be re-ranked, by whether they were and why not",
         )
 
-    async def check(self) -> ActiveIndex:
+    async def check(self) -> Index:
         """Raise unless a search could be answered now."""
         async with self._pool.connection() as connection:
             index = await active_index(connection)
         if index is None:
             raise IndexNotReadyError("no index version is active")
-        if index.model != self._embedder.model.name:
-            raise IndexNotReadyError(f"the active index needs {index.model}")
+        await self._embedder(index)
         return index
+
+    async def prepare_models(self) -> None:
+        """Load the models of the complete index versions, and forget the others.
+
+        So a version that becomes active finds its model here, and no visitor waits for it.
+        """
+        async with self._pool.connection() as connection:
+            names = {index.model for index in await complete_indexes(connection)}
+        for name in names:
+            await asyncio.to_thread(self._models.find, name)
+        self._models.keep(names)
+
+    async def prepare_models_forever(self) -> None:
+        while True:
+            try:
+                await self.prepare_models()
+            except (PoolTimeout, psycopg.Error):
+                logger.warning("the index versions could not be read", exc_info=True)
+            await asyncio.sleep(MODELS_SECONDS)
+
+    async def _embedder(self, index: Index) -> Embedder:
+        embedder = await asyncio.to_thread(self._models.find, index.model)
+        if embedder is None:
+            raise IndexNotReadyError(f"index version {index.id} needs {index.model}")
+        return embedder
 
     async def regions(self) -> Regions:
         """The names of all places, for reading a question."""
@@ -247,18 +292,34 @@ class SearchEngine:
 
     async def _vectors(
         self, query: Query, stages: _Stages, allowed: Sequence[str] | None
-    ) -> tuple[ActiveIndex, list[ScoredPassage]]:
+    ) -> tuple[Index, list[ScoredPassage]]:
+        # The version is chosen once. The model and the table both follow from it, so a search
+        # during a switch is answered by the old version or the new one, and never by a mixture.
+        index = await self._choose_index(query.index)
+        stages.note("search.index.id", index.id)
+        stages.note("search.index.model", index.model)
+        embedder = await self._embedder(index)
         with stages("embed"):
-            vector = await asyncio.to_thread(embed_query, self._embedder, query.text)
+            vector = await asyncio.to_thread(embed_query, embedder, query.text)
         with stages("vectors"):
             async with self._pool.connection() as connection:
-                index = await active_index(connection)
-                if index is None or index.model != self._embedder.model.name:
-                    raise IndexNotReadyError("the active index does not match the loaded model")
                 rows = await search_vectors(
                     connection, index, vector, query.filters, allowed, PASSAGES_PER_LIST
                 )
         return index, [ScoredPassage(*row) for row in rows]
+
+    async def _choose_index(self, version_id: int | None) -> Index:
+        async with self._pool.connection() as connection:
+            indexes = await complete_indexes(connection)
+        if version_id is None:
+            chosen = next((index for index in indexes if index.active), None)
+            if chosen is None:
+                raise IndexNotReadyError("no index version is active")
+            return chosen
+        chosen = next((index for index in indexes if index.id == version_id), None)
+        if chosen is None:
+            raise UnknownIndexError(f"index version {version_id} is not ready")
+        return chosen
 
     async def _rerank(
         self, query: Query, stages: _Stages, passages: Sequence[ScoredPassage]

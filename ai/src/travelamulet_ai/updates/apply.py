@@ -99,6 +99,8 @@ class _Vectors:
     """New vectors for each index version."""
 
     by_version: dict[int, tuple[IndexVersion, dict[UUID, np.ndarray]]] = field(default_factory=dict)
+    # The live versions that were looked at, also those that lacked nothing.
+    considered: set[int] = field(default_factory=set)
     embedded: int = 0
 
 
@@ -200,7 +202,7 @@ def _update(
     vectors = _embed(connection, texts, find_embedder, recompute=recompute)
 
     with connection.transaction():
-        if not _lock_unchanged(connection, source):
+        if not _lock_unchanged(connection, source) or not _lock_versions(connection, vectors):
             return None
         before = connection.execute(
             "SELECT breadcrumb FROM places WHERE id = %s FOR UPDATE", (place.id,)
@@ -235,9 +237,12 @@ def _complete_vectors(
     ]
     if not texts:
         return Applied("not_a_place")
-    vectors = _embed(connection, texts, find_embedder, recompute=recompute)
-    with connection.transaction():
-        written = _save_vectors(connection, vectors)
+    while True:
+        vectors = _embed(connection, texts, find_embedder, recompute=recompute)
+        with connection.transaction():
+            if _lock_versions(connection, vectors):
+                written = _save_vectors(connection, vectors)
+                break
     return Applied(
         "updated" if written else "unchanged",
         vectors_written=written,
@@ -303,6 +308,7 @@ def _embed(
     for version in list_versions(connection):
         if version.status not in LIVE:
             continue
+        result.considered.add(version.id)
         stored = set()
         if not recompute:
             stored = {
@@ -330,6 +336,19 @@ def _embed(
         result.embedded += len(todo)
         result.by_version[version.id] = (version, {t.id: done[t.id] for t in missing})
     return result
+
+
+def _lock_versions(connection: psycopg.Connection, vectors: _Vectors) -> bool:
+    """Keep the index versions from changing until the transaction ends, unless one joined already.
+
+    The model runs for seconds, and in that time a version can be created or come back from
+    retirement. It would never get this page's vectors. With the lock, whoever changes a version
+    waits for the pages that are being written, and then counts what is missing with them in place.
+    Search only reads the table and does not wait.
+    """
+    connection.execute("LOCK TABLE index_versions IN SHARE MODE")
+    live = {version.id for version in list_versions(connection) if version.status in LIVE}
+    return live <= vectors.considered
 
 
 def _save_vectors(connection: psycopg.Connection, vectors: _Vectors) -> int:

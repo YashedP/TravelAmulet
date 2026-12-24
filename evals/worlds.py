@@ -20,7 +20,7 @@ from travelamulet_ai.llm.provider import Provider, ProviderCall, Reply
 from travelamulet_ai.llm.types import Completion, ToolCall, Usage
 from travelamulet_ai.regions import expand
 from travelamulet_ai.search.engine import FoundPassage, FoundPlace, Query, Result
-from travelamulet_ai.search.vectors import ActiveIndex
+from travelamulet_ai.search.vectors import Index
 from travelamulet_ai.tools.advisory import AdvisoryResult
 from travelamulet_ai.tools.climate import ClimateResult
 from travelamulet_ai.tools.toolbox import describe_advisory, describe_climate
@@ -101,7 +101,7 @@ def result_of(found: dict) -> Result:
             FoundPlace(**(place | {"passages": [FoundPassage(**p) for p in place["passages"]]}))
             for place in found["places"]
         ],
-        index=ActiveIndex(**({"dimensions": 0} | index)) if index else None,
+        index=Index(**({"dimensions": 0} | index)) if index else None,
         stage_seconds=found.get("stage_seconds", {}),
     )
 

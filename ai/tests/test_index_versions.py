@@ -110,6 +110,40 @@ def test_switching_models_and_back(corpus: psycopg.Connection) -> None:
     assert statuses(corpus) == ["active"]
 
 
+def test_a_version_that_is_kept_can_come_back_at_once(corpus: psycopg.Connection) -> None:
+    small, large = build(corpus, SMALL), build(corpus, LARGE)
+    iv.activate(corpus, small.id)
+    iv.activate(corpus, large.id, keep_old=True)
+    assert statuses(corpus) == ["ready", "active"]
+    iv.activate(corpus, small.id, keep_old=True)
+    assert statuses(corpus) == ["active", "ready"]
+
+    with pytest.raises(iv.IndexVersionError, match="is active"):
+        iv.retire(corpus, small.id)
+    iv.retire(corpus, large.id)
+    assert statuses(corpus) == ["active", "retired"]
+
+
+def test_a_build_that_broke_off_starts_its_index_again(corpus: psycopg.Connection) -> None:
+    version = iv.create_version(corpus, SMALL)
+    iv.embed_missing(corpus, version, FakeEmbedder(SMALL))
+    name = f"passage_vectors_{version.id}_hnsw"
+    corpus.execute(
+        f"CREATE INDEX {name} ON passage_vectors_{version.id} USING hnsw "
+        "(embedding halfvec_cosine_ops)"
+    )
+    corpus.execute(
+        "UPDATE pg_index SET indisvalid = false WHERE indexrelid = to_regclass(%s)", (name,)
+    )
+    iv.finish_build(corpus, version, "32MB")
+    row = corpus.execute(
+        """SELECT indisvalid, reloptions FROM pg_index JOIN pg_class ON oid = indexrelid
+           WHERE indexrelid = to_regclass(%s)""",
+        (name,),
+    ).fetchone()
+    assert row == (True, ["m=16", "ef_construction=128"])
+
+
 def test_an_incomplete_version_cannot_be_activated(corpus: psycopg.Connection) -> None:
     version = build(corpus, SMALL)
     corpus.execute(

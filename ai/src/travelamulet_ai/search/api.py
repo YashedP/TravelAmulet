@@ -10,7 +10,13 @@ from fastapi.responses import JSONResponse
 from psycopg_pool import PoolTimeout
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from travelamulet_ai.search.engine import IndexNotReadyError, Query, SearchEngine, Version
+from travelamulet_ai.search.engine import (
+    IndexNotReadyError,
+    Query,
+    SearchEngine,
+    UnknownIndexError,
+    Version,
+)
 from travelamulet_ai.search.filters import DEFAULT_KINDS, Filters, UnknownRegionError
 
 logger = logging.getLogger(__name__)
@@ -38,6 +44,8 @@ class SearchRequest(BaseModel):
     limit: int = Field(default=10, ge=1, le=50)
     passages_per_place: int = Field(default=3, ge=1, le=10)
     rerank: int = Field(default=Query("").rerank, ge=1, le=100)
+    # For comparing an index version that is ready with the active one. The Go API never sends it.
+    index: int | None = Field(default=None, ge=1)
 
 
 class Passage(BaseModel):
@@ -105,12 +113,15 @@ def search_router(timeout: float) -> APIRouter:
             places=body.limit,
             passages_per_place=body.passages_per_place,
             rerank=body.rerank,
+            index=body.index,
         )
         try:
             async with asyncio.timeout(timeout):
                 result = await engine.search(query)
         except UnknownRegionError as error:
             return problem(422, str(error), error.names)
+        except UnknownIndexError as error:
+            return problem(422, str(error))
         except (TimeoutError, psycopg.errors.QueryCanceled):
             return problem(504, "the search took too long")
         except (IndexNotReadyError, PoolTimeout, psycopg.OperationalError):
