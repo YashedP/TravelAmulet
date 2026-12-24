@@ -196,7 +196,7 @@ func (w *answerWork) take(ctx context.Context, event aiservice.AnswerEvent) erro
 
 func reported(failure *aiservice.AnswerFailure) error {
 	code := failureCode(failure)
-	if code == "timeout" {
+	if code == failureTimeout {
 		return fmt.Errorf("%w: it reported %q", aiservice.ErrTimeout, code)
 	}
 
@@ -206,7 +206,7 @@ func reported(failure *aiservice.AnswerFailure) error {
 // failureCode keeps free text of another service out of the logs.
 func failureCode(failure *aiservice.AnswerFailure) string {
 	switch failure.Code {
-	case "search_unavailable", "timeout", "internal":
+	case "search_unavailable", failureTimeout, "internal":
 		return failure.Code
 	default:
 		return "unknown"

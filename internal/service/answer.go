@@ -178,11 +178,6 @@ func (s *AnswerService) Ask(ctx context.Context, question, visitorIP string, sin
 	return err
 }
 
-func (s *AnswerService) finished(ctx context.Context, span trace.Span, result answerResult, err error, started time.Time) {
-	result.describe(span, err)
-	s.metrics.finished(ctx, result, err, time.Since(started))
-}
-
 // Stored returns a finished answer by its id, or repository.ErrAnswerNotFound.
 func (s *AnswerService) Stored(ctx context.Context, id string) (*repository.StoredAnswer, error) {
 	stored, err := s.answers.ByID(ctx, id, timestamp.Now())
@@ -220,6 +215,11 @@ func (s *AnswerService) Answer(ctx context.Context, id string) (*model.Answer, e
 	}
 
 	return decodeAnswer(stored)
+}
+
+func (s *AnswerService) finished(ctx context.Context, span trace.Span, result answerResult, err error, started time.Time) {
+	result.describe(span, err)
+	s.metrics.finished(ctx, result, err, time.Since(started))
 }
 
 func decodeAnswer(stored *repository.StoredAnswer) (*model.Answer, error) {

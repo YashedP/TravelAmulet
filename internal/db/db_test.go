@@ -877,7 +877,7 @@ func TestMigrateDownSQLiteInitialSchemaWithChallengeAndSession(t *testing.T) {
 		t.Fatalf("seed challenge and session: %v", err)
 	}
 
-	for version := 20; version >= 1; version-- {
+	for version := 21; version >= 1; version-- {
 		if err := MigrateDown(database, "sqlite"); err != nil {
 			t.Fatalf("MigrateDown() version %d error = %v", version, err)
 		}

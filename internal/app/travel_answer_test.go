@@ -138,17 +138,7 @@ func TestAskOutcomes(t *testing.T) {
 				t.Fatalf("events = %s, want %s", names(got), test.events)
 			}
 
-			reason := ""
-
-			for _, event := range got {
-				for _, field := range []string{"reason", "code"} {
-					if value, ok := event.data[field].(string); ok {
-						reason = value
-					}
-				}
-			}
-
-			if reason != test.reason {
+			if reason := lastReason(got); reason != test.reason {
 				t.Errorf("reason = %q, want %q", reason, test.reason)
 			}
 
@@ -548,6 +538,21 @@ func TestAskSaysWhenTheSearchWasPartial(t *testing.T) {
 			t.Errorf("left out %s: stored partial = %v, want %v", leftOut, whole["partial"], want)
 		}
 	}
+}
+
+// lastReason is the last mode's reason or the failure's code that the visitor was told.
+func lastReason(events []event) string {
+	reason := ""
+
+	for _, event := range events {
+		for _, field := range []string{"reason", "code"} {
+			if value, ok := event.data[field].(string); ok {
+				reason = value
+			}
+		}
+	}
+
+	return reason
 }
 
 // Hypotheses: our failure uses up the visitor's question, or failing on purpose lifts the limit.

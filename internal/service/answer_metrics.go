@@ -19,6 +19,9 @@ const (
 	noLabel          = "none"
 	outcomeFailed    = "failed"
 	outcomeCancelled = "cancelled"
+
+	// failureTimeout is also what the AI service calls it.
+	failureTimeout = "timeout"
 )
 
 type answerResult struct {
@@ -43,7 +46,7 @@ func failure(err error) string {
 	case err == nil, errors.Is(err, errClientGone):
 		return noLabel
 	case errors.Is(err, ErrSearchTimeout):
-		return "timeout"
+		return failureTimeout
 	case errors.Is(err, ErrSearchUnavailable):
 		return "search_unavailable"
 	default:
