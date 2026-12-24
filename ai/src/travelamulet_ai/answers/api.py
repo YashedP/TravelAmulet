@@ -2,8 +2,6 @@
 
 import asyncio
 import logging
-import os
-import random
 import time
 import unicodedata
 from collections.abc import AsyncGenerator, AsyncIterator, Awaitable, Callable
@@ -131,9 +129,6 @@ def answers_router(model_name: str | None) -> APIRouter:
         """Answer a question as a stream of events."""
         engine: SearchEngine | None = request.app.state.search
         deps: Deps | None = request.app.state.answers
-        # DRILL: this commit is bad on purpose and is reverted right after. docs/releases.md.
-        if os.environ.get("KUBERNETES_SERVICE_HOST") and random.random() < 0.3:  # noqa: S311
-            raise RuntimeError("drill: a release that must be taken back")
         if engine is None or deps is None:
             return JSONResponse({"detail": "search is not configured"}, 503)
         try:
