@@ -136,6 +136,8 @@ uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-mon
       table tonight in Rome", declined with the reason; a price limit, with "Not checked" below.
 - [ ] Median and 95% of `hybrid_rerank` over the development questions are not above
       [the last numbers](search-quality.md#time), 1.3 s and 1.7 s, one question at a time.
+- [ ] Change the texts that say written answers are not live: `content/legal/privacy.md`, `content/docs/introduction.md`,
+      both READMEs, and in the website `writtenAnswers` in `src/config/site.ts`.
 - [ ] **Undo:** set `ANSWER_MODEL_PROVIDER` back to `none`, and merge. Try it once before launch, and also
       [the way that takes a minute](platform.md#undo).
 

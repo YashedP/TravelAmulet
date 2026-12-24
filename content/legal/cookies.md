@@ -1,64 +1,26 @@
 ---
 title: Cookie Policy
-description: How we use cookies and similar technologies
-lastUpdated: 2024-01-15
+description: The cookies this site sets, and what each is for
+lastUpdated: 2026-12-24
 ---
 
-**Effective Date: [TODO: Add Date]**
+The site's own cookies only keep forms safe and keep you signed in. There are none for ads.
 
-## Important Notice
+## For every visitor
 
-[TODO: Add your customized Cookie Policy here based on your actual cookie usage.]
+- **`__Host-csrf_token`** proves that a request comes from this site and not from another one. It lasts seven days.
+- **`cf_clearance`** is set by Cloudflare, which protects the site. It remembers that your browser passed the check for bots, and can last up to a year.
 
-## 1. What Are Cookies?
+## When you sign in
 
-Cookies are small text files stored on your device when you visit a website.
+Sign-in is not open yet. When it is, these are added:
 
-## 2. How We Use Cookies
+- **`__Host-access_token`** proves who you are, for a few minutes at a time.
+- **`__Host-refresh_token`** renews it, for as long as you stay signed in.
+- **Short-lived cookies** belong to one sign-in code, one password reset, or one round trip to Google or GitHub.
 
-[TODO: Explain your cookie usage]
+## Without cookies
 
-## 3. Types of Cookies We Use
+If you block cookies, you can still read the pages about places and recent changes. You cannot ask a question or sign in, because both need the first cookie.
 
-### Essential Cookies
-[TODO: List essential cookies]
-
-### Functional Cookies
-[TODO: List functional cookies]
-
-### Analytics Cookies
-[TODO: List analytics cookies if used]
-
-### Marketing Cookies
-[TODO: List marketing cookies if used]
-
-## 4. Third-Party Cookies
-
-[TODO: List third-party services that set cookies]
-
-## 5. Your Cookie Choices
-
-### Browser Controls
-You can control cookies through your browser settings.
-
-### Opt-Out Links
-[TODO: Add relevant opt-out links]
-
-## 6. Impact of Disabling Cookies
-
-[TODO: Explain impact on functionality]
-
-## 7. Updates to This Policy
-
-[TODO: Explain update process]
-
-## 8. Contact Us
-
-[TODO: Add contact information]
-
----
-
-### Resources
-
-- [Cookie Consent Solutions](https://www.cookiebot.com/)
-- [Google Analytics Opt-out](https://tools.google.com/dlpage/gaoptout)
+What else is stored is in the [Privacy Policy](/legal/privacy).
