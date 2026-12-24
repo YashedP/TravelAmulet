@@ -216,6 +216,24 @@ neighbours, up to 300 words, were tried with the small model and exact search:
 Joining across sections would make the index a third smaller. That is the only reason to look at it
 again. This was tested for vector search only.
 
+## Passages that only point elsewhere
+
+"See the Districts articles for listings." says nothing, and 138 of 402,972 passages are like that
+(0.03%). Search has left them out since 24 December 2026. The 100 development questions before and after,
+`hybrid_rerank`, 20 places with 3 passages each, on the cluster:
+
+| | With them | Without |
+| --- | --- | --- |
+| Shown anywhere | 1, at place 16 | 0 |
+| Hit at 10, pooled, strict | 94% | 94% |
+| Recall at 10, pooled, strict | 33% | 33% |
+| nDCG at 10, pooled, strict | 0.47 | 0.47 |
+| Time, median and 95% | 1.27 s, 1.62 s | 1.29 s, 1.71 s |
+
+No top ten changed. **So this does not make search better on these questions.** It keeps an empty source
+off the page for questions like "hotels in Honolulu", which the set does not have, and costs nothing.
+The other very short passages stay: "Tricycles are the main form of transportation" is an answer.
+
 ## Where it fails
 
 The 15 development questions with the lowest nDCG at 10 (`hybrid_rerank`, pooled, strict), read one

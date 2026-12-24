@@ -9,8 +9,8 @@ import re
 import unicodedata
 from collections.abc import Sequence
 
-# Raise this with every change below, and scan the stored passages again.
-SCANNER_VERSION = 2
+# Raise this with every change below or in wikivoyage/stubs.py, and scan the stored passages again.
+SCANNER_VERSION = 3
 
 # Letters of other alphabets that look like Latin ones.
 _LOOKALIKES = str.maketrans(

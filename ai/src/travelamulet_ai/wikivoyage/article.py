@@ -11,6 +11,7 @@ from travelamulet_ai.wikivoyage.clean import clean
 from travelamulet_ai.wikivoyage.dump import Page
 from travelamulet_ai.wikivoyage.places import Location, place_id
 from travelamulet_ai.wikivoyage.split import Passage, TokenCounter, embedding_text, split
+from travelamulet_ai.wikivoyage.stubs import STUB, is_stub
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +35,11 @@ class Article:
     content_hash: bytes
 
 
+def flags_of(text: str) -> tuple[str, ...]:
+    """Why search has to leave a passage out, or nothing."""
+    return scan(text) + ((STUB,) if is_stub(text) else ())
+
+
 def build_article(page: Page, location: Location, count_tokens: TokenCounter) -> Article:
     cleaned = clean(page.text)
     passages = []
@@ -45,7 +51,9 @@ def build_article(page: Page, location: Location, count_tokens: TokenCounter) ->
         name = f"{page.page_id}:{content_hash.hex()}:{seen[content_hash]}"
         seen[content_hash] += 1
         passage_id = uuid.UUID(bytes=hashlib.sha256(name.encode()).digest()[:16], version=5)
-        passages.append(IdentifiedPassage(passage_id, content_hash, passage, scan(passage.text)))
+        passages.append(
+            IdentifiedPassage(passage_id, content_hash, passage, flags_of(passage.text))
+        )
 
     return Article(
         place_id=place_id(page.page_id),
