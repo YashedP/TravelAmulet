@@ -27,7 +27,7 @@ half, with slower answers.
 | 5. Laptop lost for 10 min | No website, no answers for 5 min | 9 min 30 s, **38 s after the change** | 0 | 4 min 53 s | It and the AI service move after 30 s |
 | [6. Tunnel killed](#6-the-way-in) | Cloudflare's error page | 2 s | - | None needed | |
 | 6. Traefik killed | Nothing | - | - | None needed | |
-| [7. Data disk full](#7-the-data-disk-fills) | Not done, only read | | | **None would have come** | [#69](https://github.com/YashedP/TravelAmulet/pull/69): it is measured now |
+| [7. Data disk full](#7-the-data-disk-fills) | Not done, only read | | | **None would have come** | [#69](https://github.com/YashedP/TravelAmulet/pull/69): it is measured now, and the alert reads it |
 
 ## How It Was Done
 
@@ -263,8 +263,9 @@ that, and it was not tried.
 
 **What reading found: nobody would have been told.** The alert `DiskLow` looked at the system disk only. Its second
 sign, Kubernetes' own "disk pressure", can never appear on `amulet`, because the node's settings only name memory. Since
-[#69](https://github.com/YashedP/TravelAmulet/pull/69) the cluster reports the data disk as well. The alert has to
-read the new number, which is a change in the monitoring stack's repository.
+[#69](https://github.com/YashedP/TravelAmulet/pull/69) the cluster reports the data disk as well, and
+since the same day `DiskLow` reads that number. The rule passes its test in the monitoring stack's repository. It has not been
+seen to fire on a disk that is really full.
 
 ## What Remains Unproven
 

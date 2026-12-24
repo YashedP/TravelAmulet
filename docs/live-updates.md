@@ -54,7 +54,7 @@ program would do, with less memory and fewer parts. Two things give Kafka work h
 - **The whole feed.** Wikimedia can only be asked for every edit of every wiki, about four million a day.
   The reader stores all of them at once, and slower readers follow at their own speed, or start
   again from yesterday, without a second connection to Wikimedia.
-- **A change of model** asks for all 32,687 pages again, while edits keep coming.
+- **A change of model** asks for all of the nearly 33,000 pages again, while edits keep coming.
 
 **When I would not use it:** with only Wikivoyage's edits, with one reader that keeps up, and with
 nobody who wants to read the past again. Then a table with `FOR UPDATE SKIP LOCKED`, which the outbox

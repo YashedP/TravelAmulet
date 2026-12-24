@@ -13,8 +13,9 @@ repository.
 
 ## What It Provides
 
-- Search over Wikivoyage in the AI service, which answers with places and the passages behind them. The API does not offer it yet.
-- A path from the API to the AI service (`GET /v1/hello`).
+- Answers over Wikivoyage, with places and the passages behind them, streamed by the API ([Public API](public-api.md)). Without a language model they are search results.
+- Place pages, recent changes, and saved trips.
+- A check of the path from the API to the AI service (`GET /v1/hello`).
 - Account authentication with sessions, email, password, and OAuth.
 - Recent-auth checks for sensitive account changes.
 - Account-owned API credentials for machine access.

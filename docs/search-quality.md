@@ -179,6 +179,10 @@ measuring gave 1.28 s and 1.73 s just before. Hit at 10, pooled and strict, went
 from 0.47 to 0.46, with 15 places in the top tens that nobody has judged instead of 4. That is noise
 and new pages. During somebody else's load test the same run took 1.97 s and 3.82 s.
 
+**With more memory for PostgreSQL,** since 16:49 UTC on the same day, 768 MB of shared buffers instead of 384: `hybrid_rerank` 1.20 to 1.21 s, and 1.52 to
+1.57 s for the 95th percentile, over three runs. Just before, it was 1.24 to 1.26 s and 1.64 to 1.65 s
+([the comparison](platform.md#limits-in-the-database)). The target of 1.5 s is still missed by a little.
+
 ## Embedding model
 
 Exact search over all vectors on a Mac, so only the models differ. Both saw the same passages, and

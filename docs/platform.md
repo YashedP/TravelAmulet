@@ -72,7 +72,7 @@ AI service after CI and new images, about seven minutes.
 
 When that is too slow for the API and the AI service, undo the last commit of `deployed`, which
 holds their files and image tags. The old images still exist. Going back is a [release](releases.md) too, so it
-takes about eight minutes; a bad version that is still being released is taken back faster by itself. Then
+takes about seven minutes; a bad version that is still being released is taken back faster by itself. Then
 revert on `main` as well, because the next merge writes `deployed` again.
 
 ```bash
@@ -217,8 +217,9 @@ It has no password, so it works only from inside the pod, which is where `kubect
   jsonpath='{.status.operationState.phase}'` does.
 - **A job that needs longer says so itself:** the commands for loading and embedding do, and
   [migrations](guides/postgresql.md) have to.
-- **The container may use 1.5 GiB, and 768 MB of it are PostgreSQL's own shared buffers.** It had 1 GiB and 384 MB, and one
-  vector index has 465 MB. Measured on 24 December 2026, three runs of the 100 development questions each, one question at
+- **The container may use 1.5 GiB, and 768 MB of it are PostgreSQL's own shared buffers,** since 24 December 2026, 16:49 UTC. It
+  had 1 GiB and 384 MB, and one vector index has 465 MB. Everything measured before that, such as the
+  [change of the embedding model](model-switch.md) an hour earlier, ran with the old values. Measured that day, three runs of the 100 development questions each, one question at
   a time:
 
   | Shared buffers | Vector search, half and 95% within | Word search | The whole search with re-ranking | Read from outside them |
@@ -226,7 +227,7 @@ It has no password, so it works only from inside the pod, which is where `kubect
   | 384 MB | 171 to 186 ms, 306 to 331 ms | 226 to 257 ms, 541 to 598 ms | 1.24 to 1.26 s, 1.64 to 1.65 s | 22% |
   | **768 MB** | 91 to 115 ms, 165 to 278 ms | 173 to 192 ms, 456 to 507 ms | 1.20 to 1.21 s, 1.52 to 1.57 s | 7% |
 
-  Both searches are clearly faster. A visitor gains 4%, because [re-ranking](search-quality.md#time) takes most of the time.
+  Both searches are clearly faster. A visitor gains 4%, which is little but more than the runs differ among themselves, because [re-ranking](search-quality.md#time) takes most of the time.
   It costs 400 MB: 1.8 GB stayed available on `amulet`, and 1.2 GB with
   [everything on it that a visitor needs](failure-drills.md#5-the-laptop-goes-away). That is why it is not more.
 
@@ -328,31 +329,36 @@ used file cache too, which the system can take back.
 | | AI service, one copy | 47 | 50 | 400 | 1,400 for two copies with models |
 | | **All of the cluster's part** | **748** | | | **3,500 to 4,100** |
 
-Kafka, the live updates, and KEDA came later: [their memory](live-updates.md#measured).
+Kafka, the live updates, and KEDA came later: [their memory](live-updates.md#measured). PostgreSQL's limit is
+[1.5 GiB now](#limits-in-the-database), and the k3s server's target [was raised](#the-control-planes-memory). The rest of this section is
+as it was on that first day.
 
 **The platform alone is not under the 2,200 MB gate.** Without the API and the
 AI service it uses about 2,690 MiB: 1,990 on `amulet` and 700 on `arch`.
 
 - **The k3s server is the reason.** Its own process holds about 1,170 MiB. The whole control plane was budgeted at 900.
 - **Counting only memory the system cannot take back,** the total is about 1,900 MiB.
-- **`amulet` is the node to watch.** About 1,900 MiB is free there. Kafka (900) and a full PostgreSQL (about 960 more) would use nearly all of it.
+- **`amulet` is the node to watch.** About 1,900 MiB was free there. Kafka (900) and a full PostgreSQL (about 960 more) would have used nearly all of it.
+  A day later, with all of it running and what moves over from a lost laptop, [1.2 GB were left](failure-drills.md#what-was-changed).
 
 ### The Control Plane's Memory
 
-The k3s server may use 700 MiB for its Go memory (`GOMEMLIMIT`, set when it was installed). That is a wish and not a
-limit: when the live data comes close, Go collects garbage all the time. On 24 December 2026, from 04:28 to
+The k3s server aims for at most 1000 MiB of Go memory (`GOMEMLIMIT`), and until 24 December 2026 it was 700. That is a wish and
+not a limit: when the live data comes close, Go collects garbage all the time. On that day, from 04:28 to
 05:14 and again from 05:57 to 06:08, it used over 1.7 of `amulet`'s 2 cores for that, and many answers took 5 seconds or
 failed. Two things had come together within a minute:
 
 - **Argo Rollouts was installed.** Each kind of a cluster comes with a schema, and the server keeps all
   of them in memory. The largest are now replaced by empty ones, in `deploy/platform/argo-rollouts`, `argocd`,
   `keda`, and `k3s`. That freed about 60 MB.
-- **A load test's port-forward broke** when a deploy replaced its pod. Since then the server has had about 9,000
-  goroutines, which is probably what it left behind. Only a restart of k3s would tell, and free them.
+- **A load test's port-forward broke** when a deploy replaced its pod. After that the server had about 9,000
+  goroutines, which is probably what it left behind.
 
-**This is contained and not solved.** The room below the limit is about 10 MB, and the server still uses half a core more
-than before. Two things would solve it, both on the machine and not in this repository: restart k3s once, and raise
-`GOMEMLIMIT` to 900 MiB, for which `amulet` has the memory.
+**Solved later that day,** on the machine and not in this repository: the target was raised to 1000 MiB, and k3s was restarted
+once. After that the server held about 740 MB and used 10 to 20% of a core. Until then the smaller schemas had only contained it, with
+about 10 MB of room. Both changes came together, so which of them did more is not known.
+
+**If it comes back,** raise the target. Do not lower it.
 
 How to see it: `kubectl top node amulet` near 2,000m while no pod is busy, and
 

@@ -5,7 +5,7 @@
 # cluster never sees a new process before the image that contains it.
 #
 # A service whose image would hold the same files as the deployed one keeps its tag. A
-# new tag starts a release of eight minutes, which a change of the docs does not need.
+# new tag starts a release of about seven minutes, which a change of the docs does not need.
 #
 #   scripts/publish-deploy.sh COMMIT
 set -eu

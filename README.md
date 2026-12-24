@@ -64,14 +64,17 @@ On the live cluster on 23 and 24 December 2026, without a language model unless 
 | [Load](docs/load-test.md), questions | **150 a minute**, 95% with places within 2.9 s | The most that was tried, for 75 seconds, with twelve repeated questions. Above about 50 some skip the re-ranker |
 | Load, page reads | **80 a second**, 95% within 90 ms | Also the most that was tried |
 | Questions [while 5,700 changed pages were embedded](docs/load-test.md#while-the-workers-are-busy) | 33 of 71 took over 3 seconds, and 7 of them showed no places | The weakest spot today |
-| [Failure tests](docs/live-updates.md#failure-tests): relay, workers, reader, filter, and Kafka killed | **No edit lost**, back within 3 to 47 seconds | Processes were killed, not machines or disks |
+| [Failure drills](docs/failure-drills.md): AI service, PostgreSQL, Kafka, Wikimedia, laptop, tunnel, and ingress taken away, one at a time | **No edit lost.** A killed process is back within seconds. With Kafka away for 16 minutes, visitors noticed nothing | Light traffic. Processes were killed. No machine lost its power and no disk failed |
+| [The laptop lost](docs/failure-drills.md#5-the-laptop-goes-away), which runs the website and the AI service | Both return on the virtual machine in **about a minute and a half** | An estimate. The drill measured 38 s, but the laptop's network stayed up. Answers then take 3.3 s instead of 1.4 (half of them), new edits wait, and nothing moves back by itself |
+| [Earlier failure tests](docs/live-updates.md#failure-tests): the pipeline's parts and Kafka killed | **No edit lost**, back within 3 to 47 seconds | Processes only, here too |
 | [40 prompt-injection attacks](docs/answering.md#attacks) | 36 succeed with the defences off, **5 with them on** | A scripted worst case: a model that obeys everything it reads. The same authors wrote the attacks and the defences |
 | [A good release](docs/releases.md#the-proofs) | Promoted by itself in about **7 minutes** | An earlier good one was taken back wrongly, which led to comparing with the old version |
 | A release made to fail 30% of requests | Taken back by itself after **2 min 18 s** (API) and 3 min (AI) | 3 of 65 page visits failed meanwhile |
 
 ## Not claimed
 
-- **High availability.** There is one Kafka broker and one database. Nothing takes over when their machine fails.
+- **High availability.** There is one Kafka broker and one database, without a backup. Nothing takes over when their machine
+  fails: the site survives the loss of the laptop, and not that of the virtual machine.
 - **Exactly-once delivery.** Messages can arrive twice. Applying one twice changes nothing.
 - **Written answers in production.** No model is connected. What was measured with a small local model is in
   [Answering](docs/answering.md#measured).

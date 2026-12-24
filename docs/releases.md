@@ -31,9 +31,10 @@ merge to main -> CI -> images -> one commit on the branch "deployed" -> Argo CD 
 | Step | Takes about |
 | --- | --- |
 | The new pod starts and is ready | 20 s |
-| 10% of the requests, judged | 3 min 40 s |
-| 50%, judged | 3 min 40 s |
+| 10% of the requests, judged | 3.5 min |
+| 50%, judged | 3.5 min |
 | 100%. The old pod stays for another 30 s | |
+| **Together** | **7 min.** [Measured](#the-proofs): 6 min 46 s and 7 min 24 s |
 
 ## How The Requests Are Shared
 

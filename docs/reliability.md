@@ -84,8 +84,8 @@ now have [a share for each process](platform.md#connections). The real traffic i
 in seconds. Without the laptop the site is back in about a minute and a half, but about two answers in three then miss the 3 seconds. That
 uses up a month's error budget for `answers` in two or three days, so its alert will speak, rightly.
 
-**The alerts came when they should, with one exception:** a full data disk would have raised none.
-[Its number is collected now](failure-drills.md#7-the-data-disk-fills), and the rule has to follow.
+**The alerts came when they should, with one exception:** a full data disk would have raised none. Since the same day
+[`DiskLow` watches that disk too](failure-drills.md#7-the-data-disk-fills), so there are still 21 alerts for causes.
 
 **Releases are the other guard.** A new version is [judged before it gets everyone](releases.md), with limits that come from
 these targets.
