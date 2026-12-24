@@ -25,8 +25,6 @@ spec:
       - ServerSideApply=true
       # Leave alone what is listed below, also while applying something else.
       - RespectIgnoreDifferences=true
-      # Remove old things only when the new ones run.
-      - PruneLast=true
     retry:
       limit: 10
       # Try the newest commit, or a fix never reaches a sync that keeps failing.
