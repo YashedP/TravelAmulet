@@ -70,9 +70,6 @@ spec:
             - configMapRef:
                 name: telemetry
           env:
-            # A failure drill: the service does not know this level and does not start.
-            - name: LOG_LEVEL
-              value: LOUD
             - name: APP_ENV
               value: production
             - name: OTEL_SERVICE_NAME
