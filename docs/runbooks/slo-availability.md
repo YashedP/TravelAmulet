@@ -35,7 +35,7 @@ order: 1
 
 ## Likely Causes
 
-- **PostgreSQL has no connection left** (`SQLSTATE 53300`). Seen in the load test at 80 requests a second: 50 connections in all, and the AI service opens a new one for each climate and advisory that a place page asks for. It passes when the traffic does.
+- **PostgreSQL has no connection left** (`SQLSTATE 53300`). Seen in the first load test, at 80 requests a second, when the AI service opened a new one for each climate and advisory. Since 24 December 2026 every process has [a share](../platform.md#connections), and an empty pool answers `503 server_busy`. So look for something that connects without a share.
 - **PostgreSQL restarted.** See [the database restarted](database-restarted.md).
 - **A new version is broken.** Compare the time of the first error with the last deploy.
 

@@ -130,7 +130,7 @@ monthly limit at OpenAI holds for everything, so set it first.
 - [ ] Each ending on the live page: a written answer; a place without claims, named below the table; "a free
       table tonight in Rome", declined with the reason; a price limit, with "Not checked" below.
 - [ ] Median and 95% of `hybrid_rerank` over the development questions are not above
-      [the last numbers](search-quality.md#time), 1.3 s and 1.7 s, one question at a time.
+      [the last numbers](search-quality.md#time), 1.2 s and 1.6 s, one question at a time.
 - [ ] Change the texts that say written answers are not live: `content/legal/privacy.md`, `content/docs/introduction.md`,
       both READMEs, and in the website `writtenAnswers` in `src/config/site.ts`.
 - [ ] **Undo:** [the one command and the merge](runbooks/launch-day.md#turn-it-off). Try the command once in the first

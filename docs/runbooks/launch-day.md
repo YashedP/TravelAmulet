@@ -88,7 +88,7 @@ One pull request, with four changes:
 | 0 | A second AI service starts, with the model. A missing name or price stops it here, and the old one stays |
 | 0.5 | A tenth of the questions go to it. **These visitors get written answers, and the others search results** |
 | 4 | Half of them |
-| 8 | All of them |
+| About 7 | All of them |
 
 - **It is judged by what it can be compared in:** errors, climates and advisories, and the time to the places *of
   answers without a text*. A written answer shows its places only after two calls of the model, so it is slower by design.
@@ -97,7 +97,7 @@ One pull request, with four changes:
 - **The checks ask for no text,** so a release costs nothing. It also means that **nothing in the release looks at a written
   answer.** A version with a key that OpenAI refuses is promoted, because visitors still get search results.
   That is what the first hour is for.
-- **In these eight minutes** the same question can come back with or without a text. That is no fault.
+- **In these seven minutes** the same question can come back with or without a text. That is no fault.
 
 ```bash
 kubectl -n travelamulet get rollout ai -w

@@ -40,7 +40,7 @@ order: 18
 
 ## Undo
 
-To get a missed page again, load a newer dump ([Search data](../search-data.md#commands)). The next edit of that page also repairs it.
+`pipeline catch-up` fetches what is missing from Wikivoyage's own lists, which go back 30 days ([Closing a gap](../live-updates.md#closing-a-gap)). For more, load a newer dump first. The next edit of that page also repairs it.
 
 ## When To Do Nothing
 

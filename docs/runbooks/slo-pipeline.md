@@ -37,7 +37,7 @@ order: 4
 
 - **Kafka or PostgreSQL is away.** Every part then waits and tries again for ever, at most a minute apart.
 - **The relay is stopped.** It measures the lag for everyone, so without it there are no numbers.
-- **Wikivoyage refuses us** (`429`, or `maxlag` while its own databases are behind). `pipeline-fetch` waits as long as it says.
+- **Wikivoyage refuses us** (`429`, or `maxlag` while its own databases are behind). `pipeline-filter` waits as long as it says.
 - **A deploy that crash-loops.** Once, new files arrived seven minutes before their images. Both come in one commit now.
 
 ## Undo

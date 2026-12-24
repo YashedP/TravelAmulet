@@ -160,9 +160,10 @@ two indexes push the passages out of memory it takes four, and the search ends a
 happened with either version active.
 
 **The limit of 1 GiB was not raised for this.** That restarts PostgreSQL, which is downtime, and downtime
-is what the drill was to avoid. With about 2 GB available on the node, 1 GB of shared buffers in a container of 1.75 GiB would hold
-two indexes, and make every ordinary search faster too. Later that day it got [768 MB](platform.md#limits-in-the-database):
-room for one index, which made searches a little faster, and not for two.
+is what the drill was to avoid. **An hour after the second switch, at 16:49 UTC, it was raised after all:** 768 MB of shared buffers in a container
+of 1.5 GiB. That holds one index and not two. [Measured](platform.md#limits-in-the-database), the vector search
+became clearly faster and the whole search 4%. Every number on this page is from before, with 384 MB. For two indexes it would take about 1 GB
+of shared buffers, which was not tried.
 
 ## Which Model
 

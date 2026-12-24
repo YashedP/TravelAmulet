@@ -8,7 +8,7 @@ order: 10
 
 **Alert:** `TravelAmuletDiskLow`
 
-**What it means.** Under 10% of a disk is free. `amulet` has two: 20 GB for the system, and 59 GB (`/srv/data`) for PostgreSQL, Kafka, and the images. **Until the rule in the monitoring stack reads `k8s_volume_available_bytes`, this alert sees only the first.** Kubernetes' own "disk pressure" cannot appear on `amulet`.
+**What it means.** Under 10% of a disk is free. `amulet` has two: 20 GB for the system, and 59 GB (`/srv/data`) for PostgreSQL, Kafka, and the images. It watches both, the second one since 24 December 2026 through `k8s_volume_available_bytes`. Kubernetes' own "disk pressure" cannot appear on `amulet`.
 
 **What the visitor sees.** Nothing yet. When it is full, PostgreSQL stops writing and Kafka stops.
 
