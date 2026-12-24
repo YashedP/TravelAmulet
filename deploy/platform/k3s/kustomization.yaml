@@ -6,4 +6,5 @@ namespace: kube-system
 resources:
   - coredns.yaml
   - traefik.yaml
+  - gateway-api.yaml
   - traefik-network-policy.yaml
