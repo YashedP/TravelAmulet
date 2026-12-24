@@ -123,8 +123,11 @@ async def make_answer(deps: Deps, question: str, spans: InMemorySpanExporter) ->
     if last.name == "done":
         mode = by_name.get("mode", by_name["start"])["mode"]
         declined = last.data["outcome"] == "no_information"
-        record["ending"] = "declined" if declined else mode
         record["decline_reason"] = last.data["decline_reason"]
+        record["ending"] = "declined" if declined else mode
+        if record["decline_reason"] == "not_supported":
+            # The places are still shown, so it is neither a refusal nor a written answer.
+            record["ending"] = "unsupported"
     record["places"] = [p["place_id"] for p in by_name.get("places", {}).get("places", [])]
     for span in spans.get_finished_spans():
         found = span.attributes or {}

@@ -217,7 +217,7 @@ func replay(answer *model.Answer, sink AnswerSink) error {
 		return clientGone(err)
 	}
 
-	if answer.Outcome == model.AnswerOutcomeAnswered {
+	if len(answer.Places) > 0 {
 		if err := sink.Send("places", answer.AnswerPlaces); err != nil {
 			return clientGone(err)
 		}
@@ -308,7 +308,7 @@ func (s *AnswerService) store(ctx context.Context, work *answerWork) {
 			AnswerVersions: versions,
 			ID:             work.answer.ID,
 			QuestionKey:    work.key,
-			Cacheable: work.answer.Mode == model.AnswerModeWritten && work.complete &&
+			Cacheable: work.answer.Mode == model.AnswerModeWritten && work.complete && !work.unsupported() &&
 				versions.Prompt != nil && versions.Model != nil && versions.Index != nil,
 			Body:      body,
 			CreatedAt: work.answer.CreatedAt,

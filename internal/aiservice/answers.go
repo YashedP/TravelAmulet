@@ -16,8 +16,8 @@ import (
 
 // docs/internal-api.md is the contract this file implements.
 const (
-	answersPath        = "/v1/answers"
-	answersVersionPath = "/v1/answers/version"
+	answersPath        = "/v2/answers"
+	answersVersionPath = "/v2/answers/version"
 	versionTimeout     = time.Second
 	// maxSilence is how long the stream may be quiet. The contract asks for a
 	// comment line at least every 10 seconds.
@@ -83,9 +83,9 @@ type AnswerVersions struct {
 
 // AnswerDone is the event "done".
 type AnswerDone struct {
-	Outcome    model.AnswerOutcome `json:"outcome"`
-	NotChecked *string             `json:"not_checked"`
-	Versions   AnswerVersions      `json:"versions"`
+	model.AnswerDone
+
+	Versions AnswerVersions `json:"versions"`
 }
 
 // AnswerFailure is the event "error".

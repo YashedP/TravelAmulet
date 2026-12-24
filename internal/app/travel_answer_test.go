@@ -103,6 +103,8 @@ func TestAskOutcomes(t *testing.T) {
 		{"unknown event", events(written, sse("surprise", `{}`)), fallback, "model_unavailable"},
 		{"quote not in the passage", events(written, sse("claim", badClaim), sse("done", doneAnswered)), fallback, "model_unavailable"},
 		{"claim about an unknown need", events(written, sse("claim", strings.Replace(claimJSON(), "food", "surf", 1))), fallback, "model_unavailable"},
+		{"too little held", events(sse("start", startWritten), places, sse("done", doneUnsupported)), "answer places done", ""},
+		{"no information after a text", events(written, sse("done", doneUnsupported)), fallback, "model_unavailable"},
 		{"written without a text", events(sse("start", startWritten), places, sse("done", doneAnswered)), "answer places mode done", "model_unavailable"},
 		{"error before places", events(sse("start", startWritten), sse("error", `{"code":"search_unavailable"}`)), "answer error", ""},
 		{"stream cut before places", events(sse("start", startWritten)), "answer error", ""},
@@ -167,6 +169,49 @@ func TestAskOutcomes(t *testing.T) {
 				t.Errorf("stored answer keeps what was dropped: %v", whole)
 			}
 		})
+	}
+}
+
+// The last event says why there is no answer, and what was not checked, with and without a model.
+func TestAskSaysWhy(t *testing.T) {
+	t.Parallel()
+
+	places := sse("places", oneLine(placesJSON()))
+	unknown := strings.Replace(doneNothing, "unknown_place", "a new reason", 1)
+	tests := []struct {
+		question, start, places, done string
+		outcome, sentence             string
+		reason                        any
+	}{
+		{"declined", startWritten, "", doneNothing, "no_information", "Nobody knows it.", "unknown_place"},
+		{"declined without a model", startNoModel, "", doneNothing, "no_information", "Nobody knows it.", "unknown_place"},
+		{"a reason of a later version", startNoModel, "", unknown, "no_information", "Nobody knows it.", nil},
+		{"too little held", startWritten, places, doneUnsupported, "no_information", "Not clearly answered.", "not_supported"},
+		{"search only", startNoModel, places, doneSearch, "answered", "Prices are not checked.", nil},
+	}
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.40")
+
+	for _, test := range tests {
+		ai.script(test.question, events(sse("start", test.start), test.places, sse("done", test.done)))
+
+		got := v.ask(api, test.question)
+
+		var whole map[string]any
+
+		v.json(api, http.MethodGet, "/v1/answers/"+got[0].data["id"].(string), "", http.StatusOK, &whole)
+
+		for from, done := range map[string]map[string]any{"stream": got[len(got)-1].data, "stored": whole} {
+			if done["outcome"] != test.outcome || done["not_checked"] != test.sentence || done["decline_reason"] != test.reason {
+				t.Errorf("%s, %s: %v, %v, %v", test.question, from, done["outcome"], done["not_checked"], done["decline_reason"])
+			}
+		}
+
+		if found := len(whole["places"].([]any)); (found > 0) != (test.places != "") {
+			t.Errorf("%s: %d places are kept", test.question, found)
+		}
 	}
 }
 
@@ -496,6 +541,17 @@ func TestTwoCopiesShareTheCache(t *testing.T) {
 		t.Fatalf("the AI service was asked %d times", asked)
 	}
 
+	// An answer from before a field of "done" existed is still good.
+	exec(t, first, `UPDATE answers SET body = (body::jsonb - 'decline_reason')::json`)
+
+	if old := other.ask(second, "warm food in february"); names(old) != names(fresh) || old[len(old)-1].data["decline_reason"] != nil {
+		t.Fatalf("an older cached answer: %v", old)
+	}
+
+	if asked := ai.asked(); asked != 1 {
+		t.Fatalf("an older cached answer was not used: the AI service was asked %d times", asked)
+	}
+
 	asksAgain := func(what string, api *instance) {
 		t.Helper()
 
@@ -549,7 +605,9 @@ func TestOnlyFullAnswersAreCached(t *testing.T) {
 	ai.script("breaks", events(writtenAnswer()[1:4]...))
 	ai.script("no version", events(append(writtenAnswer()[1:5], sse("done", doneSearch))...))
 
-	for _, text := range []string{"no model", "daily", "breaks", "no version"} {
+	ai.script("too little held", events(sse("start", startWritten), places, sse("done", doneUnsupported)))
+
+	for _, text := range []string{"no model", "daily", "breaks", "no version", "too little held"} {
 		v.ask(api, text)
 
 		if got := v.ask(api, text); got[0].data["cached"] != false {

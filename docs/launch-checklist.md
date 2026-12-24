@@ -115,7 +115,7 @@ uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-mon
 - [ ] Merge, ask one question, and find its trace in Tempo: `answer` with the ending `written`, and
       below it three spans `chat MODEL` with tokens, cost, and prompt version.
       `travelamulet_model_cost` is in Prometheus.
-- [ ] `GET /v1/answers/version` names the model, and the same question asked again comes from the
+- [ ] `GET /v2/answers/version` names the model, and the same question asked again comes from the
       Go API's cache.
 - [ ] Search the logs for a word of that question. There should be no hit.
 - [ ] The page credits Wikivoyage and Open-Meteo.

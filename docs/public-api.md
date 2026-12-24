@@ -37,6 +37,22 @@ They need PostgreSQL. With SQLite they answer `503 search_unavailable`.
 and `done`. `mode` before `done` means that the model failed and that the written text is gone.
 `error` ends the stream instead of `done`.
 
+**`done` says how it ended:**
+
+| `outcome` | `decline_reason` | `not_checked` | Places |
+| --- | --- | --- | --- |
+| `answered` | `null` | What the sources could not decide, or `null` | 1 to 5 |
+| `no_information` | Why, as a category: [the list](internal-api.md#why-there-is-no-good-information) | The same as a sentence | None |
+| `no_information` | `not_supported`: the model wrote, and too little of it was true | The same | 1 to 5, found by search and not confirmed |
+
+- **Show the sentence, and use the category** only to offer something fitting. A new category may
+  appear, and it is `null` when it is not known.
+- **A place in a written answer without any claim** has nothing said about it. Compare `places` with
+  `claims`, and show such places last or smaller.
+- **`decline_reason`, `not_checked` in search-only mode, and places with `no_information`** are new on
+  24 December 2026. Answers and trips stored before do not have the field, and a missing field means
+  `null`. They were not deleted: everything they do hold still means the same.
+
 | Reply | When |
 | --- | --- |
 | `422 validation_error`, with `fields.question` | Empty, over 400 characters, or with control characters |
@@ -44,8 +60,7 @@ and `done`. `mode` before `done` means that the model failed and that the writte
 | `503 search_unavailable` | Search does not work, and nothing was sent yet |
 | `200` with `mode: "search_only"` | No written answer: `model_unavailable`, `daily_limit`, or `visitor_limit` |
 
-**An answer without the model is not an error.** Today the AI service has no answers endpoint, so
-every answer is made from `POST /v1/search`, with the month found by its name in the question.
+**An answer without the model is not an error.** It is search results, and today every answer is.
 
 ### Limits
 
@@ -77,7 +92,7 @@ events, with `cached: true` in `answer` and the first answer's `id` and wording.
   the end. The question holds all limits, such as the month and the budget. A reworded question is
   a new one: guessing that two sentences mean the same can answer the wrong one.
 - **Only full answers:** written by the model, not interrupted, and with every climate and advisory
-  read. Search results are never cached.
+  read. Search results are never cached, and neither is `not_supported`: another try may find words that hold.
 - **A new prompt, model, or index version** makes the old answers useless at once for the index,
   and within 30 seconds for the prompt and model.
 - A cached answer counts as a question and not as a written answer.

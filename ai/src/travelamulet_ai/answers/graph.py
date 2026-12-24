@@ -436,9 +436,8 @@ async def write(state: State, context: Context, emit: "Emit", span: Span) -> Sta
     )
     enough = min(MIN_CLAIMS, len(reading.needs))
     if len(claims) < enough:
-        # The places are on the page already, so all that is left is to show them without text.
-        emit(Event("mode", Fallback().data()))
-        update: State = {"fallback": Fallback(), "late": True, "claims": []}
+        # The places are on the page already. The last event says that no text follows, and why.
+        update: State = {"refusal": "not_supported", "claims": []}
     else:
         claims = [*claims, *advisory_claims(candidates, reading)]
         order = {c.id: rank for rank, c in enumerate(candidates)}
@@ -465,15 +464,14 @@ async def finish(state: State, context: Context, emit: "Emit", span: Span) -> St
         state.get("index_version"),
     )
     outcome: Literal["answered", "no_information"] = (
-        "answered" if state.get("published") else "no_information"
+        "no_information" if refusal or not state.get("published") else "answered"
     )
     if outcome == "no_information":
         refusal = refusal or "not_in_guide"
         note = REFUSED[refusal]
     else:
         note = not_checked(reading, state["candidates"], state.get("widened", []))
-    with_claims = list(dict.fromkeys(c.place_id for c in state.get("claims", [])))
-    emit(events.done(outcome, versions, note, refusal, with_claims if with_model else None))
+    emit(events.done(outcome, versions, note, refusal))
     span.set_attribute("travelamulet.outcome", outcome)
     return {}
 

@@ -248,7 +248,11 @@ def check_contract(question: str, events: Sequence[Event]) -> None:
     ranks = [(ids.index(c["place_id"]), c["kind"] == "caution") for c in claims]
     assert ranks == sorted(ranks)
     if last.name == "done":
-        assert (last.data["outcome"] == "answered") == bool(placed)
+        answered = last.data["outcome"] == "answered"
+        assert answered == (last.data["decline_reason"] is None)
+        assert bool(placed) == (answered or last.data["decline_reason"] == "not_supported")
+        written = [e for e in events if e.name in ("start", "mode")][-1].data["mode"] == "written"
+        assert any(e.name in ("lead", "claim") for e in events) == (answered and written)
 
 
 async def test_a_written_answer(kit: Kit) -> None:
@@ -382,11 +386,15 @@ async def test_a_model_that_fails_midway_leaves_the_search_results(
     assert events[-1].data["versions"]["prompt_version"] is None
 
 
-async def test_too_few_true_claims_leave_the_search_results(kit: Kit) -> None:
+async def test_too_few_true_claims_are_no_good_information(kit: Kit) -> None:
     lies = {"claims": [WRITE["claims"][3], WRITE["claims"][0]]}  # One of two is true.
     events = await ask(kit.deps(FakeWorld(), [READ, SELECT, lies]))
 
-    assert names(events) == "start places mode done"
+    assert names(events) == "start places done"
+    done = events[-1].data
+    assert (done["outcome"], done["decline_reason"]) == ("no_information", "not_supported")
+    assert "do not clearly answer" in done["not_checked"]
+    assert done["versions"]["prompt_version"]
 
 
 @pytest.mark.parametrize(

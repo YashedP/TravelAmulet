@@ -430,6 +430,11 @@ components:
           uniqueItems: false
         created_at:
           type: string
+        decline_reason:
+          $ref: '#/components/schemas/model.DeclineReason'
+          description: |-
+            DeclineReason is null when there is an answer, and when nobody said why there is none.
+            Answers stored before 24 December 2026 do not have it.
         id:
           type: string
         lead:
@@ -447,6 +452,9 @@ components:
           type: array
           uniqueItems: false
         not_checked:
+          description: |-
+            NotChecked is a sentence for the visitor: what the sources could not decide,
+            or, with no_information, why there is no answer.
           type: string
         outcome:
           $ref: '#/components/schemas/model.AnswerOutcome'
@@ -609,6 +617,26 @@ components:
         name:
           type: string
       type: object
+    model.DeclineReason:
+      enum:
+      - live_information
+      - personal_advice
+      - not_travel
+      - impossible
+      - unknown_place
+      - limits_not_met
+      - not_in_guide
+      - not_supported
+      type: string
+      x-enum-varnames:
+      - DeclineReasonLiveInformation
+      - DeclineReasonPersonalAdvice
+      - DeclineReasonNotTravel
+      - DeclineReasonImpossible
+      - DeclineReasonUnknownPlace
+      - DeclineReasonLimitsNotMet
+      - DeclineReasonNotInGuide
+      - DeclineReasonNotSupported
     model.DocHeading:
       properties:
         id:

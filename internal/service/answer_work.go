@@ -333,22 +333,47 @@ func (w *answerWork) done(ctx context.Context, done *aiservice.AnswerDone) error
 			return broken("a written answer has no text")
 		}
 	case done.Outcome == model.AnswerOutcomeNoInformation && !w.placesSent:
+	case done.Outcome == model.AnswerOutcomeNoInformation && w.writing() && len(w.answer.Lead)+len(w.answer.Claims) == 0:
+		// Too little of what the model wrote held. The places stay: search found them.
 	default:
 		return broken("done does not fit the events before it")
 	}
 
 	w.versions = model.AnswerVersions(done.Versions)
 
-	return w.finish(ctx, model.AnswerDone{Outcome: done.Outcome, NotChecked: done.NotChecked})
+	return w.finish(ctx, model.AnswerDone{
+		Outcome:       done.Outcome,
+		NotChecked:    done.NotChecked,
+		DeclineReason: declineReason(ctx, done),
+	})
+}
+
+// declineReason drops a reason that this version does not know. The sentence beside it still says why.
+func declineReason(ctx context.Context, done *aiservice.AnswerDone) *model.DeclineReason {
+	if done.Outcome != model.AnswerOutcomeNoInformation || done.DeclineReason == nil {
+		return nil
+	}
+
+	switch *done.DeclineReason {
+	case model.DeclineReasonLiveInformation, model.DeclineReasonPersonalAdvice, model.DeclineReasonNotTravel,
+		model.DeclineReasonImpossible, model.DeclineReasonUnknownPlace, model.DeclineReasonLimitsNotMet,
+		model.DeclineReasonNotInGuide, model.DeclineReasonNotSupported:
+		return done.DeclineReason
+	default:
+		slog.WarnContext(ctx, "ai service declined for a reason that is not in the contract")
+
+		return nil
+	}
+}
+
+// unsupported reports places without an answer. The next try may find better words, so it is not cached.
+func (w *answerWork) unsupported() bool {
+	return w.placesSent && w.answer.Outcome == model.AnswerOutcomeNoInformation
 }
 
 // finish stores the answer and then sends the last event, so that a visitor who
 // saves the trip at once finds it.
 func (w *answerWork) finish(ctx context.Context, done model.AnswerDone) error {
-	if w.answer.Mode != model.AnswerModeWritten {
-		done.NotChecked = nil
-	}
-
 	w.answer.AnswerDone = done
 	w.service.store(ctx, w)
 

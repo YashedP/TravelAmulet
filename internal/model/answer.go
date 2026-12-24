@@ -33,6 +33,24 @@ const (
 	AnswerOutcomeNoInformation AnswerOutcome = "no_information"
 )
 
+// DeclineReason says why there is no good information.
+type DeclineReason string
+
+const (
+	// DeclineReasonLiveInformation needs prices, free places, or queues of today.
+	DeclineReasonLiveInformation DeclineReason = "live_information"
+	// DeclineReasonPersonalAdvice depends on one person's medical or legal situation.
+	DeclineReasonPersonalAdvice DeclineReason = "personal_advice"
+	DeclineReasonNotTravel      DeclineReason = "not_travel"
+	// DeclineReasonImpossible is a question that contradicts itself.
+	DeclineReasonImpossible   DeclineReason = "impossible"
+	DeclineReasonUnknownPlace DeclineReason = "unknown_place"
+	DeclineReasonLimitsNotMet DeclineReason = "limits_not_met"
+	DeclineReasonNotInGuide   DeclineReason = "not_in_guide"
+	// DeclineReasonNotSupported comes after places: too little that was written about them held.
+	DeclineReasonNotSupported DeclineReason = "not_supported"
+)
+
 // NeedKind says what fills a need's column.
 type NeedKind string
 
@@ -139,8 +157,13 @@ type AnswerModeChange struct {
 
 // AnswerDone is the last event of an answer.
 type AnswerDone struct {
-	Outcome    AnswerOutcome `json:"outcome"`
-	NotChecked *string       `json:"not_checked"`
+	Outcome AnswerOutcome `json:"outcome"`
+	// NotChecked is a sentence for the visitor: what the sources could not decide,
+	// or, with no_information, why there is no answer.
+	NotChecked *string `json:"not_checked"`
+	// DeclineReason is null when there is an answer, and when nobody said why there is none.
+	// Answers stored before 24 December 2026 do not have it.
+	DeclineReason *DeclineReason `json:"decline_reason"`
 }
 
 // AnswerFailure is the last event of a stream that ended with an error.

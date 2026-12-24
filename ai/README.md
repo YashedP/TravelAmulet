@@ -11,8 +11,8 @@ how it runs until launch, an answer is the best places and their passages.
 | `GET /readyz` | Readiness: the models are loaded, the database answers, and its active index was made with the loaded model |
 | `GET /v1/hello` | The service's name and version |
 | `GET /v1/places/{id}/climate`, `/advisory` | A place's typical weather, and the US travel advisory for its country: [`docs/tools.md`](../docs/tools.md) |
-| `POST /v1/answers` | A question answered as a stream of events: [`docs/internal-api.md`](../docs/internal-api.md) is the contract, [`docs/answering.md`](../docs/answering.md) the explanation |
-| `GET /v1/answers/version` | The prompts and the model that would write the next answer |
+| `POST /v2/answers` | A question answered as a stream of events: [`docs/internal-api.md`](../docs/internal-api.md) is the contract, [`docs/answering.md`](../docs/answering.md) the explanation |
+| `GET /v2/answers/version` | The prompts and the model that would write the next answer |
 | `POST /v1/search` | Places for a question, with the passages that support each |
 
 ```bash
@@ -81,7 +81,7 @@ uv run python -I -m travelamulet_ai.embed activate 1
 ## Answers
 
 ```bash
-curl -sN localhost:8000/v1/answers -H 'Content-Type: application/json' \
+curl -sN localhost:8000/v2/answers -H 'Content-Type: application/json' \
   -d '{"question": "Christmas markets in December, but not in Germany"}'
 ```
 

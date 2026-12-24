@@ -12,8 +12,8 @@ Python side: every way an answer can end or break is a case there.
 
 | Endpoint | State | Described in |
 | --- | --- | --- |
-| `POST /v1/answers` | Running, in `ai/src/travelamulet_ai/answers/` | This page, and [Answering](answering.md) for how |
-| `GET /v1/answers/version` | Running | This page |
+| `POST /v2/answers` | Running, in `ai/src/travelamulet_ai/answers/` | This page, and [Answering](answering.md) for how |
+| `GET /v2/answers/version` | Running | This page |
 | `POST /v1/search` | Running | `ai/src/travelamulet_ai/search/api.py` |
 | `GET /v1/places/{id}/climate`, `/advisory` | Running | [Tools](tools.md#over-http) |
 
@@ -21,7 +21,16 @@ Python side: every way an answer can end or break is a case there.
 search results with the reason `model_unavailable`. Adding the endpoints needs no change in Go.
 
 **Versions.** The path holds the version. New fields may be added at any time: both sides ignore
-fields they do not know. A new event, or another meaning of a field, needs `/v2/answers`.
+fields they do not know. A new event, or another meaning of a field, needs the next number,
+such as `/v3/answers`.
+
+| Version | What changed |
+| --- | --- |
+| 1, gone | |
+| 2, 24 December 2026 | `no_information` may come after `places`. `done.decline_reason` is part of the contract. `not_checked` is also sent in search-only mode, and says why with `no_information` |
+
+Only one version runs. While a deploy has replaced one side and not the other, the path is missing,
+and the Go API shows search results as in the row above.
 
 ## Who Does What
 
@@ -34,7 +43,7 @@ fields they do not know. A new event, or another meaning of a field, needs `/v2/
 
 So **do not send climates or advisories**. Go reads them when `places` arrives.
 
-## `POST /v1/answers`
+## `POST /v2/answers`
 
 ```json
 {"question": "Somewhere warm in February with good climbing", "write": true}
@@ -195,11 +204,22 @@ If writing fails **before** `places`, send `places` first, then `mode`, then `do
 
 | Field | Rule |
 | --- | --- |
-| `outcome` | `answered` after `places`. `no_information` when no passage was good enough; then there is no `places` event |
-| `not_checked` | A sentence about what the sources cannot answer, or `null` |
+| `outcome` | `answered` after `places`. `no_information` when no passage was good enough: without `places`, or, in a written answer, after `places` when too little of what the model wrote passed the check. Then there is no `lead` or `claim` |
+| `decline_reason` | With `no_information`, one of the [reasons](#why-there-is-no-good-information). Otherwise `null` |
+| `not_checked` | A sentence for the visitor, in both modes. With `answered`, what the sources could not decide, or `null`. With `no_information`, why |
 | `versions` | What made the answer. `prompt_version` and `model` are `null` in search-only mode. **All three are needed for the answer to be cached** |
 
-A written answer needs at least one `lead` or `claim`. Without any, send `mode` before `done`.
+An `answered` written answer needs at least one `lead` or `claim`. When the model wrote and too little
+of it is true, end with `no_information`. When it could not write, send `mode` before `done`.
+
+### Why There Is No Good Information
+
+`live_information`, `personal_advice`, `not_travel`, `impossible`, `unknown_place`, `limits_not_met`,
+`not_in_guide`, and `not_supported`. The last is the only one after `places`. Go passes a reason that it
+does not know on as `null`; the sentence in `not_checked` still says why.
+
+**Places without a claim are not listed.** Whoever holds the claims can see which places have none, also
+in answers that were stored before anybody asked.
 
 ### `error`
 
@@ -229,6 +249,7 @@ A written answer needs at least one `lead` or `claim`. Without any, send `mode` 
 | Visitor's own number used up (`write: false`) | `start` search_only `null`, `places`, `done` answered |
 | Model fails midway | `start` written, `places`, `lead`..., `mode` `model_unavailable`, `done` answered |
 | No good information | `start` in either mode, `done` no_information |
+| Too little of the text is true | `start` written, `places`, `done` no_information, `not_supported` |
 | Search fails after the start | `start`, `error` |
 
 ## What Go Does When The Contract Is Broken
@@ -243,7 +264,7 @@ A broken contract is a bug, so Go logs it as an error. The visitor gets what is 
 
 Such an answer is never cached.
 
-## `GET /v1/answers/version`
+## `GET /v2/answers/version`
 
 What would write the next answer. It must be fast and must not touch the model or the database.
 

@@ -1,4 +1,4 @@
-"""POST /v1/answers and GET /v1/answers/version. docs/internal-api.md is the contract."""
+"""POST /v2/answers and GET /v2/answers/version. docs/internal-api.md is the contract."""
 
 import asyncio
 import logging
@@ -123,7 +123,7 @@ async def encode(
 def answers_router(model_name: str | None) -> APIRouter:
     router = APIRouter()
 
-    @router.post("/v1/answers", response_model=None)
+    @router.post("/v2/answers", response_model=None)
     async def answers(body: AnswerRequest, request: Request) -> StreamingResponse | JSONResponse:
         """Answer a question as a stream of events."""
         engine: SearchEngine | None = request.app.state.search
@@ -144,7 +144,7 @@ def answers_router(model_name: str | None) -> APIRouter:
             headers={"cache-control": "no-store", "x-accel-buffering": "no"},
         )
 
-    @router.get("/v1/answers/version")
+    @router.get("/v2/answers/version")
     async def version() -> AnswerVersions:
         """What would write the next answer. The Go API reads the active index itself."""
         return AnswerVersions(
