@@ -37,9 +37,20 @@ binary that loads named zones needs the same import.
 1. A merge to `main` runs `ci.yml`.
 2. When it passes, `images.yml` builds both images for `linux/amd64` and pushes
    them to GHCR, tagged with the full commit SHA.
-3. The same workflow writes that SHA into `deploy/overlays/home/kustomization.yaml`
-   and commits it to `main` with `[skip ci]`.
-4. Argo CD applies `deploy/overlays/home` to the cluster.
+3. The same workflow then runs `scripts/publish-deploy.sh`: it copies `deploy/` of that
+   commit to the branch `deployed`, with the SHA as the tag of both images, in one commit.
+4. Argo CD applies `deploy/overlays/home` of the branch `deployed` to the cluster.
+
+**Why a branch of its own.** Argo CD used to follow `main`, where a merge's files arrived about
+seven minutes before its images. A new process then started from an old image that did not know its
+command, and crashed until the images came. Now files and images arrive in one commit.
+
+- **Never commit to `deployed` by hand**, except to [undo](../platform.md#undo) something quickly.
+  The next merge to `main` replaces everything in it.
+- **A change to `deploy/overlays/home` or `deploy/base` also waits** for CI and the images, about
+  seven minutes. The other folders in `deploy/` reach the cluster within a minute, from `main`,
+  because their images are not built here.
+- **The tags in `main` mean nothing** and stay zeros.
 
 | Service | Image | Port | Liveness | Readiness |
 | --- | --- | --- | --- | --- |

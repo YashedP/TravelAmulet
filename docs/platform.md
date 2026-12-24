@@ -7,7 +7,8 @@ order: 33
 # The platform
 
 Two k3s nodes run everything. Argo CD keeps them equal to the `deploy/` folder
-on `main`; nobody deploys by hand.
+in Git; nobody deploys by hand. The API and the AI service come from the branch `deployed`,
+everything else from `main`.
 
 | Node | Label `travelamulet.dev/role` | What goes there |
 | --- | --- | --- |
@@ -41,9 +42,9 @@ then the services, and the public door last.
 1. A merge changes `main`. Argo CD reads the repository about once a minute and
    applies what changed under `deploy/`. A file removed from Git is removed from
    the cluster.
-2. When code changed, GitHub Actions also builds new images and commits their
-   tag to `deploy/overlays/home`, which Argo CD picks up the same way. See
-   [Deployment](guides/deployment.md#from-a-merge-to-the-cluster).
+2. The API and the AI service (`deploy/overlays/home`) take the way through the branch
+   `deployed`: GitHub Actions tests the commit, builds its images, and only then writes files and
+   image tags there. See [Deployment](guides/deployment.md#from-a-merge-to-the-cluster).
 3. A change made with `kubectl` to something in Git is put back within seconds.
 
 ```bash
@@ -62,8 +63,18 @@ kubectl -n argocd annotate application travelamulet argocd.argoproj.io/refresh=n
 
 ## Undo
 
-Revert the commit on `main`. Argo CD then restores the earlier state, images
-included, because the image tag is part of the files.
+Revert the commit on `main`. The platform's parts are back within a minute, and the API and the
+AI service after CI and new images, about seven minutes.
+
+When that is too slow for the API and the AI service, undo the last commit of `deployed`, which
+holds their files and image tags. The old images still exist, so it takes a minute. Then
+revert on `main` as well, because the next merge writes `deployed` again.
+
+```bash
+git fetch origin deployed && git worktree add --detach /tmp/undo origin/deployed
+git -C /tmp/undo revert --no-edit HEAD && git -C /tmp/undo push origin HEAD:deployed
+git worktree remove /tmp/undo
+```
 
 - **Do not use Argo CD's own rollback:** automatic sync is on, so it would move forward again.
 - **The database is not covered.** A migration that ran stays, and there is no backup of the data yet.

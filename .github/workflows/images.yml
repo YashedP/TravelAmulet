@@ -1,14 +1,15 @@
 name: Images
 
 # Runs after CI has passed for a push to main, so only tested commits are
-# published and deployed. Argo CD then follows the tag this workflow commits.
+# published and deployed. Argo CD follows the branch `deployed`, which only this
+# workflow writes, after the images exist.
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
     branches: [main]
 
-# One run at a time and never cut short: each one ends with a commit to main.
+# One run at a time and never cut short: each one ends with a commit to `deployed`.
 concurrency:
   group: images
   cancel-in-progress: false
@@ -67,47 +68,21 @@ jobs:
           cache-to: type=gha,scope=${{ matrix.service }},mode=max
 
   deploy:
-    name: Write the new tag into deploy/
+    name: Move the branch deployed
     needs: publish
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      # The tip of main, not the tested commit: the tag is committed on top of it.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
-      - name: Commit the image tag
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+      # Argo CD follows that branch and not main, so files that need a new image
+      # reach the cluster together with it.
+      - name: Write the files and the image tags
         run: |
-          file=deploy/overlays/home/kustomization.yaml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-
-          # main can move while this runs, so start again from its tip if the push is refused.
-          for attempt in 1 2 3; do
-            git fetch --quiet origin main
-            git reset --quiet --hard origin/main
-            sed -i -E "s/^( *newTag: ).*/\1\"${SHA}\"/" "$file"
-
-            if [ "$(grep -c "newTag: \"${SHA}\"" "$file")" -ne 2 ]; then
-              echo "::error::expected two image tags in $file"
-              exit 1
-            fi
-
-            if git diff --quiet; then
-              echo "The tag is already ${SHA}."
-              exit 0
-            fi
-
-            git commit --quiet -m "deploy: use images ${SHA} [skip ci]" -- "$file"
-
-            if git push --quiet origin HEAD:main; then
-              exit 0
-            fi
-
-            echo "push attempt ${attempt} was refused"
-          done
-
-          echo "::error::could not push the new image tag"
-          exit 1
+          scripts/publish-deploy.sh "$SHA"

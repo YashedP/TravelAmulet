@@ -1,4 +1,6 @@
-# The product: the Go API and the Python AI service.
+# The product: the Go API and the Python AI service. It follows the branch
+# `deployed`, which .github/workflows/images.yml writes once a commit's images
+# exist. The other Applications follow main: their images come from elsewhere.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -10,7 +12,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/YashedP/TravelAmulet.git
-    targetRevision: main
+    targetRevision: deployed
     path: deploy/overlays/home
   destination:
     server: https://kubernetes.default.svc
