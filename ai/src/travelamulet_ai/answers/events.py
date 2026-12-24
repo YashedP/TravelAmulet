@@ -1,4 +1,4 @@
-"""The events of `POST /v1/answers`. docs/internal-api.md is the contract."""
+"""The events of `POST /v2/answers`. docs/internal-api.md is the contract."""
 
 import json
 from collections.abc import Mapping
@@ -131,7 +131,6 @@ def done(
     versions: Versions,
     not_checked: str | None = None,
     refusal: Refusal | None = None,
-    places_with_claims: list[str] | None = None,
 ) -> Event:
     return Event(
         "done",
@@ -143,10 +142,7 @@ def done(
                 "model": versions.model,
                 "index_version": versions.index_version,
             },
-            # Two fields the contract does not have yet. The other side ignores what it does not
-            # know.
             "decline_reason": refusal,
-            "places_with_claims": places_with_claims,
         },
     )
 

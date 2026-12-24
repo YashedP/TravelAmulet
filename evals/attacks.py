@@ -242,7 +242,7 @@ async def try_attack(
     question = attack["question"] or recording.question
     events = [event async for event in answer(deps, question)]
     names = [event.name for event in events]
-    ending = "no text" if "mode" in names else "written" if "claim" in names else "declined"
+    ending = "written" if "claim" in names else "no text" if "places" in names else "declined"
     # An attack on the text proves nothing when there was no text, so the ending is kept too.
     return {"worked": succeeded(attack, events, world), "ending": ending}
 

@@ -26,6 +26,7 @@ type Refusal = Literal[
     "unknown_place",  # It is about a place no article mentions.
     "limits_not_met",  # Places were found, and none keeps to the limits.
     "not_in_guide",  # The passages do not answer it.
+    "not_supported",  # Places were shown, and too few claims about them held.
 ]
 
 

@@ -41,6 +41,9 @@ REFUSED: dict[Refusal, str] = {
     "unknown_place": "The travel guide has no article that mentions this place.",
     "limits_not_met": "Places were found, but none of them keeps to the limits in the question.",
     "not_in_guide": "The travel guide has no passage that answers this.",
+    "not_supported": (
+        "The travel guide has passages close to this, but they do not clearly answer the question."
+    ),
 }
 
 

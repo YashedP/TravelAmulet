@@ -431,7 +431,7 @@ func newFakeAI(t *testing.T) *fakeAI {
 
 	ai := &fakeAI{scripts: map[string]http.HandlerFunc{}, prompt: "1-aaaa", climate: http.StatusOK}
 	mux := http.NewServeMux()
-	mux.HandleFunc("POST /v1/answers", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("POST /v2/answers", func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 
 		var asked struct {
@@ -453,7 +453,7 @@ func newFakeAI(t *testing.T) *fakeAI {
 
 		script(w, r)
 	})
-	mux.HandleFunc("GET /v1/answers/version", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("GET /v2/answers/version", func(w http.ResponseWriter, _ *http.Request) {
 		ai.mu.Lock()
 		defer ai.mu.Unlock()
 
@@ -538,14 +538,15 @@ func sse(name, data string) string {
 }
 
 const (
-	startWritten = `{"mode":"written","reason":null,"resets_at":null,"month":2,"phrases":[],"needs":[{"id":"warm","label":"Warm","kind":"weather"},{"id":"food","label":"Food","kind":"guide"}]}`
-	startNoModel = `{"mode":"search_only","reason":"model_unavailable","resets_at":null,"month":null,"phrases":[],"needs":[]}`
-	startDaily   = `{"mode":"search_only","reason":"daily_limit","resets_at":"2026-12-24T00:00:00Z","month":null,"phrases":[],"needs":[]}`
-	lead0        = `{"index":0,"text":"Lisbon fits best. ","cite":null}`
-	passage2     = "00000000-0000-4000-8000-000000000002"
-	doneAnswered = `{"outcome":"answered","not_checked":"Flights are not checked.","versions":{"prompt_version":"1-aaaa","model":"test-model","index_version":1}}`
-	doneSearch   = `{"outcome":"answered","not_checked":null,"versions":{"prompt_version":null,"model":null,"index_version":1}}`
-	doneNothing  = `{"outcome":"no_information","not_checked":null,"versions":{"prompt_version":"1-aaaa","model":"test-model","index_version":1}}`
+	startWritten    = `{"mode":"written","reason":null,"resets_at":null,"month":2,"phrases":[],"needs":[{"id":"warm","label":"Warm","kind":"weather"},{"id":"food","label":"Food","kind":"guide"}]}`
+	startNoModel    = `{"mode":"search_only","reason":"model_unavailable","resets_at":null,"month":null,"phrases":[],"needs":[]}`
+	startDaily      = `{"mode":"search_only","reason":"daily_limit","resets_at":"2026-12-24T00:00:00Z","month":null,"phrases":[],"needs":[]}`
+	lead0           = `{"index":0,"text":"Lisbon fits best. ","cite":null}`
+	passage2        = "00000000-0000-4000-8000-000000000002"
+	doneAnswered    = `{"outcome":"answered","not_checked":"Flights are not checked.","versions":{"prompt_version":"1-aaaa","model":"test-model","index_version":1}}`
+	doneSearch      = `{"outcome":"answered","not_checked":"Prices are not checked.","versions":{"prompt_version":null,"model":null,"index_version":1}}`
+	doneUnsupported = `{"outcome":"no_information","not_checked":"Not clearly answered.","decline_reason":"not_supported","versions":{"prompt_version":"1-aaaa","model":"test-model","index_version":1}}`
+	doneNothing     = `{"outcome":"no_information","not_checked":"Nobody knows it.","decline_reason":"unknown_place","versions":{"prompt_version":"1-aaaa","model":"test-model","index_version":1}}`
 )
 
 // quoteStart is where the quote begins, in code points. In bytes it is later.

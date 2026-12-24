@@ -31,7 +31,8 @@ question
  publish -- `places`: the page is useful from here on
    |
  write ---- a model fills the table. No tools
-   |  \---- failed, or too few claims are true ------------------> search results
+   |  \---- failed -----------------------------------------------> search results
+   |  \---- too few claims are true ------------------------------> no good information, below the places
  finish --- lead, claims, `done`                                   written answer
 ```
 
@@ -124,21 +125,20 @@ hidden characters, and phrases that sound like orders. Losing those is cheap.
 | Ending | When | The page |
 | --- | --- | --- |
 | **Written answer** | | A paragraph, and a table of places against needs with a source for every claim |
-| **Search results** | No model, no budget, a failure on the way, or too few claims that hold | Up to five places with their passages, climate, and advisory. The sentence closest to the question is marked |
-| **No good information** | The question is not for a travel guide, contradicts itself, names an unknown place, or no passage answers it | One sentence that says which |
+| **Search results** | No model, no budget, or a failure on the way | Up to five places with their passages, climate, and advisory. The sentence closest to the question is marked |
+| **No good information** | The question is not for a travel guide, contradicts itself, names an unknown place, no passage answers it, or too few claims hold | One sentence that says which. In the last case the places that search found stay below it |
 | **An error** | Search itself fails | "Could not be loaded", with a retry |
 
 `done.decline_reason` says which of these it was: `live_information`, `personal_advice`,
-`not_travel`, `impossible`, `unknown_place`, `limits_not_met`, or `not_in_guide`. The sentences for
-the visitor are in `writing.py`. No model writes them.
+`not_travel`, `impossible`, `unknown_place`, `limits_not_met`, `not_in_guide`, or `not_supported`. The
+sentences for the visitor are in `writing.py`. No model writes them.
 
 **Without a model** only the form of a question can end it, such as "a free table tonight", and an
 invented place. Everything else gets search results: no score separates the questions that have an
 answer ([Search quality](search-quality.md#questions-without-a-good-answer)).
 
-Two fields of `done` are not in the contract yet: `decline_reason`, and `places_with_claims`, the
-places that a claim is about. The Go API ignores them. A place without any claim that held stays on
-the page, because the places are sent before the text is written.
+A place without any claim that held stays on the page, because the places are sent before the text is
+written. The website shows it last and smaller.
 
 ## Measured
 
@@ -165,7 +165,8 @@ the page, because the places are sent before the text is written.
 
 Before the rule for doubts was added, 3 of the 84 were declined wrongly. Those three and one
 unanswerable question were asked again. All other replies are from the first run, checked by the
-code as it is now.
+code as it was then. **Too few claims still ended as search results** in this run, so its 18 of 84 hold
+both failures and what now ends as `not_supported`.
 
 **Why claims were dropped:** not about the quote 24, quote not in the passage 15, a name that is not
 in the quote 8, a number 4, a passage of another place 3, too short a quote 2. In one run a prompt
@@ -275,7 +276,7 @@ last days, by an account without other edits, could wait before it is used.
 ## Following One Answer
 
 ```text
-POST /v1/answers
+POST /v2/answers
 └─ answer                     ending, model, prompt and index version, number of places
    ├─ answer read
    │  └─ chat MODEL           tokens, cost, time to the first text
