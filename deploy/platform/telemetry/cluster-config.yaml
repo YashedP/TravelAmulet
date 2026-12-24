@@ -1,0 +1,117 @@
+# What only the cluster knows: is a node ready, does a pod answer, how often
+# did a container restart and why, does Argo CD agree with Git, is the tunnel
+# connected. The agents cannot say it: each sees its own node, and a node that
+# is gone says nothing.
+#
+# One copy, because two would report everything twice.
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  k8s_cluster:
+    auth_type: serviceAccount
+    collection_interval: 30s
+    node_conditions_to_report: [Ready, MemoryPressure, DiskPressure]
+    allocatable_types_to_report: [memory]
+    resource_attributes:
+      # "OOMKilled" when the last end was a memory kill.
+      k8s.container.status.last_terminated_reason:
+        enabled: true
+
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: argocd
+          scrape_interval: 30s
+          static_configs:
+            - targets: [argocd-metrics.argocd:8082]
+          metric_relabel_configs:
+            - source_labels: [__name__]
+              regex: argocd_app_info|argocd_app_sync_total
+              action: keep
+            # The same for every Application, or of no use on a graph.
+            - regex: repo|dest_server|dest_namespace|hydrator_status|autosync_enabled|project|dry_run
+              action: labeldrop
+        - job_name: cloudflared
+          scrape_interval: 30s
+          static_configs:
+            - targets: [cloudflared-metrics:2000]
+          metric_relabel_configs:
+            - source_labels: [__name__]
+              regex: cloudflared_tunnel_(ha_connections|request_errors|total_requests|response_by_code)
+              action: keep
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+
+  # Prometheus makes labels only from a few resource attributes, so the names
+  # go to the data points, as in the agents' transform/kubelet.
+  transform/cluster:
+    error_mode: ignore
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(attributes["k8s.namespace.name"], resource.attributes["k8s.namespace.name"]) where resource.attributes["k8s.namespace.name"] != nil
+          - set(attributes["k8s.pod.name"], resource.attributes["k8s.pod.name"]) where resource.attributes["k8s.pod.name"] != nil
+          - set(attributes["k8s.container.name"], resource.attributes["k8s.container.name"]) where resource.attributes["k8s.container.name"] != nil
+          - set(attributes["k8s.deployment.name"], resource.attributes["k8s.deployment.name"]) where resource.attributes["k8s.deployment.name"] != nil
+          - set(attributes["k8s.statefulset.name"], resource.attributes["k8s.statefulset.name"]) where resource.attributes["k8s.statefulset.name"] != nil
+          - set(attributes["k8s.daemonset.name"], resource.attributes["k8s.daemonset.name"]) where resource.attributes["k8s.daemonset.name"] != nil
+          - set(attributes["last_end"], resource.attributes["k8s.container.status.last_terminated_reason"]) where resource.attributes["k8s.container.status.last_terminated_reason"] != nil
+      - context: resource
+        statements:
+          # The node a thing runs on. What runs nowhere in particular, such as
+          # a Deployment, belongs to the node with the control plane.
+          - set(attributes["host"], attributes["k8s.node.name"]) where attributes["k8s.node.name"] != nil
+          - set(attributes["host"], "amulet") where attributes["host"] == nil
+          - keep_keys(attributes, ["host"])
+          - set(attributes["service.name"], "k8s-cluster")
+
+  # Finished jobs and replica sets are most of the objects and tell nothing.
+  filter/cluster:
+    error_mode: ignore
+    metrics:
+      metric:
+        - not IsMatch(name, "^k8s\\.(node\\.(condition|allocatable)_.*|container\\.(restarts|ready)|deployment\\.(desired|available)|statefulset\\.(desired_pods|ready_pods)|daemonset\\.(desired_scheduled_nodes|ready_nodes))$")
+
+  resource/host:
+    attributes:
+      - key: host
+        value: amulet
+        action: upsert
+
+exporters:
+  otlp_grpc/gateway:
+    endpoint: ${env:OTLP_GATEWAY_ENDPOINT}
+    tls:
+      insecure: true # the two sides talk over a private encrypted network
+    compression: gzip
+    retry_on_failure:
+      enabled: true
+      max_interval: 30s
+      # Old states are worth little. The alert about missing data covers a gap.
+      max_elapsed_time: 5m
+    sending_queue:
+      enabled: true
+      queue_size: 200
+
+service:
+  extensions: [health_check]
+  pipelines:
+    metrics/cluster:
+      receivers: [k8s_cluster]
+      processors: [memory_limiter, filter/cluster, transform/cluster]
+      exporters: [otlp_grpc/gateway]
+    metrics/scraped:
+      receivers: [prometheus]
+      processors: [memory_limiter, resource/host]
+      exporters: [otlp_grpc/gateway]
+  telemetry:
+    logs:
+      level: info
+      encoding: json

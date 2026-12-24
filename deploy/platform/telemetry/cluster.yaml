@@ -1,0 +1,111 @@
+# The state of the whole cluster, once. See cluster-config.yaml.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: otel-cluster
+---
+# Read only, and no Secrets or ConfigMaps.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: travelamulet-otel-cluster
+rules:
+  - apiGroups: [""]
+    resources: [namespaces, nodes, pods, replicationcontrollers, resourcequotas, services, persistentvolumes, persistentvolumeclaims]
+    verbs: [get, list, watch]
+  - apiGroups: [apps]
+    resources: [daemonsets, deployments, replicasets, statefulsets]
+    verbs: [get, list, watch]
+  - apiGroups: [batch]
+    resources: [jobs, cronjobs]
+    verbs: [get, list, watch]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: travelamulet-otel-cluster
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: travelamulet-otel-cluster
+subjects:
+  - kind: ServiceAccount
+    name: otel-cluster
+    namespace: platform
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-cluster
+  labels:
+    app.kubernetes.io/name: otel-cluster
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: otel-cluster
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: otel-cluster
+    spec:
+      serviceAccountName: otel-cluster
+      enableServiceLinks: false
+      # Beside the control plane, so that it can still say that the laptop is gone.
+      nodeSelector:
+        travelamulet.dev/role: stateful
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: otel-cluster
+          image: otel/opentelemetry-collector-contrib:0.167.0
+          args: [--config=/etc/otelcol/cluster-config.yaml]
+          env:
+            - name: OTLP_GATEWAY_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: otel-gateway
+                  key: endpoint
+            - name: GOMEMLIMIT
+              value: 110MiB
+          ports:
+            - name: health
+              containerPort: 13133
+          readinessProbe:
+            httpGet:
+              path: /
+              port: health
+          livenessProbe:
+            httpGet:
+              path: /
+              port: health
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 70Mi
+            limits:
+              memory: 150Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/otelcol
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: otel-cluster

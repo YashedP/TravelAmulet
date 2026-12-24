@@ -6,3 +6,4 @@ namespace: platform
 resources:
   - token.sealed.yaml
   - deployment.yaml
+  - metrics-service.yaml
