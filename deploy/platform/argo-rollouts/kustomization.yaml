@@ -7,6 +7,15 @@ resources:
   - namespace.yaml
   - https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/install.yaml
 patches:
+  # The five kinds come with 38,000 lines of schema, because each repeats the whole of
+  # a pod. The control plane keeps them in memory several times. On 24 December 2026
+  # that took it to its limit, and it spent 1.7 cores on nothing but collecting
+  # garbage. The controller checks a Rollout itself and says InvalidSpec.
+  - target: {kind: CustomResourceDefinition}
+    patch: |
+      - op: replace
+        path: /spec/versions/0/schema
+        value: {openAPIV3Schema: {type: object, x-kubernetes-preserve-unknown-fields: true}}
   - target: {kind: Deployment, name: argo-rollouts}
     patch: |
       - op: add
