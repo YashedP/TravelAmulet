@@ -60,7 +60,9 @@ spec:
               cpu: 50m
               memory: 350Mi
             limits:
-              memory: 600Mi
+              # 369 MiB with one model, about 200 more while an index version
+              # of a second model is filled too.
+              memory: 800Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

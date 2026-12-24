@@ -34,7 +34,7 @@ images:
   - name: ghcr.io/yashedp/travelamulet-api
     newTag: "b195fc927300e244b478380d4a6e44a6d96f8d0c"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "b195fc927300e244b478380d4a6e44a6d96f8d0c"
+    newTag: "ac42f5762f7c81f2061f249abd7cb58614f2c758"
 
 # Old values stay: during a release, and after one that was taken back, the old
 # version's pods need them to start. A few hundred bytes each.
