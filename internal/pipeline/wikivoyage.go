@@ -95,8 +95,12 @@ type wikiReply struct {
 		Code string `json:"code"`
 		Info string `json:"info"`
 	} `json:"error"`
-	Query struct {
-		Pages []struct {
+	// Continue holds what to add to the request for the next part of a list.
+	Continue map[string]string `json:"continue"`
+	Query    struct {
+		RecentChanges []listedEdit `json:"recentchanges"`
+		LogEvents     []listedLog  `json:"logevents"`
+		Pages         []struct {
 			PageID    int64  `json:"pageid"`
 			Namespace int32  `json:"ns"`
 			Title     string `json:"title"`

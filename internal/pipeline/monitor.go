@@ -119,6 +119,29 @@ func (m *Monitor) Measure(ctx context.Context) (Backlog, error) {
 	return backlog, nil
 }
 
+// FetchSettles waits until few page changes wait for Wikivoyage.
+func (m *Monitor) FetchSettles(ctx context.Context) error {
+	const (
+		few   = 5
+		pause = 3 * time.Second
+	)
+
+	for {
+		count, err := m.lag(ctx, events.GroupFetch, events.TopicPageChanges)
+		if err != nil {
+			return err
+		}
+
+		if count <= few {
+			return nil
+		}
+
+		if !sleep(ctx, pause) {
+			return fmt.Errorf("wait for Wikivoyage: %w", ctx.Err())
+		}
+	}
+}
+
 func (m *Monitor) register() {
 	report := func(read func(Backlog, observer)) func(observer) {
 		return func(observe observer) {

@@ -23,6 +23,7 @@ from travelamulet_ai.models import folder_of
 from travelamulet_ai.settings import Settings
 from travelamulet_ai.telemetry import build_telemetry
 from travelamulet_ai.updates.apply import Applied, apply_page
+from travelamulet_ai.updates.deliveries import Deliveries
 from travelamulet_ai.updates.outbox import WORKER_GROUP
 from travelamulet_ai.updates.worker import Worker
 
@@ -120,10 +121,12 @@ def main() -> None:
     producer = Producer(kafka | {"enable.idempotence": True}, logger=logger)
 
     models = Models(settings.models_dir, settings.model_threads)
+    deliveries = Deliveries(settings.database_url)
     worker = Worker(
         consumer,
         producer,
         Pages(settings.database_url, models).apply,
+        deliveries,
         telemetry.tracer_provider.get_tracer("travelamulet_ai"),
         telemetry.meter_provider.get_meter("travelamulet_ai"),
     )
@@ -134,6 +137,7 @@ def main() -> None:
     try:
         worker.run()
     finally:
+        deliveries.close()
         telemetry.shutdown()
 
 

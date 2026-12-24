@@ -200,6 +200,88 @@ func runReembed(ctx context.Context, env environment, args []string) error {
 	return nil
 }
 
+// runCatchUp closes a gap in the live updates.
+func runCatchUp(ctx context.Context, env environment, args []string) error {
+	flags := flag.NewFlagSet("catch-up", flag.ContinueOnError)
+	from := flags.String("from", "", "start of the period, such as 2026-12-01T00:00:00Z")
+	to := flags.String("to", "", "end of the period; now when it is left out")
+	list := flags.Bool("list", false, "print each page")
+	apply := flags.Bool("apply", false, "fetch the pages")
+
+	if err := flags.Parse(args); err != nil {
+		return fmt.Errorf("read options: %w", err)
+	}
+
+	start, err := time.Parse(time.RFC3339, *from)
+	if err != nil {
+		return fmt.Errorf("read --from: %w", err)
+	}
+
+	end := time.Now()
+	if *to != "" {
+		if end, err = time.Parse(time.RFC3339, *to); err != nil {
+			return fmt.Errorf("read --to: %w", err)
+		}
+	}
+
+	database, err := openDatabase(ctx, env, "article_sources")
+	if err != nil {
+		return err
+	}
+	defer closeDatabase(database)
+
+	plan, err := pipeline.PlanCatchUp(ctx, pipeline.NewWikivoyage(pipeline.WikivoyageAPI), database, start, end)
+	if err != nil {
+		return err //nolint:wrapcheck // Says what failed.
+	}
+
+	printCatchUp(&plan, *list)
+
+	if !*apply {
+		_, _ = fmt.Fprintln(os.Stdout, "Nothing was sent. Add --apply to fetch them, about one a second.")
+
+		return nil
+	}
+
+	kafka, err := openKafka(ctx, env)
+	if err != nil {
+		return err
+	}
+	defer kafka.Close()
+
+	monitor := pipeline.NewMonitor(database, kadm.NewClient(kafka))
+	started := time.Now()
+	progress := func(sent int) {
+		_, _ = fmt.Fprintf(os.Stdout, "%d sent after %s\n", sent, time.Since(started).Round(time.Second))
+	}
+
+	return pipeline.CatchUp(ctx, kafka, &plan, monitor.FetchSettles, progress) //nolint:wrapcheck // Says what failed.
+}
+
+func printCatchUp(plan *pipeline.CatchUpPlan, list bool) {
+	unknown := 0
+
+	for _, page := range plan.Pages {
+		if !page.Known {
+			unknown++
+		}
+
+		if list {
+			_, _ = fmt.Fprintf(os.Stdout, "page %d, revision %d, known %t: %s\n", page.ID, page.Revision, page.Known, page.Title)
+		}
+	}
+
+	if list {
+		for _, change := range plan.Events {
+			_, _ = fmt.Fprintf(os.Stdout, "%s: %s %s\n", change.GetKind(), change.GetTitle(), change.GetNewTitle())
+		}
+	}
+
+	_, _ = fmt.Fprintf(os.Stdout, "%d edits of %d pages. %d pages are here already, and %d are not, %d of these are new to us.\n",
+		plan.Edits, plan.Current+len(plan.Pages), plan.Current, len(plan.Pages), unknown)
+	_, _ = fmt.Fprintf(os.Stdout, "%d moves, deletions, and restores.\n", len(plan.Events))
+}
+
 // together runs both until one fails or ctx ends, and then stops the other.
 func together(ctx context.Context, first, second func(context.Context) error) error {
 	ctx, cancel := context.WithCancel(ctx)

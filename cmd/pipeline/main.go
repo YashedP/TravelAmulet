@@ -34,6 +34,7 @@ func commands() []command {
 		{"lag", "print what waits at each step", runLag},
 		{"dead-letters", "list the messages that failed, or with --replay send them again", runDeadLetters},
 		{"reembed", "ask the workers for pages again; prints the plan unless --apply is given", runReembed},
+		{"catch-up", "fetch what changed on Wikivoyage in a period; prints the plan unless --apply is given", runCatchUp},
 		{"topics", "create the Kafka topics and correct their settings", runTopics},
 	}
 }

@@ -292,9 +292,13 @@ topic of their own.
   behind it goes on.
 - **Everything else** (Wikivoyage, PostgreSQL, or Kafka is away) is tried for ever, at most a minute
   apart. Setting these messages aside would only move them all to another topic.
-- **Not covered:** a page that kills the worker's process, for example by using up its memory. The
-  attempts are counted in memory, so it would be tried for ever, and its partition would stand still.
-  MediaWiki's limit of 2 MB for a page makes this unlikely. The lag would show it.
+- **A page that kills the worker's process,** for example by using up its memory. No code of ours runs then,
+  so the count is outside the process: before it touches a page, the worker adds one in the table
+  `message_deliveries`, and it deletes the row when the page is done. The fourth worker that gets a
+  message sets it aside without touching the page, about two minutes after the first died. A worker that
+  is told to stop takes its count back. A row older than a day counts as none. Restarts for other
+  reasons rarely hit the same message three times; if they do, the replay brings it back.
+- **Only the worker counts this way.** The Go processes do too little with a page to die from it.
 
 ### Failure Tests
 
@@ -311,6 +315,7 @@ Done on the cluster on 23 December 2026, with the real feed running. "Killed" me
 | **Reader and filter killed** | 0 | 0: the two seconds were enough to save the exact place | 5 seconds |
 | **An edit delivered twice at every step,** and an edit older than the stored one | - | No passage, vector, or text changed. The older edit was added to the list of changes | - |
 | **A page that always fails,** made with a trigger in the database | 0 | - | Set aside after 9 seconds and three attempts. The next request in its partition was handled. After the trigger was gone, the replay worked |
+| **A page that kills the worker's process,** in a test with a real broker and database: each worker ended itself with `SIGKILL` on that page | 0 | The page was begun 3 times | The fourth worker set the page aside and handled the next one |
 | **PostgreSQL ran out of memory and was killed.** Not planned: a query of the tester joined every passage into one text | 0 | - | Accepting connections after 1 second. An edit of that moment was searchable after 119 seconds instead of about 10. Now [only the query would fail](platform.md#limits-in-the-database) |
 
 "Lost 0" for Kafka and the reader comes from Wikimedia's own offsets: 118,556 in a row were in
@@ -340,10 +345,36 @@ kubectl -n travelamulet exec deploy/pipeline-relay -- ./pipeline dead-letters --
 
 Each dead letter is replayed once: the consumer group `dead-letter-replay` remembers the place.
 
-**After an outage longer than the feed remembers** (a week at least), or to close the gap between a
-dump and the first day of the live updates, load a newer dump: [Search data](search-data.md#commands).
-A dump never overwrites a page that has a later revision. It does bring back a page that was deleted
-after the dump was made.
+### Closing A Gap
+
+The feed remembers a week at least, so the reader catches up by itself after a shorter outage. For a
+longer one, and for the time between a dump and the first live update, Wikivoyage's own lists say what
+changed. They go back 30 days. For more, load a newer dump first: [Search data](search-data.md#commands).
+
+```bash
+POD="kubectl -n travelamulet exec deploy/pipeline-relay --"
+$POD ./pipeline catch-up --from 2026-12-01T00:00:00Z            # counts. --list names each page
+$POD ./pipeline catch-up --from 2026-12-01T00:00:00Z --apply    # fetches them, about one a second
+$POD ./pipeline catch-up --from 2026-12-01T00:00:00Z            # again: what is still missing?
+```
+
+1. **Choose `--from`** some hours before the gap. For a dump that is the date in its name. Too early
+   costs nothing: a page that is here at the listed revision or a newer one is left out.
+2. **It reads three lists:** edits and new pages of articles, moves, and deletions with restores.
+   Many edits of one page become one request.
+3. **It hands each page to `pipeline filter`** through `wikivoyage.page-changes`, like an edit. So the page
+   is fetched at its current revision, split again, and only passages that changed go through the model.
+   New, moved, deleted, and restored pages take the same way as in [the live updates](#from-an-edit-to-a-request).
+4. **Live edits go on meanwhile.** Only 20 pages are handed over at a time, so an edit waits at most
+   about half a minute behind them.
+5. **When it breaks off,** run it again. It leaves out what is done.
+
+- **Redirects and disambiguation pages stay "new to us"** in the count, until their text was fetched
+  once. They never become places.
+- **These changes are not in the list of recent changes** that visitors see, and not in the metrics of
+  delay: they are not new, and three weeks are no delay of the pipeline.
+- **A dump never overwrites** a page that has a later revision. It does bring back a page that was
+  deleted after the dump was made. A catch-up from the dump's date removes it again.
 
 | To | Do |
 | --- | --- |
