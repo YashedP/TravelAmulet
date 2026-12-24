@@ -8,9 +8,9 @@ resources:
   # The commit of the tag v3.6.7: a tag can be moved, a commit cannot.
   - https://raw.githubusercontent.com/argoproj/argo-cd/803c55c4f03d8800ec228b9c24dd302c23df2ec1/manifests/install.yaml
 patches:
-  # A kind that nothing here uses, with the largest schema of all: it is left out, because the
-  # control plane holds every schema in its memory. See ../argo-rollouts.
-  - target: {kind: CustomResourceDefinition, name: applicationsets.argoproj.io}
+  # Two kinds with very large schemas, which the control plane holds in its memory. One
+  # is not used here, and Argo CD checks the other itself. See ../argo-rollouts.
+  - target: {kind: CustomResourceDefinition, name: "application(set)?s.argoproj.io"}
     patch: |
       - op: replace
         path: /spec/versions/0/schema
