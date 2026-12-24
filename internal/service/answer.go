@@ -380,7 +380,7 @@ func (s *AnswerService) store(ctx context.Context, work *answerWork) {
 			AnswerVersions: versions,
 			ID:             work.answer.ID,
 			QuestionKey:    work.key,
-			Cacheable: work.answer.Mode == model.AnswerModeWritten && work.complete && !work.answer.Partial && !work.unsupported() &&
+			Cacheable: work.answer.Mode == model.AnswerModeWritten && work.complete && !work.unsupported() &&
 				versions.Prompt != nil && versions.Model != nil && versions.Index != nil,
 			Body:      body,
 			CreatedAt: work.answer.CreatedAt,

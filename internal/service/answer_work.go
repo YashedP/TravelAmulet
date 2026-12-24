@@ -52,7 +52,7 @@ type answerWork struct {
 	placesSent bool
 	// usedModel stays true when the model failed later.
 	usedModel bool
-	// complete is false when a climate or an advisory was missing for now.
+	// complete is false when a climate, an advisory, or a part of the search was missing for now.
 	complete bool
 }
 
@@ -367,6 +367,8 @@ func (w *answerWork) done(ctx context.Context, done *aiservice.AnswerDone) error
 
 	w.versions = model.AnswerVersions(done.Versions)
 
+	partial := slices.Contains(done.LeftOut, "words") || slices.Contains(done.LeftOut, "vectors")
+	w.complete = w.complete && !partial
 	reason := declineReason(ctx, done)
 
 	return w.finish(ctx, model.AnswerDone{
@@ -374,7 +376,7 @@ func (w *answerWork) done(ctx context.Context, done *aiservice.AnswerDone) error
 		NotChecked:        done.NotChecked,
 		DeclineReason:     reason,
 		SuggestedQuestion: w.suggestion(reason, done.SuggestedQuestion),
-		Partial:           slices.Contains(done.LeftOut, "words") || slices.Contains(done.LeftOut, "vectors"),
+		Partial:           partial,
 	})
 }
 
