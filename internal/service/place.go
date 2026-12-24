@@ -178,7 +178,12 @@ func (s *PlaceService) Changes(ctx context.Context, cursor string, limit int) (*
 		return nil, fmt.Errorf("find changes: %w", err)
 	}
 
-	page := &model.ChangeListResponse{Items: []model.Change{}}
+	since, err := s.places.ChangesCompleteSince(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("find start of changes: %w", err)
+	}
+
+	page := &model.ChangeListResponse{Items: []model.Change{}, CompleteSince: since}
 
 	if len(rows) > limit {
 		rows = rows[:limit]

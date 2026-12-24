@@ -166,8 +166,14 @@ explains how it gets here.
   text: **show it as text and never as HTML, and never give it to a model.**
 - **The article's name and page address** are today's, also for a change before a rename.
 - **Deleted articles** and pages that are not articles are left out.
-- Changes are kept for 90 days. At the start, the list was filled with the 500 newest articles of the
-  full load of December 2026, for which `bytes`, `section`, and `note` are `null`.
+- Changes are kept for 90 days.
+- **`complete_since`** is from when on every edit is listed: the first one that came from the live feed,
+  on 23 December 2026. What is older is a selection. The list was filled with the 500 newest articles
+  of the full load at the start, for which `bytes`, `section`, and `note` are `null`, and the edits of
+  1 to 23 December were [caught up](live-updates.md#closing-a-gap) without being listed. After 90 days it
+  is the oldest edit that is kept. It is `null` while there is no live edit.
+- **It does not know of a later hole.** After an outage of over a week, a catch-up brings the articles up to
+  date and lists none of their edits. Then this field promises too much for that time.
 
 ## Trips
 

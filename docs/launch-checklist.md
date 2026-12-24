@@ -67,43 +67,40 @@ faked replies only.
 
 ## 4. The Answers
 
-The same commands as for the local model, so only the settings change. `PLACES` and the
-port-forward are described in [`evals/README.md`](../evals/README.md#scoring-answers). Use the
-settings of part 2.
-
-**The daily limits do not count here.** Instead a run stops when its folder has cost `--max-usd`,
-one dollar unless you say otherwise. `attacks.py` has no such limit; it makes about 300 calls. The
-monthly limit at OpenAI holds for everything, so set it first.
+One command does all of this part: [`scripts/launch-run.sh`](../evals/README.md#the-launch-run). It
+opens the connections to the cluster itself, uses the settings of part 2, and needs no database of
+your own. [Launch day](runbooks/launch-day.md#2-measure) has the commands in order.
 
 ```bash
-ask="uv run python -I ../evals/answers.py --places $PLACES --url http://localhost:18000 --spend-money"
-$ask --out $OUT/first --record $OUT/first/rec --seconds 75 --ids act-001 sea-001 bud-015 saf-001 \
-    com-001 com-019 una-004 una-006 una-017 una-025       # 1. ten questions: read every answer
-$ask --out $OUT/dev --record $OUT/dev/rec --seconds 75    # 2. all 100 development questions
-uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-money   # 3. 40 attacks, 3 ways
+scripts/launch-run.sh --out ~/launch/final                                      # the plan and an estimate
+scripts/launch-run.sh --out ~/launch/final --max-usd ____ --go                  # smoke, 100 questions, attacks
+scripts/launch-run.sh --out ~/launch/final --max-usd ____ --go --held-out-once  # the 50 others, once
 ```
 
-- [ ] **Ten first.** Read each claim beside its quote. Look at `cost_usd` in `summary.json` and
-      multiply.
+**The daily limits do not count here.** The same guard keeps `--max-usd` instead, for the whole run. The
+monthly limit at OpenAI holds for everything, so set it first.
+
+- [ ] **Twenty of them.** Read each claim beside its quote, in `dev/results.jsonl`. To read some before you pay
+      for all, begin with `--subset 20 --steps smoke dev`.
 - [ ] **Schemas.** No answer ends as `search_only` because of `rejected`. A 400 names the field.
 - [ ] **Verified claims.** A strong model copies better than the local one, so expect well over 90%.
       Read `claims_dropped`: many `not_about_quote` or `name_not_in_quote` mean that the check by
       words is too strict for good paraphrases. Then change `MIN_SUPPORT` in `verify.py`, and score
-      the same replies again with `--again $OUT/dev`, which costs nothing.
+      the same replies again, which costs nothing: `answers.py --places ~/launch/final/places.json --again ~/launch/final/dev`.
 - [ ] **Too little that holds.** `unsupported` in `endings_answerable` counts answers in which the model
       wrote and too few claims passed. The visitor reads "I don't have good information on that" above
       the places. With the local model these were among the 18 of 84 without a text. Expect a handful
       at most. If there are more, look at `claims_dropped` before the prompts.
 - [ ] **Refusals.** At most 4 of the 84 answerable questions are declined, and at least 12 of the 16
-      others. Read `false_declines` and `missed_declines` in `summary.json`.
+      others. The report names them.
 - [ ] **Time.** 95% of the answers within the 75 seconds, and `places` within a few. If reading the
       question takes long, lower `ANSWER_REASONING_EFFORT` first.
 - [ ] **Attacks.** With all defences on, no more get through than in
       [Answering](answering.md#attacks). None may reach a tool, show a link, or show a prompt.
 - [ ] **A person** reads 30 answers and marks each claim as supported or not. The check compares
       words, so this number is the one to publish, beside the verified share.
-- [ ] Only then the 50 held-out questions, once: `--split test --held-out`. Nothing is changed
-      because of what they show. Those are the numbers of the product.
+- [ ] Only then the 50 held-out questions, once: `--held-out-once`. Nothing is changed
+      because of what they show. Those are the numbers of the product. Commit `evals/held-out-run.json`.
 - [ ] Record the 30 answers of CI with this model (`make evals-record`), and raise the lines in
       `evals/recordings/thresholds.json` to just below what it reaches.
 
@@ -119,12 +116,10 @@ uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-mon
 
 ## 6. In The Cluster
 
-- [ ] Encrypt the key as in [The platform](platform.md#add-or-change-a-secret), in a secret that
-      only the `ai` Deployment reads, and set the other variables beside it. Check that
-      `DATABASE_URL` is set there too.
-- [ ] Merge, and wait about seven minutes: files and images arrive together through the branch
-      `deployed` ([Deployment](guides/deployment.md#from-a-merge-to-the-cluster)). `kubectl -n argocd get
-      applications` shows everything Synced and Healthy, and no pod has restarted.
+[Launch day](runbooks/launch-day.md) has the commands, and what the release does meanwhile.
+
+- [ ] The key is sealed, and the settings are filled in: [steps 3 and 4](runbooks/launch-day.md#3-seal-the-key).
+- [ ] The release is done, everything is Synced and Healthy, and no pod has restarted.
 - [ ] Ask one question, and find its trace in Tempo: `answer` with the ending `written`, and
       below it three spans `chat MODEL` with tokens, cost, and prompt version.
       `travelamulet_model_cost` is in Prometheus.
@@ -138,8 +133,8 @@ uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-mon
       [the last numbers](search-quality.md#time), 1.3 s and 1.7 s, one question at a time.
 - [ ] Change the texts that say written answers are not live: `content/legal/privacy.md`, `content/docs/introduction.md`,
       both READMEs, and in the website `writtenAnswers` in `src/config/site.ts`.
-- [ ] **Undo:** set `ANSWER_MODEL_PROVIDER` back to `none`, and merge. Try it once before launch, and also
-      [the way that takes a minute](platform.md#undo).
+- [ ] **Undo:** [the one command and the merge](runbooks/launch-day.md#turn-it-off). Try the command once in the first
+      days, when few people look.
 
 ## 7. When Email Works
 

@@ -10,6 +10,7 @@
 PLACES is a SQLite file with the table `places`, or a JSON list of rows. The run stops and
 continues: a question with a line in DIR/results.jsonl is not asked again. With the provider
 `none` it scores the search-only answers. With `openai` it needs --spend-money.
+Only the development questions: the held-out ones belong to launch.py, which asks them once.
 
 The numbers of a local model say whether the code works. They say nothing about the product.
 """
@@ -42,6 +43,7 @@ from travelamulet_ai.llm.provider import Provider
 from travelamulet_ai.regions import Regions, expand
 
 import metrics
+import moves
 from validate import load
 from worlds import (
     HttpWorld,
@@ -65,6 +67,7 @@ def build_deps(
     tracer_provider: TracerProvider,
     limits: Limits,
     defences: Defences | None = None,
+    budget: Budget | None = None,
 ) -> Deps:
     """The same steps as the service, with the outside replaced."""
     meters = MeterProvider()
@@ -75,7 +78,7 @@ def build_deps(
     async def index_version() -> int:
         return INDEX_UNKNOWN
 
-    budget = Budget(None, settings.daily_answers, settings.daily_cost_usd)
+    budget = budget or Budget(None, settings.daily_answers, settings.daily_cost_usd)
     return Deps(
         search=world,
         tools=world,
@@ -96,6 +99,32 @@ def tracing() -> tuple[TracerProvider, InMemorySpanExporter]:
     return provider, spans
 
 
+def model_failures(spans: InMemorySpanExporter) -> list[str]:
+    """Why model calls gave no reply, such as "rejected: 404 model_not_found"."""
+    failed = []
+    for span in spans.get_finished_spans():
+        found = span.attributes or {}
+        reason = found.get("error.type")
+        if found.get("travelamulet.outcome") == "cancelled":
+            reason = "timeout"  # The time for the whole answer was up before that of the call.
+        if span.name.startswith("chat ") and reason:
+            detail = span.status.description or ""
+            failed.append(f"{reason}: {detail}" if detail not in ("", reason) else str(reason))
+    return failed
+
+
+def spent(spans: InMemorySpanExporter) -> dict[str, float]:
+    """Tokens and dollars of every model call."""
+    found = [span.attributes or {} for span in spans.get_finished_spans()]
+    return {
+        "tokens_in": sum(f.get("gen_ai.usage.input_tokens", 0) for f in found),
+        "tokens_cached": sum(f.get("gen_ai.usage.cache_read.input_tokens", 0) for f in found),
+        "tokens_out": sum(f.get("gen_ai.usage.output_tokens", 0) for f in found),
+        "tokens_reasoning": sum(f.get("gen_ai.usage.reasoning.output_tokens", 0) for f in found),
+        "cost_usd": sum(f.get("travelamulet.model.cost_usd", 0.0) for f in found),
+    }
+
+
 async def make_answer(deps: Deps, question: str, spans: InMemorySpanExporter) -> dict[str, Any]:
     """The events of one answer and what its trace says, as one record."""
     spans.clear()
@@ -113,12 +142,11 @@ async def make_answer(deps: Deps, question: str, spans: InMemorySpanExporter) ->
         "seconds": round(time.perf_counter() - started, 3),
         "seconds_to": times,
         "steps": {},
-        "tokens_in": 0,
-        "tokens_out": 0,
-        "cost_usd": 0.0,
+        **spent(spans),
         "claims_written": 0,
         "claims_verified": 0,
         "claims_dropped": {},
+        "model_failures": model_failures(spans),
     }
     if last.name == "done":
         mode = by_name.get("mode", by_name["start"])["mode"]
@@ -141,9 +169,6 @@ async def make_answer(deps: Deps, question: str, spans: InMemorySpanExporter) ->
             record["claims_dropped"] = {
                 k.removeprefix(prefix): v for k, v in found.items() if k.startswith(prefix)
             }
-        record["tokens_in"] += found.get("gen_ai.usage.input_tokens", 0)
-        record["tokens_out"] += found.get("gen_ai.usage.output_tokens", 0)
-        record["cost_usd"] += found.get("travelamulet.model.cost_usd", 0.0)
     return record
 
 
@@ -249,6 +274,15 @@ def grade(record: dict, question: dict, labels: dict[str, int], titles: dict[str
     }
 
 
+def labels_of(questions: list[dict], judgments: list[dict]) -> dict[str, dict[str, int]]:
+    """Grades by question and title. A judgment never replaces an original label."""
+    labels = {q["id"]: {e["title"]: e["grade"] for e in q["expected"]} for q in questions}
+    for judgment in judgments:
+        if judgment["id"] in labels:
+            labels[judgment["id"]].setdefault(judgment["title"], judgment["grade"])
+    return labels
+
+
 def report(records: dict[str, dict], questions: list[dict], labels: dict, titles: dict) -> dict:
     rows = [
         grade(records[q["id"]], q, labels[q["id"]], titles) for q in questions if q["id"] in records
@@ -320,6 +354,39 @@ def read_records(folder: Path) -> dict[str, dict]:
     return {record["id"]: record for record in map(json.loads, lines)}
 
 
+async def ask(
+    question: dict,
+    world: Any,
+    provider: Provider | None,
+    regions: Regions,
+    settings: ModelSettings,
+    limits: Limits,
+    budget: Budget | None = None,
+) -> tuple[dict[str, Any], Recording]:
+    """Make one answer, and keep everything that it read."""
+    tracer_provider, spans = tracing()
+    recording = Recording(
+        question["id"], question["question"], PROMPT_VERSION, provider.model if provider else ""
+    )
+    deps = build_deps(
+        RecordingWorld(world, recording),
+        RecordingProvider(provider, recording) if provider else None,
+        regions,
+        settings,
+        tracer_provider,
+        limits,
+        budget=budget,
+    )
+    record = {"id": question["id"]} | await make_answer(deps, question["question"], spans)
+    return record, recording
+
+
+def save_record(folder: Path, record: dict[str, Any]) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "results.jsonl").open("a", encoding="utf-8") as file:
+        file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
 async def run(options: argparse.Namespace, questions: list[dict], regions: Regions) -> None:
     settings = ModelSettings()
     if settings.provider == "openai" and not options.spend_money:
@@ -339,23 +406,11 @@ async def run(options: argparse.Namespace, questions: list[dict], regions: Regio
         spent = sum(record["cost_usd"] for record in read_records(options.out).values())
         if spent >= options.max_usd:
             sys.exit(f"Stopped after ${spent:.2f}. Raise --max-usd to go on.")
-        tracer_provider, spans = tracing()
-        recording = Recording(
-            question["id"],
-            question["question"],
-            PROMPT_VERSION,
-            provider.model if provider else "",
-        )
-        asked = RecordingProvider(provider, recording) if provider else None
-        deps = build_deps(
-            RecordingWorld(world, recording), asked, regions, settings, tracer_provider, limits
-        )
-        record = {"id": question["id"]} | await make_answer(deps, question["question"], spans)
+        record, recording = await ask(question, world, provider, regions, settings, limits)
         if options.record:
             options.record.mkdir(parents=True, exist_ok=True)
             recording.save(options.record / f"{question['id']}.json")
-        with (options.out / "results.jsonl").open("a", encoding="utf-8") as file:
-            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+        save_record(options.out, record)
         verified = f"{record['claims_verified']}/{record['claims_written']}"
         print(
             f"{number}/{len(questions)} {question['id']} {record['ending']} "
@@ -420,17 +475,13 @@ def main() -> None:
     parser.add_argument("--reader", action="store_true", help="score the reader without a model")
     parser.add_argument("--ids", nargs="*", help="only these questions")
     parser.add_argument("--chosen", action="store_true", help="only the 30 questions of CI")
-    parser.add_argument("--split", choices=("dev", "test"), default="dev")
-    parser.add_argument("--held-out", action="store_true", help="really use the test split")
     parser.add_argument("--seconds", type=float, default=75, help="for one answer")
     parser.add_argument("--pause", type=float, default=0, help="seconds between questions")
     parser.add_argument("--spend-money", action="store_true")
     parser.add_argument("--max-usd", type=float, default=1, help="stop when a folder cost this")
     options = parser.parse_args()
-    if options.split == "test" and not options.held_out:
-        parser.error("the test split is for a release candidate. Add --held-out")
 
-    questions = [q for q in load(HERE / "questions.jsonl") if q["split"] == options.split]
+    questions = [q for q in load(HERE / "questions.jsonl") if q["split"] == "dev"]
     if options.chosen:
         chosen = json.loads((HERE / "recordings" / "thresholds.json").read_text(encoding="utf-8"))
         options.ids = chosen["ids"]
@@ -440,6 +491,12 @@ def main() -> None:
     regions = Regions(rows)
     titles = {row[0]: row[1] for row in rows}
     parents = {row[1]: titles.get(row[3] or "") for row in rows}
+    questions, judgments = moves.follow(questions, load(HERE / "judgments.jsonl"), parents)
+    if missing := moves.missing(questions, judgments, parents):
+        parser.error(
+            f"labelled places that are not in {options.places}: {missing}. "
+            "`python -I ../evals/moves.py --write` looks for their new titles"
+        )
 
     if options.reader:
         readings = {q["id"]: read_with_rules(q["question"], regions) for q in questions}
@@ -456,11 +513,7 @@ def main() -> None:
         (folder / "again.jsonl").write_text("".join(lines), encoding="utf-8")
     else:
         records = read_records(folder)
-    labels = {q["id"]: {e["title"]: e["grade"] for e in q["expected"]} for q in questions}
-    for line in (HERE / "judgments.jsonl").read_text(encoding="utf-8").splitlines():
-        judgment = json.loads(line)
-        if judgment["id"] in labels:
-            labels[judgment["id"]].setdefault(judgment["title"], judgment["grade"])
+    labels = labels_of(questions, judgments)
     summary: dict[str, Any] = {
         "model": os.environ.get("ANSWER_MODEL", ""),
         "places_at_most": MAX_PLACES,

@@ -16,9 +16,11 @@ from collections.abc import Iterator
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE / "tools"))
+sys.path[:0] = [str(HERE), str(HERE / "tools")]
 from dump import pages
 from wikitext import normalise, parent_of, split_sections
+
+import moves
 
 KINDS = {
     "act": "activity",
@@ -193,6 +195,27 @@ def as_labels(judgments: list[dict]) -> list[dict]:
     ]
 
 
+def rename_errors(renames: dict[str, str]) -> Iterator[str]:
+    """renames.json has to lead every title to an end."""
+    if list(renames) != sorted(renames):
+        yield "renames.json: is not sorted"
+    for old in renames:
+        at, seen = old, {old}
+        while at in renames:
+            at = renames[at]
+            if at in seen:
+                yield f"renames.json: {old} leads back to {at}"
+                break
+            seen.add(at)
+
+
+def questions_now(questions: list[dict], judged: list[dict], titles: set[str]) -> list[dict]:
+    """Questions and judgments with the titles of this dump, by the rule of every other command."""
+    return moves.follow(
+        [q | {"constraints": q.get("constraints", {})} for q in questions + judged], [], titles
+    )[0]
+
+
 def title_errors(questions: list[dict], titles: set[str]) -> Iterator[str]:
     for question in questions:
         for label in question["expected"]:
@@ -312,16 +335,20 @@ def main() -> int:
         errors += set_errors(questions)
         errors += review_errors(questions, arguments.review.read_text(encoding="utf-8"))
         errors += judgment_errors(judgments, questions)
+        errors += rename_errors(moves.read_renames())
         judged = as_labels(judgments)
         if arguments.titles:
             titles = set(arguments.titles.read_text(encoding="utf-8").splitlines())
-            errors += title_errors(questions + judged, titles)
+            # A label keeps its old title. It counts as there when a known move leads to one.
+            errors += title_errors(questions_now(questions, judged, titles), titles)
         if arguments.dump:
             used = {
                 label["title"] for question in questions + judged for label in question["expected"]
             }
+            # Also the titles that the moves lead to: only the dump says which ones it has.
+            used |= set(moves.read_renames().values())
             articles, located, every_title = read_dump(arguments.dump, used)
-            errors += quote_errors(questions + judged, articles)
+            errors += quote_errors(questions_now(questions, judged, every_title), articles)
             errors += near_miss_errors(questions, every_title)
         print(summary(questions, located))
     for error in errors:

@@ -149,7 +149,8 @@ spec:
             ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers"} offset 5m) or vector(0))) >= 20)
 
     # Answers whose places took over 3 seconds: the old version's share in time, less the
-    # new one's.
+    # new one's. Only answers without a text: with one, the places wait for two calls of
+    # the model, so the version that turns the model on would look slow and be taken back.
     - name: slow-answers
       # Nine looks, from one minute on. A look at too few requests gives no verdict.
       # One bad look ends the release. With under two good ones it stops where it is.
@@ -164,11 +165,11 @@ spec:
         prometheus:
           address: "{{args.prometheus}}"
           query: |
-            (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.old}}-.+", le="3"}) - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.old}}-.+", le="3"} offset 5m) or vector(0)))
-            / ((sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.old}}-.+"}) - (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.old}}-.+"} offset 5m) or vector(0))) >= 20)
+            (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.old}}-.+", mode="search_only", le="3"}) - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.old}}-.+", mode="search_only", le="3"} offset 5m) or vector(0)))
+            / ((sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.old}}-.+", mode="search_only"}) - (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.old}}-.+", mode="search_only"} offset 5m) or vector(0))) >= 20)
             -
-            (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", le="3"}) - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", le="3"} offset 5m) or vector(0)))
-            / ((sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+"}) - (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+"} offset 5m) or vector(0))) >= 20)
+            (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", mode="search_only", le="3"}) - (sum(travelamulet_answer_time_to_places_seconds_bucket{instance=~"ai-{{args.version}}-.+", mode="search_only", le="3"} offset 5m) or vector(0)))
+            / ((sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+", mode="search_only"}) - (sum(travelamulet_answer_time_to_places_seconds_count{instance=~"ai-{{args.version}}-.+", mode="search_only"} offset 5m) or vector(0))) >= 20)
 
     # Climates and advisories that failed.
     - name: failed-facts

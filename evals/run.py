@@ -18,7 +18,7 @@ import os
 import sys
 import time
 import urllib.request
-from collections.abc import Awaitable, Callable, Container
+from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -35,6 +35,7 @@ from travelamulet_ai.search.filters import Filters, UnknownRegionError
 from travelamulet_ai.search.rerank import CrossEncoder
 
 import metrics
+import moves
 from validate import load
 
 NAMES = {
@@ -50,30 +51,6 @@ MATCHES = ("strict", "family")
 Search = Callable[[Query], Awaitable[dict]]
 
 
-def follow_renames(
-    questions: list[dict], judgments: list[dict], titles: Container[str]
-) -> tuple[list[dict], list[dict]]:
-    """Give the labels the titles that this database has. A page keeps its content when it moves.
-
-    `renames.json` is Wikivoyage's own list of moves, so nobody chooses a place here.
-    """
-    renames = json.loads((HERE / "renames.json").read_text(encoding="utf-8"))
-
-    def now(title: str) -> str:
-        new = renames.get(title, title)
-        return new if title not in titles and new in titles else title
-
-    renamed = []
-    for question in questions:
-        limits = {
-            name: [now(title) for title in value] if name.startswith("region_") else value
-            for name, value in question["constraints"].items()
-        }
-        expected = [label | {"title": now(label["title"])} for label in question["expected"]]
-        renamed.append(question | {"constraints": limits, "expected": expected})
-    return renamed, [judgment | {"title": now(judgment["title"])} for judgment in judgments]
-
-
 def grades(questions: list[dict], judgments: list[dict]) -> dict[str, dict[str, dict[str, int]]]:
     """Grades per label set and question. A judgment never replaces an original label."""
     original = {q["id"]: {e["title"]: e["grade"] for e in q["expected"]} for q in questions}
@@ -84,8 +61,8 @@ def grades(questions: list[dict], judgments: list[dict]) -> dict[str, dict[str, 
     return {"original": original, "pooled": pooled}
 
 
-def unjudged(titles: list[str], labels: dict[str, int]) -> int:
-    return sum(title not in labels for title in titles[: metrics.CUT])
+def unjudged(ranking: list[str], labels: dict[str, int]) -> int:
+    return sum(title not in labels for title in ranking[: metrics.CUT])
 
 
 def evaluate(
@@ -240,12 +217,15 @@ async def run(options: argparse.Namespace, questions: list[dict], judgments: lis
             {"id": options.index},
         )
         index = await cursor.fetchone()
+    with psycopg.connect(database) as connection:
+        # Moves since the last refresh of renames.json count too.
+        names = moves.named(questions, judgments)
+        renames = moves.with_moves(connection, moves.read_renames(), names)
     say(f"{len(parents):,} places, index: {index}")
-    questions, judgments = follow_renames(questions, judgments, parents)
+    questions, judgments = moves.follow(questions, judgments, parents, renames)
     labels = grades(questions, judgments)
-    missing = {t for q in questions for t in labels["pooled"][q["id"]] if t not in parents}
-    if missing:
-        raise SystemExit(f"error: labelled places that are not in the database: {sorted(missing)}")
+    if missing := moves.missing(questions, judgments, parents):
+        raise SystemExit(f"error: labelled places that are not in the database: {missing}")
     if not options.run:
         say(f"would ask {len(questions)} {options.split} questions with {options.versions}")
         say("Nothing was run. Add --run.")

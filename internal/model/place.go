@@ -150,4 +150,7 @@ type Change struct {
 type ChangeListResponse struct {
 	Items      []Change `json:"items"`
 	NextCursor *string  `json:"next_cursor"`
+	// CompleteSince is from when on every edit is listed. Older ones are a
+	// selection. Null while no edit has come from the live feed.
+	CompleteSince *timestamp.Time `json:"complete_since"`
 }

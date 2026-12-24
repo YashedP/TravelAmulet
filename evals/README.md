@@ -15,12 +15,14 @@ whether written answers are backed by their sources.
 | File | What it is |
 | --- | --- |
 | [`questions.jsonl`](questions.jsonl) | One question per line |
-| [`renames.json`](renames.json) | Articles that moved since the dump of 1 December 2026, from Wikivoyage's log. `run.py` gives a label the new title when the database has only that |
+| [`renames.json`](renames.json) | Articles that moved since the dump of 1 December 2026, from Wikivoyage's log and our database. Every command gives a label the new title when only that exists: [Titles that moved](#titles-that-moved) |
+| [`moves.py`](moves.py) | The one place where that happens, and the command that finds new moves |
 | [`schema.json`](schema.json) | The fields of a line |
 | [`validate.py`](validate.py) | Checks the set and prints the table below |
 | [`judgments.jsonl`](judgments.jsonl), [`judgments.schema.json`](judgments.schema.json) | Grades for places that searches returned, see [below](#pooled-judging) |
 | [`run.py`](run.py), [`metrics.py`](metrics.py) | Score a search version, see [below](#scoring-search) |
 | [`answers.py`](answers.py), [`worlds.py`](worlds.py) | Make and score written answers, see [below](#scoring-answers) |
+| [`launch.py`](launch.py) | Everything that is measured with a real model, in one command, see [below](#the-launch-run) |
 | [`replay.py`](replay.py), [`recordings/`](recordings) | 30 recorded answers that CI makes again |
 | [`attacks.py`](attacks.py), [`attacks/`](attacks) | 40 poisoned passages, and which reach the page |
 | [`REVIEW.md`](REVIEW.md) | 30 random questions for a person to check |
@@ -141,6 +143,23 @@ judged a second time, without the first grade in sight. The grade was the same f
 `test` has not been judged this way, so its results use the original labels only. The first run on
 `test` was on 2026-12-23, after every choice was made.
 
+## Titles that moved
+
+Wikivoyage renames articles, and the live updates follow. The labels are not edited for that. `moves.py` leads a
+title to today's, for `run.py`, `answers.py`, `launch.py`, and `validate.py` alike, and only when the old title is gone.
+
+```bash
+export DATABASE_URL=postgres://travelamulet_reader@localhost:PORT/travelamulet      # through a port-forward
+uv run python -I ../evals/moves.py            # new moves, and labels that lead nowhere
+uv run python -I ../evals/moves.py --write    # keep them in renames.json
+```
+
+**Where it knows from:** a place keeps the page address that was made from its first title, so the old title of
+"Gràcia" still leads to it through `barcelona-gracia`. From an empty file it found all 17 stale labels of December
+2026. `run.py` and `launch.py` ask the database each time, so they need no refresh. `answers.py` and
+`validate.py` read the file, and stop with a message when a label leads nowhere. Refresh the file before a
+database is loaded again from a newer dump: the addresses are then made from the new titles.
+
 ## Scoring search
 
 ```bash
@@ -199,6 +218,39 @@ written and verified, seconds for each step, tokens, cost) and `summary.json`:
 **A local model's numbers are for development.** They say whether the steps work, and nothing about
 the product.
 
+### The launch run
+
+`launch.py` measures a real model in the order of [the checklist](../docs/launch-checklist.md), keeps to one limit
+of money, and writes one report. `scripts/launch-run.sh` starts it with connections to the cluster.
+[Launch day](../docs/runbooks/launch-day.md) has the commands.
+
+| Step | What | Model calls |
+| --- | --- | --- |
+| `smoke` | A streamed text, and the three schemas of one answer. Stops here when the key, the model, or a schema is refused | 4 |
+| `dev` | The 100 development questions, or `--subset N` of every kind | up to 300 |
+| `attacks` | 40 attacks with the defences on, off, and all but the scanner | up to 360 |
+| `--held-out-once` | The 50 held-out questions, after the others are complete | up to 150 |
+
+- **Dry by default.** Without `--go` it prints the plan and a rough estimate: the tokens of the local model times
+  your prices. After the smoke test it uses the cost of a real answer, and stops when the rest would not fit.
+- **The limit** is the service's own [budget guard](../docs/model-interface.md#the-daily-limit). It takes the worst case before each
+  call, and counts in a file of the run instead of the table `daily_usage`, so midnight or a new start reset nothing.
+- **It goes on** where it stopped. An answer that met an outage is not a result, and is asked again at the end. Another
+  model, setting, or prompt needs another folder.
+- **The report** is `report-PROVIDER-MODEL.md`. Its title and every table name the provider, and with anything but
+  `openai` they say `REHEARSAL`.
+
+**The held-out questions are asked once.** Before the first one, `held-out-run.json` is written beside this file: which run,
+which model, which commit. Another run finds it and refuses. The same run may go on after a break, with the questions it has
+not asked. Commit the file, or another checkout will not know. It guards against a mistake and not against somebody who
+deletes it. The report shows no single held-out question. No other command asks a model about them. The search was
+measured on them on 23 December 2026, before this file existed. A rehearsal takes five development questions instead, and
+marks its own folder.
+
+**A rehearsal:** `scripts/launch-run.sh --out DIR --offline --go --max-usd 2` takes a scripted model and the recorded searches,
+no key, and no network. With the local model, set it as [above](#scoring-answers), and add
+`--subset 6 --attack-subset 3 --seconds 300 --at-once 1`.
+
 ### In CI
 
 `make evals-check` makes 30 answers again from [`recordings/`](recordings) and fails when a number
@@ -254,6 +306,7 @@ python3 -I evals/tools/dump.py CACHE get "Rai Leh" --section Climbing
 
 ## Changelog
 
+- 2026-12-24: every command follows moved articles through `moves.py`. No question changed.
 - 2026-12-23: added `judgments.jsonl`, the pooled judgments for `dev`. No question changed.
 - 2026-12-23: `make evals-check-dump` no longer asks that a near miss is an article search keeps,
   only that it is a page in the dump. "San Lorenzo" in una-005 is a disambiguation page, which the

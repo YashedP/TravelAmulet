@@ -90,7 +90,7 @@ const seed = `
 		FROM article_versions v JOIN places p ON p.id = v.place_id;
 	INSERT INTO article_changes (change_key, page_id, revision_id, title, edited_at, read_at, stored_at, searchable_at) VALUES
 		('log:77', 5, 1005, 'Tromso', '2026-11-30T00:00:00Z', now(), now(), now()),
-		('rev:9001', 5, 9001, 'Tromsø', now(), now(), now(), NULL),
+		('rev:9001', 5, 9001, 'Tromsø', '2026-12-02T00:00:00Z', '2026-12-02T00:00:01Z', now(), NULL),
 		('rev:9002', 404, 9002, 'Deleted', now(), now(), now(), now());
 	INSERT INTO passages (id, place_id, revision_id, ordinal, title, breadcrumb, section_path, text, token_count, content_hash) VALUES
 		('00000000-0000-4000-8000-000000000001', 'wv-19798', 20798, 0, 'Lisbon', 'x', '', 'Lisbon is the capital.', 5, '\x00'),

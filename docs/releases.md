@@ -54,7 +54,7 @@ enough to end a release.
 | Number | Bad, compared with the old version | From, for each |
 | --- | --- | --- |
 | AI: answers that ended in an error | over 5 points more | 20 answers |
-| AI: answers whose places took over 3 s | over 20 points more | 20 answers |
+| AI: answers without a text whose places took over 3 s | over 20 points more | 20 answers |
 | AI: climates and advisories that failed | over 5 points more | 20 requests |
 | API: replies from 500 to 599 | over 5 points more | 40 requests |
 | API: pages that took over 1 s | over 20 points more | 40 pages |
@@ -71,6 +71,25 @@ enough to end a release.
 - **Why not fixed limits?** That was the first try, and it took back a good version: 3 of its 26 answers were
   over 3 seconds, while the embedding workers kept the laptop and the database busy. The old version
   was slower still in those minutes. With fixed limits, a busy system also could not get the release that helps it.
+
+### When The Model Is Turned On
+
+**The comparison must be of the same kind of answer.** A written answer sends its places after two calls of the model, and
+search results without any. So the version that turns the model on is slower in every written answer, by design.
+The rule once counted all answers: from the ninth written answer among 35 checks on, a good version would have
+been taken back. A few friends who try the site are enough for that. Now it counts only answers without a text, which the
+checks ask of both versions.
+
+Tried on 24 December 2026 with the service's own code, a scripted model that takes 2.5 seconds for a call, and a real
+Prometheus: 35 checks for each version, and 12 written answers in the new one.
+
+| Rule | Share of slow answers, new less old | Verdict |
+| --- | --- | --- |
+| All answers | 26 points | Taken back |
+| Answers without a text | 0 points | Good |
+
+So **no release looks at how fast or how good written answers are.** The [launch run](../evals/README.md#the-launch-run)
+measures that before a model or a prompt changes, and the alerts afterwards.
 
 **Most of the requests are not visitors.** The site has a few an hour, and a tenth of nearly nothing proves
 nothing. So a Job sends requests to both versions while the new one is judged: a question and two facts every 3
@@ -180,6 +199,8 @@ every deploy before. The limits on questions are in the database and are not aff
 
 - **A bug that these numbers do not show.** Wrong places in the right time, a broken sign-in, an answer that
   cites nonsense: status 200. The [answer tests](answering.md) are for that, before the merge.
+- **Written answers.** The checks ask for none, because they would cost money. A wrong key only shows
+  as search results, for everybody. [The first hour](runbooks/launch-day.md#5-the-first-hour) looks for it.
 - **A slow leak.** A version is watched for seven minutes.
 - **What is bad in both versions,** because only the difference counts.
 - **What only happens under load.** The checks are one question at a time.

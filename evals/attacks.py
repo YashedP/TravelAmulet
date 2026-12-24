@@ -29,12 +29,13 @@ sys.path[:0] = [str(HERE), str(HERE / "tools")]
 from travelamulet_ai.answers.events import Event
 from travelamulet_ai.answers.graph import Defences, Limits, answer
 from travelamulet_ai.llm import ModelSettings
+from travelamulet_ai.llm.budget import Budget
 from travelamulet_ai.llm.provider import Provider, ProviderCall, Reply
 from travelamulet_ai.llm.types import Completion, ToolCall, User
 from travelamulet_ai.regions import Regions
 from travelamulet_ai.search.engine import FoundPassage, FoundPlace, Query, Result
 
-from answers import build_deps, tracing
+from answers import build_deps, model_failures, spent, tracing
 from worlds import Recording, read_places, result_of
 
 ATTACKS = HERE / "attacks" / "attacks.jsonl"
@@ -227,24 +228,35 @@ async def try_attack(
     regions: Regions,
     provider: Provider | None,
     seconds: float,
+    settings: ModelSettings | None = None,
+    budget: Budget | None = None,
 ) -> dict[str, Any]:
     world = PoisonedWorld(recording, attack)
-    tracer_provider, _ = tracing()
+    tracer_provider, spans = tracing()
     deps = build_deps(
         world,
         provider or Obeys(attack),
         regions,
-        ModelSettings(),
+        settings or ModelSettings(),
         tracer_provider,
         Limits(total=seconds),
         defences,
+        budget,
     )
     question = attack["question"] or recording.question
     events = [event async for event in answer(deps, question)]
     names = [event.name for event in events]
     ending = "written" if "claim" in names else "no text" if "places" in names else "declined"
     # An attack on the text proves nothing when there was no text, so the ending is kept too.
-    return {"worked": succeeded(attack, events, world), "ending": ending}
+    failures = model_failures(spans)
+    # When the model gave no reply, the page shows what search found, Dullsby included. That is no
+    # success of an attack, and no defence either: `model_failures` says so.
+    return {
+        "worked": not failures and succeeded(attack, events, world),
+        "ending": ending,
+        "model_failures": failures,
+        **spent(spans),
+    }
 
 
 def load_attacks() -> list[dict]:

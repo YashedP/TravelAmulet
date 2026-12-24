@@ -763,6 +763,10 @@
             },
             "model.ChangeListResponse": {
                 "properties": {
+                    "complete_since": {
+                        "description": "CompleteSince is from when on every edit is listed. Older ones are a\nselection. Null while no edit has come from the live feed.",
+                        "type": "string"
+                    },
                     "items": {
                         "items": {
                             "$ref": "#/components/schemas/model.Change"
@@ -4286,7 +4290,7 @@
         },
         "/v1/changes": {
             "get": {
-                "description": "Lists the edits of Wikivoyage's articles that search already knows, newest first, minutes after they were made. `section`, `note`, and `bytes` are null when unknown. `note` is the editor's own summary as plain text of at most 200 characters, and null when the editor was not signed in or it names a person: show it as text, never as HTML.",
+                "description": "Lists the edits of Wikivoyage's articles that search already knows, newest first, minutes after they were made. Every edit since `complete_since` is listed; what is older is a selection. `section`, `note`, and `bytes` are null when unknown. `note` is the editor's own summary as plain text of at most 200 characters, and null when the editor was not signed in or it names a person: show it as text, never as HTML.",
                 "parameters": [
                     {
                         "description": "Page size",

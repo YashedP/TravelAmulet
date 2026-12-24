@@ -31,7 +31,7 @@ order: 21
 
 ## Undo
 
-To stop spending at once, set `ANSWER_MODEL_PROVIDER` to `none` and merge. The site keeps working with search results.
+[Turn it off](launch-day.md#turn-it-off) stops the spending with one command. The site keeps working with search results. [The limits](launch-day.md#the-limits) says how to change them.
 
 ## When To Do Nothing
 
