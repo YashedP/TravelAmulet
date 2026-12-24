@@ -42,12 +42,13 @@ spec:
           # does not count what string_agg or array_agg collect.
           command: [sh, -c, 'ulimit -d 393216 && exec docker-entrypoint.sh postgres "$@"', postgres]
           args:
-            # Most of the vector index (450 MB). A page that is only in the
-            # system's cache costs 0.03 ms more, and one search reads 3,000.
+            # All of one vector index (465 MB) and the hot part of the word index. A
+            # page that is only in the system's cache costs 0.03 ms more, and one
+            # search reads 3,000.
             - -c
-            - shared_buffers=384MB
+            - shared_buffers=768MB
             - -c
-            - effective_cache_size=700MB
+            - effective_cache_size=1GB
             - -c
             - work_mem=8MB
             - -c
@@ -103,7 +104,7 @@ spec:
               cpu: 100m
               memory: 256Mi
             limits:
-              memory: 1Gi
+              memory: 1536Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
