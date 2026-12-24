@@ -102,9 +102,10 @@ run the same command again: `load` skips what is stored and `embed` continues wi
 passages that have no vector. A break loses one batch at most.
 
 `build` continues the newest version of its model. `--new` starts another version and
-`--model` picks another model. The index build uses `--index-memory` (512 MB by
-default) inside the database server, so keep that well below the server's limit. Too little
-makes the build slow, not wrong.
+`--model` picks another model. The index build uses `--index-memory` (256 MB by
+default) inside the database server. In the cluster a process may have 384 MB, and more than 300
+fails with "out of memory". Too little makes the build slow, not wrong. These commands switch off the
+role's time limit for themselves.
 
 ### One Library For Questions And Passages
 

@@ -14,7 +14,7 @@ from uuid import UUID
 
 import psycopg
 
-from travelamulet_ai.corpus import save_flags
+from travelamulet_ai.corpus import NO_TIME_LIMIT, save_flags
 from travelamulet_ai.scan import scan
 
 
@@ -46,7 +46,7 @@ def main() -> None:
     url = os.environ.get("DATABASE_URL")
     if not url:
         parser.error("DATABASE_URL is not set")
-    with psycopg.connect(url, autocommit=True) as connection:
+    with psycopg.connect(url, autocommit=True, options=NO_TIME_LIMIT) as connection:
         found = list(find(connection))
         if options.apply:
             replace_flags(connection, found)

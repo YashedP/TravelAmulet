@@ -16,7 +16,7 @@ from pathlib import Path
 
 import psycopg
 
-from travelamulet_ai.corpus import Saved, save_articles, save_places
+from travelamulet_ai.corpus import NO_TIME_LIMIT, Saved, save_articles, save_places
 from travelamulet_ai.embedding import load_vocabulary, token_counter
 from travelamulet_ai.wikivoyage.article import Article, build_article
 from travelamulet_ai.wikivoyage.dump import Page, read_pages
@@ -188,7 +188,7 @@ def main() -> None:
         url = os.environ.get("DATABASE_URL")
         if not url:
             parser.error("--apply needs DATABASE_URL")
-        with psycopg.connect(url, autocommit=True) as connection:
+        with psycopg.connect(url, autocommit=True, options=NO_TIME_LIMIT) as connection:
             report = load(
                 options.dump,
                 connection=connection,

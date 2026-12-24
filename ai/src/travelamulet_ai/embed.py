@@ -14,6 +14,7 @@ from collections.abc import Callable
 
 import psycopg
 
+from travelamulet_ai.corpus import NO_TIME_LIMIT
 from travelamulet_ai.embedding import DEFAULT_MODEL, MODELS, OnnxEmbedder
 from travelamulet_ai.index_versions import (
     IndexVersion,
@@ -91,7 +92,7 @@ def main() -> None:
     builder.add_argument("--limit", type=int, help="stop after this many passages")
     builder.add_argument("--coreml", action="store_true", help="use the GPU of an Apple computer")
     builder.add_argument(
-        "--index-memory", default="512MB", help="maintenance_work_mem while indexing"
+        "--index-memory", default="256MB", help="maintenance_work_mem while indexing"
     )
     commands.add_parser("list")
     for name in ("activate", "drop"):
@@ -101,7 +102,7 @@ def main() -> None:
     url = os.environ.get("DATABASE_URL")
     if not url:
         parser.error("DATABASE_URL is not set")
-    with psycopg.connect(url, autocommit=True) as connection:
+    with psycopg.connect(url, autocommit=True, options=NO_TIME_LIMIT) as connection:
         try:
             match options.command:
                 case "build":

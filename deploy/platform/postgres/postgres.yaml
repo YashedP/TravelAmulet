@@ -35,6 +35,12 @@ spec:
       containers:
         - name: postgres
           image: pgvector/pgvector:1.0.0-pg19-trixie
+          # No process of the server gets more than 384 MiB of its own (ulimit counts
+          # in KiB; shared memory does not count). A query that wants more fails with
+          # "out of memory" and the server goes on. Without this, the kernel ends the
+          # whole server at the container's limit. work_mem does not help there: it
+          # does not count what string_agg or array_agg collect.
+          command: [sh, -c, 'ulimit -d 393216 && exec docker-entrypoint.sh postgres "$@"', postgres]
           args:
             # Most of the vector index (450 MB). A page that is only in the
             # system's cache costs 0.03 ms more, and one search reads 3,000.

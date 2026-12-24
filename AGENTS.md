@@ -43,6 +43,7 @@
 - Before schema or API work, define the product glossary, user scenarios, and route access matrix across session, API-key, capability-token, and webhook trust; persist no speculative resources, states, enums, or policy without a concrete product or operational need.
 - Keep routes, Swag annotations, generated OpenAPI documents, Scalar reference pages, and Bruno synchronized.
 - Before every commit or handoff, run `make verify`, review generated diffs, and fix introduced failures.
+- Type every hand-written query as the role `travelamulet_reader`: [Limits in the database](docs/platform.md#limits-in-the-database).
 - Never log or expose raw tokens, secrets, credentials, authorization headers, provider secrets, or arbitrary unsanitized request values.
 
 You are working inside **TravelAmulet**: a Go API at the repository root, a Python AI service in `ai/`, and Kubernetes files in `deploy/`. The website lives in another repository. The rules below are for the Go API unless they name another part.

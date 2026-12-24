@@ -174,6 +174,43 @@ The database starts empty: PostgreSQL creates the user, the database, and the
 The tunnel, its public host name, and the forward to
 `http://traefik.kube-system.svc.cluster.local:80` are set in Cloudflare, not here.
 
+## Limits In The Database
+
+On 23 December 2026 a query typed by hand joined every passage into one text. PostgreSQL passed its
+limit of 1 GiB, and the kernel ended the server with everything in it. Now such a query fails alone.
+
+**For anything typed by hand, use the role `travelamulet_reader`.** It can read every table and write
+nothing:
+
+```bash
+kubectl -n platform exec -it postgres-0 -- psql -U travelamulet_reader travelamulet
+```
+
+It has no password, so it works only from inside the pod, which is where `kubectl exec` and
+`kubectl port-forward` arrive.
+
+| Limit | `travelamulet`, the services | `travelamulet_reader`, by hand | Without it |
+| --- | --- | --- | --- |
+| Memory of one server process | 384 MiB, for every role and the superuser | the same | The query above ends the server |
+| `statement_timeout` | 60 s | 15 s | A forgotten join keeps a core busy for hours |
+| `idle_in_transaction_session_timeout` | 60 s | 30 s | A forgotten `BEGIN` keeps locks, and old rows pile up |
+| `work_mem`, `hash_mem_multiplier` | 8 MB, 1 | 4 MB, 1 | Each sort and hash of each connection may take more |
+| `temp_file_limit` | 1 GB | 256 MB | A large sort fills the disk that Kafka shares |
+| `lock_timeout`, connections | none | 2 s, 3 | A question by hand holds up the services |
+
+- **The memory limit does the main work.** It is `ulimit -d` in `postgres.yaml`, which counts what a
+  process has for itself and not the shared buffers. `work_mem` would not have helped: it does not
+  count what `string_agg` and `array_agg` collect. The same query was tried in a container with these files,
+  as all three roles: "out of memory" after 0.3 seconds, and no restart.
+- **It holds for one process at a time.** Two such queries at the same moment can still pass 1 GiB.
+- **The roles' limits are in `deploy/platform/postgres/roles.sql`.** The Job `postgres-roles` runs it
+  after each sync, so an existing and a rebuilt database get the same.
+- **A job that needs longer says so itself:** the commands for loading and embedding do, and
+  [migrations](guides/postgresql.md) have to.
+- **The container's limit stays at 1 GiB.** Measured on 24 December 2026: 430 MB shared, 40 MB of
+  the processes' own, and the rest file cache that the system can take back. More would only be more cache, while
+  `amulet` had 2.3 GB available, and Kafka may still grow by 500 MB.
+
 ## The Visitor's Address
 
 Rate limits count requests per visitor, so the API must know the real address

@@ -311,7 +311,7 @@ Done on the cluster on 23 December 2026, with the real feed running. "Killed" me
 | **Reader and filter killed** | 0 | 0: the two seconds were enough to save the exact place | 5 seconds |
 | **An edit delivered twice at every step,** and an edit older than the stored one | - | No passage, vector, or text changed. The older edit was added to the list of changes | - |
 | **A page that always fails,** made with a trigger in the database | 0 | - | Set aside after 9 seconds and three attempts. The next request in its partition was handled. After the trigger was gone, the replay worked |
-| **PostgreSQL ran out of memory and was killed.** Not planned: a query of the tester joined every passage into one text | 0 | - | Accepting connections after 1 second. An edit of that moment was searchable after 119 seconds instead of about 10 |
+| **PostgreSQL ran out of memory and was killed.** Not planned: a query of the tester joined every passage into one text | 0 | - | Accepting connections after 1 second. An edit of that moment was searchable after 119 seconds instead of about 10. Now [only the query would fail](platform.md#limits-in-the-database) |
 
 "Lost 0" for Kafka and the reader comes from Wikimedia's own offsets: 118,556 in a row were in
 `wiki.edits`, but for the one canary event that is left out on purpose. Two of them were there twice,
