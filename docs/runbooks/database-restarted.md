@@ -10,7 +10,7 @@ order: 12
 
 **What it means.** The PostgreSQL container ended and Kubernetes started it again within the last 15 minutes. A deploy does not raise this.
 
-**What the visitor sees.** A few seconds of errors. An edit of that moment is searchable about two minutes later than usual.
+**What the visitor sees.** 2 to 4 seconds of errors, and a few slower answers. An edit of that moment is searchable some seconds later than usual.
 
 ## First Checks
 
@@ -34,7 +34,7 @@ order: 12
 
 ## Likely Causes
 
-- **A query typed by hand** that joined every passage into one text took all of its 1 GiB. Seen on 23 December 2026. The kernel killed it, and it accepted connections again after a second. Since then each server process has a limit of its own, so such a query should fail alone.
+- **A query typed by hand** that joined every passage into one text took all of its memory, then 1 GiB. Seen on 23 December 2026. The kernel killed it, and it accepted connections again after a second. Since then each server process has a limit of its own, so such a query should fail alone.
 - **The vector index and a large sort at once.** The index alone holds most of the shared memory.
 
 ## Undo

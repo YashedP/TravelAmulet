@@ -21,7 +21,7 @@ export KUBECONFIG=~/.kube/travelamulet.yaml
 - **Change through Git.** Argo CD puts a change by hand back within seconds.
 - **The dashboard** TravelAmulet in Grafana shows most of what these pages ask for.
 - `amulet` is the VM with the control plane, PostgreSQL, Kafka, and the API. `arch` is the laptop with
-  the AI service, the website, and the workers.
+  the AI service, the website, and the workers. Without the laptop, the first two run on `amulet`.
 
 | Page | Alert | Speaks when |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ export KUBECONFIG=~/.kube/travelamulet.yaml
 | [A public page does not answer](page-down.md) | `PageDown` | a page fails for 3 minutes |
 | [A certificate ends soon](certificate-expiring.md) | `CertificateExpiring` | under 14 days are left |
 | [The tunnel to Cloudflare is down](tunnel-down.md) | `TunnelDown` | no connection for 5 minutes |
-| [A node is not ready](node-not-ready.md) | `NodeNotReady` | for 5 minutes |
+| [A node is not ready](node-not-ready.md) | `NodeNotReady` | for 5 minutes, about 6 after it was lost |
 | [No news from the cluster](cluster-silent.md) | `ClusterSilent` | nothing for 10 minutes |
 | [amulet's disk is nearly full](disk-low.md) | `DiskLow` | under 10% free for 10 minutes |
 | [The database is down](database-down.md) | `DatabaseDown` | not ready for 2 minutes |
@@ -41,7 +41,7 @@ export KUBECONFIG=~/.kube/travelamulet.yaml
 | [A container ran out of memory](out-of-memory.md) | `OutOfMemory` | at once |
 | [A container keeps restarting](crash-loop.md) | `CrashLoop` | 3 restarts in 30 minutes |
 | [A part of the system does not run](workload-down.md) | `WorkloadDown` | no copy for 10 minutes |
-| [Nothing comes from Wikimedia](feed-silent.md) | `FeedSilent` | nothing for 15 minutes |
+| [Nothing comes from Wikimedia](feed-silent.md) | `FeedSilent` | nothing for 20 minutes |
 | [The feed has a hole](feed-missed.md) | `FeedMissed` | at once |
 | [Messages were set aside](dead-letters.md) | `DeadLetters` | for 5 minutes |
 | [Pages wait and no worker handles them](worker-stuck.md) | `WorkerStuck` | nothing done for 30 minutes |

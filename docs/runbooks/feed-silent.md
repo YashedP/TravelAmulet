@@ -8,7 +8,7 @@ order: 17
 
 **Alert:** `TravelAmuletFeedSilent`
 
-**What it means.** The newest event of the edit stream is over 5 minutes old, or the reader reports nothing, for 15 minutes.
+**What it means.** The newest event of the edit stream has been over 5 minutes old, or the reader has reported nothing, for 15 minutes. So the feed stopped about 20 minutes ago. [The pipeline is stuck](slo-pipeline.md) usually speaks before this.
 
 **What the visitor sees.** Nothing at first. New edits do not appear.
 
@@ -40,7 +40,7 @@ order: 17
 
 ## Undo
 
-Nothing to undo. It continues from the saved place, for at least a week.
+Nothing to undo. It continues from the saved place, for at least a week. After the cause is gone it can take 2 more minutes until it tries again, and then under a minute to catch up on 20.
 
 ## When To Do Nothing
 

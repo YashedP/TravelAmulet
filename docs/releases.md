@@ -99,7 +99,7 @@ and no more. The questions ask for search results only, so they will not cost mo
 | What happens | Then |
 | --- | --- |
 | Too few requests for a verdict in 8 of the 9 looks | The release stops where it is, neither promoted nor taken back. [Runbook](runbooks/release-stopped.md) |
-| The new pod is not ready within 5 minutes | Taken back |
+| The new pod is not ready within 5 minutes | Taken back, unless an earlier release was [taken back and not cleaned up](runbooks/release-stopped.md#what-to-do). Then it is tried for ever, without visitors |
 | Prometheus cannot be reached five times in a row | Taken back: a version that nobody can judge is not promoted |
 
 ## After A Bad Version
