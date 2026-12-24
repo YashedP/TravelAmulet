@@ -1,8 +1,0 @@
-extend = "../ai/pyproject.toml"
-
-[lint.per-file-ignores]
-# These are command-line scripts: they print, and they add tools/ to the path
-# before importing from it because `python3 -I` does not.
-"*.py" = ["E402", "T20"]
-"tests/*" = ["S101"]
-"attacks.py" = ["E402", "RUF001", "T20"]
