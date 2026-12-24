@@ -173,6 +173,12 @@ of the good ones. The written answer has to decide from the text of the passages
 - **Re-ranking does not run in parallel**, so four visitors at once wait for each other. Before
   real traffic, use fewer passages, or fall back to `hybrid` when requests are waiting.
 
+**After the changes of 24 December 2026** (limits in the database, 5,922 pages brought up to date, and no
+stubs), one at a time: `hybrid_rerank` 1.33 s, and 1.69 s for the 95th percentile. The same way of
+measuring gave 1.28 s and 1.73 s just before. Hit at 10, pooled and strict, went from 94% to 93% and nDCG at 10
+from 0.47 to 0.46, with 15 places in the top tens that nobody has judged instead of 4. That is noise
+and new pages. During somebody else's load test the same run took 1.97 s and 3.82 s.
+
 ## Embedding model
 
 Exact search over all vectors on a Mac, so only the models differ. Both saw the same passages, and
