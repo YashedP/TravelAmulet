@@ -285,6 +285,10 @@ func TestAuthRepositoryEmailChangeWinsAgainstOldCredentialConsumersPostgres(t *t
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
+	// The connection goes back to the pool, and the next user must not inherit this.
+	if _, err := probe.ExecContext(ctx, `RESET lock_timeout`); err != nil {
+		t.Fatalf("reset user-lock probe timeout: %v", err)
+	}
 	_ = probe.Close()
 	if !lockObserved {
 		t.Fatal("email change did not acquire the user lock before credential invalidation")

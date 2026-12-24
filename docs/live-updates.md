@@ -9,6 +9,92 @@ order: 7
 An edit on Wikivoyage becomes searchable without a new load of the whole guide. The parts
 talk through Kafka.
 
+```text
+ Wikimedia's feed: every edit of every wiki, about 41 a second
+        │ one connection
+        ▼
+ pipeline read ─────────────► wiki.edits                      its place: stream_positions
+                                  │
+ pipeline filter                  ▼
+   choose ◄───────────────────────┘
+      └─────────────────────► wikivoyage.page-changes ◄───────────────┐
+   fetch ◄────────────────────────┘                                   │
+      │  asks Wikivoyage for the text                                 │ articles below
+      ▼                                                               │ a renamed place
+ ┌─ one transaction ─────────────────────────────┐                    │
+ │ article_changes · article_sources · outbox    │                    │
+ └───────────────────────────────────┬───────────┘                    │
+ pipeline relay ◄────────────────────┘                                │
+      └─────────────────────► wikivoyage.embedding-requests           │
+                                  │                                   │
+ worker, 0 to 2 (Python) ◄────────┘                                   │
+      ▼                                                               │
+ ┌─ one transaction ───────────────────────────────────────┐          │
+ │ places · passages · vectors · searchable_at · outbox ───┼──────────┘
+ └─────────────────────────────────────────────────────────┘
+      after three failures ──► wikivoyage.dead-letters
+```
+
+## What Is Promised
+
+- **Every part delivers at least once.** It remembers its place only after its work is stored, so a
+  crash repeats work and loses none.
+- **Doing it again changes nothing.** A change has a unique key, a text has a revision number, and a
+  passage's id is made from its text. So the database ends as if each edit had arrived once.
+- **Exactly once is claimed for that end state in PostgreSQL and for nothing else.** Messages are sent
+  twice, Wikivoyage is asked twice, and the model can read a passage twice.
+- **Order does not matter.** The worker reads a page's newest state and not the message's.
+- **Not promised:** surviving the loss of the machine with Kafka and PostgreSQL. There is one copy of each.
+
+## Why Kafka
+
+**Wikivoyage alone does not need it.** It has about 650 edits a day. A job table in PostgreSQL and one
+program would do, with less memory and fewer parts. Two things give Kafka work here:
+
+- **The whole feed.** Wikimedia can only be asked for every edit of every wiki, about four million a day.
+  The reader stores all of them at once, and slower readers follow at their own speed, or start
+  again from yesterday, without a second connection to Wikimedia.
+- **A change of model** asks for all 32,687 pages again, while edits keep coming.
+
+**When I would not use it:** with only Wikivoyage's edits, with one reader that keeps up, and with
+nobody who wants to read the past again. Then a table with `FOR UPDATE SKIP LOCKED`, which the outbox
+here already is, does the job.
+
+## Measured
+
+On 23 December 2026, on the cluster, during the first hours of operation.
+
+| From an edit until search finds it | |
+| --- | --- |
+| Four hours without tests, 20:58 to 01:08 UTC | 61 changes. **Half within 7 seconds, 95% within 16, the slowest 24** |
+| Where that time goes, on average over the first two hours | 3.5 s until Wikimedia's feed brings it, 0.3 s to fetch and store it, 4.6 s for the outbox, a worker's start, and the model |
+| With the failure tests, 19:36 to 22:59 UTC | 42 edits. The slowest took 119 seconds: PostgreSQL was down |
+| Complete? | Wikivoyage's own list had 76 edits in the first six hours. All 76 are here |
+
+A quiet evening before a holiday: about 15 edits an hour. The target is 10 minutes.
+
+| The whole feed | |
+| --- | --- |
+| Events | 41 a second over 3 h 40 min, so about 3.5 million a day |
+| `wiki.edits` on disk | 225 bytes an event, compressed. 187 MB after 5 h 54 min, so **about 0.8 GB for a day**, of 3.2 allowed. A full day was not measured |
+| Kafka's other topics | 35 MB, most of it the places of the consumers |
+
+| Memory, MiB | Highest seen in 4 hours | Limit | Node |
+| --- | --- | --- | --- |
+| Kafka | 421, and 405 of it cannot be taken back | 900 | `amulet` |
+| Reader, filter, relay | 26 + 34 + 28 | 60 + 60 + 50 | `amulet` |
+| KEDA, two parts | 96 + 73 | 150 + 100 | `arch` |
+| A worker | 369 with the model, 65 without | 600 | `arch` |
+
+Of `amulet`'s 4.9 GB, 2.2 were available at the end.
+
+| 10,000 requests from zero workers | |
+| --- | --- |
+| First run | 0 workers at 20:01:57, 2 five seconds later, everything done after 8 min 46 s, 1 worker at 20:11, and 0 at 20:15. Nobody touched it |
+| After a leak was fixed that this run showed | Done in under 4 minutes, with a deploy in the middle |
+| What a request cost | These pages were complete, so each was only checked. The model did not run |
+| With the model | 150 pages with 2,290 passages in 256 s with one or two workers: about 9 passages a second. **Embedding all 402,824 passages again would take about 12 hours**. The Mac's GPU needs half an hour |
+
 ## Kafka
 
 One broker, Apache Kafka 4.3 in KRaft mode, on the node that keeps data
@@ -56,7 +142,7 @@ Wikimedia's artificial "canary" events.
 1. Every event carries an id, and the feed continues from the one it gets as `Last-Event-ID`. It
    remembers at least a week. The id is a time in milliseconds, and events can share one, so the
    reader asks for five seconds before the last event. Without that, one event was skipped at one
-   of the first nine reconnects.
+   of the first nine reconnects. With it, none was at the next 13.
 2. Every five seconds the reader waits until Kafka has acknowledged everything, and then saves
    the id of five seconds before in the table `stream_positions`. So the saved place is never
    ahead of Kafka, not even when a power cut takes what was not on the disk yet.
@@ -210,6 +296,38 @@ topic of their own.
   attempts are counted in memory, so it would be tried for ever, and its partition would stand still.
   MediaWiki's limit of 2 MB for a page makes this unlikely. The lag would show it.
 
+### Failure Tests
+
+Done on the cluster on 23 December 2026, with the real feed running. "Killed" means
+`kubectl delete --force --grace-period=0`, which gives a process up to two seconds and then ends it.
+
+| What was done | Lost | Done twice | Back to normal |
+| --- | --- | --- | --- |
+| **Relay killed between sending and marking.** 2,000 rows in the outbox; a lock held the relay after it had sent the first 200 | 0 of 2,000 | 200 messages sent twice, nothing changed by it | The next relay went on within seconds, and the 200 went out again when the lock was gone |
+| **Relay killed three times** with 5,000 rows waiting. It never got to send in between | 0 of 5,000 | 0 | 3 seconds for each start |
+| **Both workers killed inside a transaction** that had already written a new page. A lock held it before its last statement | 0. Nobody saw half a page, before or after | The page was split and embedded again | 47 seconds. Most of it was Kafka's session timeout of 45 seconds. With 20 it took 22 |
+| **Kafka restarted normally** | 0 | 0 | Listening again after about 5 seconds |
+| **Kafka killed** | 0 | 0 | 19 seconds |
+| **Reader and filter killed** | 0 | 0: the two seconds were enough to save the exact place | 5 seconds |
+| **An edit delivered twice at every step,** and an edit older than the stored one | - | No passage, vector, or text changed. The older edit was added to the list of changes | - |
+| **A page that always fails,** made with a trigger in the database | 0 | - | Set aside after 9 seconds and three attempts. The next request in its partition was handled. After the trigger was gone, the replay worked |
+| **PostgreSQL ran out of memory and was killed.** Not planned: a query of the tester joined every passage into one text | 0 | - | Accepting connections after 1 second. An edit of that moment was searchable after 119 seconds instead of about 10 |
+
+"Lost 0" for Kafka and the reader comes from Wikimedia's own offsets: 118,556 in a row were in
+`wiki.edits`, but for the one canary event that is left out on purpose. Two of them were there twice,
+from normal restarts. The hole at a reconnect, [described above](#reading-the-feed), came an hour later.
+
+**What these tests do not show:**
+
+- **The loss of a machine or a disk.** Everything ran on one broker and one database, and a killed
+  process leaves the system's file cache alone. A power cut does not. The settings for that case are
+  explained above and were not tested.
+- **A broker's failover.** There is no second broker.
+- **A long outage.** Kafka was away for seconds, and Wikimedia and Wikivoyage never were.
+- **An end without any notice on the cluster.** The reader was ended with `kill -9` on a developer's
+  machine, against the real feed: it repeated a few seconds and had no hole. For the relay and the worker,
+  the tests in the repository break off at the same place in the code.
+
 ## Operating
 
 Kafka's own tools start a second JVM inside the broker's memory limit. Use ours:
@@ -233,6 +351,52 @@ after the dump was made.
 | Stop asking Wikivoyage | The same for `pipeline-filter`. The changes wait in Kafka for a day |
 | Stop sending requests | The same for `pipeline-relay`. The outbox grows |
 | Stop the workers | `kubectl -n travelamulet annotate scaledobject embedding-worker autoscaling.keda.sh/paused-replicas=0`. To go on, the same with `autoscaling.keda.sh/paused-replicas-` |
+
+## Telemetry
+
+One trace follows an edit from the feed until search finds it: `read edit`, `select edit`,
+`fetch article`, `send outbox message`, `make searchable`. It travels in the message's `traceparent`
+header and, through the outbox, in a column. A trace begins only for articles of Wikivoyage; four
+million a day would say nothing.
+
+| Metric | What | Labels |
+| --- | --- | --- |
+| `travelamulet.feed.events` | Events read | `outcome`: `published`, `canary`, `invalid` |
+| `travelamulet.feed.lag` | Age of the newest event | |
+| `travelamulet.feed.missed` | Holes in the feed's offsets. Should stay 0 | |
+| `travelamulet.feed.reconnects` | Connections that ended | `reason`: `closed`, `silent`, `refused` |
+| `travelamulet.pipeline.lag` | Messages that a consumer has not handled | `group`, `topic` |
+| `travelamulet.pipeline.page_changes` | Changed articles handled | `outcome`: `stored`, `repeated`, `gone`, `unknown_page` |
+| `travelamulet.pipeline.failures` | Failed attempts, fetches included | `stage`, `reason` |
+| `travelamulet.pipeline.dead_letters` | Messages set aside | `stage` |
+| `travelamulet.outbox.waiting`, `travelamulet.outbox.oldest_age`, `travelamulet.outbox.sent` | The outbox | |
+| `travelamulet.worker.requests`, `travelamulet.worker.duration` | Requests handled | `reason`, `outcome` |
+| `travelamulet.worker.texts_embedded` | Passages the model read | |
+| **`travelamulet.edit.searchable.duration`** | **From the edit until search finds it** | |
+| `travelamulet.edit.stage.duration` | Its parts | `stage`: `read`, `store`, `embed` |
+
+- **The relay measures lag and delays for everyone.** A worker that KEDA has stopped cannot say how
+  much waits for it.
+- **The lag of `dead-letter-replay`** is the number of dead letters that nobody has replayed.
+- **Titles and page ids** are in logs and spans, and never in labels.
+
+### Suggested Alerts
+
+For the monitoring stack, which has its own repository. Names as Prometheus shows them:
+
+| Alert | Rule | Why this number |
+| --- | --- | --- |
+| Feed stands still | `travelamulet_feed_lag_seconds > 300` for 5 minutes, or no value for 10 | The feed is never quiet for a minute |
+| Feed has a hole | `increase(travelamulet_feed_missed_total[1h]) > 0` | It should not be possible |
+| Outbox is stuck | `travelamulet_outbox_oldest_age_seconds > 300` for 5 minutes | It is sent every second |
+| Edits wait | `travelamulet_pipeline_lag{group="pipeline-fetch"} > 100` for 15 minutes | 100 edits are about four hours of Wikivoyage |
+| Worker stands still | `travelamulet_pipeline_lag{group="embedding-worker"} > 0` for 30 minutes, and `increase(travelamulet_worker_requests_total[30m]) == 0` | A long backfill moves; this does not |
+| Dead letters | `travelamulet_pipeline_lag{group="dead-letter-replay"} > 0` | Someone has to look |
+| Edits are slow | 95th percentile of `travelamulet_edit_searchable_duration_seconds` over 6 hours above 600 | The target is 10 minutes |
+
+A dashboard needs six panels: feed events by outcome with the lag, consumer lag by group, the outbox's
+oldest age, the 50th and 95th percentile until searchable with its stages stacked, failures by stage
+and reason, and the worker's replicas (`k8s_deployment_available`) beside its lag.
 
 ## Messages
 
