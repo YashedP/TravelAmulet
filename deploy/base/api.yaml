@@ -32,6 +32,9 @@ spec:
               - name: version
                 valueFrom:
                   podTemplateHashValue: Latest
+              - name: old
+                valueFrom:
+                  podTemplateHashValue: Stable
         - setWeight: 50
         - analysis: *judged
   selector:

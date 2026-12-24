@@ -54,7 +54,8 @@ the new version still gets 10% or 50% of the requests.
 
 - **Several numbers failed with "no such host" or a timeout:** Prometheus on the machine `monitor` was not
   reachable. A version that cannot be judged is not promoted.
-- **Only `slow-answers`:** something else kept the laptop's processor busy.
+- **Only `slow-answers`:** the new version is slower than the old one was in the same minutes. A busy laptop
+  slows both, so that alone should not do it. With only 20 answers each, it still can.
 - **`checks` failed and the others had no verdict:** the new pod did not answer at all.
 - **The new pod was never ready:** see [a crash loop](crash-loop.md).
 

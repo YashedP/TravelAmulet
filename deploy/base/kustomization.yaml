@@ -22,6 +22,13 @@ configurations:
 
 # Generated names end in a hash of the content, so a changed value restarts
 # the pods that use it. An overlay changes values with `behavior: merge`.
+# Old values stay: during a release, and after one that was taken back, the old
+# version's pods need them to start. A few hundred bytes each.
+generatorOptions:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+
 configMapGenerator:
   # Read by every service.
   - name: telemetry

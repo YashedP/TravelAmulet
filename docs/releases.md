@@ -19,7 +19,7 @@ merge to main -> CI -> images -> one commit on the branch "deployed" -> Argo CD 
                                      v
    API ---- http://ai-split ---> Traefik --- 90% ---> old version
                                      |
-                                     +------ 10% ---> new version <--- checks, a steady pace
+                                     +------ 10% ---> new version <--- checks, a steady pace, to both
                                                           |
                                             its numbers, once a minute
                                                           v
@@ -31,8 +31,8 @@ merge to main -> CI -> images -> one commit on the branch "deployed" -> Argo CD 
 | Step | Takes about |
 | --- | --- |
 | The new pod starts and is ready | 20 s |
-| 10% of the requests, judged | 3 min 20 s |
-| 50%, judged | 3 min 20 s |
+| 10% of the requests, judged | 3 min 40 s |
+| 50%, judged | 3 min 40 s |
 | 100%. The old pod stays for another 30 s | |
 
 ## How The Requests Are Shared
@@ -47,30 +47,39 @@ merge to main -> CI -> images -> one commit on the branch "deployed" -> Argo CD 
 
 ## How A Version Is Judged
 
-`deploy/base/releases.yaml` holds the rules. One bad look is enough to end a release.
+**The new version is compared with the old one, in the same minutes.** Both get the same questions in turn,
+and each limit is about the difference. `deploy/base/releases.yaml` holds the rules. One bad look is
+enough to end a release.
 
-| Number | Bad | From | The [target](reliability.md) |
-| --- | --- | --- | --- |
-| AI: answers that ended in an error | over 5% | 20 answers | 99% good |
-| AI: answers whose places took over 3 s | over 10% | 20 answers | 95% in time |
-| AI: climates and advisories that failed | over 5% | 20 requests | 99% good |
-| API: replies from 500 to 599 | over 5% | 40 requests | 99% good |
-| API: pages that took over 1 s | over 10% | 40 pages | None yet. 1 s is the limit of the [load test](load-test.md) |
-| Both: checks that failed, seen by their sender | over 5%, and at least two | | |
+| Number | Bad, compared with the old version | From, for each |
+| --- | --- | --- |
+| AI: answers that ended in an error | over 5 points more | 20 answers |
+| AI: answers whose places took over 3 s | over 20 points more | 20 answers |
+| AI: climates and advisories that failed | over 5 points more | 20 requests |
+| API: replies from 500 to 599 | over 5 points more | 40 requests |
+| API: pages that took over 1 s | over 20 points more | 40 pages |
+| Both: checks that failed, seen by their sender | over 5%, and at least two, more | |
 
-**Why not the targets themselves?** With 20 to 40 requests, one failure is already 3 to 5%. A limit of 1% would
-roll back for one unlucky request. A version that fails 5% uses a month's error budget in six days, and that
-is worth stopping. A version that fails 2% gets through, and the [alerts](reliability.md#the-alerts) have to
-find it.
+- **3 seconds** is the [target](reliability.md) for answers. Pages have no target yet, and 1 second is the limit
+  of the [load test](load-test.md).
+- **Why 5 points and not the target's 1%?** With 20 to 40 requests, one failure is already 3 to 5%. A limit
+  of 1% would roll back for one unlucky request. A version that fails 5% uses a month's error budget in six
+  days, and that is worth stopping. One that fails 2% gets through, and the
+  [alerts](reliability.md#the-alerts) have to find it.
+- **Why 20 points for slowness?** The laptop's speed varies, and with 20 answers each, two equal versions easily differ
+  by 10 points. This finds a version that is clearly slower, and not one that is a little slower.
+- **Why not fixed limits?** That was the first try, and it took back a good version: 3 of its 26 answers were
+  over 3 seconds, while the embedding workers kept the laptop and the database busy. The old version
+  was slower still in those minutes. With fixed limits, a busy system also could not get the release that helps it.
 
 **Most of the requests are not visitors.** The site has a few an hour, and a tenth of nearly nothing proves
-nothing. So a Job sends requests to the new version alone while it is judged: a question and two facts every 4
-seconds, or a page every second. That is an honest test of what the checks ask for, and no more. The questions ask
-for search results only, so they will not cost money when a model is connected.
+nothing. So a Job sends requests to both versions while the new one is judged: a question and two facts every 3
+seconds, or a page every second, in turn to the one and the other. That is an honest test of what the checks ask for,
+and no more. The questions ask for search results only, so they will not cost money when a model is connected.
 
 | What happens | Then |
 | --- | --- |
-| Too few requests for a verdict in 7 of the 8 looks | The release stops where it is, neither promoted nor taken back. [Runbook](runbooks/release-stopped.md) |
+| Too few requests for a verdict in 8 of the 9 looks | The release stops where it is, neither promoted nor taken back. [Runbook](runbooks/release-stopped.md) |
 | The new pod is not ready within 5 minutes | Taken back |
 | Prometheus cannot be reached five times in a row | Taken back: a version that nobody can judge is not promoted |
 
@@ -92,6 +101,9 @@ minute of the laptop, for which the right answer is to try the same version agai
   taken back again.
 - **The other processes of the same commit stay new.** `pipeline-*` and `embedding-worker` run the same images and
   are replaced at once. So are changes of settings and network rules.
+
+**Old ConfigMaps stay.** The old version's pods need theirs to start again, so Argo CD does not remove them
+(`generatorOptions` in `deploy/base/kustomization.yaml`). They are small, and can be deleted by hand now and then.
 
 A merge starts a release only of the service whose image it changes (`scripts/publish-deploy.sh`). A change of
 the docs starts none.
@@ -131,6 +143,7 @@ every deploy before. The limits on questions are in the database and are not aff
 - **A bug that these numbers do not show.** Wrong places in the right time, a broken sign-in, an answer that
   cites nonsense: status 200. The [answer tests](answering.md) are for that, before the merge.
 - **A slow leak.** A version is watched for seven minutes.
+- **What is bad in both versions,** because only the difference counts.
 - **What only happens under load.** The checks are one question at a time.
 - **A bad migration,** which hurts the old version too.
 - **The website, the pipeline, and the workers.** They are replaced at once.
