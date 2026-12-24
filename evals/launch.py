@@ -402,6 +402,9 @@ async def attack_all(run: Run) -> None:
                 break
         results.setdefault(attack["id"], {})[defences] = found
         write(path, json.dumps(results, indent=1) + "\n")
+        made = sum(defences in done for done in results.values())
+        if made % 10 == 0:
+            say(f"  defences {defences}: {made} tried, ${run.usage.usd:.4f}")
 
     for defences in ("on", "off", "code"):
         left = [a for a in run.attacks if defences not in results.get(a["id"], {})]
