@@ -375,10 +375,13 @@ type PageChange struct {
 	PreviousRevisionId int64  `protobuf:"varint,7,opt,name=previous_revision_id,json=previousRevisionId,proto3" json:"previous_revision_id,omitempty"`
 	BytesChanged       *int64 `protobuf:"varint,8,opt,name=bytes_changed,json=bytesChanged,proto3,oneof" json:"bytes_changed,omitempty"`
 	// Plain text, at most 200 characters each. Empty when unknown or withheld.
-	Section       string                 `protobuf:"bytes,9,opt,name=section,proto3" json:"section,omitempty"`
-	Note          string                 `protobuf:"bytes,10,opt,name=note,proto3" json:"note,omitempty"`
-	EditedAt      *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=edited_at,json=editedAt,proto3" json:"edited_at,omitempty"`
-	ReadAt        *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=read_at,json=readAt,proto3" json:"read_at,omitempty"`
+	Section  string                 `protobuf:"bytes,9,opt,name=section,proto3" json:"section,omitempty"`
+	Note     string                 `protobuf:"bytes,10,opt,name=note,proto3" json:"note,omitempty"`
+	EditedAt *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=edited_at,json=editedAt,proto3" json:"edited_at,omitempty"`
+	ReadAt   *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=read_at,json=readAt,proto3" json:"read_at,omitempty"`
+	// A program made the edit: the feed says so, or the summary names one that does
+	// not say so itself. Unset in messages from before this field: nobody knows.
+	Bot           *bool `protobuf:"varint,13,opt,name=bot,proto3,oneof" json:"bot,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -495,6 +498,13 @@ func (x *PageChange) GetReadAt() *timestamppb.Timestamp {
 		return x.ReadAt
 	}
 	return nil
+}
+
+func (x *PageChange) GetBot() bool {
+	if x != nil && x.Bot != nil {
+		return *x.Bot
+	}
+	return false
 }
 
 // EmbeddingRequest asks the worker to make one page's passages and vectors match
@@ -725,7 +735,7 @@ const file_travelamulet_events_v1_events_proto_rawDesc = "" +
 	"\vfeed_offset\x18\x15 \x01(\x03R\n" +
 	"feedOffsetB\t\n" +
 	"\a_lengthB\x12\n" +
-	"\x10_previous_length\"\xc9\x04\n" +
+	"\x10_previous_length\"\xe8\x04\n" +
 	"\n" +
 	"PageChange\x12;\n" +
 	"\x04kind\x18\x01 \x01(\x0e2'.travelamulet.events.v1.PageChange.KindR\x04kind\x12\x1d\n" +
@@ -742,14 +752,16 @@ const file_travelamulet_events_v1_events_proto_rawDesc = "" +
 	"\x04note\x18\n" +
 	" \x01(\tR\x04note\x127\n" +
 	"\tedited_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\beditedAt\x123\n" +
-	"\aread_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x06readAt\"h\n" +
+	"\aread_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\x06readAt\x12\x15\n" +
+	"\x03bot\x18\r \x01(\bH\x01R\x03bot\x88\x01\x01\"h\n" +
 	"\x04Kind\x12\x14\n" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\r\n" +
 	"\tKIND_EDIT\x10\x01\x12\r\n" +
 	"\tKIND_MOVE\x10\x02\x12\x1a\n" +
 	"\x16KIND_DELETE_OR_RESTORE\x10\x03\x12\x10\n" +
 	"\fKIND_REFRESH\x10\x04B\x10\n" +
-	"\x0e_bytes_changed\"\xba\x02\n" +
+	"\x0e_bytes_changedB\x06\n" +
+	"\x04_bot\"\xba\x02\n" +
 	"\x10EmbeddingRequest\x12G\n" +
 	"\x06reason\x18\x01 \x01(\x0e2/.travelamulet.events.v1.EmbeddingRequest.ReasonR\x06reason\x12\x17\n" +
 	"\apage_id\x18\x02 \x01(\x03R\x06pageId\x12\x1f\n" +

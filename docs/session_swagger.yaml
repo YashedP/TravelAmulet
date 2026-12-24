@@ -454,6 +454,10 @@ components:
       properties:
         article:
           type: string
+        bot:
+          description: Bot is true for an edit by a program, and null when nobody
+            knows.
+          type: boolean
         bytes:
           type: integer
         edited_at:
@@ -463,6 +467,10 @@ components:
         note:
           type: string
         place_id:
+          type: string
+        searchable_at:
+          description: SearchableAt is when search knew the change. Null when it did
+            not come from the live feed.
           type: string
         section:
           type: string
@@ -957,6 +965,13 @@ components:
       - PlaceKindTown
       - PlaceKindRegion
       - PlaceKindCountry
+    model.PlaceLink:
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      type: object
     model.PlacePage:
       properties:
         breadcrumb:
@@ -970,6 +985,13 @@ components:
             in these passages.
           items:
             $ref: '#/components/schemas/model.Cite'
+          type: array
+          uniqueItems: false
+        inside:
+          description: Inside holds up to six places directly below this one that
+            have a page.
+          items:
+            $ref: '#/components/schemas/model.PlaceLink'
           type: array
           uniqueItems: false
         passages:
@@ -2962,10 +2984,11 @@ paths:
     get:
       description: 'Lists the edits of Wikivoyage''s articles that search already
         knows, newest first, minutes after they were made. Every edit since `complete_since`
-        is listed; what is older is a selection. `section`, `note`, and `bytes` are
-        null when unknown. `note` is the editor''s own summary as plain text of at
-        most 200 characters, and null when the editor was not signed in or it names
-        a person: show it as text, never as HTML.'
+        is listed; what is older is a selection, without `searchable_at`. `bot` is
+        null for changes stored before the feed''s flag was kept. `section`, `note`,
+        and `bytes` are null when unknown. `note` is the editor''s own summary as
+        plain text of at most 200 characters, and null when the editor was not signed
+        in or it names a person: show it as text, never as HTML.'
       parameters:
       - description: Page size
         in: query
@@ -3166,10 +3189,10 @@ paths:
       - account
   /v1/places/{id}:
     get:
-      description: Returns a place with its climate, its US travel advisory, and 5
-        to 12 passages of its article. With `answer`, the passages that the answer
-        cites are among them and `cites` marks them; an unknown or expired answer
-        is ignored.
+      description: Returns a place with its climate, its US travel advisory, 5 to
+        12 passages of its article, and up to six places inside it. With `answer`,
+        the passages that the answer cites are among them and `cites` marks them;
+        an unknown or expired answer is ignored.
       parameters:
       - description: Place ID, which is its page address
         in: path

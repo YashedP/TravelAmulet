@@ -121,6 +121,14 @@ type PlacePage struct {
 	// Cites are those of the answer named in the request that fall in these passages.
 	Cites    []Cite  `json:"cites"`
 	Question *string `json:"question"`
+	// Inside holds up to six places directly below this one that have a page.
+	Inside []PlaceLink `json:"inside"`
+}
+
+// PlaceLink is a place that is only named.
+type PlaceLink struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 // FeaturedPlace is a place on the home page.
@@ -145,6 +153,10 @@ type Change struct {
 	Bytes    *int           `json:"bytes"`
 	EditedAt timestamp.Time `json:"edited_at"`
 	URL      string         `json:"url"`
+	// SearchableAt is when search knew the change. Null when it did not come from the live feed.
+	SearchableAt *timestamp.Time `json:"searchable_at"`
+	// Bot is true for an edit by a program, and null when nobody knows.
+	Bot *bool `json:"bot"`
 }
 
 type ChangeListResponse struct {

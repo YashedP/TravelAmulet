@@ -49,7 +49,7 @@ func NewPlaceHandler(places placeService, answers placeAnswerReader) *PlaceHandl
 // APIGet returns the page of a place.
 //
 //	@Summary		Read a place
-//	@Description	Returns a place with its climate, its US travel advisory, and 5 to 12 passages of its article. With `answer`, the passages that the answer cites are among them and `cites` marks them; an unknown or expired answer is ignored.
+//	@Description	Returns a place with its climate, its US travel advisory, 5 to 12 passages of its article, and up to six places inside it. With `answer`, the passages that the answer cites are among them and `cites` marks them; an unknown or expired answer is ignored.
 //	@Tags			places
 //	@Produce		json
 //	@Param			id		path		string	true	"Place ID, which is its page address"
@@ -124,7 +124,7 @@ type pageRequest struct {
 // APIChanges lists the newest edits of the articles.
 //
 //	@Summary		List recently changed places
-//	@Description	Lists the edits of Wikivoyage's articles that search already knows, newest first, minutes after they were made. Every edit since `complete_since` is listed; what is older is a selection. `section`, `note`, and `bytes` are null when unknown. `note` is the editor's own summary as plain text of at most 200 characters, and null when the editor was not signed in or it names a person: show it as text, never as HTML.
+//	@Description	Lists the edits of Wikivoyage's articles that search already knows, newest first, minutes after they were made. Every edit since `complete_since` is listed; what is older is a selection, without `searchable_at`. `bot` is null for changes stored before the feed's flag was kept. `section`, `note`, and `bytes` are null when unknown. `note` is the editor's own summary as plain text of at most 200 characters, and null when the editor was not signed in or it names a person: show it as text, never as HTML.
 //	@Tags			places
 //	@Produce		json
 //	@Param			limit	query		int		false	"Page size"	default(25)	minimum(1)	maximum(100)

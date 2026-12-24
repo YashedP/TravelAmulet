@@ -122,11 +122,11 @@ func insertChange(ctx context.Context, transaction *sqlx.Tx, change *eventsv1.Pa
 
 	result, err := transaction.ExecContext(ctx, `
 		INSERT INTO article_changes
-			(change_key, page_id, revision_id, title, bytes_changed, section, note, edited_at, read_at, stored_at)
-		VALUES ($1, $2, $3, $4, $5, NULLIF($6, ''), NULLIF($7, ''), $8, $9, clock_timestamp())
+			(change_key, page_id, revision_id, title, bytes_changed, section, note, edited_at, read_at, bot, stored_at)
+		VALUES ($1, $2, $3, $4, $5, NULLIF($6, ''), NULLIF($7, ''), $8, $9, $10, clock_timestamp())
 		ON CONFLICT (change_key) DO NOTHING
 	`, change.GetChangeKey(), article.PageID, revision, change.GetTitle(),
-		change.BytesChanged, change.GetSection(), change.GetNote(), change.GetEditedAt().AsTime(), change.GetReadAt().AsTime())
+		change.BytesChanged, change.GetSection(), change.GetNote(), change.GetEditedAt().AsTime(), change.GetReadAt().AsTime(), change.Bot)
 	if err != nil {
 		return false, fmt.Errorf("store change: %w", err)
 	}

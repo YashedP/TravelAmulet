@@ -3,6 +3,7 @@ package app_test
 
 import (
 	"net/http"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -169,6 +170,84 @@ func TestFeaturedPlacesAndChanges(t *testing.T) {
 
 	for _, query := range []string{"limit=0", "limit=101", "limit=x", "cursor=%21", "cursor=eA"} {
 		v.problem(api, http.MethodGet, "/v1/changes?"+query, "", http.StatusUnprocessableEntity, "validation_error")
+	}
+}
+
+func TestChangesSayHowFastAndByWhom(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.22")
+
+	exec(t, api, `
+		DELETE FROM article_changes WHERE change_key <> 'rev:20798';
+		INSERT INTO article_changes (change_key, page_id, revision_id, title, edited_at, read_at, stored_at, searchable_at, note, bot)
+		SELECT 'rev:' || id, 5, id, 'T', at, at + interval '1 second', at + interval '2 seconds', at + interval '7 seconds', note, bot
+		FROM (VALUES
+			(50004, '2026-12-24T04:00Z'::timestamptz, 'a person', FALSE),
+			(50003, '2026-12-24T03:00Z', 'marked', TRUE),
+			(50002, '2026-12-24T02:00Z', 'tagging 1 as dead. #IABot (v2.0.9.8)', NULL),
+			(50001, '2026-12-24T01:00Z', 'before the flag', NULL)) x (id, at, note, bot)`)
+
+	var page model.ChangeListResponse
+
+	v.json(api, http.MethodGet, "/v1/changes", "", http.StatusOK, &page)
+
+	got := make([]string, 0, len(page.Items))
+
+	for _, change := range page.Items {
+		delay, bot := "no time", "nobody knows"
+		if change.SearchableAt != nil {
+			delay = change.SearchableAt.Sub(change.EditedAt.Time).String()
+		}
+
+		if change.Bot != nil {
+			bot = strconv.FormatBool(*change.Bot)
+		}
+
+		got = append(got, delay+" "+bot)
+	}
+
+	// The last one was put in by a migration, so its time says nothing.
+	if list := strings.Join(got, ", "); list != "7s false, 7s true, 7s true, 7s nobody knows, no time nobody knows" {
+		t.Errorf("changes = %s", list)
+	}
+}
+
+func TestPlacesInsideAPlace(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.23")
+
+	exec(t, api, `
+		INSERT INTO places (id, page_id, title, url, kind, parent_id, breadcrumb)
+			SELECT 'wv-20' || n, 200 + n, 'Town ' || n || ' (Portugal)', 'x', 'city', 'wv-3', 'x' FROM generate_series(1, 7) n;
+		INSERT INTO places (id, page_id, title, url, kind, parent_id, breadcrumb) VALUES ('wv-300', 300, 'Tram 28', 'x', 'itinerary', 'wv-3', 'x');
+		INSERT INTO article_versions (place_id, revision_id, revised_at, ingested_at, content_hash) SELECT id, 1, now(), clock_timestamp(), '\x00' FROM places WHERE id = 'wv-204';
+		INSERT INTO passages (id, place_id, revision_id, ordinal, title, breadcrumb, section_path, text, token_count, content_hash)
+			SELECT gen_random_uuid(), 'wv-204', 1, n, 'x', 'x', '', 'x', 1, '\x00' FROM generate_series(1, 9) n`)
+
+	for id, want := range map[string]string{
+		// Lisbon has a climate, Town 4 the most to read, and the rest go by name.
+		"lisbon-region": "lisbon=Lisbon town-4-portugal=Town 4 town-1-portugal=Town 1 town-2-portugal=Town 2 town-3-portugal=Town 3 town-5-portugal=Town 5",
+		"portugal":      "lisbon-region=Lisbon Region",
+		"tromso":        "",
+	} {
+		var page model.PlacePage
+
+		v.json(api, http.MethodGet, "/v1/places/"+id, "", http.StatusOK, &page)
+
+		got := make([]string, 0, len(page.Inside))
+		for _, place := range page.Inside {
+			got = append(got, place.ID+"="+place.Name)
+		}
+
+		if page.Inside == nil || strings.Join(got, " ") != want {
+			t.Errorf("inside %s: %v", id, got)
+		}
 	}
 }
 
