@@ -32,7 +32,7 @@ patches:
 # branch deployed. Keep the quotes: a commit SHA can look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "b195fc927300e244b478380d4a6e44a6d96f8d0c"
+    newTag: "13a8ab394724a4fca06436142711b65e708cad51"
   - name: ghcr.io/yashedp/travelamulet-ai
     newTag: "ac42f5762f7c81f2061f249abd7cb58614f2c758"
 
