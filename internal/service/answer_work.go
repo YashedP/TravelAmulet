@@ -41,12 +41,16 @@ type answerWork struct {
 	sink     AnswerSink
 	key      []byte
 	mayWrite bool
+	// unattended work has no visitor who waits, so it is not in the numbers that say how long they do.
+	unattended bool
 
 	answer     model.Answer
 	versions   model.AnswerVersions
 	slugs      map[string]string
 	begun      time.Time
 	placesSent bool
+	// usedModel stays true when the model failed later.
+	usedModel bool
 	// complete is false when a climate or an advisory was missing for now.
 	complete bool
 }
@@ -232,8 +236,9 @@ func (w *answerWork) start(start *aiservice.AnswerStart) error {
 	}
 
 	head.Mode = start.Mode
+	w.usedModel = start.Mode == model.AnswerModeWritten
 
-	return w.send("answer", model.AnswerStart{AnswerHead: *head})
+	return w.send("answer", model.AnswerStart{AnswerHead: *head, ExpiresAt: w.service.expiry(&w.answer)})
 }
 
 func (w *answerWork) sendPlaces(ctx context.Context, found *aiservice.AnswerPlaces) error {
@@ -251,7 +256,10 @@ func (w *answerWork) sendPlaces(ctx context.Context, found *aiservice.AnswerPlac
 	}
 
 	w.placesSent = true
-	w.service.metrics.places.Record(ctx, time.Since(w.begun).Seconds())
+
+	if !w.unattended {
+		w.service.metrics.places.Record(ctx, time.Since(w.begun).Seconds())
+	}
 
 	return nil
 }

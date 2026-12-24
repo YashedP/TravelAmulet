@@ -22,13 +22,15 @@ const (
 // TravelCleanup deletes old answers, counters, and deleted trips. Several
 // copies of the API may run it at once: each deletes what is left.
 type TravelCleanup struct {
+	retention time.Duration
+
 	answers repository.AnswerRepository
 	limits  repository.AskLimitRepository
 	trips   repository.TripRepository
 }
 
-func NewTravelCleanup(answers repository.AnswerRepository, limits repository.AskLimitRepository, trips repository.TripRepository) *TravelCleanup {
-	return &TravelCleanup{answers: answers, limits: limits, trips: trips}
+func NewTravelCleanup(answers repository.AnswerRepository, limits repository.AskLimitRepository, trips repository.TripRepository, retention time.Duration) *TravelCleanup {
+	return &TravelCleanup{retention: retention, answers: answers, limits: limits, trips: trips}
 }
 
 // Run cleans up now and then every hour, until ctx ends.
@@ -54,7 +56,16 @@ func (c *TravelCleanup) once(ctx context.Context, job *telemetry.Job) error {
 	defer cancel()
 
 	now := timestamp.Now()
-	answers, answersErr := c.answers.DeleteExpired(ctx, now)
+
+	// First the home page's answer, so that it does not go even after days without
+	// a cleanup. The extra hour is until the next one.
+	var answers int64
+
+	answersErr := c.answers.KeepExample(ctx, now.Add(c.retention+travelCleanupInterval))
+	if answersErr == nil {
+		answers, answersErr = c.answers.DeleteExpired(ctx, now)
+	}
+
 	// Yesterday stays, for a copy whose clock is behind at midnight.
 	limits, limitsErr := c.limits.DeleteExpired(ctx, now.AddDate(0, 0, -1))
 	trips, tripsErr := c.trips.PurgeDeleted(ctx, now.Add(-undoTime))

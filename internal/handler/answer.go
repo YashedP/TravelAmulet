@@ -2,7 +2,6 @@ package handler
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -22,9 +21,12 @@ import (
 // keepAliveInterval is under the 15 seconds the website asks for.
 const keepAliveInterval = 10 * time.Second
 
+const exampleMaxAge = 5 * time.Minute
+
 type answerService interface {
 	Ask(ctx context.Context, question, visitorIP string, sink service.AnswerSink) error
-	Stored(ctx context.Context, id string) (*repository.StoredAnswer, error)
+	Kept(ctx context.Context, id string) (*model.KeptAnswer, error)
+	Example(ctx context.Context) (*model.ExampleAnswer, error)
 }
 
 var _ answerService = (*service.AnswerService)(nil)
@@ -142,7 +144,7 @@ func questionProblem(err error) error {
 //	@Tags			answers
 //	@Produce		json
 //	@Param			id	path		string	true	"Answer ID"
-//	@Success		200	{object}	model.Answer
+//	@Success		200	{object}	model.KeptAnswer
 //	@Failure		404	{object}	api.Problem
 //	@Failure		500	{object}	api.Problem
 //	@Failure		503	{object}	api.Problem
@@ -153,7 +155,7 @@ func (h *AnswerHandler) APIGet(w http.ResponseWriter, r *http.Request) error {
 		return answerNotFound()
 	}
 
-	answer, err := h.answers.Stored(r.Context(), id)
+	answer, err := h.answers.Kept(r.Context(), id)
 	if errors.Is(err, repository.ErrAnswerNotFound) {
 		return answerNotFound()
 	}
@@ -162,11 +164,35 @@ func (h *AnswerHandler) APIGet(w http.ResponseWriter, r *http.Request) error {
 		return fmt.Errorf("read answer: %w", err)
 	}
 
-	// An answer never changes. The time is short because it expires.
+	// An answer never changes, except for the time when it expires.
 	w.Header().Set("Cache-Control", "private, max-age=300")
-	api.WriteJSON(r.Context(), w, http.StatusOK, json.RawMessage(answer.Body))
+	api.WriteJSON(r.Context(), w, http.StatusOK, answer)
 
 	return nil
+}
+
+// APIExample returns the answer that the home page shows.
+//
+//	@Summary		Read the example answer
+//	@Description	Returns a real answer to one of a few fixed questions, made anew about once a day. The last good one stays until there is a better one, so `generated_at` can be older than a day. `mode` says whether the model wrote it. Its `id` can be read like that of any other answer.
+//	@Tags			answers
+//	@Produce		json
+//	@Success		200	{object}	model.ExampleAnswer
+//	@Failure		404	{object}	api.Problem
+//	@Failure		500	{object}	api.Problem
+//	@Failure		503	{object}	api.Problem
+//	@Router			/v1/answers/example [get]
+func (h *AnswerHandler) APIExample(w http.ResponseWriter, r *http.Request) error {
+	answer, err := h.answers.Example(r.Context())
+	if errors.Is(err, repository.ErrAnswerNotFound) {
+		return api.Error(http.StatusNotFound, "example_not_ready", "Example not ready", "There is no example answer yet.") //nolint:wrapcheck
+	}
+
+	if err != nil {
+		return fmt.Errorf("read example answer: %w", err)
+	}
+
+	return api.WriteCacheableJSON(r.Context(), w, r, exampleMaxAge, answer) //nolint:wrapcheck
 }
 
 func answerNotFound() error {

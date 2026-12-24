@@ -1,0 +1,21 @@
+meta {
+  name: Get Example Answer
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{base_url}}/v1/answers/example
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  # Get Example Answer
+
+  Returns the answer on the home page. 404 until the first one was made.
+}

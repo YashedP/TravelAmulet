@@ -136,7 +136,7 @@ func (s *AnswerService) Ask(ctx context.Context, question, visitorIP string, sin
 
 	if cached := s.cached(ctx, key); cached != nil {
 		err = replay(cached, sink)
-		result = answerResult{answer: cached, cache: cacheHit}
+		result = answerResult{answer: &cached.Answer, cache: cacheHit}
 	} else {
 		result.answer, err = s.write(ctx, question, key, visitor, sink)
 	}
@@ -155,6 +155,25 @@ func (s *AnswerService) Stored(ctx context.Context, id string) (*repository.Stor
 	}
 
 	return stored, nil
+}
+
+// Kept is Stored, decoded, with the time when it expires.
+func (s *AnswerService) Kept(ctx context.Context, id string) (*model.KeptAnswer, error) {
+	stored, err := s.Stored(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+
+	return keptAnswer(stored)
+}
+
+func keptAnswer(stored *repository.StoredAnswer) (*model.KeptAnswer, error) {
+	answer, err := decodeAnswer(stored)
+	if err != nil {
+		return nil, err
+	}
+
+	return &model.KeptAnswer{Answer: *answer, ExpiresAt: stored.ExpiresAt}, nil
 }
 
 // Answer is Stored, decoded.
@@ -178,7 +197,7 @@ func decodeAnswer(stored *repository.StoredAnswer) (*model.Answer, error) {
 
 // cached returns an answer to the same question from the last day that today's
 // prompt, model, and index would write again. A failure is a miss.
-func (s *AnswerService) cached(ctx context.Context, key []byte) *model.Answer {
+func (s *AnswerService) cached(ctx context.Context, key []byte) *model.KeptAnswer {
 	version, known := s.version.get(ctx)
 	if !known {
 		return nil
@@ -198,9 +217,9 @@ func (s *AnswerService) cached(ctx context.Context, key []byte) *model.Answer {
 	}
 
 	if err == nil {
-		var answer *model.Answer
+		var answer *model.KeptAnswer
 
-		answer, err = decodeAnswer(stored)
+		answer, err = keptAnswer(stored)
 		if err == nil {
 			return answer
 		}
@@ -212,8 +231,9 @@ func (s *AnswerService) cached(ctx context.Context, key []byte) *model.Answer {
 }
 
 // replay sends a finished answer as the events it was made of.
-func replay(answer *model.Answer, sink AnswerSink) error {
-	if err := sink.Send("answer", model.AnswerStart{AnswerHead: answer.AnswerHead, Cached: true}); err != nil {
+func replay(answer *model.KeptAnswer, sink AnswerSink) error {
+	start := model.AnswerStart{AnswerHead: answer.AnswerHead, Cached: true, ExpiresAt: answer.ExpiresAt}
+	if err := sink.Send("answer", start); err != nil {
 		return clientGone(err)
 	}
 
@@ -256,7 +276,20 @@ func (s *AnswerService) write(ctx context.Context, question string, key, visitor
 		s.metrics.limited(ctx, "visitor_daily")
 	}
 
-	work := &answerWork{
+	work := s.newWork(question, key, mayWrite, today, sink)
+	err = work.run(ctx)
+
+	// A visitor who leaves while the model writes still used it.
+	used := work.answer.Mode == model.AnswerModeWritten && (err == nil || errors.Is(err, errClientGone))
+	if mayWrite && !used {
+		s.giveBack(ctx, visitor, today)
+	}
+
+	return &work.answer, err
+}
+
+func (s *AnswerService) newWork(question string, key []byte, mayWrite bool, now time.Time, sink AnswerSink) *answerWork {
+	return &answerWork{
 		service:  s,
 		sink:     sink,
 		mayWrite: mayWrite,
@@ -267,7 +300,7 @@ func (s *AnswerService) write(ctx context.Context, question string, key, visitor
 				Question:  question,
 				Phrases:   []model.Phrase{},
 				Needs:     []model.Need{},
-				CreatedAt: timestamp.From(today),
+				CreatedAt: timestamp.From(now),
 			},
 			AnswerPlaces: model.AnswerPlaces{Places: []model.RankedPlace{}, Passages: map[string]model.Passage{}},
 			Lead:         []model.LeadSegment{},
@@ -275,16 +308,6 @@ func (s *AnswerService) write(ctx context.Context, question string, key, visitor
 		},
 		key: key,
 	}
-
-	err = work.run(ctx)
-
-	// A visitor who leaves while the model writes still used it.
-	used := work.answer.Mode == model.AnswerModeWritten && (err == nil || errors.Is(err, errClientGone))
-	if mayWrite && !used {
-		s.giveBack(ctx, visitor, today)
-	}
-
-	return &work.answer, err
 }
 
 func (s *AnswerService) giveBack(ctx context.Context, visitor []byte, day time.Time) {
@@ -312,13 +335,17 @@ func (s *AnswerService) store(ctx context.Context, work *answerWork) {
 				versions.Prompt != nil && versions.Model != nil && versions.Index != nil,
 			Body:      body,
 			CreatedAt: work.answer.CreatedAt,
-			ExpiresAt: work.answer.CreatedAt.Add(s.settings.Retention),
+			ExpiresAt: s.expiry(&work.answer),
 		})
 	}
 
 	if err != nil {
 		slog.ErrorContext(ctx, "answer not stored", "error", err)
 	}
+}
+
+func (s *AnswerService) expiry(answer *model.Answer) timestamp.Time {
+	return answer.CreatedAt.Add(s.settings.Retention)
 }
 
 // visitor turns an address into the key of its counters. The hash is keyed, so

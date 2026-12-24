@@ -43,6 +43,12 @@ type AnswerRepository interface {
 	ByID(ctx context.Context, id string, now timestamp.Time) (*StoredAnswer, error)
 	Cached(ctx context.Context, query CacheQuery) (*StoredAnswer, error)
 	DeleteExpired(ctx context.Context, now timestamp.Time) (int64, error)
+
+	Example(ctx context.Context) (*StoredAnswer, error)
+	KeepExample(ctx context.Context, until timestamp.Time) error
+	ClaimExample(ctx context.Context, now, nextTry timestamp.Time) (bool, error)
+	PinExample(ctx context.Context, id string, nextTry timestamp.Time) error
+	PostponeExample(ctx context.Context, nextTry timestamp.Time) error
 }
 
 type answerRepository struct {
@@ -85,6 +91,60 @@ func (r *answerRepository) Cached(ctx context.Context, query CacheQuery) (*Store
 
 func (r *answerRepository) DeleteExpired(ctx context.Context, now timestamp.Time) (int64, error) {
 	return deleteRows(ctx, r.db, "expired answers", `DELETE FROM answers WHERE expires_at <= $1`, now)
+}
+
+// Example returns the pinned answer. It does not look at expires_at, which
+// KeepExample moves only now and then.
+func (r *answerRepository) Example(ctx context.Context) (*StoredAnswer, error) {
+	return r.one(ctx, "get example answer", `
+		SELECT `+answerColumns+` FROM answers WHERE id = (SELECT answer_id FROM example_answer)`)
+}
+
+// KeepExample moves the end of the pinned answer forward, never back.
+func (r *answerRepository) KeepExample(ctx context.Context, until timestamp.Time) error {
+	if _, err := r.db.ExecContext(ctx, `
+		UPDATE answers SET expires_at = $1
+		WHERE id = (SELECT answer_id FROM example_answer) AND expires_at < $1
+	`, until); err != nil {
+		return fmt.Errorf("keep example answer: %w", err)
+	}
+
+	return nil
+}
+
+// ClaimExample reports whether the caller is the one to make the next example.
+// Nobody else is before nextTry, which also covers a caller that dies.
+func (r *answerRepository) ClaimExample(ctx context.Context, now, nextTry timestamp.Time) (bool, error) {
+	result, err := r.db.ExecContext(ctx, `UPDATE example_answer SET next_try_at = $1 WHERE next_try_at <= $2`, nextTry, now)
+	if err != nil {
+		return false, fmt.Errorf("claim example answer: %w", err)
+	}
+
+	claimed, err := result.RowsAffected()
+	if err != nil {
+		return false, fmt.Errorf("claim example answer: %w", err)
+	}
+
+	return claimed > 0, nil
+}
+
+func (r *answerRepository) PinExample(ctx context.Context, id string, nextTry timestamp.Time) error {
+	if _, err := r.db.ExecContext(ctx, `
+		UPDATE example_answer SET answer_id = $1, next_try_at = $2
+		WHERE EXISTS (SELECT 1 FROM answers WHERE id = $1)
+	`, id, nextTry); err != nil {
+		return fmt.Errorf("pin example answer: %w", err)
+	}
+
+	return nil
+}
+
+func (r *answerRepository) PostponeExample(ctx context.Context, nextTry timestamp.Time) error {
+	if _, err := r.db.ExecContext(ctx, `UPDATE example_answer SET next_try_at = $1`, nextTry); err != nil {
+		return fmt.Errorf("postpone example answer: %w", err)
+	}
+
+	return nil
 }
 
 func (r *answerRepository) one(ctx context.Context, what, query string, args ...any) (*StoredAnswer, error) {

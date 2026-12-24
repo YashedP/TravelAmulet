@@ -24,7 +24,7 @@ The routes behind the website. Fields and types are in the API reference
 
 | Routes | Trust |
 | --- | --- |
-| `GET /v1/places/featured`, `GET /v1/places/{id}`, `GET /v1/changes`, `GET /v1/answers/{id}` | Anybody |
+| `GET /v1/places/featured`, `GET /v1/places/{id}`, `GET /v1/changes`, `GET /v1/answers/{id}`, `GET /v1/answers/example` | Anybody |
 | `POST /v1/answers` | Anybody, with a CSRF token and within the limits |
 | `GET /v1/trips`, `GET /v1/trips/{id}` | The owner's session, or an API key with `trips:read` |
 | `POST /v1/trips`, `PATCH` and `DELETE /v1/trips/{id}`, `POST /v1/trips/{id}/restore` | The owner's session with a CSRF token, or an API key with `trips:write` |
@@ -103,6 +103,25 @@ events, with `cached: true` in `answer` and the first answer's `id` and wording.
 Finished answers can be read at `GET /v1/answers/{id}` for 72 hours. The id is random, and whoever
 has it can read the answer, so links can be shared. A stream that breaks off leaves no answer,
 because the AI service stops when the visitor leaves.
+
+**`expires_at`**, in the event `answer` and in what is read by id, says until when. For a cached answer it is that
+of the stored one. It is no part of the answer, so a saved trip does not have it.
+
+### The Example
+
+`GET /v1/answers/example` is the one answer on the home page: real, whole, and in the form of any other answer,
+with `generated_at`. Before the first one it is `404 example_not_ready`. Browsers and caches keep it for 5 minutes.
+
+- **Made anew once a day** by the API itself, with the same code that answers visitors, but outside all of their
+  limits. Several copies of the API share one row in `example_answer`, so only one of them does it.
+- **Three questions** in `internal/service/example_answer.go` are tried in turn until one gives at least three
+  places that have a quote, or a claim.
+- **The old one stays** when nothing good comes, when a climate is still missing, and when search results
+  would replace a written answer. After seven days a lesser answer is better than an old one.
+- **It costs at most one written answer a day** of [the daily limit](model-interface.md#the-daily-limit). After a try that used
+  the model, the next one is a day later, whatever came out.
+- **It does not expire** while it is the example: each cleanup first moves its end forward. Afterwards it can be
+  read for another 72 hours, for pages that still link to it.
 
 ### Streaming
 
@@ -199,6 +218,7 @@ hour. Several copies may do it at once.
 | `travelamulet.answers`, `travelamulet.answer.duration` | `mode`, `outcome`, `reason`, `cache` |
 | `travelamulet.answer.time_to_places` | none |
 | `travelamulet.answer.cache` | `result`: `hit` or `miss` |
+| `travelamulet.answer.example` | `result`: `replaced`, `kept`, or `none` |
 | `travelamulet.answer.limited` | `limit`: `rate` or `visitor_daily` |
 | `travelamulet.trips` | `action` |
 
