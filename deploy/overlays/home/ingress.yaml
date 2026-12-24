@@ -1,22 +1,17 @@
 # Cloudflare ends TLS and the tunnel hands the request to Traefik, so this is
-# plain HTTP inside the cluster.
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+# plain HTTP inside the cluster. The TraefikService in deploy/base/api.yaml shares
+# the requests between two versions during a release.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
 metadata:
   name: api
   annotations:
     travelamulet.dev/docs: https://github.com/YashedP/TravelAmulet/blob/main/docs/platform.md
-    traefik.ingress.kubernetes.io/router.entrypoints: web
 spec:
-  ingressClassName: traefik
-  rules:
-    - host: travelamulet-api.yashjani.com
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: api
-                port:
-                  name: http
+  entryPoints: [web]
+  routes:
+    - kind: Rule
+      match: Host(`travelamulet-api.yashjani.com`)
+      services:
+        - kind: TraefikService
+          name: api

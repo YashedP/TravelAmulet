@@ -17,7 +17,7 @@ class ToolSettings(BaseSettings):
         default=9000, ge=0, validation_alias="OPEN_METEO_DAILY_CALLS"
     )
     climate_timeout_seconds: float = Field(
-        default=8, gt=0, validation_alias="CLIMATE_TIMEOUT_SECONDS"
+        default=30, gt=0, validation_alias="CLIMATE_TIMEOUT_SECONDS"
     )
     advisory_url: str = Field(
         default="https://cadataapi.state.gov/api/TravelAdvisories", validation_alias="ADVISORY_URL"

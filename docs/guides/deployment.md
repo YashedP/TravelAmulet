@@ -38,8 +38,10 @@ binary that loads named zones needs the same import.
 2. When it passes, `images.yml` builds both images for `linux/amd64` and pushes
    them to GHCR, tagged with the full commit SHA.
 3. The same workflow then runs `scripts/publish-deploy.sh`: it copies `deploy/` of that
-   commit to the branch `deployed`, with the SHA as the tag of both images, in one commit.
+   commit to the branch `deployed`, with the SHA as the tag of each image that changed, in one commit.
 4. Argo CD applies `deploy/overlays/home` of the branch `deployed` to the cluster.
+5. Argo Rollouts gives the new version a tenth of the requests, judges it, and promotes it or takes
+   it back: [Releases](../releases.md).
 
 **Why a branch of its own.** Argo CD used to follow `main`, where a merge's files arrived about
 seven minutes before its images. A new process then started from an old image that did not know its
@@ -63,7 +65,7 @@ the merge.
 database or the AI service. The API exits at start-up when it cannot reach its
 database, and Kubernetes starts it again.
 
-The `ai` Deployment prefers the node labelled `travelamulet.dev/role=stateless`,
+The `ai` Rollout prefers the node labelled `travelamulet.dev/role=stateless`,
 and `api` the one labelled `travelamulet.dev/role=stateful`, beside the database.
 
 Run `make deploy-check` after changing a file in `deploy/`.
@@ -103,7 +105,7 @@ Search reads the database over read-only connections. The AI service is not read
 load the search data once. The API starts without it.
 
 Keep one `api` copy for now: the rate limits for sign-in and API keys are held in memory, and the
-migrations take no lock.
+migrations take no lock. During a release two versions run, of which [only the new one migrates](../releases.md#migrations).
 
 ## Scheduled Cleanup
 

@@ -26,6 +26,8 @@ and goes on. The cluster's first start already does this.
 the full data begins with `SET LOCAL statement_timeout = 0;`. Otherwise it is undone after a minute,
 and the API starts again and again.
 
+**A migration only adds,** because the old version runs on: [Migrations](../releases.md#migrations).
+
 ## Tests
 
 Tests that need PostgreSQL read `TRAVELAMULET_POSTGRES_TEST_DSN` and are skipped
