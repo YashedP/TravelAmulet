@@ -36,7 +36,11 @@ receivers:
     endpoint: https://${env:K8S_NODE_IP}:10250
     # The pod's own token and the cluster's certificate authority.
     auth_type: serviceAccount
-    metric_groups: [node, pod, container]
+    metric_groups: [node, pod, container, volume]
+    metrics:
+      k8s.volume.inodes: {enabled: false}
+      k8s.volume.inodes.free: {enabled: false}
+      k8s.volume.inodes.used: {enabled: false}
 
   file_log/pods:
     # <namespace>_<pod>_<pod id>/<container>/<restarts>.log. The kubelet
@@ -179,6 +183,14 @@ processors:
         statements:
           - set(attributes["service.instance.id"], attributes["k8s.pod.name"]) where attributes["k8s.pod.name"] != nil
 
+  # The node's own numbers are about the system's disk. PostgreSQL and Kafka are on
+  # another one, and only their volumes, both called "data", say how full that is.
+  filter/volumes:
+    error_mode: ignore
+    metrics:
+      metric:
+        - resource.attributes["k8s.volume.name"] != nil and resource.attributes["k8s.volume.name"] != "data"
+
   # Prometheus turns only a few resource attributes into labels, and these are
   # not among them. Without this every pod would write to the same series.
   transform/kubelet:
@@ -190,6 +202,7 @@ processors:
           - set(attributes["k8s.pod.name"], resource.attributes["k8s.pod.name"]) where resource.attributes["k8s.pod.name"] != nil
           - set(attributes["k8s.container.name"], resource.attributes["k8s.container.name"]) where resource.attributes["k8s.container.name"] != nil
           - set(attributes["app"], resource.attributes["app"]) where resource.attributes["app"] != nil
+          - set(attributes["k8s.volume.name"], resource.attributes["k8s.volume.name"]) where resource.attributes["k8s.volume.name"] != nil
       - context: resource
         statements:
           - keep_keys(attributes, ["host"])
@@ -239,7 +252,7 @@ service:
       exporters: [otlp_grpc/gateway]
     metrics/kubelet:
       receivers: [kubelet_stats]
-      processors: [memory_limiter, k8s_attributes, resource/host, transform/kubelet]
+      processors: [memory_limiter, filter/volumes, k8s_attributes, resource/host, transform/kubelet]
       exporters: [otlp_grpc/gateway]
   telemetry:
     logs:
