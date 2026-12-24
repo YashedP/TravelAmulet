@@ -39,7 +39,7 @@ order: 12
 
 ## Undo
 
-Stop the query or the job that caused it. For questions typed by hand, use the role `travelamulet_reader`, which only reads and has limits ([PostgreSQL](../guides/postgresql.md)).
+Stop the query or the job that caused it. For questions typed by hand, use the role `travelamulet_reader`, which only reads and has limits ([The platform](../platform.md)).
 
 ## When To Do Nothing
 
