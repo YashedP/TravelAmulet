@@ -2,6 +2,7 @@ package db
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"log/slog"
 	"net/url"
@@ -10,7 +11,8 @@ import (
 	"strings"
 	"time"
 
-	_ "github.com/jackc/pgx/v5/stdlib"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/jmoiron/sqlx"
 	_ "modernc.org/sqlite"
 
@@ -21,9 +23,13 @@ const (
 	dataDirMode = 0o755
 	// Part of the budget in docs/platform.md, "Connections": two versions of the
 	// API run during a release, and PostgreSQL has 50 for everybody.
-	maxOpenConns            = 7
-	maxIdleConns            = 4
-	connMaxLifetime         = 5 * time.Minute
+	maxOpenConns    = 7
+	maxIdleConns    = 4
+	connMaxLifetime = 5 * time.Minute
+	// connectTimeout ends an attempt that began while PostgreSQL restarted. Its first
+	// packet went to an address that is gone, and the system repeats it there for over
+	// two minutes. A new attempt finds the new server at once.
+	connectTimeout          = 5 * time.Second
 	sqliteBusyTimeoutPragma = "_pragma=busy_timeout(5000)"
 	sqliteForeignKeysPragma = "_pragma=foreign_keys(1)"
 )
@@ -42,7 +48,7 @@ func Init(ctx context.Context, driver, connection string) (*sqlx.DB, error) {
 	connection = normalizeConnection(driver, connection)
 
 	// The pool is opened through telemetry so queries inside a request are traced.
-	pool, err := telemetry.OpenDB(driver, connection)
+	pool, err := open(driver, connection)
 	if err != nil {
 		return nil, fmt.Errorf("failed to connect: %w", err)
 	}
@@ -64,6 +70,33 @@ func Init(ctx context.Context, driver, connection string) (*sqlx.DB, error) {
 	}
 
 	return db, nil
+}
+
+func open(driver, connection string) (*sql.DB, error) {
+	if driver != "pgx" {
+		return telemetry.OpenDB(driver, connection) //nolint:wrapcheck // Says what failed.
+	}
+
+	config, err := postgresConfig(connection)
+	if err != nil {
+		return nil, err
+	}
+
+	return telemetry.OpenDBConnector(stdlib.GetConnector(*config), driver), nil
+}
+
+// postgresConfig adds connectTimeout unless the connection string has its own.
+func postgresConfig(connection string) (*pgx.ConnConfig, error) {
+	config, err := pgx.ParseConfig(connection)
+	if err != nil {
+		return nil, fmt.Errorf("read connection string: %w", err)
+	}
+
+	if config.ConnectTimeout == 0 {
+		config.ConnectTimeout = connectTimeout
+	}
+
+	return config, nil
 }
 
 func normalizeConnection(driver, connection string) string {
