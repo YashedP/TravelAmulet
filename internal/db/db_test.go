@@ -101,6 +101,24 @@ func TestNormalizeConnectionSQLitePragmas(t *testing.T) {
 	}
 }
 
+func TestPostgresConfigLimitsConnectTime(t *testing.T) {
+	const address = "postgres://user@localhost:5432/travelamulet"
+
+	for connection, want := range map[string]time.Duration{
+		address:                         connectTimeout,
+		address + "?connect_timeout=20": 20 * time.Second,
+	} {
+		config, err := postgresConfig(connection)
+		if err != nil {
+			t.Fatalf("read %q: %v", connection, err)
+		}
+
+		if config.ConnectTimeout != want {
+			t.Errorf("%q: connect timeout = %v, want %v", connection, config.ConnectTimeout, want)
+		}
+	}
+}
+
 func TestInitSQLiteEnforcesForeignKeys(t *testing.T) {
 	databasePath := filepath.Join(t.TempDir(), "app.db")
 	database, err := Init(context.Background(), "sqlite", databasePath+"?_pragma=foreign_keys(0)&not_foreign_keys=1")
