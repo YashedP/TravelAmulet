@@ -8,6 +8,13 @@ kind: Kustomization
 resources:
   - https://github.com/kedacore/keda/releases/download/v2.21.2/keda-2.21.2-core.yaml
 patches:
+  # Unused, with a large schema, which the control plane would hold in its memory.
+  # See ../argo-rollouts.
+  - target: {kind: CustomResourceDefinition, name: scaledjobs.keda.sh}
+    patch: |
+      - op: replace
+        path: /spec/versions/0/schema
+        value: {openAPIV3Schema: {type: object, x-kubernetes-preserve-unknown-fields: true}}
   - target: {kind: Deployment, name: "keda-.*"}
     patch: |
       - op: add
