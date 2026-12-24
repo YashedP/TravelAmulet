@@ -15,6 +15,7 @@ whether written answers are backed by their sources.
 | File | What it is |
 | --- | --- |
 | [`questions.jsonl`](questions.jsonl) | One question per line |
+| [`renames.json`](renames.json) | Articles that moved since the dump of 1 December 2026, from Wikivoyage's log. `run.py` gives a label the new title when the database has only that |
 | [`schema.json`](schema.json) | The fields of a line |
 | [`validate.py`](validate.py) | Checks the set and prints the table below |
 | [`judgments.jsonl`](judgments.jsonl), [`judgments.schema.json`](judgments.schema.json) | Grades for places that searches returned, see [below](#pooled-judging) |

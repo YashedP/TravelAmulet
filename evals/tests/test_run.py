@@ -115,3 +115,19 @@ def test_the_test_split_needs_a_second_yes(monkeypatch, capsys):
     with pytest.raises(SystemExit):
         run.main()
     assert "held out" in capsys.readouterr().err
+
+
+def test_labels_follow_a_page_that_moved() -> None:
+    question = {
+        "constraints": {"region_in": ["Barcelona/Gràcia"], "month": [2]},
+        "expected": [{"title": "Barcelona/Gràcia", "grade": 2}, {"title": "Lisbon", "grade": 1}],
+    }
+    judgment = {"id": "x", "title": "Barcelona/Gràcia", "grade": 1}
+
+    (moved,), (judged,) = run.follow_renames([question], [judgment], {"Gràcia", "Lisbon"})
+    assert moved["constraints"] == {"region_in": ["Gràcia"], "month": [2]}
+    assert [label["title"] for label in moved["expected"]] == ["Gràcia", "Lisbon"]
+    assert judged["title"] == "Gràcia"
+
+    # A database from before the move has the old title.
+    assert run.follow_renames([question], [judgment], {"Barcelona/Gràcia"})[0] == [question]

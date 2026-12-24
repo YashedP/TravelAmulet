@@ -18,7 +18,7 @@ import os
 import sys
 import time
 import urllib.request
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Container
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -48,6 +48,30 @@ LABEL_SETS = ("original", "pooled")
 MATCHES = ("strict", "family")
 
 Search = Callable[[Query], Awaitable[dict]]
+
+
+def follow_renames(
+    questions: list[dict], judgments: list[dict], titles: Container[str]
+) -> tuple[list[dict], list[dict]]:
+    """Give the labels the titles that this database has. A page keeps its content when it moves.
+
+    `renames.json` is Wikivoyage's own list of moves, so nobody chooses a place here.
+    """
+    renames = json.loads((HERE / "renames.json").read_text(encoding="utf-8"))
+
+    def now(title: str) -> str:
+        new = renames.get(title, title)
+        return new if title not in titles and new in titles else title
+
+    renamed = []
+    for question in questions:
+        limits = {
+            name: [now(title) for title in value] if name.startswith("region_") else value
+            for name, value in question["constraints"].items()
+        }
+        expected = [label | {"title": now(label["title"])} for label in question["expected"]]
+        renamed.append(question | {"constraints": limits, "expected": expected})
+    return renamed, [judgment | {"title": now(judgment["title"])} for judgment in judgments]
 
 
 def grades(questions: list[dict], judgments: list[dict]) -> dict[str, dict[str, dict[str, int]]]:
@@ -217,6 +241,7 @@ async def run(options: argparse.Namespace, questions: list[dict], judgments: lis
         )
         index = await cursor.fetchone()
     say(f"{len(parents):,} places, index: {index}")
+    questions, judgments = follow_renames(questions, judgments, parents)
     labels = grades(questions, judgments)
     missing = {t for q in questions for t in labels["pooled"][q["id"]] if t not in parents}
     if missing:

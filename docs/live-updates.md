@@ -374,6 +374,22 @@ $POD ./pipeline catch-up --from 2026-12-01T00:00:00Z            # again: what is
    about half a minute behind them.
 5. **When it breaks off,** run it again. It leaves out what is done.
 
+**Done once,** on 24 December 2026, for the time between the dump of 1 December and the first live update
+on 23 December:
+
+| | |
+| --- | --- |
+| Changed on Wikivoyage | 18,914 edits of 5,909 pages, and 395 moves, deletions, and restores |
+| Fetched | 5,710 pages and the 395 events, in 1 h 58 min. The other 199 pages were here already |
+| Passages that changed | 13,009 in 2,165 pages. The other pages had changed in ways that search does not read, or are redirects |
+| Places | 32,697 before and 32,819 after |
+| Complete? | Asked again afterwards: all 5,922 pages changed since 1 December are here. 20 of them drawn at random had Wikivoyage's current revision. No dead letters |
+| Live edits meanwhile | Searchable after 10 to 15 seconds instead of 7. One that a deploy delayed took 3 min 21 s |
+
+**All 258 moves arrived,** among them 235 districts that lost their city's name, such as
+"Barcelona/Gràcia", now "Gràcia". Their page addresses here stay as they were. The deletions on the list
+were redirects that made room for such moves, and pages we never had. No place was lost to them.
+
 - **Redirects and disambiguation pages stay "new to us"** in the count, until their text was fetched
   once. They never become places.
 - **These changes are not in the list of recent changes** that visitors see, and not in the metrics of
