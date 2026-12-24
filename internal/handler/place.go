@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/google/uuid"
@@ -31,6 +33,8 @@ type placeService interface {
 type placeAnswerReader interface {
 	Answer(ctx context.Context, id string) (*model.Answer, error)
 }
+
+var errDrill = errors.New("drill: a release that must be taken back")
 
 var (
 	_ placeService      = (*service.PlaceService)(nil)
@@ -60,6 +64,11 @@ func NewPlaceHandler(places placeService, answers placeAnswerReader) *PlaceHandl
 //	@Failure		503		{object}	api.Problem
 //	@Router			/v1/places/{id} [get]
 func (h *PlaceHandler) APIGet(w http.ResponseWriter, r *http.Request) error {
+	// DRILL: this commit is bad on purpose and is reverted right after. docs/releases.md.
+	if os.Getenv("KUBERNETES_SERVICE_HOST") != "" && rand.Float64() < 0.3 { //nolint:gosec // Not a secret.
+		return errDrill
+	}
+
 	slug := r.PathValue("id")
 	if !isSlug(slug) {
 		return placeNotFound()
