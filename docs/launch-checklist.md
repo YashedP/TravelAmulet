@@ -20,6 +20,12 @@ cost of the first ten before you go on.
 - [ ] Copy today's prices from [the price list](https://developers.openai.com/api/docs/pricing):
       input, cached input, cache write, and output, for the standard tier.
 - [ ] A local PostgreSQL with the migrations and Wikivoyage ([Search data](search-data.md)).
+- [ ] The database's limits are on: `kubectl -n platform get job postgres-roles` says `Complete`.
+      Everything typed by hand uses the role `travelamulet_reader`
+      ([Limits in the database](platform.md#limits-in-the-database)).
+- [ ] The data is current. `pipeline catch-up --from TIME`, with a time before the last long outage,
+      finds almost nothing missing ([Closing a gap](live-updates.md#closing-a-gap)), and
+      `pipeline dead-letters` lists nothing.
 
 ## 2. On A Developer's Machine
 
@@ -84,6 +90,10 @@ uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-mon
       Read `claims_dropped`: many `not_about_quote` or `name_not_in_quote` mean that the check by
       words is too strict for good paraphrases. Then change `MIN_SUPPORT` in `verify.py`, and score
       the same replies again with `--again $OUT/dev`, which costs nothing.
+- [ ] **Too little that holds.** `unsupported` in `endings_answerable` counts answers in which the model
+      wrote and too few claims passed. The visitor reads "I don't have good information on that" above
+      the places. With the local model these were among the 18 of 84 without a text. Expect a handful
+      at most. If there are more, look at `claims_dropped` before the prompts.
 - [ ] **Refusals.** At most 4 of the 84 answerable questions are declined, and at least 12 of the 16
       others. Read `false_declines` and `missed_declines` in `summary.json`.
 - [ ] **Time.** 95% of the answers within the 75 seconds, and `places` within a few. If reading the
@@ -112,11 +122,26 @@ uv run python -I ../evals/attacks.py --model real --out $OUT/attacks --spend-mon
 - [ ] Encrypt the key as in [The platform](platform.md#add-or-change-a-secret), in a secret that
       only the `ai` Deployment reads, and set the other variables beside it. Check that
       `DATABASE_URL` is set there too.
-- [ ] Merge, ask one question, and find its trace in Tempo: `answer` with the ending `written`, and
+- [ ] Merge, and wait about seven minutes: files and images arrive together through the branch
+      `deployed` ([Deployment](guides/deployment.md#from-a-merge-to-the-cluster)). `kubectl -n argocd get
+      applications` shows everything Synced and Healthy, and no pod has restarted.
+- [ ] Ask one question, and find its trace in Tempo: `answer` with the ending `written`, and
       below it three spans `chat MODEL` with tokens, cost, and prompt version.
       `travelamulet_model_cost` is in Prometheus.
 - [ ] `GET /v2/answers/version` names the model, and the same question asked again comes from the
       Go API's cache.
 - [ ] Search the logs for a word of that question. There should be no hit.
-- [ ] The page credits Wikivoyage and Open-Meteo.
-- [ ] **Undo:** set `ANSWER_MODEL_PROVIDER` back to `none`, and merge. Try it once before launch.
+- [ ] The page credits Wikivoyage, Open-Meteo, and the US Department of State.
+- [ ] Each ending on the live page: a written answer; a place without claims, named below the table; "a free
+      table tonight in Rome", declined with the reason; a price limit, with "Not checked" below.
+- [ ] Median and 95% of `hybrid_rerank` over the development questions are not above
+      [the last numbers](search-quality.md#time), 1.3 s and 1.7 s, one question at a time.
+- [ ] **Undo:** set `ANSWER_MODEL_PROVIDER` back to `none`, and merge. Try it once before launch, and also
+      [the way that takes a minute](platform.md#undo).
+
+## 7. When Email Works
+
+- [ ] Put the real `RESEND_API_KEY` in the secret `api-secrets` and set `EMAIL_FROM` and `SUPPORT_EMAIL`.
+- [ ] `GET /v1/session` says `email_enabled: true`. The sign-in page then opens by itself, with no
+      setting on the website.
+- [ ] Sign in with a code, save a trip, and open it again.

@@ -43,7 +43,9 @@ binary that loads named zones needs the same import.
 
 **Why a branch of its own.** Argo CD used to follow `main`, where a merge's files arrived about
 seven minutes before its images. A new process then started from an old image that did not know its
-command, and crashed until the images came. Now files and images arrive in one commit.
+command, and crashed until the images came. Now files and images arrive in one commit. Tried on 24
+December 2026 with a process that no earlier image knew: it started once and ran, 8 minutes after
+the merge.
 
 - **Never commit to `deployed` by hand**, except to [undo](../platform.md#undo) something quickly.
   The next merge to `main` replaces everything in it.
