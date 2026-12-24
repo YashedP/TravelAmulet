@@ -53,9 +53,11 @@ patches:
       - op: add
         path: /spec/template/spec/containers/0/resources
         value: {requests: {cpu: 20m, memory: 100Mi}, limits: {memory: 300Mi}}
+      # It copies a program of over 200 MB. What is not yet on the disk counts as its
+      # memory, so with a busy disk 100 MiB ended it, four times in a row.
       - op: add
         path: /spec/template/spec/initContainers/0/resources
-        value: {requests: {cpu: 10m, memory: 20Mi}, limits: {memory: 100Mi}}
+        value: {requests: {cpu: 10m, memory: 20Mi}, limits: {memory: 400Mi}}
   - target: {kind: Deployment, name: argocd-server}
     patch: |
       - op: add
