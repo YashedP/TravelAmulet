@@ -1,4 +1,4 @@
-# Only the tunnel may talk to Traefik. Traefik passes CF-Connecting-IP on
+# Only the tunnel and the API may talk to Traefik. Traefik passes CF-Connecting-IP on
 # without checking it, so anyone who could reach it could claim any address.
 # The kubelet's health checks are always allowed.
 apiVersion: networking.k8s.io/v1
@@ -18,5 +18,13 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: cloudflared
+        # The API asks the AI service through Traefik, which shares the requests
+        # between two versions during a release.
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: travelamulet
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: api
       ports:
         - port: web

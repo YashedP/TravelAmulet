@@ -1,0 +1,23 @@
+# Argo Rollouts 1.11.0: it gives a new version of the API or the AI service a small
+# share of the requests, and takes it back when the numbers are bad. docs/releases.md.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argo-rollouts
+resources:
+  - namespace.yaml
+  - https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/install.yaml
+patches:
+  - target: {kind: Deployment, name: argo-rollouts}
+    patch: |
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value: {travelamulet.dev/role: stateless}
+      - op: replace
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+      - op: replace
+        path: /spec/template/spec/containers/0/resources
+        value: {requests: {cpu: 20m, memory: 64Mi}, limits: {memory: 160Mi}}
+      - op: add
+        path: /spec/template/spec/containers/0/env
+        value: [{name: GOMEMLIMIT, value: 130MiB}]
