@@ -328,6 +328,29 @@ AI service it uses about 2,690 MiB: 1,990 on `amulet` and 700 on `arch`.
 - **Counting only memory the system cannot take back,** the total is about 1,900 MiB.
 - **`amulet` is the node to watch.** About 1,900 MiB is free there. Kafka (900) and a full PostgreSQL (about 960 more) would use nearly all of it.
 
+### The Control Plane's Memory
+
+The k3s server may use 700 MiB for its Go memory (`GOMEMLIMIT`, set when it was installed). That is a wish and not a
+limit: when the live data comes close, Go collects garbage all the time. On 24 December 2026, from 04:28 to
+05:14 and again from 05:57 to 06:08, it used over 1.7 of `amulet`'s 2 cores for that, and many answers took 5 seconds or
+failed. Two things had come together within a minute:
+
+- **Argo Rollouts was installed.** Each kind of a cluster comes with a schema, and the server keeps all
+  of them in memory. The largest are now replaced by empty ones, in `deploy/platform/argo-rollouts`, `argocd`,
+  `keda`, and `k3s`. That freed about 60 MB.
+- **A load test's port-forward broke** when a deploy replaced its pod. Since then the server has had about 9,000
+  goroutines, which is probably what it left behind. Only a restart of k3s would tell, and free them.
+
+**This is contained and not solved.** The room below the limit is about 10 MB, and the server still uses half a core more
+than before. Two things would solve it, both on the machine and not in this repository: restart k3s once, and raise
+`GOMEMLIMIT` to 900 MiB, for which `amulet` has the memory.
+
+How to see it: `kubectl top node amulet` near 2,000m while no pod is busy, and
+
+```bash
+kubectl get --raw /metrics | grep -E '^go_gc_heap_(live|goal)_bytes'   # equal: no room is left
+```
+
 ## Rules That Were Learned The Hard Way
 
 - **Never create a Service of type `LoadBalancer`, and never use a `hostPort` of 80 or 443.** The laptop serves other sites on those ports.

@@ -13,7 +13,7 @@ order: 11
 | Target | A good event | Proposed | Measured when it was chosen |
 | --- | --- | --- | --- |
 | `availability` | The API answered with anything but 500 to 599 | 99% | None on places, changes, or answers in the first day. A 500 came from sign-in mail, which has no key yet, and a 502 from `/v1/hello` |
-| `answers` | The first places came within 3 seconds | 95% | Half within 1.6 s. **Missed for places without a stored climate** ([why](load-test.md#a-question-about-a-new-place)) |
+| `answers` | The first places came within 3 seconds | 95% | Half within 1.6 s. Missed for places without a stored climate until 24 December, when [answers stopped waiting for it](load-test.md#a-question-about-a-new-place). Still missed [while the workers are busy](load-test.md#while-the-workers-are-busy) |
 | `freshness` | An edit was searchable within 10 minutes | 99% | 95% within 16 seconds, the slowest 119 |
 | `pipeline` | A minute in which nothing was stuck | 99% | No bad minute in the first hours |
 
@@ -65,8 +65,12 @@ repository. The cluster sends its data there itself ([Telemetry](platform.md#tel
 
 ## What The Load Test Showed
 
-[About 120 questions a minute and 40 page reads a second](load-test.md). First the re-ranking on the laptop
-gives out, and for reads the database's connections. The real traffic is far below both.
+[150 questions a minute and 80 page reads a second](load-test.md), the most that was tried. Above 50 questions a
+minute some answers come without re-ranking. The database's connections, which gave out first on 23 December,
+now have [a share for each process](platform.md#connections). The real traffic is far below both.
+
+**Releases are the other guard.** A new version is [judged before it gets everyone](releases.md), with limits that come from
+these targets.
 
 ## When I Would Not Build This
 

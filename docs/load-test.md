@@ -6,16 +6,19 @@ order: 12
 
 # Load Test
 
-Done on 23 December 2026, on the live cluster, without a language model.
+First done on 23 December 2026, and again on the 24th after two fixes, on the live cluster, without a language
+model.
 
-> **This setup serves about 120 questions a minute before the target breaks, limited by re-ranking on
-> the laptop's processor.** Above about 50 a minute some answers already come without re-ranking.
+> **This setup serves 150 questions a minute within the target, the most that was tried.** Above about 50 a
+> minute some answers come without re-ranking, which the laptop's processor limits.
 
-> **It serves about 40 page reads a second.** At 80 the database runs out of connections, and the shared
-> host out of processor.
+> **It serves 80 page reads a second.** Before the fix it was 40, and at 80 the database ran out of
+> connections.
 
-> **One question alone can miss the target.** When its places have no stored climate, the answer waits
-> up to 3 seconds for Open-Meteo.
+> **No answer waits for the weather source any more.** Before, one question alone could miss the target.
+
+> **What misses the target now is other work.** While the workers embedded thousands of changed pages, almost
+> half of the answers [took over 3 seconds](#while-the-workers-are-busy).
 
 ## Questions
 
@@ -33,6 +36,16 @@ The target: 95% show their places within 3 seconds. Each step ran for 75 or 80 s
 | 100 | 1.8 s | 2.8 s | 0 of 134 | 5.1 |
 | 120 | 0.6 s | 2.8 s | 0 of 161 | 5.4 |
 | **150** | 0.6 s | **3.2 s** | 15 of 200 | 5.7 |
+| **After the fixes** | | | | |
+| 30 | 1.3 s | 2.1 s | 0 of 38 | |
+| 60 | 1.7 s | 2.8 s | 0 of 76 | |
+| 120 | 0.7 s | 2.9 s | 0 of 150 | |
+| 150 | 0.5 s | 2.9 s | 0 of 188 | |
+
+**The fixes were not about this table,** and it is not faster: the questions were asked once before, so their
+climates were stored on both days. At 150 the difference between 3.2 and 2.9 seconds is within the noise of one
+run. During the second run [the control plane](platform.md#the-control-planes-memory) also used up to a core of the
+database's machine.
 
 **Why re-ranking is the limit:**
 
@@ -51,61 +64,79 @@ answered every one it counted with 200. The test's own port-forward is the likel
 ## Reads
 
 Half were place pages, a quarter the featured places, a quarter recent changes. There is no target for
-their speed yet; the test stopped at one second.
+their speed yet; the test stops at one second. **Before** is 23 December, **after** is the 24th, when climates and
+advisories no longer opened connections of their own.
 
-| Requests a second | Half within | 95% within | Failed | The shared host's processor |
-| --- | --- | --- | --- | --- |
-| 5 | 35 ms | 171 ms | 0 of 301 | 27% |
-| 10 | 77 ms | 180 ms | 0 of 601 | 31% |
-| 20 | 90 ms | 183 ms | 0 of 1,200 | 37% |
-| 40 | 92 ms | 217 ms | 0 of 2,401 | 63% |
-| **80** | 170 ms | **1,356 ms** | **19 of 3,346** | 86%, stopped by the guard |
+| Requests a second | Half within, before and after | 95% within, before and after | Failed, before and after |
+| --- | --- | --- | --- |
+| 20 | 90 ms, 28 ms | 183 ms, 54 ms | 0 of 1,200, 0 of 1,500 |
+| 40 | 92 ms, 33 ms | 217 ms, 116 ms | 0 of 2,401, 0 of 3,001 |
+| **80** | 170 ms, 29 ms | **1,356 ms, 90 ms** | **19 of 3,346, 0 of 6,000** |
 
-**The first limit is the number of database connections.** All 19 failures were real 500s, and all said
+**The database's connections were the first limit.** All 19 failures were real 500s, and all said
 the same: `too many clients already` or `remaining connection slots are reserved` (`SQLSTATE 53300`).
-PostgreSQL allows 50. The API holds at most 25 and the search 8, so they alone would fit. But a place page
-also asks the AI service for the climate and the advisory, and each of these opens a new connection that
-nothing limits.
+A place page asks the AI service for the climate and the advisory, and each of these opened a new connection
+that nothing limited. Opening one also takes time, which is why everything got faster.
 
-**The next is the processor of the host,** which other systems share. PostgreSQL took 0.9 cores and the API
-0.2 of the 1.7 in use on the VM. Part of the rest is the test itself, because a port-forward runs through
-the control plane there.
+**Now every process has a share** ([Connections](platform.md#connections)). At 80 a second the API used 4 of its
+7 connections and never waited for one. All together held at most 15 of 47. Should a pool run empty all the
+same, the answer is a 503 with `Retry-After`.
 
-**One copy of the API is not the limit.** It used a quarter of a core.
+**The new limit was not found.** At 120 a second a deploy replaced the API in the middle, and the test's port-forward
+broke, so that step is left out. It was not repeated, because of [what the broken
+port-forward did](#what-the-test-broke). At 80 the shared host was 59% busy, and 86% before.
 
 ## A Question About A New Place
 
-Before the steps, 1 of 8 questions took 7.3 seconds with nothing else going on, and through the API 2 of 8
-took over 3. The trace shows one second of search, and then:
+On 23 December, 1 of 8 questions took 7.3 seconds with nothing else going on, because its places had no stored
+climate and waited 3 seconds for Open-Meteo.
 
-```text
-+1116 ms  GET ai … /climate   3001 ms   the API gives up after 3 seconds
-          the same request in the AI service: 8.3 to 8.9 s, waiting for Open-Meteo
-```
+**Now nobody waits for it.** Eight questions that nobody had asked (`run.sh new 1`), through the API: 1.6 seconds for
+half, and 2.2 for the slowest. A place without a climate is told so within 0.14 seconds and goes on the
+[list](tools.md#nobody-waits-for-it). Of the first 26, 14 were read within 40 minutes of the busy evening, each in 1.2 seconds at
+the median and 5.9 at most.
 
-The places wait for the climates. A climate is stored the first time, so the same question is fast
-afterwards. The load test therefore asked its twelve questions once before it measured.
+## While The Workers Are Busy
+
+Not planned: on 24 December someone fetched 5,700 changed pages, and the workers embedded them for two
+hours. In that time a script asked one question a minute through the public address. **Of 71 questions, 33 took over 3
+seconds, and 7 of them ended without places.** Ten minutes after the workers were done, eight of eight took under 1.3
+seconds. The word and the vector search took 1 to 3 seconds instead of 0.3. Three things came together, and
+their shares were not measured one by one:
+
+- The workers wrote into the same indexes and used the same laptop.
+- For about 25 of the 68 minutes [the control plane](platform.md#the-control-planes-memory) kept the database's machine busy.
+- Three [releases](releases.md) sent their checks, a question every 3 or 4 seconds.
+
+One mistake was found and fixed: the workers had twice the AI service's claim on a busy processor
+(`resources.requests.cpu`). Now it is the other way round, ten to one.
 
 ## What To Change First
 
-Nothing was changed for this test. In this order it would pay off:
-
-1. **Give the climate less time,** or send the places first and the climate after them. This is the only
-   limit that a single visitor meets.
-2. **Let the climate and advisory lookups share the AI service's connection pool.** Then too many requests
-   wait and do not fail.
-3. **A second copy of the AI service** only helps on another machine. On this laptop two copies would share
+1. **Slow the workers down while visitors ask,** or fetch large batches at night. Work in the background is what a
+   single visitor feels now.
+2. **A second copy of the AI service** only helps on another machine. On this laptop two copies would share
    the same processor.
+
+## What The Test Broke
+
+At 120 reads a second a deploy replaced the pod behind the port-forward. `kubectl` reported 400 broken
+streams, and the k3s server probably kept what belonged to them. Together with something else it then spent
+[1.7 cores on collecting garbage](platform.md#the-control-planes-memory) for 46 minutes. So:
+
+- **Nobody may deploy during a test.** Look at the open pull requests and running workflows first.
+- **Do not send more than 80 reads a second through a port-forward.** A test pod inside the cluster is the better way.
 
 ## How It Was Done
 
 ```bash
 brew install k6 jq
 export KUBECONFIG=~/.kube/travelamulet.yaml PROMETHEUS=http://...   # the monitoring stack's
-loadtest/run.sh reads 5 10 20 40 80 120
+loadtest/run.sh reads 5 10 20 40 80
 loadtest/run.sh warm 1
 loadtest/run.sh asks 10 20 30 40 60 80 100 120 150
 ORIGIN=https://travelamulet.yashjani.com loadtest/run.sh visit 1    # eight questions through the API
+ORIGIN=https://travelamulet.yashjani.com loadtest/run.sh new 1      # eight that nobody asked, ten minutes later
 ```
 
 - **Silence the alerts first,** in the monitoring stack: everything of this project, and of the machines it
@@ -118,8 +149,8 @@ ORIGIN=https://travelamulet.yashjani.com loadtest/run.sh visit 1    # eight ques
 
 **The limit on asking was not touched.** A visitor may ask ten questions in ten minutes. The test asked the AI
 service itself, which the limit does not cover, with the same request that the API sends. So the API's share
-of a question is not in the table: eight questions through the API took 1.6 seconds for half of them, against
-1.3 from the AI service. No setting of the live site was changed.
+of a question is not in the table. Eight questions through the API took 1.6 seconds for half of them on the
+23rd, and two took over 3. On the 24th it was 1.1 seconds, and 1.3 for the slowest. No setting of the live site was changed.
 
 ## What It Does Not Show
 

@@ -108,6 +108,44 @@ minute of the laptop, for which the right answer is to try the same version agai
 A merge starts a release only of the service whose image it changes (`scripts/publish-deploy.sh`). A change of
 the docs starts none.
 
+## The Proofs
+
+On 24 December 2026, on the live cluster. While it ran, a script opened a page every two seconds and asked a
+question every minute, through the public address, as visitors would. Times are UTC.
+
+**A good version is promoted by itself.** Nobody touched anything after the merge.
+
+| | API ([#48](https://github.com/YashedP/TravelAmulet/pull/48)) | AI service ([#48](https://github.com/YashedP/TravelAmulet/pull/48), second try) |
+| --- | --- | --- |
+| New pod | 05:14:51 | 05:37:09 |
+| 10% | 05:14:56 | 05:37:12 |
+| 50% | 05:18:22 | 05:40:53 |
+| 100% | 05:21:37 | 05:44:33 |
+| Failed page requests | 0 | 0 |
+
+The AI service's first try was taken back at 05:17:30, wrongly. That led to the comparison with
+the old version ([How a version is judged](#how-a-version-is-judged)).
+
+**A bad version is taken back by itself.** In [#52](https://github.com/YashedP/TravelAmulet/pull/52), 30% of the
+answers and of the place pages fail, but only in the cluster, so all tests passed. It was merged at 05:45:06.
+
+| | API | AI service |
+| --- | --- | --- |
+| New pod | 05:53:51 | 05:53:51 |
+| 10% | 05:54:02 | 05:54:07 |
+| **Taken back** | **05:56:20, after 2 min 18 s** | **05:57:07, after 3 min** |
+| Because of | `failed-requests`: 23 points more than the old one | `failed-answers`: 12 points more |
+| Requests it answered, checks included | 86 | 134, of which 33 were questions |
+| Of these failed | 20 | 8 |
+
+**What visitors saw:** 3 of the 65 page requests of those minutes failed with an error page, 5%. A reload
+helped. The bad AI service failed only questions, and none of the script's three questions in that time met it. Without a gradual release it
+would have been 30% of all, until somebody noticed.
+
+**Memory.** With both versions of both services running, `arch` used 4.3 GB of its 7.6 GB, with everything
+else on that laptop, and `amulet` 3.2 of 4.9. An AI service took 535 MB, an API 16. The controller needs 44 MB. PostgreSQL had at
+most 17 of 47 connections.
+
 ## Migrations
 
 The new API runs the migrations when it starts, before it gets a request. From then on, the old
@@ -145,6 +183,8 @@ every deploy before. The limits on questions are in the database and are not aff
 - **A slow leak.** A version is watched for seven minutes.
 - **What is bad in both versions,** because only the difference counts.
 - **What only happens under load.** The checks are one question at a time.
+- **Its own weight.** The checks ask about 70 questions on the same laptop, so a release makes answers a little slower
+  for everyone while it lasts.
 - **A bad migration,** which hurts the old version too.
 - **The website, the pipeline, and the workers.** They are replaced at once.
 - **The first tenth.** Someone meets the bad version before it is noticed.
@@ -159,4 +199,6 @@ every deploy before. The limits on questions are in the database and are not aff
   what a test can think of.
 - **It needs two versions at once.** That is memory, a schema that fits both, and a contract that fits both. In a
   small team the last two cost more than the tool.
+- **The control plane pays too.** Argo Rollouts brings 38,000 lines of schema, which k3s keeps in memory. That
+  took it over its limit ([the story](platform.md#the-control-planes-memory)).
 - **The judge must be trusted.** Prometheus is now part of every deploy. When it is down, nothing is released.
