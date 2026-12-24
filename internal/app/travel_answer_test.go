@@ -82,6 +82,8 @@ func TestAskOutcomes(t *testing.T) {
 	written := sse("start", startWritten) + places + sse("lead", lead0)
 	badClaim := strings.Replace(claimJSON(), `"start":`, `"start":1`, 1)
 	fallback := "answer places lead mode done"
+	chosen := sse("start", startWritten) + sse("candidates", oneLine(threePlaces))
+	kept := "answer candidates places mode done"
 
 	tests := []struct {
 		name   string
@@ -112,6 +114,14 @@ func TestAskOutcomes(t *testing.T) {
 		{"stream cut before places", events(sse("start", startWritten)), "answer error", "search_unavailable"},
 		{"places without a start", events(places), "", "search_unavailable"},
 		{"empty stream", events(), "", "search_unavailable"},
+		{"candidates, then a text", events(chosen, places, sse("lead", lead0), sse("done", doneAnswered)), "answer candidates places lead done", ""},
+		{"candidates, and none of them fits", events(chosen, sse("done", doneNothing)), "answer candidates done", ""},
+		{"candidates, and too little held", events(chosen, places, sse("done", doneUnsupported)), "answer candidates places done", ""},
+		{"candidates, and the model fails", events(chosen, places, sse("mode", `{"mode":"search_only","reason":"model_unavailable","resets_at":null}`), sse("done", doneSearch)), kept, "model_unavailable"},
+		{"candidates twice", events(chosen, sse("candidates", oneLine(threePlaces))), kept, "model_unavailable"},
+		{"candidates after places", events(sse("start", startWritten), places, sse("candidates", oneLine(threePlaces))), "answer places mode done", "model_unavailable"},
+		{"candidates that nobody has", events(sse("start", startWritten), sse("candidates", `{"places":[{"place_id":"wv-404","matches":[]}],"passages":[]}`), places, sse("lead", lead0), sse("done", doneAnswered)), "answer places lead done", ""},
+		{"candidates without a model", events(sse("start", startNoModel), sse("candidates", oneLine(threePlaces)), places), "answer error", "search_unavailable"},
 		{"server error", func(w http.ResponseWriter, _ *http.Request) {
 			http.Error(w, "secret detail", http.StatusInternalServerError)
 		}, "", "search_unavailable"},
@@ -209,6 +219,69 @@ func TestAskSaysWhy(t *testing.T) {
 		if found := len(whole["places"].([]any)); (found > 0) != (test.places != "") {
 			t.Errorf("%s: %d places are kept", test.question, found)
 		}
+	}
+}
+
+func TestCandidatesStayWhenNothingWasChosen(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.42")
+	found := sse("start", startWritten) + sse("candidates", oneLine(threePlaces))
+	ids := func(from map[string]any) string {
+		places := from["places"].([]any)
+		list := make([]string, 0, len(places))
+
+		for _, place := range places {
+			list = append(list, place.(map[string]any)["place"].(map[string]any)["id"].(string))
+		}
+
+		return strings.Join(list, " ")
+	}
+
+	for _, test := range []struct{ question, script, outcome, reads string }{
+		{"none fits", found + sse("done", doneNothing), "no_information", "lisbon tromso portugal"},
+		{"the stream breaks", found, "answered", "lisbon tromso portugal"},
+		{"one was chosen", found + sse("places", oneLine(placesJSON())) + sse("lead", lead0) + sse("done", doneAnswered), "answered", "lisbon"},
+	} {
+		ai.script(test.question, events(test.script))
+
+		got := v.ask(api, test.question)
+		if ids(got[1].data) != "lisbon tromso portugal" || len(got[1].data["passages"].(map[string]any)) != 3 {
+			t.Errorf("%s: candidates = %v", test.question, got[1].data)
+		}
+
+		var whole map[string]any
+
+		v.json(api, http.MethodGet, "/v1/answers/"+got[0].data["id"].(string), "", http.StatusOK, &whole)
+
+		if whole["outcome"] != test.outcome || ids(whole) != test.reads {
+			t.Errorf("%s: read again: %v with %s", test.question, whole["outcome"], ids(whole))
+		}
+	}
+
+	// Asked again, the model's "none fits" comes from the cache, with the same places.
+	again := v.ask(api, "none fits")
+	if again[0].data["cached"] != true || names(again) != "answer places done" || ids(again[1].data) != "lisbon tromso portugal" {
+		t.Errorf("cached: %s", names(again))
+	}
+}
+
+func TestAskWorksWithAnAIServiceOneReleaseBehind(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	ai.behind = true
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.43")
+
+	if got := names(v.ask(api, "food")); got != "answer places lead claim done" {
+		t.Errorf("events = %s", got)
+	}
+
+	if again := v.ask(api, "food"); again[0].data["cached"] != true {
+		t.Error("the version of the older service was not found")
 	}
 }
 

@@ -1,4 +1,4 @@
-"""The events of `POST /v2/answers`. docs/internal-api.md is the contract."""
+"""The events of `POST /v3/answers`. docs/internal-api.md is the contract."""
 
 import json
 from collections.abc import Mapping, Sequence
@@ -17,7 +17,7 @@ KEEP_ALIVE = ": keep-alive\n\n"
 
 @dataclass(frozen=True, slots=True)
 class Event:
-    name: Literal["start", "places", "lead", "claim", "mode", "done", "error"]
+    name: Literal["start", "candidates", "places", "lead", "claim", "mode", "done", "error"]
     data: Mapping[str, Any]
 
     def encode(self) -> str:

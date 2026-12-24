@@ -109,7 +109,7 @@ kubectl -n travelamulet get rollout ai -w
 
 - [ ] **Ask one question** on the site as soon as the release is done. The places appear, and a text with sources follows.
 - [ ] **The model is the right one:** `kubectl -n travelamulet port-forward svc/ai 18000:8000`, and in another terminal
-      `curl -s localhost:18000/v2/answers/version` names it.
+      `curl -s localhost:18000/v3/answers/version` names it.
 - [ ] **Its trace,** in Grafana, Explore, Tempo: `{resource.service.name="travelamulet-ai" && name="answer" && span.travelamulet.ending="written"}`.
       Below it are three spans `chat MODEL`, with tokens and `travelamulet.model.cost_usd`.
 - [ ] **Failures:** `{resource.service.name="travelamulet-ai" && name=~"chat .*" && status=error}` is empty. The attribute

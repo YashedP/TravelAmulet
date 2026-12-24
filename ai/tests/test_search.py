@@ -778,7 +778,7 @@ def events_of(text: str) -> list[tuple[str, dict]]:
 def test_an_answer_without_a_model_over_http(service: Service) -> None:
     trace = "4bf92f3577b34da6a3ce929d0e0e4736"
     response = service.client.post(
-        "/v2/answers",
+        "/v3/answers",
         json={"question": "Snorkel on a coral reef, not in Hill Country", "new_field": 1},
         headers={"traceparent": f"00-{trace}-00f067aa0ba902b7-01"},
     )
@@ -798,18 +798,24 @@ def test_an_answer_without_a_model_over_http(service: Service) -> None:
         for span in service.spans.get_finished_spans()
         if f"{span.context.trace_id:032x}" == trace
     }
-    assert {"POST /v2/answers", "answer", "answer read", "answer search", "search rerank"} <= names
+    assert {"POST /v3/answers", "answer", "answer read", "answer search", "search rerank"} <= names
+
+
+def test_an_older_api_is_still_answered(service: Service) -> None:
+    response = service.client.post("/v2/answers", json={"question": "Snorkel on a coral reef"})
+    assert [name for name, _ in events_of(response.text)] == ["start", "places", "done"]
+    assert service.client.get("/v2/answers/version").status_code == 200
 
 
 @pytest.mark.parametrize(
     "question", ["", " spaces ", "x" * 401, "two\nlines", "a\u0000b", "a\u2028b", None]
 )
 def test_a_question_that_breaks_the_contract_is_refused(service: Service, question: str) -> None:
-    assert service.client.post("/v2/answers", json={"question": question}).status_code == 422
+    assert service.client.post("/v3/answers", json={"question": question}).status_code == 422
 
 
 def test_the_version_without_a_model(service: Service) -> None:
-    response = service.client.get("/v2/answers/version")
+    response = service.client.get("/v3/answers/version")
     assert response.json() == {"prompt_version": None, "model": None, "index_version": None}
 
 
@@ -820,8 +826,8 @@ def test_the_version_with_a_model(
     monkeypatch.setenv("ANSWER_MODEL_PROVIDER", "local")
     monkeypatch.setenv("ANSWER_MODEL", "small:4b")
     with TestClient(create_app(Settings(), Telemetry(TracerProvider(), MeterProvider()))) as client:
-        found = client.get("/v2/answers/version").json()
+        found = client.get("/v3/answers/version").json()
         assert found["model"] == "small:4b"
         assert found["prompt_version"].startswith("read-1-")
         # Not even search works, so the page offers a retry.
-        assert client.post("/v2/answers", json={"question": "reef"}).status_code == 503
+        assert client.post("/v3/answers", json={"question": "reef"}).status_code == 503

@@ -424,6 +424,8 @@ type fakeAI struct {
 	prompt   string
 	climate  int
 	search   http.HandlerFunc
+	// behind is an AI service of the release before, set before the first question.
+	behind bool
 }
 
 func newFakeAI(t *testing.T) *fakeAI {
@@ -431,7 +433,7 @@ func newFakeAI(t *testing.T) *fakeAI {
 
 	ai := &fakeAI{scripts: map[string]http.HandlerFunc{}, prompt: "1-aaaa", climate: http.StatusOK}
 	mux := http.NewServeMux()
-	mux.HandleFunc("POST /v2/answers", func(w http.ResponseWriter, r *http.Request) {
+	answers := func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
 
 		var asked struct {
@@ -452,8 +454,19 @@ func newFakeAI(t *testing.T) *fakeAI {
 		}
 
 		script(w, r)
+	}
+	mux.HandleFunc("POST /v2/answers", answers)
+	mux.HandleFunc("POST /v3/answers", func(w http.ResponseWriter, r *http.Request) {
+		if ai.behind {
+			http.NotFound(w, r)
+
+			return
+		}
+
+		answers(w, r)
 	})
-	mux.HandleFunc("GET /v2/answers/version", func(w http.ResponseWriter, _ *http.Request) {
+
+	version := func(w http.ResponseWriter, _ *http.Request) {
 		ai.mu.Lock()
 		defer ai.mu.Unlock()
 
@@ -464,6 +477,16 @@ func newFakeAI(t *testing.T) *fakeAI {
 		}
 
 		_, _ = fmt.Fprintf(w, `{"prompt_version":%q,"model":"test-model","index_version":1}`, ai.prompt)
+	}
+	mux.HandleFunc("GET /v2/answers/version", version)
+	mux.HandleFunc("GET /v3/answers/version", func(w http.ResponseWriter, r *http.Request) {
+		if ai.behind {
+			http.NotFound(w, r)
+
+			return
+		}
+
+		version(w, r)
 	})
 	mux.HandleFunc("POST /v1/search", func(w http.ResponseWriter, r *http.Request) {
 		ai.mu.Lock()

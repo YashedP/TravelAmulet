@@ -12,8 +12,8 @@ Python side: every way an answer can end or break is a case there.
 
 | Endpoint | State | Described in |
 | --- | --- | --- |
-| `POST /v2/answers` | Running, in `ai/src/travelamulet_ai/answers/` | This page, and [Answering](answering.md) for how |
-| `GET /v2/answers/version` | Running | This page |
+| `POST /v3/answers` | Running, in `ai/src/travelamulet_ai/answers/` | This page, and [Answering](answering.md) for how |
+| `GET /v3/answers/version` | Running | This page |
 | `POST /v1/search` | Running | `ai/src/travelamulet_ai/search/api.py` |
 | `GET /v1/places/{id}/climate`, `/advisory` | Running | [Tools](tools.md#over-http) |
 
@@ -22,15 +22,17 @@ search results with the reason `model_unavailable`. Adding the endpoints needs n
 
 **Versions.** The path holds the version. New fields may be added at any time: both sides ignore
 fields they do not know. A new event, or another meaning of a field, needs the next number,
-such as `/v3/answers`.
+such as `/v4/answers`.
 
 | Version | What changed |
 | --- | --- |
 | 1, gone | |
 | 2, 24 December 2026 | `no_information` may come after `places`. `done.decline_reason` is part of the contract. `not_checked` is also sent in search-only mode, and says why with `no_information` |
+| 3, 24 December 2026 | `candidates` may come before `places`, and then `no_information` too |
 
-Only one version runs. While a deploy has replaced one side and not the other, the path is missing,
-and the Go API shows search results as in the row above.
+**Python answers version 2 as well,** without `candidates`, and Go asks for it when version 3 is missing. A release
+replaces the two sides minutes apart and a visitor can meet both, so each has to work with the one before. Version 2 can go
+once `deploy/base/releases.yaml`, whose checks still ask for it, and Go no longer name it.
 
 ## Who Does What
 
@@ -43,7 +45,7 @@ and the Go API shows search results as in the row above.
 
 So **do not send climates or advisories**. Go reads them when `places` arrives.
 
-## `POST /v2/answers`
+## `POST /v3/answers`
 
 ```json
 {"question": "Somewhere warm in February with good climbing", "write": true}
@@ -76,11 +78,12 @@ empty line at the end. `data` is one JSON object of at most 2 MB. Flush after ea
 | # | Event | How often | When |
 | --- | --- | --- | --- |
 | 1 | `start` | Once, first | As soon as the question is read. The page draws its table from it |
-| 2 | `places` | Once, or never when nothing was found | As soon as search is done. **Do not wait for the model to write** |
-| 3 | `lead` | 0 or more, `index` 0, 1, 2... | Only when `mode` is `written` |
-| 4 | `claim` | 0 or more, after all `lead` | Only when `mode` is `written`. By place in rank order, and a `caution` last within a place |
-| 5 | `mode` | At most once, after `places` | Writing has to stop. Nothing but `done` may follow |
-| 6 | `done` or `error` | Once, last | |
+| 2 | `candidates` | At most once, before `places` | Only when `mode` is `written`: what search found, before a model chooses from it |
+| 3 | `places` | Once, or never when nothing was found | As soon as the places are chosen. **Do not wait for the model to write** |
+| 4 | `lead` | 0 or more, `index` 0, 1, 2... | Only when `mode` is `written` |
+| 5 | `claim` | 0 or more, after all `lead` | Only when `mode` is `written`. By place in rank order, and a `caution` last within a place |
+| 6 | `mode` | At most once, after `places` | Writing has to stop. Nothing but `done` may follow |
+| 7 | `done` or `error` | Once, last | |
 
 **Send a comment line, `: keep-alive`, at least every 10 seconds** while nothing else is sent.
 After 25 seconds of silence Go takes the service for dead.
@@ -162,6 +165,13 @@ In search-only mode Go looks for the name of a month itself when `month` is `nul
 - `country`, `url`, and `issued_at` are for `advisory` only. `url` must start with
   `https://travel.state.gov/`.
 
+### `candidates`
+
+The same form as `places`, with 1 to 5 places in the order of search. They come after the tools have ruled places out.
+The model chooses from up to ten, so `places` can name one that was no candidate. `lead` and `claim` refer to `places` only.
+When Go cannot prepare them, it leaves the event out. When anything breaks after them, Go shows them as `places` with `mode`
+and `done`, so the visitor keeps what was on the page.
+
 ### `lead` And `claim`
 
 ```json
@@ -206,7 +216,7 @@ If writing fails **before** `places`, send `places` first, then `mode`, then `do
 
 | Field | Rule |
 | --- | --- |
-| `outcome` | `answered` after `places`. `no_information` when no passage was good enough: without `places`, or, in a written answer, after `places` when too little of what the model wrote passed the check. Then there is no `lead` or `claim` |
+| `outcome` | `answered` after `places`. `no_information` when no passage was good enough: without `places` (`candidates` may have come), or, in a written answer, after `places` when too little of what the model wrote passed the check. Then there is no `lead` or `claim` |
 | `decline_reason` | With `no_information`, one of the [reasons](#why-there-is-no-good-information). Otherwise `null` |
 | `suggested_question` | With `unknown_place`, the question with its one misspelled place name put right, or `null`. Go drops one that could not be asked as it is |
 | `not_checked` | A sentence for the visitor, in both modes. With `answered`, what the sources could not decide, or `null`. With `no_information`, why |
@@ -251,13 +261,15 @@ in answers that were stored before anybody asked.
 
 | What happened | Events |
 | --- | --- |
-| Written answer | `start` written, `places`, `lead`..., `claim`..., `done` answered |
+| Written answer | `start` written, `candidates`, `places`, `lead`..., `claim`..., `done` answered |
 | No model configured | `start` search_only `model_unavailable`, `places`, `done` answered |
 | Daily budget used up | `start` search_only `daily_limit`, `places`, `done` answered |
 | Visitor's own number used up (`write: false`) | `start` search_only `null`, `places`, `done` answered |
-| Model fails midway | `start` written, `places`, `lead`..., `mode` `model_unavailable`, `done` answered |
+| Model fails while it chooses | `start` written, `candidates`, `places`, `mode` `model_unavailable`, `done` answered |
+| None of the candidates answers it | `start` written, `candidates`, `done` no_information |
+| Model fails midway | `start` written, `candidates`, `places`, `lead`..., `mode` `model_unavailable`, `done` answered |
 | No good information | `start` in either mode, `done` no_information |
-| Too little of the text is true | `start` written, `places`, `done` no_information, `not_supported` |
+| Too little of the text is true | `start` written, `candidates`, `places`, `done` no_information, `not_supported` |
 | Word or vector search is slow or fails, and the other one works | As above, with `left_out` in `done` |
 | Search fails after the start | `start`, `error` |
 
@@ -265,7 +277,7 @@ in answers that were stored before anybody asked.
 
 A broken contract is a bug, so Go logs it as an error. The visitor gets what is safe to show:
 
-| What | Before `places` was passed on | After it |
+| What | Before `candidates` or `places` was passed on | After it |
 | --- | --- | --- |
 | Cut stream, silence, time limit, broken JSON, unknown event, wrong order | An error with a retry | Search results: the written text is dropped |
 | A quote that is not at its offsets, or an unknown passage, place, or need | | The same |
@@ -273,7 +285,7 @@ A broken contract is a bug, so Go logs it as an error. The visitor gets what is 
 
 Such an answer is never cached.
 
-## `GET /v2/answers/version`
+## `GET /v3/answers/version`
 
 What would write the next answer. It must be fast and must not touch the model or the database.
 

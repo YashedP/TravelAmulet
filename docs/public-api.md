@@ -33,8 +33,9 @@ They need PostgreSQL. With SQLite they answer `503 search_unavailable`.
 
 ## Asking
 
-`POST /v1/answers` replies with server-sent events: `answer`, `places`, `lead`..., `claim`...,
-and `done`. `mode` before `done` means that the model failed and that the written text is gone.
+`POST /v1/answers` replies with server-sent events: `answer`, `candidates`, `places`, `lead`..., `claim`...,
+and `done`. `candidates` comes only while a model is choosing: [below](#candidates).
+`mode` before `done` means that the model failed and that the written text is gone.
 `error` ends the stream instead of `done`: [nothing could be shown](#when-nothing-could-be-shown).
 
 **`done` says how it ended:**
@@ -42,7 +43,7 @@ and `done`. `mode` before `done` means that the model failed and that the writte
 | `outcome` | `decline_reason` | `not_checked` | Places |
 | --- | --- | --- | --- |
 | `answered` | `null` | What the sources could not decide, or `null` | 1 to 5 |
-| `no_information` | Why, as a category: [the list](internal-api.md#why-there-is-no-good-information) | The same as a sentence | None |
+| `no_information` | Why, as a category: [the list](internal-api.md#why-there-is-no-good-information) | The same as a sentence | None in the stream. After `candidates`, those are the `places` of the stored answer |
 | `no_information` | `not_supported`: the model wrote, and too little of it was true | The same | 1 to 5, found by search and not confirmed |
 
 - **Show the sentence, and use the category** only to offer something fitting. A new category may
@@ -91,6 +92,22 @@ The event `error`, or a `503` when nothing was sent yet:
 - **Offer a button, and do not try again by yourself.** When the service is slow for everybody, automatic repeats double its work.
 - **"No good information" counts.** It is an answer.
 - **A connection that breaks counts too.** From here it looks the same as a visitor who left.
+
+### Candidates
+
+Choosing takes the model many seconds: with a local model, half of all answers waited 24 seconds for `places`, and
+search needs 1.5 of them. So when `mode` is `written`, `candidates` may come once before `places`, in the same
+form: up to five places in the order of search, with their passages, climates, and advisories. Nobody has judged them yet.
+
+| Then comes | It means |
+| --- | --- |
+| `places` | The choice, which replaces the candidates. Usually some of them, **but not always**: the model chooses from up to ten places, and only the first five are shown |
+| `places`, `mode`, `done` | The model failed, or the connection to it broke. The places are search results |
+| `done` with `no_information` and no `places` | None of them answers the question. A reload shows them as `places`, and so does the cache |
+| `error` | Cannot follow `candidates` |
+
+An answer without them is complete too: search-only and cached answers never send them, and neither does an answer whose candidates
+could not be prepared.
 
 ### Limits
 
@@ -251,7 +268,7 @@ hour. Several copies may do it at once.
 | Metric | Labels |
 | --- | --- |
 | `travelamulet.answers`, `travelamulet.answer.duration` | `mode`, `outcome`, `reason`, `cache`, `failure`, `partial` |
-| `travelamulet.answer.time_to_places` | none |
+| `travelamulet.answer.time_to_places`, `travelamulet.answer.time_to_candidates` | none |
 | `travelamulet.answer.cache` | `result`: `hit` or `miss` |
 | `travelamulet.answer.example` | `result`: `replaced`, `kept`, or `none` |
 | `travelamulet.answer.limited` | `limit`: `rate` or `visitor_daily` |

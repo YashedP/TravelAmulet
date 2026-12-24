@@ -1,4 +1,4 @@
-"""POST /v2/answers and GET /v2/answers/version. docs/internal-api.md is the contract."""
+"""POST /v3/answers and GET /v3/answers/version. docs/internal-api.md is the contract."""
 
 import asyncio
 import logging
@@ -137,9 +137,9 @@ async def encode(
 def answers_router(model_name: str | None) -> APIRouter:
     router = APIRouter()
 
-    @router.post("/v2/answers", response_model=None)
-    async def answers(body: AnswerRequest, request: Request) -> StreamingResponse | JSONResponse:
-        """Answer a question as a stream of events."""
+    async def answers(
+        body: AnswerRequest, request: Request, *, candidates: bool
+    ) -> StreamingResponse | JSONResponse:
         engine: SearchEngine | None = request.app.state.search
         deps: Deps | None = request.app.state.answers
         if engine is None or deps is None:
@@ -155,11 +155,23 @@ def answers_router(model_name: str | None) -> APIRouter:
         except TimeoutError:
             return JSONResponse({"detail": "the database took too long"}, 504)
         return StreamingResponse(
-            encode(answer(deps, body.question, write=body.write)),
+            encode(answer(deps, body.question, write=body.write, candidates=candidates)),
             media_type="text/event-stream",
             headers={"cache-control": "no-store", "x-accel-buffering": "no"},
         )
 
+    @router.post("/v3/answers", response_model=None)
+    async def current(body: AnswerRequest, request: Request) -> StreamingResponse | JSONResponse:
+        """Answer a question as a stream of events."""
+        return await answers(body, request, candidates=True)
+
+    # Version 2 has no `candidates`. During a release an API that knows only this one still asks.
+    @router.post("/v2/answers", response_model=None)
+    async def previous(body: AnswerRequest, request: Request) -> StreamingResponse | JSONResponse:
+        """Answer a question as a stream of events, without `candidates`."""
+        return await answers(body, request, candidates=False)
+
+    @router.get("/v3/answers/version")
     @router.get("/v2/answers/version")
     async def version() -> AnswerVersions:
         """What would write the next answer. The Go API reads the active index itself."""

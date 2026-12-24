@@ -50,6 +50,8 @@ type answerWork struct {
 	slugs      map[string]string
 	begun      time.Time
 	placesSent bool
+	// candidates is what search found, sent before the model has chosen. Nil when it was not.
+	candidates *model.AnswerPlaces
 	// usedModel stays true when the model failed later.
 	usedModel bool
 	// complete is false when a climate, an advisory, or a part of the search was missing for now.
@@ -111,11 +113,17 @@ func (w *answerWork) fail(ctx context.Context, cause error) error {
 	}
 
 	if !w.placesSent {
-		if tookTooLong(cause) {
-			return fmt.Errorf("%w: %w", ErrSearchTimeout, cause)
+		if w.candidates == nil {
+			return unanswered(cause)
 		}
 
-		return fmt.Errorf("%w: %w", ErrSearchUnavailable, cause)
+		// The visitor is reading what search found already, and that stays.
+		w.answer.AnswerPlaces = *w.candidates
+		if err := w.send("places", w.answer.AnswerPlaces); err != nil {
+			return err
+		}
+
+		w.placesSent = true
 	}
 
 	slog.WarnContext(ctx, fallbackToSearch, "error", cause)
@@ -127,6 +135,14 @@ func (w *answerWork) fail(ctx context.Context, cause error) error {
 	}
 
 	return w.finish(ctx, model.AnswerDone{Outcome: model.AnswerOutcomeAnswered})
+}
+
+func unanswered(cause error) error {
+	if tookTooLong(cause) {
+		return fmt.Errorf("%w: %w", ErrSearchTimeout, cause)
+	}
+
+	return fmt.Errorf("%w: %w", ErrSearchUnavailable, cause)
 }
 
 func tookTooLong(cause error) bool {
@@ -171,8 +187,14 @@ func (w *answerWork) take(ctx context.Context, event aiservice.AnswerEvent) erro
 	switch {
 	case event.Start != nil:
 		return w.start(event.Start)
+	case event.Candidates != nil:
+		if w.answer.Mode != model.AnswerModeWritten || w.candidates != nil || w.placesSent || !validCount(event.Candidates) {
+			return broken("candidates must come once, before the places of a written answer, with 1 to 5 places")
+		}
+
+		return w.sendCandidates(ctx, event.Candidates)
 	case event.Places != nil:
-		if w.placesSent || len(event.Places.Places) == 0 || len(event.Places.Places) > maxPlaces {
+		if w.placesSent || !validCount(event.Places) {
 			return broken("places must come once, with 1 to 5 places")
 		}
 
@@ -257,6 +279,34 @@ func (w *answerWork) start(start *aiservice.AnswerStart) error {
 	w.usedModel = start.Mode == model.AnswerModeWritten
 
 	return w.send("answer", model.AnswerStart{AnswerHead: *head, ExpiresAt: w.service.expiry(&w.answer)})
+}
+
+func validCount(found *aiservice.AnswerPlaces) bool {
+	return len(found.Places) > 0 && len(found.Places) <= maxPlaces
+}
+
+// sendCandidates shows what search found while the model still chooses. The
+// answer does without them when they cannot be prepared.
+func (w *answerWork) sendCandidates(ctx context.Context, found *aiservice.AnswerPlaces) error {
+	places, err := w.service.places.Hydrate(ctx, found)
+	if err != nil {
+		slog.WarnContext(ctx, "candidates not shown", "error", err)
+
+		return nil
+	}
+
+	if err := w.send("candidates", places.AnswerPlaces); err != nil {
+		return err
+	}
+
+	w.candidates = &places.AnswerPlaces
+	w.complete = places.Complete
+
+	if !w.unattended {
+		w.service.metrics.candidates.Record(ctx, time.Since(w.begun).Seconds())
+	}
+
+	return nil
 }
 
 func (w *answerWork) sendPlaces(ctx context.Context, found *aiservice.AnswerPlaces) error {
@@ -359,6 +409,10 @@ func (w *answerWork) done(ctx context.Context, done *aiservice.AnswerDone) error
 			return broken("a written answer has no text")
 		}
 	case done.Outcome == model.AnswerOutcomeNoInformation && !w.placesSent:
+		if w.candidates != nil {
+			// The visitor has seen them, so a reload shows them too.
+			w.answer.AnswerPlaces = *w.candidates
+		}
 	case done.Outcome == model.AnswerOutcomeNoInformation && w.writing() && len(w.answer.Lead)+len(w.answer.Claims) == 0:
 		// Too little of what the model wrote held. The places stay: search found them.
 	default:

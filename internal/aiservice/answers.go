@@ -16,9 +16,10 @@ import (
 
 // docs/internal-api.md is the contract this file implements.
 const (
-	answersPath        = "/v2/answers"
-	answersVersionPath = "/v2/answers/version"
-	versionTimeout     = time.Second
+	answersPath = "/v3/answers"
+	// previousAnswersPath is for an AI service that is one release behind. It sends no "candidates".
+	previousAnswersPath = "/v2/answers"
+	versionTimeout      = time.Second
 	// maxSilence is how long the stream may be quiet. The contract asks for a
 	// comment line at least every 10 seconds.
 	maxSilence = 25 * time.Second
@@ -68,7 +69,7 @@ type FoundPassage struct {
 	IssuedAt    timestamp.Time      `json:"issued_at"`
 }
 
-// AnswerPlaces is the event "places".
+// AnswerPlaces is the event "places", and the event "candidates".
 type AnswerPlaces struct {
 	Places   []FoundPlace   `json:"places"`
 	Passages []FoundPassage `json:"passages"`
@@ -98,13 +99,14 @@ type AnswerFailure struct {
 
 // AnswerEvent is one event of the stream. Exactly one field is set.
 type AnswerEvent struct {
-	Start  *AnswerStart
-	Places *AnswerPlaces
-	Lead   *model.LeadSegment
-	Claim  *model.Claim
-	Mode   *model.AnswerModeChange
-	Done   *AnswerDone
-	Error  *AnswerFailure
+	Start      *AnswerStart
+	Candidates *AnswerPlaces
+	Places     *AnswerPlaces
+	Lead       *model.LeadSegment
+	Claim      *model.Claim
+	Mode       *model.AnswerModeChange
+	Done       *AnswerDone
+	Error      *AnswerFailure
 }
 
 // AnswerStream is an answer that is being written. Close it.
@@ -118,10 +120,19 @@ type AnswerStream struct {
 
 // Answer asks a question. Cancelling ctx or closing the stream ends the request.
 func (c *Client) Answer(ctx context.Context, question AnswerRequest) (*AnswerStream, error) {
+	stream, err := c.answer(ctx, answersPath, question)
+	if errors.Is(err, ErrNoAnswers) {
+		return c.answer(ctx, previousAnswersPath, question)
+	}
+
+	return stream, err
+}
+
+func (c *Client) answer(ctx context.Context, path string, question AnswerRequest) (*AnswerStream, error) {
 	ctx, cancel := context.WithCancelCause(ctx)
 	silence := time.AfterFunc(c.maxSilence, func() { cancel(ErrSilent) })
 
-	response, err := c.post(ctx, answersPath, "text/event-stream", question) //nolint:bodyclose // The stream closes it.
+	response, err := c.post(ctx, path, "text/event-stream", question) //nolint:bodyclose // The stream closes it.
 	if err != nil {
 		silence.Stop()
 
@@ -190,6 +201,9 @@ func decodeEvent(name string, data []byte) (AnswerEvent, error) {
 	case "start":
 		event.Start = &AnswerStart{}
 		into = event.Start
+	case "candidates":
+		event.Candidates = &AnswerPlaces{}
+		into = event.Candidates
 	case "places":
 		event.Places = &AnswerPlaces{}
 		into = event.Places
@@ -226,9 +240,18 @@ func decodeEvent(name string, data []byte) (AnswerEvent, error) {
 
 // AnswerVersion asks which prompt and model would write the next answer.
 func (c *Client) AnswerVersion(ctx context.Context) (AnswerVersions, error) {
+	versions, err := c.answerVersion(ctx, answersPath)
+	if errors.Is(err, ErrNoAnswers) {
+		return c.answerVersion(ctx, previousAnswersPath)
+	}
+
+	return versions, err
+}
+
+func (c *Client) answerVersion(ctx context.Context, path string) (AnswerVersions, error) {
 	var versions AnswerVersions
 
-	status, err := c.getJSON(ctx, answersVersionPath, versionTimeout, &versions)
+	status, err := c.getJSON(ctx, path+"/version", versionTimeout, &versions)
 
 	switch {
 	case err != nil:

@@ -24,7 +24,8 @@ question
    |
    +------- no model, no budget ---> publish ---------------------> search results
    |
- select --- a model picks places from passages. No tools
+ select --- `candidates`: what search found can be read already
+   |        a model picks places from passages. No tools
    |  \---- no passage answers it -------------------------------> no good information
  gather --- a small search inside those places for each need
    |
@@ -283,7 +284,7 @@ last days, by an account without other edits, could wait before it is used.
 ## Following One Answer
 
 ```text
-POST /v2/answers
+POST /v3/answers
 └─ answer                     ending, model, prompt and index version, number of places
    ├─ answer read
    │  └─ chat MODEL           tokens, cost, time to the first text

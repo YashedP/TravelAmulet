@@ -30,6 +30,12 @@ class AnswerObserver:
             "Time from the question to the places",
             explicit_bucket_boundaries_advisory=_SECONDS,
         )
+        self._candidates_after = meter.create_histogram(
+            "travelamulet.answer.time_to_candidates",
+            "s",
+            "Time from the question to the places that the model has yet to choose from",
+            explicit_bucket_boundaries_advisory=_SECONDS,
+        )
         self._step = meter.create_histogram(
             "travelamulet.answer.step.duration",
             "s",
@@ -71,6 +77,9 @@ class AnswerObserver:
                 data = event.data
                 if event.name in ("start", "mode"):
                     mode, reason = data["mode"], data["reason"] or ""
+                elif event.name == "candidates":
+                    self._candidates_after.record(time.perf_counter() - started)
+                    span.add_event("candidates sent")
                 elif event.name == "places":
                     self._places_after.record(time.perf_counter() - started, {"mode": mode})
                     span.set_attribute("travelamulet.places", len(data["places"]))
