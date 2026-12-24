@@ -217,6 +217,34 @@ It has no password, so it works only from inside the pod, which is where `kubect
   the processes' own, and the rest file cache that the system can take back. More would only be more cache, while
   `amulet` had 2.3 GB available, and Kafka may still grow by 500 MB.
 
+## Connections
+
+PostgreSQL allows 50 connections, and keeps 3 of them for its superuser. Everything else has to share
+47, also in the worst minute, when old and new versions run side by side:
+
+| Process | Each | Most at once | Connections |
+| --- | --- | --- | --- |
+| API | 7 | 2, during a release | 14 |
+| AI service: search | 6 | 2, during a release | 12 |
+| AI service: climates, advisories, daily limits | 2 | 2, during a release | 4 |
+| `pipeline-reader`, `-filter`, `-relay` | 2 | 1 of each: the old one stops first | 6 |
+| `embedding-worker`: pages, and counting deliveries | 2 | 2: a deploy stops one before it starts one | 4 |
+| `advisory-refresh`, every six hours | 1 | 1 | 1 |
+| `travelamulet_reader`, by hand | | 3, a limit of the role | 3 |
+| Numbers for the monitoring | | 2, a limit of the role | 2 |
+| **Together** | | | **46 of 47** |
+
+The one left over is for a command such as a load, which can also use what a quiet cluster leaves free. The job that sets the roles uses the superuser's.
+
+- **When a pool is empty,** a request waits: one second in the API, half a second for a climate or an
+  advisory, two seconds for a search. Then the answer is 503 with `Retry-After`, and not a 500.
+- **In the AI service every connection comes from `ai/src/travelamulet_ai/database.py`.** Climates and
+  advisories once opened their own, and at 80 page reads a second they took the API's.
+  A test fails when code opens one beside the pools.
+- **Seven are enough for the API,** because most queries take a few milliseconds. The [load
+  test](load-test.md#reads) shows how far they go.
+- **Anything new that connects** needs a row here first.
+
 ## The Visitor's Address
 
 Rate limits count requests per visitor, so the API must know the real address

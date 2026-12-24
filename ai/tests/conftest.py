@@ -52,6 +52,7 @@ MIGRATIONS = [
         "013_passage_flags.sql",
         "015_live_updates.sql",
         "017_message_deliveries.sql",
+        "018_climate_requests.sql",
     )
 ]
 

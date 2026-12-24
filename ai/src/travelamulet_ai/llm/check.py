@@ -73,7 +73,9 @@ async def check_structured(client: ModelClient) -> bool:
 async def check_tools(client: ModelClient, place_id: str) -> bool:
     from travelamulet_ai.tools import ToolSettings, build_toolbox
 
-    toolbox = build_toolbox(ToolSettings(), TracerProvider(), MeterProvider())
+    settings = ToolSettings()
+    connect = connector(settings.database_url.get_secret_value())
+    toolbox = build_toolbox(settings, connect, TracerProvider(), MeterProvider())
     prompt = load_prompt("model_check", 1)
     turns = [User(f"How warm is it in October at the place with the id {place_id}?")]
     for step in range(3):
@@ -110,7 +112,9 @@ def report(result: Completion | Structured | Unavailable | None, started: float)
 
 
 async def run(options: argparse.Namespace, settings: ModelSettings) -> int:
-    client = ModelClient.from_settings(settings, TracerProvider(), MeterProvider())
+    url = settings.database_url.get_secret_value()
+    connect = connector(url) if url else None
+    client = ModelClient.from_settings(settings, connect, TracerProvider(), MeterProvider())
     checks = {
         "text": lambda: check_text(client),
         "structured": lambda: check_structured(client),
@@ -124,8 +128,8 @@ async def run(options: argparse.Namespace, settings: ModelSettings) -> int:
                 failed.append(name)
     finally:
         await client.close()
-    if url := settings.database_url.get_secret_value():
-        used = await DailyUsage(connector(url)).used(datetime.now(UTC).date())
+    if connect:
+        used = await DailyUsage(connect).used(datetime.now(UTC).date())
         say(f"\ncounted today: {used}")
     say(f"\nfailed: {', '.join(failed)}" if failed else "\nall passed")
     return 1 if failed else 0

@@ -3,7 +3,7 @@
 from opentelemetry.metrics import MeterProvider
 from opentelemetry.trace import TracerProvider
 
-from travelamulet_ai.daily_usage import connector
+from travelamulet_ai.daily_usage import Connect
 from travelamulet_ai.tools.advisory import AdvisoryTool
 from travelamulet_ai.tools.climate import ClimateTool, build_http
 from travelamulet_ai.tools.settings import ToolSettings
@@ -13,10 +13,11 @@ __all__ = ["ToolSettings", "Toolbox", "build_toolbox"]
 
 
 def build_toolbox(
-    settings: ToolSettings, tracer_provider: TracerProvider, meter_provider: MeterProvider
+    settings: ToolSettings,
+    connect: Connect,
+    tracer_provider: TracerProvider,
+    meter_provider: MeterProvider,
 ) -> Toolbox:
-    # Without DATABASE_URL every call answers "storage_unavailable".
-    connect = connector(settings.database_url.get_secret_value())
     climate = ClimateTool(
         connect,
         build_http(settings.climate_timeout_seconds),

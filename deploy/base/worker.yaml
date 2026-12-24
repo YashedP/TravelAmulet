@@ -8,6 +8,11 @@ metadata:
     app.kubernetes.io/name: embedding-worker
 spec:
   # No "replicas": KEDA sets it, and Argo CD would set it back.
+  # Nobody waits for a worker, and a third would need two more of the database's
+  # connections: docs/platform.md, "Connections".
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 0, maxUnavailable: 1}
   selector:
     matchLabels:
       app.kubernetes.io/name: embedding-worker

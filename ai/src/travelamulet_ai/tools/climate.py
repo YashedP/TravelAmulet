@@ -1,10 +1,15 @@
-"""The climate of a place: read once from Open-Meteo, then kept in PostgreSQL."""
+"""The climate of a place: read once from Open-Meteo, then kept in PostgreSQL.
+
+A visitor only ever gets what is stored. A place without a climate is written down in
+`climate_requests`, and `fill_forever` reads those in the background.
+"""
 
 import asyncio
+import contextlib
 import json
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Literal
@@ -28,8 +33,18 @@ from travelamulet_ai.tools.open_meteo import (
 logger = logging.getLogger(__name__)
 
 METER = "open_meteo_calls"
-# After a failure, leave Open-Meteo alone for this long instead of making every visitor wait.
+# After a failure, leave Open-Meteo alone for this long.
 PAUSE_SECONDS = {"source_unavailable": 30, "source_limit": 600}
+
+# Open-Meteo also allows 600 calls a minute and 5,000 an hour. A place counts as 40, so two copies
+# of the service that each wait this long stay below the first, and a meter keeps the second.
+SECONDS_BETWEEN_PLACES = 8
+HOURLY_CALLS = 4500
+# About what the daily limit allows. More would only wait for tomorrow.
+MAX_REQUESTS = 200
+# How long a copy of the service has for one request before another may take it.
+LEASE_SECONDS = 60
+IDLE_SECONDS = 60
 
 # An article about one of these is about too much or too little to have a climate.
 NO_CLIMATE_KINDS = ("continent", "topic", "itinerary")
@@ -56,6 +71,7 @@ _MOST_DESCRIBED_TOWN = """
 type ClimateFailure = Literal[
     "unknown_place",
     "no_location",  # The place has no coordinates, or is not one spot on the map.
+    "pending",  # Not read yet. It is on the list.
     "source_unavailable",
     "source_limit",
     "storage_unavailable",
@@ -64,6 +80,7 @@ type ClimateFailure = Literal[
 MESSAGES: dict[ClimateFailure, str] = {
     "unknown_place": "There is no place with this id.",
     "no_location": "The climate of this place is unknown: it is not one spot on the map.",
+    "pending": "The climate of this place is not known yet. It is being looked up.",
     "source_unavailable": "The climate of this place is unknown right now. The source failed.",
     "source_limit": "The climate of this place is unknown today. The source's limit is reached.",
     "storage_unavailable": "The climate of this place is unknown right now. Storage failed.",
@@ -141,11 +158,20 @@ class ClimateTool:
         self._clock = clock
         self._paused_until = 0.0
         self._pause_reason: Literal["source_unavailable", "source_limit"] = "source_unavailable"
-        self._reading: dict[str, asyncio.Task[None]] = {}
+        self._requested = asyncio.Event()
 
     async def get(self, place_id: str) -> ClimateResult:
+        """Return the stored climate at once, or note that somebody wants it. This never waits for
+        Open-Meteo, nor for the search for a large region's town."""
+        return await self._result(self._stored_or_requested(place_id))
+
+    async def read(self, place_id: str) -> ClimateResult:
+        """Read the climate now unless it is stored. For commands: nobody is waiting."""
+        return await self._result(self._read_now(place_id))
+
+    async def _result(self, climate: Awaitable[Climate]) -> ClimateResult:
         try:
-            return ClimateResult(status="ok", climate=await self._get(place_id))
+            return ClimateResult(status="ok", climate=await climate)
         except _Unknown as unknown:
             reason = unknown.reason
         except SourceError as error:
@@ -156,13 +182,24 @@ class ClimateTool:
             reason = "storage_unavailable"
         return ClimateResult(status="unavailable", reason=reason, message=MESSAGES[reason])
 
-    async def _get(self, place_id: str) -> Climate:
+    async def _stored_or_requested(self, place_id: str) -> Climate:
+        async with self._connect() as connection:
+            if stored := await _load(connection, place_id):
+                return stored
+            reason = await _request(connection, place_id)
+        if reason == "pending":
+            self._requested.set()
+        raise _Unknown(reason)
+
+    async def _read_now(self, place_id: str) -> Climate:
         async with self._connect() as connection:
             if stored := await _load(connection, place_id):
                 return stored
             place, spot = await find_spot(connection, place_id)
+            spot_is_stored = await _load(connection, spot.place_id) is not None
         # No connection is held while Open-Meteo works on it.
-        await self._read_once(spot)
+        if not spot_is_stored:
+            await self._read_spot(spot)
         async with self._connect() as connection:
             if place.id != spot.place_id:
                 await _copy(connection, place.id, spot.place_id)
@@ -170,32 +207,16 @@ class ClimateTool:
                 return stored
         raise SourceError("source_unavailable", "the place changed while its climate was read")
 
-    async def _read_once(self, spot: Spot) -> None:
-        """Read a spot's climate unless it is stored. Callers who want the same spot share one
-        request, and it goes on when a visitor leaves: the next one finds the result."""
-        task = self._reading.get(spot.place_id)
-        if task is None:
-            task = asyncio.create_task(self._read(spot))
-            self._reading[spot.place_id] = task
-
-            def forget(done: asyncio.Task) -> None:
-                self._reading.pop(spot.place_id, None)
-                if not done.cancelled():
-                    done.exception()  # Seen, also when nobody waits any more.
-
-            task.add_done_callback(forget)
-        await asyncio.shield(task)
-
-    async def _read(self, spot: Spot) -> None:
-        async with self._connect() as connection:
-            if await _load(connection, spot.place_id):
-                return
+    async def _read_spot(self, spot: Spot, *, hourly: bool = False) -> None:
         if self._clock() < self._paused_until:
             raise SourceError(self._pause_reason, "waiting after an earlier failure")
-        day = datetime.now(UTC).date()
-        if await self._usage.take(day, {METER: (CALLS_PER_PLACE, self._daily_calls)}):
-            raise SourceError("source_limit", "our own daily limit is reached")
+        now = datetime.now(UTC)
+        meters = {METER: (CALLS_PER_PLACE, self._daily_calls)}
+        if hourly:
+            meters[f"{METER}_hour_{now:%H}"] = (CALLS_PER_PLACE, HOURLY_CALLS)
         try:
+            if await self._usage.take(now.date(), meters):
+                raise SourceError("source_limit", "our own limit is reached")
             months = await fetch_year(self._http, self._url, spot.latitude, spot.longitude)
         except SourceError as error:
             self._paused_until = self._clock() + PAUSE_SECONDS[error.reason]
@@ -204,9 +225,70 @@ class ClimateTool:
         async with self._connect() as connection:
             await _store(connection, spot, months)
 
+    async def fill_forever(self, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> None:
+        """Read the requested climates one after the other, for the life of the process."""
+        while True:
+            self._requested.clear()
+            pause: float = 0
+            try:
+                found = await self.fill_one()
+                if found:
+                    pause = SECONDS_BETWEEN_PLACES
+            except SourceError as error:
+                logger.warning("climate source failed", extra={"detail": str(error)})
+                found, pause = True, PAUSE_SECONDS[error.reason]
+            except psycopg.Error as error:
+                # Also while the table is not there yet: the API creates it when it starts.
+                kind = type(error).__name__
+                logger.warning("climate requests failed", extra={"error_type": kind})
+                found, pause = True, IDLE_SECONDS
+            except Exception:
+                logger.exception("reading a requested climate failed")
+                found, pause = True, IDLE_SECONDS
+            if found:
+                await sleep(pause)
+                continue
+            # A request that another copy of the service left behind is found within a minute.
+            with contextlib.suppress(TimeoutError):
+                async with asyncio.timeout(IDLE_SECONDS):
+                    await self._requested.wait()
+
+    async def fill_one(self) -> bool:
+        """Do one request. False when none is due. Raises SourceError when the source failed; the
+        request then stays for later."""
+        async with self._connect() as connection:
+            place_id = await _take_request(connection)
+            if place_id is None:
+                return False
+            try:
+                place, spot = await find_spot(connection, place_id)
+            except _Unknown:
+                await _note_no_location(connection, place_id)
+                return True
+            spot_is_stored = await _load(connection, spot.place_id) is not None
+            if place.id != spot.place_id:
+                # The town is a request of its own, so two copies of the service, or two regions
+                # with the same town, never read it twice.
+                if spot_is_stored:
+                    await _copy(connection, place.id, spot.place_id)
+                    await _finish_request(connection, place.id)
+                else:
+                    await _request(connection, spot.place_id)
+                return True
+        try:
+            if not spot_is_stored:
+                await self._read_spot(spot, hourly=True)
+        except SourceError as error:
+            if error.reason == "source_unavailable":
+                async with self._connect() as connection:
+                    await _postpone_request(connection, place_id)
+            raise
+        async with self._connect() as connection:
+            await _finish_request(connection, place_id)
+        logger.info("climate read", extra={"place_id": place_id})
+        return True
+
     async def close(self) -> None:
-        for task in list(self._reading.values()):
-            task.cancel()
         await self._http.aclose()
 
 
@@ -320,6 +402,76 @@ async def _copy(connection: psycopg.AsyncConnection, place_id: str, spot_id: str
                last_year = excluded.last_year, months = excluded.months,
                fetched_at = excluded.fetched_at""",
         (place_id, spot_id),
+    )
+
+
+async def _request(connection: psycopg.AsyncConnection, place_id: str) -> ClimateFailure:
+    """Put a place on the list once, and say what the visitor gets instead of a climate."""
+    row = await (
+        await connection.execute(
+            """SELECT p.kind, p.latitude IS NULL OR p.longitude IS NULL, r.no_location
+               FROM places p LEFT JOIN climate_requests r ON r.place_id = p.id WHERE p.id = %s""",
+            (place_id,),
+        )
+    ).fetchone()
+    if row is None:
+        return "unknown_place"
+    kind, no_coordinates, no_location = row
+    if no_location or kind in NO_CLIMATE_KINDS or (no_coordinates and kind not in LARGE_KINDS):
+        return "no_location"
+    if no_location is not None:
+        return "pending"
+    added = await connection.execute(
+        """INSERT INTO climate_requests (place_id, requested_at, not_before)
+           SELECT %s, now(), now()
+           WHERE (SELECT count(*) FROM climate_requests WHERE NOT no_location) < %s
+           ON CONFLICT (place_id) DO UPDATE SET place_id = excluded.place_id""",
+        (place_id, MAX_REQUESTS),
+    )
+    return "pending" if added.rowcount else "source_limit"
+
+
+async def _take_request(connection: psycopg.AsyncConnection) -> str | None:
+    """Take the oldest request that is due. Others leave it alone for LEASE_SECONDS, and get it
+    then if this process ended meanwhile."""
+    # Whatever could not be read for a day is dropped. The next visitor asks again.
+    await connection.execute(
+        """DELETE FROM climate_requests
+           WHERE NOT no_location AND requested_at < now() - interval '1 day'
+              OR no_location AND requested_at < now() - interval '30 days'"""
+    )
+    row = await (
+        await connection.execute(
+            """UPDATE climate_requests SET not_before = now() + make_interval(secs => %s)
+               WHERE place_id = (
+                   SELECT place_id FROM climate_requests
+                   WHERE NOT no_location AND not_before <= now()
+                   ORDER BY requested_at, place_id LIMIT 1 FOR UPDATE SKIP LOCKED)
+               RETURNING place_id""",
+            (LEASE_SECONDS,),
+        )
+    ).fetchone()
+    return row[0] if row else None
+
+
+async def _finish_request(connection: psycopg.AsyncConnection, place_id: str) -> None:
+    await connection.execute("DELETE FROM climate_requests WHERE place_id = %s", (place_id,))
+
+
+async def _postpone_request(connection: psycopg.AsyncConnection, place_id: str) -> None:
+    """Try again after 1, 4, 16, 64, and 256 minutes: a place whose data has gaps would otherwise
+    use up the daily limit."""
+    await connection.execute(
+        """UPDATE climate_requests SET failures = failures + 1,
+               not_before = now() + make_interval(mins => power(4, least(failures, 5))::int)
+           WHERE place_id = %s""",
+        (place_id,),
+    )
+
+
+async def _note_no_location(connection: psycopg.AsyncConnection, place_id: str) -> None:
+    await connection.execute(
+        "UPDATE climate_requests SET no_location = TRUE WHERE place_id = %s", (place_id,)
     )
 
 

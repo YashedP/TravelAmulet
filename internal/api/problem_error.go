@@ -123,6 +123,16 @@ func BadRequest(detail string) error {
 	)
 }
 
+// Busy is the answer when the database has no room for a request.
+func Busy() error {
+	return Error(
+		http.StatusServiceUnavailable,
+		busyCode,
+		"Too busy",
+		"The server is busy. Try again in a few seconds.",
+	)
+}
+
 func RateLimited(detail string) error {
 	return Error(
 		http.StatusTooManyRequests,

@@ -23,7 +23,7 @@ from psycopg_pool import AsyncConnectionPool
 from travelamulet_ai import index_versions as iv
 from travelamulet_ai.app import create_app
 from travelamulet_ai.embedding import DEFAULT_MODEL, Model
-from travelamulet_ai.search.engine import Query, SearchEngine
+from travelamulet_ai.search.engine import Query, SearchEngine, Version
 from travelamulet_ai.search.filters import Filters, UnknownRegionError, allowed_places
 from travelamulet_ai.search.ranking import ScoredPassage, fuse, group_by_place
 from travelamulet_ai.search.words import (
@@ -473,9 +473,14 @@ def test_a_crowded_reranker_is_skipped_when_asked(
             return await original(*args)  # type: ignore[arg-type]
 
         monkeypatch.setattr(SearchEngine, "_rerank_now", held)
+        metrics = InMemoryMetricReader()
         async with AsyncConnectionPool(dsn(indexed), max_size=8, open=False) as pool:
             engine = SearchEngine(
-                pool, WordCounter(), PrefersDeserts(), TracerProvider(), MeterProvider()
+                pool,
+                WordCounter(),
+                PrefersDeserts(),
+                TracerProvider(),
+                MeterProvider(metric_readers=[metrics]),
             )
             query = Query("coral reef", rerank_only_if_free=True)
             searches = [asyncio.create_task(engine.search(query)) for _ in range(6)]
@@ -489,6 +494,18 @@ def test_a_crowded_reranker_is_skipped_when_asked(
             assert len(ran) == len(searches) == 2
             others_are_done.set()
             assert all(result.places for result in await asyncio.gather(*searches))
+            await engine.search(Query("coral reef", version=Version.WORDS))
+        counted = {
+            (point.attributes["search.reranked"], point.attributes["search.rerank.skip_reason"]): (
+                point.value
+            )
+            for resource in metrics.get_metrics_data().resource_metrics
+            for scope in resource.scope_metrics
+            for metric in scope.metrics
+            if metric.name == "travelamulet.search.reranks"
+            for point in metric.data.data_points
+        }
+        assert counted == {(True, ""): 2, (False, "busy"): 4}
 
     asyncio.run(run())
 

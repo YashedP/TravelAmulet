@@ -58,7 +58,7 @@ async def backfill_climate(settings: ToolSettings, options: argparse.Namespace) 
     try:
         for number, (place_id, title) in enumerate(places, start=1):
             started = time.monotonic()
-            result = await tool.get(place_id)
+            result = await tool.read(place_id)
             took = time.monotonic() - started
             outcomes[result.reason or "ok"] += 1
             if result.climate:

@@ -61,13 +61,27 @@ Open-Meteo allows 600 calls a minute, 5,000 an hour, and 10,000 a day for each a
 [non-commercial use](https://open-meteo.com/en/terms). It counts a request as
 (days / 14) x (variables / 10) calls. **One place is one request and 40 calls**, so a day
 allows about 250 new places, and all 31,000 places with coordinates would take four months.
-So a place is read when someone first asks for it, and never again.
+So a place is read after someone first asks for it, and never again.
 
 - Our own counter in `daily_usage` stops at 9,000 calls.
 - After an error nothing is sent for 30 seconds, and for 10 minutes after a limit.
-- Visitors who want the same spot at once share one request. It continues when they leave,
-  so the next visitor finds it.
 - A spot whose coordinates moved by more than 0.1° is read again.
+
+### Nobody Waits For It
+
+An answer once waited up to 3 seconds for Open-Meteo. Now a visitor gets what is stored, or at once
+the reason `pending`, and the place goes on a list, the table `climate_requests`. The website shows
+such a place without its climate, and a later visit finds it.
+
+- **Each copy of the AI service reads the list** in the background, one place every 8 seconds. After a burst of
+  new places the last one can take some minutes.
+- **No place is read twice.** It is on the list once, and whoever takes it has it alone for a minute. A copy
+  that ends meanwhile leaves the request, and another takes it after that minute. A country asks for its town and copies the result.
+- **The limits hold across copies:** the counter for the day, and another of 4,500 calls an hour. At most
+  200 places wait, about what a day allows. The next ones hear `source_limit`.
+- **A failed place** is tried again after 1, 4, 16, 64, and 256 minutes, and dropped after a day.
+- **The price:** a question such as "warm in January" cannot check a place that nobody asked about before.
+  The answer then says that the usual weather is not known for it.
 
 **Credit is required.** The data is under CC BY 4.0: wherever the numbers are shown,
 the page must name and link Open-Meteo. Ads or subscriptions on the site would need a paid
@@ -144,13 +158,14 @@ For the website's place pages, reached only by the Go API:
 | `GET /v1/places/{id}/advisory` | `{"status", "advisory", "reason", "message"}` |
 
 `id` is the one in `places`, such as `wv-19798`. 200 also means "there is none", with the
-reason. 404 is an unknown place, and 503 a failure that can pass.
+reason. 202 is a climate that nobody has read yet (`pending`). 404 is an unknown place, and 503 a
+failure that can pass, with `Retry-After`.
 
 ## What The Visitor Sees
 
 | Failure | Climate | Advisory |
 | --- | --- | --- |
-| The source is down, slow, or over its limit | Stored places are unaffected. A new one says that its climate is unknown; the next visitor tries again | The last copy, with its age |
+| The source is down, slow, or over its limit | Stored places are unaffected. A new one says that its climate is unknown and stays on the list | The last copy, with its age |
 | The source sends nonsense | Unknown; nothing is stored | The last copy, with its age |
 | The database is down | Unknown | Unknown |
 | There is no such fact | Unknown: not one spot on the map | "No advisory was found", never "safe" |

@@ -138,8 +138,8 @@ async def test_a_town_is_read_once_and_then_stored(
     connect: Connect, source: Source, database: psycopg.Connection
 ) -> None:
     tool = source.tool(connect)
-    first = await tool.get("wv-4")
-    second = await source.tool(connect).get("wv-4")
+    first = await tool.read("wv-4")
+    second = await source.tool(connect).read("wv-4")
 
     assert first == second
     climate = first.climate
@@ -160,14 +160,14 @@ async def test_large_places_are_read_at_their_most_described_town(
     connect: Connect, source: Source
 ) -> None:
     tool = source.tool(connect)
-    country, region, hills = [await tool.get(id_) for id_ in ("wv-2", "wv-3", "wv-8")]
+    country, region, hills = [await tool.read(id_) for id_ in ("wv-2", "wv-3", "wv-8")]
 
     assert (country.climate.at, country.climate.spot_place_id) == ("Athens", "wv-5")
     assert region.climate.at == "Pothia"
     assert hills.climate.at == "Empty Hills"  # No town: its own coordinates.
     assert len(source.requests) == 3
     # The town's climate was stored along the way.
-    assert (await tool.get("wv-5")).climate.at is None
+    assert (await tool.read("wv-5")).climate.at is None
     assert len(source.requests) == 3
 
 
@@ -185,7 +185,7 @@ async def test_large_places_are_read_at_their_most_described_town(
 async def test_places_without_one_spot(
     connect: Connect, source: Source, place: str, reason: str
 ) -> None:
-    result = await source.tool(connect).get(place)
+    result = await source.tool(connect).read(place)
 
     assert (result.status, result.reason, result.climate) == ("unavailable", reason, None)
     assert result.message
@@ -212,15 +212,15 @@ async def test_a_failure_is_reported_stored_nowhere_and_followed_by_a_pause(
 ) -> None:
     tool = source.tool(connect)
     working, source.answer = source.answer, answer
-    result = await tool.get("wv-4")
+    result = await tool.read("wv-4")
     assert (result.status, result.reason, result.climate) == ("unavailable", reason, None)
     assert database.execute("SELECT count(*) FROM place_climates").fetchone() == (0,)
 
     source.answer = working
-    assert (await tool.get("wv-5")).reason == reason
+    assert (await tool.read("wv-5")).reason == reason
     assert len(source.requests) == 1
     source.time += PAUSE_SECONDS[reason]
-    assert (await tool.get("wv-5")).status == "ok"
+    assert (await tool.read("wv-5")).status == "ok"
 
 
 @pytest.mark.usefixtures("places")
@@ -229,7 +229,7 @@ async def test_a_timeout_is_a_failure(connect: Connect, source: Source) -> None:
         raise httpx2.ReadTimeout("slow")
 
     source.answer = slow
-    assert (await source.tool(connect).get("wv-4")).reason == "source_unavailable"
+    assert (await source.tool(connect).read("wv-4")).reason == "source_unavailable"
 
 
 @pytest.mark.usefixtures("places")
@@ -237,36 +237,10 @@ async def test_our_own_daily_limit_stops_before_the_sources(
     connect: Connect, source: Source
 ) -> None:
     tool = source.tool(connect, daily_calls=CALLS_PER_PLACE)
-    assert (await tool.get("wv-4")).status == "ok"
-    assert (await tool.get("wv-5")).reason == "source_limit"
-    assert (await tool.get("wv-4")).status == "ok"
+    assert (await tool.read("wv-4")).status == "ok"
+    assert (await tool.read("wv-5")).reason == "source_limit"
+    assert (await tool.read("wv-4")).status == "ok"
     assert len(source.requests) == 1
-
-
-@pytest.mark.usefixtures("places")
-async def test_visitors_who_come_together_share_one_request(
-    connect: Connect, source: Source
-) -> None:
-    source.delay = 0.05
-    tool = source.tool(connect)
-    results = await asyncio.gather(*(tool.get(id_) for id_ in ["wv-5", "wv-2", "wv-5"]))
-
-    assert [r.status for r in results] == ["ok"] * 3
-    assert len(source.requests) == 1
-
-
-@pytest.mark.usefixtures("places")
-async def test_a_visitor_who_leaves_does_not_waste_the_request(
-    connect: Connect, source: Source
-) -> None:
-    source.delay = 0.05
-    tool = source.tool(connect)
-    with pytest.raises(TimeoutError):
-        async with asyncio.timeout(0.04):
-            await tool.get("wv-4")
-    await asyncio.sleep(0.2)
-    assert (await tool.get("wv-4")).status == "ok"
-    assert len(source.requests) <= 1
 
 
 @pytest.mark.usefixtures("places")
@@ -274,15 +248,177 @@ async def test_corrected_coordinates_are_read_again(
     connect: Connect, source: Source, database: psycopg.Connection
 ) -> None:
     tool = source.tool(connect)
-    await tool.get("wv-2")
+    await tool.read("wv-2")
     database.execute("UPDATE places SET latitude = latitude + 0.01 WHERE id = 'wv-5'")
-    await tool.get("wv-2")
+    await tool.read("wv-2")
     assert len(source.requests) == 1
 
     database.execute("UPDATE places SET latitude = latitude + 1 WHERE id = 'wv-5'")
-    assert (await tool.get("wv-2")).climate.at == "Athens"
+    assert (await tool.read("wv-2")).climate.at == "Athens"
     assert source.requests[1].url.params["latitude"] == "38.99"
 
 
 async def test_without_a_database_the_climate_is_unknown(source: Source) -> None:
     assert (await source.tool(connector("")).get("wv-4")).reason == "storage_unavailable"
+
+
+# --- What a visitor gets, and the list of requests ---
+
+
+def requests_of(database: psycopg.Connection) -> list[str]:
+    rows = database.execute("SELECT place_id FROM climate_requests ORDER BY place_id").fetchall()
+    return [row[0] for row in rows]
+
+
+def make_due(database: psycopg.Connection) -> None:
+    database.execute("UPDATE climate_requests SET not_before = now() - interval '1 second'")
+
+
+@pytest.mark.usefixtures("places")
+async def test_a_visitor_never_waits_and_the_next_one_finds_the_climate(
+    connect: Connect, source: Source, database: psycopg.Connection
+) -> None:
+    tool = source.tool(connect)
+    results = await asyncio.gather(*(tool.get("wv-4") for _ in range(5)))
+
+    assert {(r.status, r.reason) for r in results} == {("unavailable", "pending")}
+    assert source.requests == []
+    assert requests_of(database) == ["wv-4"]
+
+    # Another copy of the service, or this one after a restart, finds the request.
+    other = source.tool(connect)
+    assert await other.fill_one()
+    assert not await other.fill_one()
+    assert (await tool.get("wv-4")).status == "ok"
+    assert len(source.requests) == 1
+    assert requests_of(database) == []
+
+
+@pytest.mark.usefixtures("places")
+async def test_a_country_and_its_town_are_read_once(
+    connect: Connect, source: Source, database: psycopg.Connection
+) -> None:
+    tool = source.tool(connect)
+    assert (await tool.get("wv-2")).reason == "pending"
+    assert await tool.fill_one()  # Puts the town on the list.
+    assert requests_of(database) == ["wv-2", "wv-5"]
+    assert source.requests == []
+    assert await tool.fill_one()  # Reads the town.
+    make_due(database)
+    assert await tool.fill_one()  # Copies it to the country.
+    assert (await tool.get("wv-2")).climate.at == "Athens"
+    assert len(source.requests) == 1
+    assert requests_of(database) == []
+
+
+@pytest.mark.usefixtures("places")
+async def test_two_copies_of_the_service_never_take_the_same_request(
+    connect: Connect, source: Source
+) -> None:
+    source.delay = 0.05
+    one, two = source.tool(connect), source.tool(connect)
+    for place in ("wv-4", "wv-5", "wv-6"):
+        await one.get(place)
+    outcomes = await asyncio.gather(*(tool.fill_one() for tool in (one, two, one, two)))
+
+    assert sorted(outcomes) == [False, True, True, True]
+    assert len({r.url.params["latitude"] for r in source.requests}) == len(source.requests) == 3
+
+
+@pytest.mark.usefixtures("places")
+@pytest.mark.parametrize(
+    ("place", "reason"),
+    [("wv-404", "unknown_place"), ("wv-1", "no_location"), ("wv-7", "no_location")],
+)
+async def test_what_can_never_have_a_climate_is_not_requested(
+    connect: Connect, source: Source, database: psycopg.Connection, place: str, reason: str
+) -> None:
+    assert (await source.tool(connect).get(place)).reason == reason
+    assert requests_of(database) == []
+
+
+@pytest.mark.usefixtures("places")
+async def test_a_region_without_a_spot_is_looked_at_once(connect: Connect, source: Source) -> None:
+    tool = source.tool(connect)
+    assert (await tool.get("wv-9")).reason == "pending"
+    assert await tool.fill_one()
+    assert (await tool.get("wv-9")).reason == "no_location"
+    assert not await tool.fill_one()
+    assert source.requests == []
+
+
+@pytest.mark.usefixtures("places")
+async def test_the_list_is_bounded(
+    connect: Connect,
+    source: Source,
+    database: psycopg.Connection,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("travelamulet_ai.tools.climate.MAX_REQUESTS", 1)
+    tool = source.tool(connect)
+    assert (await tool.get("wv-4")).reason == "pending"
+    assert (await tool.get("wv-5")).reason == "source_limit"
+    assert (await tool.get("wv-4")).reason == "pending"
+    assert requests_of(database) == ["wv-4"]
+
+
+@pytest.mark.usefixtures("places")
+async def test_a_failed_request_waits_longer_each_time_and_a_limit_keeps_it(
+    connect: Connect, source: Source, database: psycopg.Connection
+) -> None:
+    source.answer = lambda: httpx2.Response(500)
+    tool = source.tool(connect)
+    await tool.get("wv-4")
+    minutes = []
+    for _ in range(3):
+        make_due(database)
+        source.time += 1000
+        with pytest.raises(SourceError):
+            await tool.fill_one()
+        left = database.execute(
+            "SELECT extract(epoch FROM not_before - now()) / 60 FROM climate_requests"
+        ).fetchone()
+        minutes.append(round(left[0]))
+        assert not await tool.fill_one()
+    assert minutes == [1, 4, 16]
+
+    limited = source.tool(connect, daily_calls=0)
+    make_due(database)
+    with pytest.raises(SourceError):
+        await limited.fill_one()
+    assert database.execute("SELECT failures FROM climate_requests").fetchone() == (3,)
+
+    database.execute("UPDATE climate_requests SET requested_at = now() - interval '2 days'")
+    make_due(database)
+    assert not await limited.fill_one()
+    assert requests_of(database) == []
+
+
+@pytest.mark.usefixtures("places")
+async def test_the_loop_reads_what_is_asked_for_and_survives_failures(
+    connect: Connect, source: Source, database: psycopg.Connection
+) -> None:
+    pauses: list[float] = []
+
+    async def sleep(seconds: float) -> None:
+        pauses.append(seconds)
+        source.time += seconds
+        make_due(database)
+        await asyncio.sleep(0)
+
+    working, source.answer = source.answer, lambda: httpx2.Response(500)
+    tool = source.tool(connect)
+    loop = asyncio.create_task(tool.fill_forever(sleep))
+    try:
+        await asyncio.sleep(0.05)  # It waits: there is nothing to do.
+        assert pauses == []
+        await tool.get("wv-4")
+        async with asyncio.timeout(5):
+            while not pauses:  # noqa: ASYNC110
+                await asyncio.sleep(0.01)
+            source.answer = working
+            while (await tool.get("wv-4")).status != "ok":  # noqa: ASYNC110
+                await asyncio.sleep(0.01)
+    finally:
+        loop.cancel()
+    assert pauses[0] == PAUSE_SECONDS["source_unavailable"]

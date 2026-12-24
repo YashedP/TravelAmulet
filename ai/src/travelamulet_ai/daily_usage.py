@@ -11,7 +11,8 @@ Connect = Callable[[], AbstractAsyncContextManager[psycopg.AsyncConnection]]
 
 
 def connector(database_url: str, *, options: str = "") -> Connect:
-    """Open a new connection each time. The callers need one a few times per answer at most."""
+    """Open a new connection each time. For commands only: the service uses the pools of
+    `travelamulet_ai.database`."""
 
     @asynccontextmanager
     async def connect():

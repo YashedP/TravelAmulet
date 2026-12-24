@@ -127,7 +127,7 @@ async def test_tool_calls_go_back_to_the_caller_who_runs_them() -> None:
 
 
 async def test_without_a_model_every_call_says_so() -> None:
-    client = ModelClient.from_settings(ModelSettings(), TracerProvider(), MeterProvider())
+    client = ModelClient.from_settings(ModelSettings(), None, TracerProvider(), MeterProvider())
 
     assert not client.available
     assert await client.generate(REQUEST) == Unavailable("no_model")
