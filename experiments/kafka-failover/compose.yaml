@@ -1,0 +1,104 @@
+# Three Kafka brokers, a database, and the real pipeline, for run.py. Everything
+# is in memory and nothing is published to the host or can reach the internet.
+name: amulet-failover
+
+x-broker: &broker
+  image: apache/kafka:4.3.2
+  entrypoint: [sh, /experiment/broker.sh]
+  user: "1000"
+  mem_limit: 600m
+  environment:
+    # The cluster's own settings. The memory limit holds the data too, so the heap is a bit smaller.
+    KAFKA_HEAP_OPTS: -Xms192m -Xmx256m
+    KAFKA_JVM_PERFORMANCE_OPTS: -XX:+UseSerialGC -XX:MaxDirectMemorySize=64m -XX:SharedArchiveFile=/opt/kafka/kafka.jsa
+    KAFKA_LOG4J_OPTS: -Dlog4j2.configurationFile=/config/log4j2.yaml
+    LOG_DIR: /tmp/logs
+  tmpfs:
+    - /tmp:uid=1000,exec,size=64m
+    - /var/lib/kafka/data:uid=1000,size=256m
+  volumes:
+    - ../../deploy/platform/kafka:/config:ro
+    - ./broker.sh:/experiment/broker.sh:ro
+
+x-pipeline: &pipeline
+  image: alpine:3.22
+  mem_limit: 64m
+  restart: on-failure
+  networks: [clients]
+  volumes: ["./.build:/build:ro"]
+  environment: &environment
+    APP_ENV: production
+    KAFKA_BROKERS: kafka1:9092,kafka2:9092,kafka3:9092
+    DB_DRIVER: pgx
+    DB_CONNECTION: postgres://postgres:test@postgres:5432/postgres?sslmode=disable
+
+services:
+  kafka1:
+    <<: *broker
+    command: ["1"]
+    networks:
+      clients: {ipv4_address: 198.18.77.11}
+      brokers: {ipv4_address: 198.18.78.11, aliases: [kafka1-brokers]}
+  kafka2:
+    <<: *broker
+    command: ["2"]
+    networks:
+      clients: {ipv4_address: 198.18.77.12}
+      brokers: {ipv4_address: 198.18.78.12, aliases: [kafka2-brokers]}
+  kafka3:
+    <<: *broker
+    command: ["3"]
+    networks:
+      clients: {ipv4_address: 198.18.77.13}
+      brokers: {ipv4_address: 198.18.78.13, aliases: [kafka3-brokers]}
+
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg19-trixie
+    # As in deploy/platform/postgres/roles.sql.
+    command: postgres -c shared_buffers=64MB -c max_wal_size=96MB -c idle_in_transaction_session_timeout=60s
+    environment: {POSTGRES_PASSWORD: test}
+    mem_limit: 450m
+    tmpfs: ["/var/lib/postgresql:size=300m"]
+    networks: [clients]
+
+  filter:
+    <<: *pipeline
+    command: [/build/pipeline, filter]
+  relay:
+    <<: *pipeline
+    command: [/build/pipeline, relay]
+  # Runs `driver` commands: the feed, the audit, and the changes to Kafka.
+  driver:
+    <<: *pipeline
+    command: [sleep, infinity]
+    init: true
+    volumes: ["./.build:/build"]
+
+  worker: &worker
+    image: amulet-failover-ai
+    build: ../../ai
+    entrypoint: [python, -m, travelamulet_ai.updates]
+    mem_limit: 600m
+    restart: on-failure
+    networks: [clients]
+    environment:
+      KAFKA_BROKERS: kafka1:9092,kafka2:9092,kafka3:9092
+      DATABASE_URL: postgresql://postgres:test@postgres:5432/postgres
+  # Loads the sample and ends.
+  prepare:
+    <<: *worker
+    profiles: [prepare]
+    entrypoint: [python, -I, /experiment/prepare.py, /experiment/.build/sample.xml]
+    restart: "no"
+    mem_limit: 900m
+    volumes: [".:/experiment:ro"]
+
+networks:
+  # 198.18.0.0/15 is set aside for tests like this one. The addresses are fixed
+  # so that a broker comes back from a partition under its old one.
+  clients:
+    internal: true
+    ipam: {config: [{subnet: 198.18.77.0/24}]}
+  brokers:
+    internal: true
+    ipam: {config: [{subnet: 198.18.78.0/24}]}

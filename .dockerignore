@@ -16,6 +16,7 @@ uploads/
 .github/
 ai/
 bruno/
+experiments/
 deploy/
 
 .DS_Store
