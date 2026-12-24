@@ -42,6 +42,15 @@ receivers:
             - source_labels: [__name__]
               regex: cloudflared_tunnel_(ha_connections|request_errors|total_requests|response_by_code)
               action: keep
+        - job_name: argo-rollouts
+          scrape_interval: 30s
+          static_configs:
+            - targets: [argo-rollouts-metrics.argo-rollouts:8090]
+          metric_relabel_configs:
+            - source_labels: [__name__]
+              regex: rollout_info|rollout_info_replicas_(available|desired)
+              action: keep
+
   # PostgreSQL's own numbers, over one connection. A separate exporter would be one
   # more pod for the same few rows. Counts from the statistics views only: no
   # table, no statement text, and no name of a user or table as a label.
