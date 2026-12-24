@@ -200,6 +200,13 @@ func runReembed(ctx context.Context, env environment, args []string) error {
 	return nil
 }
 
+func runProbe(ctx context.Context, _ environment, _ []string) error {
+	slog.InfoContext(ctx, "probe started")
+	<-ctx.Done()
+
+	return nil
+}
+
 // runCatchUp closes a gap in the live updates.
 func runCatchUp(ctx context.Context, env environment, args []string) error {
 	flags := flag.NewFlagSet("catch-up", flag.ContinueOnError)
