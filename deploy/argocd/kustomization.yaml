@@ -11,6 +11,7 @@ resources:
   - postgres.yaml
   - kafka.yaml
   - keda.yaml
+  - argo-rollouts.yaml
   - telemetry.yaml
   - cloudflared.yaml
   - travelamulet.yaml
