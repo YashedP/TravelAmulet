@@ -29,7 +29,12 @@ spec:
       containers:
         - name: psql
           image: pgvector/pgvector:1.0.0-pg19-trixie
-          command: [psql, --no-psqlrc, --set, ON_ERROR_STOP=1, --file, /sql/roles.sql]
+          # The network policy lets a new pod in only a second or so after it starts, and a
+          # retry is a new pod again. So wait here.
+          command:
+            - sh
+            - -c
+            - until pg_isready -q; do sleep 1; done; exec psql --no-psqlrc --set ON_ERROR_STOP=1 --file /sql/roles.sql
           env:
             - name: PGHOST
               value: postgres
@@ -37,7 +42,6 @@ spec:
               value: postgres
             - name: PGDATABASE
               value: travelamulet
-            # Network policies let a new pod in only after a second or so.
             - name: PGCONNECT_TIMEOUT
               value: "10"
             - name: PGPASSWORD
