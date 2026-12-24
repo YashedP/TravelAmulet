@@ -115,13 +115,14 @@ A pod reads a Secret only when it starts, so after a changed value restart it:
 | Secret | Namespace | Keys |
 | --- | --- | --- |
 | `api-secrets` | `travelamulet` | Listed in [Deployment](guides/deployment.md#what-the-api-needs-to-start) |
-| `postgres-credentials` | `platform` | `superuser-password`, `app-password` |
+| `postgres-credentials` | `platform` | `superuser-password`, `app-password`, `monitor-password` |
 | `cloudflared-token` | `platform` | `token` |
 | `otel-gateway` | `platform` | `endpoint`: `host:port` of the monitoring stack. Not a password, but a private address |
 
 The database's password is in two places. To change it, change the role's
 password in PostgreSQL, then `app-password` and `DB_CONNECTION`. The
-`postgres-credentials` values are read only when the volume is empty.
+first two values of `postgres-credentials` are read only when the volume is empty; the Job `postgres-roles` sets
+`monitor-password` after each sync.
 
 ### The Private Key
 
@@ -279,11 +280,15 @@ own node.
 | Traces (Tempo) | `{resource.service.name="travelamulet-ai"}` |
 | App metrics (Prometheus) | `http_server_request_duration_seconds_count{service_name="travelamulet-api"}` |
 | State of the cluster (Prometheus) | `{service_name="k8s-cluster"}`: `k8s_node_condition_ready`, `k8s_container_restarts` (its label `last_end` says `OOMKilled` after a memory kill), `k8s_deployment_available`, `k8s_statefulset_ready_pods`; also `argocd_app_info` and `cloudflared_tunnel_ha_connections` |
+| PostgreSQL (Prometheus) | `{service_name="postgres"}`: `travelamulet_postgres_connections` by state and `_connections_limit`, `_transactions_total`, `_blocks_total` (from memory or outside), `_deadlocks_total`, `_temp_files_total`, `_temp_bytes_total`, `_size_bytes` |
 | Pod metrics (Prometheus) | `k8s_pod_memory_working_set_bytes{k8s_namespace_name="travelamulet"}`; also `k8s_container_*` and `k8s_node_*` |
 
 - `host` is the node. `service_namespace` is the Kubernetes namespace.
 - Each agent keeps its place in the logs and its unsent data in `/var/lib/travelamulet-otel-agent` on the node, so a restart loses nothing.
-- **One more Collector, `otel-cluster`,** asks the control plane how things are, and reads the numbers of Argo CD and `cloudflared`. It runs once, beside the control plane, because an agent on a node that is gone says nothing. It reads no Secrets.
+- **One more Collector, `otel-cluster`,** asks the control plane how things are, and reads the numbers of Argo CD, `cloudflared`, and PostgreSQL. It runs once, beside the control plane, because an agent on a node that is gone says nothing. It cannot read Secrets from the control plane.
+- **PostgreSQL's numbers need no exporter.** The Collector asks two short queries every 30 seconds over
+  one connection, as the role `travelamulet_monitor`, which sees statistics and no table. On a Mac,
+  the usual exporter took 7 MiB in a pod of its own, and this nothing that could be measured (38 MiB with it and 40 without).
 - The agents do not send their own logs: `kubectl -n platform logs daemonset/otel-agent`.
 
 ## Memory

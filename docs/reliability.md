@@ -63,9 +63,6 @@ of bed, so all are notices, by day and by night. [The runbooks](runbooks/_index.
 The rules, their tests, and the dashboard **TravelAmulet** live with the monitoring stack, in another
 repository. The cluster sends its data there itself ([Telemetry](platform.md#telemetry)).
 
-**Without a rule yet:** PostgreSQL's own numbers, such as its connections. No exporter runs for it. The load
-test showed that connections are what runs out first, so that would be the next one to add.
-
 ## What The Load Test Showed
 
 [About 120 questions a minute and 40 page reads a second](load-test.md). First the re-ranking on the laptop

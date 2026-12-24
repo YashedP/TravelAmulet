@@ -1,6 +1,6 @@
 # What only the cluster knows: is a node ready, does a pod answer, how often
 # did a container restart and why, does Argo CD agree with Git, is the tunnel
-# connected. The agents cannot say it: each sees its own node, and a node that
+# connected, how is PostgreSQL. The agents cannot say it: each sees its own node, and a node that
 # is gone says nothing.
 #
 # One copy, because two would report everything twice.
@@ -42,6 +42,98 @@ receivers:
             - source_labels: [__name__]
               regex: cloudflared_tunnel_(ha_connections|request_errors|total_requests|response_by_code)
               action: keep
+  # PostgreSQL's own numbers, over one connection. A separate exporter would be one
+  # more pod for the same few rows. Counts from the statistics views only: no
+  # table, no statement text, and no name of a user or table as a label.
+  sql_query/postgres:
+    driver: postgres
+    datasource: "host=postgres port=5432 dbname=travelamulet user=travelamulet_monitor password=${env:POSTGRES_MONITOR_PASSWORD} sslmode=disable connect_timeout=5 application_name=otel-cluster"
+    collection_interval: 30s
+    max_open_conn: 1
+    queries:
+      - sql: |
+          SELECT s.state, count(a.pid) AS connections
+          FROM (VALUES ('active'), ('idle'), ('idle in transaction'), ('other')) AS s (state)
+          LEFT JOIN pg_stat_activity a ON a.backend_type = 'client backend' AND s.state =
+              CASE WHEN a.state IN ('active', 'idle', 'idle in transaction') THEN a.state ELSE 'other' END
+          GROUP BY s.state
+        metrics:
+          - metric_name: travelamulet.postgres.connections
+            description: Connections in use, by what they do
+            value_column: connections
+            value_type: int
+            attribute_columns: [state]
+      - sql: |
+          SELECT current_setting('max_connections')::int
+                   - current_setting('superuser_reserved_connections')::int
+                   - current_setting('reserved_connections')::int AS connections_limit,
+                 xact_commit, xact_rollback, blks_hit, blks_read, deadlocks, temp_files, temp_bytes,
+                 pg_database_size(datname) AS size
+          FROM pg_stat_database WHERE datname = current_database()
+        metrics:
+          - metric_name: travelamulet.postgres.connections_limit
+            description: Connections for everyone but the superuser
+            value_column: connections_limit
+            value_type: int
+          - metric_name: travelamulet.postgres.size
+            description: Size of the database on disk
+            value_column: size
+            value_type: int
+            unit: By
+          - metric_name: travelamulet.postgres.transactions
+            description: Transactions, by how they ended
+            value_column: xact_commit
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+            static_attributes: {result: commit}
+          - metric_name: travelamulet.postgres.transactions
+            description: Transactions, by how they ended
+            value_column: xact_rollback
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+            static_attributes: {result: rollback}
+          - metric_name: travelamulet.postgres.blocks
+            description: Pages of 8 KB that were needed, by where they were found
+            value_column: blks_hit
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+            static_attributes: {source: memory}
+          - metric_name: travelamulet.postgres.blocks
+            description: Pages of 8 KB that were needed, by where they were found
+            value_column: blks_read
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+            static_attributes: {source: outside}
+          - metric_name: travelamulet.postgres.deadlocks
+            description: Deadlocks
+            value_column: deadlocks
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+          - metric_name: travelamulet.postgres.temp_files
+            description: Sorts and joins that did not fit into memory
+            value_column: temp_files
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+          - metric_name: travelamulet.postgres.temp
+            description: Bytes written for them
+            value_column: temp_bytes
+            value_type: int
+            data_type: sum
+            monotonic: true
+            aggregation: cumulative
+            unit: By
 
 processors:
   memory_limiter:
@@ -85,6 +177,15 @@ processors:
         value: amulet
         action: upsert
 
+  resource/postgres:
+    attributes:
+      - key: service.name
+        value: postgres
+        action: upsert
+      - key: service.namespace
+        value: platform
+        action: upsert
+
 exporters:
   otlp_grpc/gateway:
     endpoint: ${env:OTLP_GATEWAY_ENDPOINT}
@@ -110,6 +211,10 @@ service:
     metrics/scraped:
       receivers: [prometheus]
       processors: [memory_limiter, resource/host]
+      exporters: [otlp_grpc/gateway]
+    metrics/postgres:
+      receivers: [sql_query/postgres]
+      processors: [memory_limiter, resource/host, resource/postgres]
       exporters: [otlp_grpc/gateway]
   telemetry:
     logs:
