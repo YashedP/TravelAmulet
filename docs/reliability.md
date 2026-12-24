@@ -19,7 +19,7 @@ order: 11
 
 All look back 30 days. Where the numbers come from:
 
-- **99% and not 99.9%:** one laptop on Wi-Fi, one VM, one database. 99.9% would leave 43 minutes a month, and
+- **99% and not 99.9%:** one VM, one database, and a laptop on Wi-Fi whose loss still costs a minute and a half. 99.9% would leave 43 minutes a month, and
   one evening's repair takes longer. A target that is always missed teaches people to ignore it.
 - **3 seconds** is about twice the usual time, and the point where people start to doubt that something is
   happening. A written answer comes later and has no target yet.
@@ -77,6 +77,15 @@ repository. The cluster sends its data there itself ([Telemetry](platform.md#tel
 [150 questions a minute and 80 page reads a second](load-test.md), the most that was tried. Above 50 questions a
 minute some answers come without re-ranking. The database's connections, which gave out first on 23 December,
 now have [a share for each process](platform.md#connections). The real traffic is far below both.
+
+## What The Drills Showed
+
+[Each important part was taken away once](failure-drills.md), on 24 December 2026. No edit was lost, and a killed process is back
+in seconds. Without the laptop the site is back in about a minute and a half, but about two answers in three then miss the 3 seconds. That
+uses up a month's error budget for `answers` in two or three days, so its alert will speak, rightly.
+
+**The alerts came when they should, with one exception:** a full data disk would have raised none.
+[Its number is collected now](failure-drills.md#7-the-data-disk-fills), and the rule has to follow.
 
 **Releases are the other guard.** A new version is [judged before it gets everyone](releases.md), with limits that come from
 these targets.

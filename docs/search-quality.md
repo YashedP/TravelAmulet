@@ -211,8 +211,7 @@ clearly behind on the original labels too, so its places were not judged. On the
 tie](model-switch.md#which-model).
 
 **Stay with the small model.** The larger one finds slightly more good places, and nothing else is
-clearly better. Its index would be twice the 384 MB of shared buffers, and close to the 1 GiB limit
-of PostgreSQL. The small one nearly fits. Merging with word search brings more than the larger model does, at no such
+clearly better. Its index would not fit into PostgreSQL's 768 MB of shared buffers. The small one does. Merging with word search brings more than the larger model does, at no such
 cost.
 
 The approximate index loses almost nothing: exact search with the small model gives 90% and 0.36,

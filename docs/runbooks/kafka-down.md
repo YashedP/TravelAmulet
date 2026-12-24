@@ -35,7 +35,7 @@ order: 13
 
 ## Likely Causes
 
-- Killed on purpose it was back after 19 seconds, with nothing lost ([failure tests](../live-updates.md#failure-tests)). Longer than that was not seen.
+- Killed on purpose it was back after 19 seconds, with nothing lost ([failure tests](../live-updates.md#failure-tests)). Away for 16 minutes, it lost nothing either, and the pipeline had caught up 30 seconds after it was back ([drill](../failure-drills.md#3-kafka-is-away)).
 - **Its volume is full,** because a topic has no size limit.
 - **Its own tools were run in the pod:** they start a second JVM in the same 900 MB. Use `./pipeline lag`.
 

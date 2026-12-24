@@ -36,7 +36,7 @@ order: 5
 
 ## Likely Causes
 
-- **Only the website:** the laptop is away, or its pod `web` is not ready.
+- **Only the website, with 503 and "no available server":** its pod `web` is not ready. When the laptop is away it moves by itself within two minutes, before this alert.
 - **Only the API's data, and `/health` is fine:** the database. See [the database is down](database-down.md).
 - **Both, with 502 or 530:** the tunnel. See [the tunnel is down](tunnel-down.md).
 - **Both, and no news from the cluster:** the VM `amulet`.

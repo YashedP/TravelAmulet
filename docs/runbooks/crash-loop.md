@@ -10,7 +10,7 @@ order: 15
 
 **What it means.** The same container ended and started at least three times in 30 minutes.
 
-**What the visitor sees.** Often nothing, because a deploy keeps the old copy until the new one is ready. That is not so for the pipeline's parts and the worker, which stop first.
+**What the visitor sees.** After a deploy often nothing, because the old copy stays until the new one is ready. That is not so for the pipeline's parts and the worker, which stop first. When the only copy crashes: see [the table](workload-down.md).
 
 ## First Checks
 
@@ -43,6 +43,12 @@ order: 15
 ## Undo
 
 Revert the commit on `main`.
+
+**The cause is gone and it still does not run?** Kubernetes waits longer before each start, up to 5 minutes. A new pod starts at once:
+
+```bash
+kubectl -n NAMESPACE delete pod POD
+```
 
 ## When To Do Nothing
 

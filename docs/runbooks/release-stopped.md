@@ -50,6 +50,16 @@ the new version still gets 10% or 50% of the requests.
 
   or revert on `main`.
 
+**Always, as the last step,** remove the date that Argo Rollouts leaves on the bad version:
+
+```bash
+kubectl -n travelamulet annotate rs -l app.kubernetes.io/name=NAME scale-down-deadline-
+```
+
+While it is there, the next release of this service has no time limit: a new version that never becomes ready is not
+taken back after 5 minutes, but tried for ever. Visitors do not meet it, and [a crash loop](crash-loop.md) speaks after two minutes.
+Seen in [a drill](../failure-drills.md#1-the-ai-service-dies) with Argo Rollouts 1.11.
+
 ## Likely Causes
 
 - **Several numbers failed with "no such host" or a timeout:** Prometheus on the machine `monitor` was not

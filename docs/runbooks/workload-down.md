@@ -16,13 +16,13 @@ order: 16
 | --- | --- |
 | `api` | No data on any page |
 | `ai` | No answers. Place pages open without climate and advisory |
-| `web` | No website |
+| `web` | No website. It moves to the other node when the laptop is away |
 | `pipeline-reader`, `-filter`, `-relay` | Edits wait. Nothing is lost for a day |
 | `cloudflared`, `traefik`, `coredns` | Nobody gets in |
 | `sealed-secrets-controller` | Changed secrets do not arrive. The present ones stay |
 | `keda-operator` | The number of workers stays as it is |
 | `argo-rollouts` | A new version of the API or the AI service waits. What runs stays |
-| `argocd-*` | Merges do not arrive |
+| `argocd-*` | Merges do not arrive. Without `argocd-repo-server`, not even one that repairs it: apply `deploy/platform/argocd` by hand ([how](../platform.md#start-from-an-empty-cluster), step 3) |
 | `otel-cluster` | [No news from the cluster](cluster-silent.md) |
 
 ## First Checks
@@ -49,7 +49,7 @@ order: 16
 
 ## Likely Causes
 
-- **Its node is away.** Then all of that node's parts are listed. See [a node is not ready](node-not-ready.md).
+- **Its node is away.** Then nine parts are listed, but not `web` and `ai`, which move. See [a node is not ready](node-not-ready.md).
 - **No room:** `Insufficient memory` in the events. Two copies of the AI service during a deploy are tight on `arch`.
 - **The image cannot be pulled.** On `amulet` this was once the router's dead IPv6 resolvers.
 

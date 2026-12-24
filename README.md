@@ -118,7 +118,7 @@ of the docs starts no release.
 | [Answering](docs/answering.md) | From a question to an answer, the safeguards, and the attacks |
 | [Search quality](docs/search-quality.md), [Search data](docs/search-data.md) | How search was measured, and how the guide is stored |
 | [Live updates](docs/live-updates.md) | From an edit to search, and what happens when a part dies |
-| [Reliability](docs/reliability.md), [Load test](docs/load-test.md), [Releases](docs/releases.md) | Targets, limits, and how a bad version is taken back |
+| [Reliability](docs/reliability.md), [Failure drills](docs/failure-drills.md), [Load test](docs/load-test.md), [Releases](docs/releases.md) | Targets, limits, what happens when a part dies, and how a bad version is taken back |
 | [Platform](docs/platform.md), [Deployment](docs/guides/deployment.md), [Runbooks](docs/runbooks/_index.md) | The cluster, and what to do when something breaks |
 | [Public API](docs/public-api.md), [Climate and advisory tools](docs/tools.md), [Model interface](docs/model-interface.md) | The parts, one by one |
 | [`evals/`](evals) | The 150 questions and the 40 attacks |

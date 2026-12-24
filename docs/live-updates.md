@@ -335,7 +335,8 @@ from normal restarts. The hole at a reconnect, [described above](#reading-the-fe
   explained above and were not tested.
 - **A broker's failover.** There is no second broker. [A test with three temporary brokers](kafka-failover-test.md)
   shows what the pipeline's settings would do.
-- **A long outage.** Kafka was away for seconds, and Wikimedia and Wikivoyage never were.
+- **A long outage.** Kafka was away for seconds. Later it was away for 16 minutes, and Wikimedia for 20, also
+  [without a loss](failure-drills.md).
 - **An end without any notice on the cluster.** The reader was ended with `kill -9` on a developer's
   machine, against the real feed: it repeated a few seconds and had no hole. For the relay and the worker,
   the tests in the repository break off at the same place in the code.

@@ -30,8 +30,8 @@ The nodes talk over a private encrypted network. No port is open to the internet
 | `deploy/platform/keda` | `keda` | KEDA, which runs the [embedding workers](live-updates.md) only while there is work | `arch` |
 | `deploy/platform/argo-rollouts` | `argo-rollouts` | Argo Rollouts, which [releases](releases.md) the API and the AI service gradually | `arch` |
 | `deploy/platform/telemetry` | `telemetry` | An OpenTelemetry Collector per node, and one for the state of the cluster | both |
-| `deploy/overlays/home` | `travelamulet` | The API, the AI service, the ingress rule | both |
-| `deploy` in [TravelAmulet-Frontend](https://github.com/YashedP/TravelAmulet-Frontend) | `website` | The website and its ingress rule. Its own workflow writes its image tag there | `arch` |
+| `deploy/overlays/home` | `travelamulet` | The API, the AI service, the ingress rule | both. The AI service moves to `amulet` when the laptop is away |
+| `deploy` in [TravelAmulet-Frontend](https://github.com/YashedP/TravelAmulet-Frontend) | `website` | The website and its ingress rule. Its own workflow writes its image tag there | `arch`, or `amulet` when the laptop is away |
 | `deploy/platform/cloudflared` | `cloudflared` | The Cloudflare Tunnel | `amulet` |
 
 The rows are in the order in which an empty cluster starts them (the
@@ -209,7 +209,7 @@ It has no password, so it works only from inside the pod, which is where `kubect
   process has for itself and not the shared buffers. `work_mem` would not have helped: it does not
   count what `string_agg` and `array_agg` collect. The same query was tried in a container with these files,
   as all three roles: "out of memory" after 0.3 seconds, and no restart.
-- **It holds for one process at a time.** Two such queries at the same moment can still pass 1 GiB.
+- **It holds for one process at a time.** Several such queries at the same moment can still pass the container's 1.5 GiB.
 - **The roles' limits are in `deploy/platform/postgres/roles.sql`.** The Job `postgres-roles` runs it
   after each sync, so an existing and a rebuilt database get the same. Is it done?
   `kubectl -n platform get job postgres-roles`. **Argo CD can show `Synced` and `Healthy` while this Job
@@ -217,9 +217,18 @@ It has no password, so it works only from inside the pod, which is where `kubect
   jsonpath='{.status.operationState.phase}'` does.
 - **A job that needs longer says so itself:** the commands for loading and embedding do, and
   [migrations](guides/postgresql.md) have to.
-- **The container's limit stays at 1 GiB.** Measured on 24 December 2026: 430 MB shared, 40 MB of
-  the processes' own, and the rest file cache that the system can take back. More would only be more cache, while
-  `amulet` had 2.3 GB available, and Kafka may still grow by 500 MB.
+- **The container may use 1.5 GiB, and 768 MB of it are PostgreSQL's own shared buffers.** It had 1 GiB and 384 MB, and one
+  vector index has 465 MB. Measured on 24 December 2026, three runs of the 100 development questions each, one question at
+  a time:
+
+  | Shared buffers | Vector search, half and 95% within | Word search | The whole search with re-ranking | Read from outside them |
+  | --- | --- | --- | --- | --- |
+  | 384 MB | 171 to 186 ms, 306 to 331 ms | 226 to 257 ms, 541 to 598 ms | 1.24 to 1.26 s, 1.64 to 1.65 s | 22% |
+  | **768 MB** | 91 to 115 ms, 165 to 278 ms | 173 to 192 ms, 456 to 507 ms | 1.20 to 1.21 s, 1.52 to 1.57 s | 7% |
+
+  Both searches are clearly faster. A visitor gains 4%, because [re-ranking](search-quality.md#time) takes most of the time.
+  It costs 400 MB: 1.8 GB stayed available on `amulet`, and 1.2 GB with
+  [everything on it that a visitor needs](failure-drills.md#5-the-laptop-goes-away). That is why it is not more.
 
 ## Connections
 
@@ -284,7 +293,7 @@ own node.
 | App metrics (Prometheus) | `http_server_request_duration_seconds_count{service_name="travelamulet-api"}` |
 | State of the cluster (Prometheus) | `{service_name="k8s-cluster"}`: `k8s_node_condition_ready`, `k8s_container_restarts` (its label `last_end` says `OOMKilled` after a memory kill), `k8s_deployment_available`, `k8s_statefulset_ready_pods`; also `argocd_app_info` and `cloudflared_tunnel_ha_connections` |
 | PostgreSQL (Prometheus) | `{service_name="postgres"}`: `travelamulet_postgres_connections` by state and `_connections_limit`, `_transactions_total`, `_blocks_total` (from memory or outside), `_deadlocks_total`, `_temp_files_total`, `_temp_bytes_total`, `_size_bytes` |
-| Pod metrics (Prometheus) | `k8s_pod_memory_working_set_bytes{k8s_namespace_name="travelamulet"}`; also `k8s_container_*` and `k8s_node_*` |
+| Pod metrics (Prometheus) | `k8s_pod_memory_working_set_bytes{k8s_namespace_name="travelamulet"}`; also `k8s_container_*` and `k8s_node_*`. `amulet`'s data disk is `k8s_volume_available_bytes{k8s_pod_name="postgres-0"}`; `k8s_node_filesystem_*` is its system disk |
 
 - `host` is the node. `service_namespace` is the Kubernetes namespace.
 - Each agent keeps its place in the logs and its unsent data in `/var/lib/travelamulet-otel-agent` on the node, so a restart loses nothing.

@@ -161,7 +161,8 @@ happened with either version active.
 
 **The limit of 1 GiB was not raised for this.** That restarts PostgreSQL, which is downtime, and downtime
 is what the drill was to avoid. With about 2 GB available on the node, 1 GB of shared buffers in a container of 1.75 GiB would hold
-two indexes, and make every ordinary search faster too. It has not been tried.
+two indexes, and make every ordinary search faster too. Later that day it got [768 MB](platform.md#limits-in-the-database):
+room for one index, which made searches a little faster, and not for two.
 
 ## Which Model
 
