@@ -73,8 +73,8 @@ your own. [Launch day](runbooks/launch-day.md#2-measure) has the commands in ord
 
 ```bash
 scripts/launch-run.sh --out ~/launch/final                                      # the plan and an estimate
-scripts/launch-run.sh --out ~/launch/final --max-usd 3 --go                     # smoke, 100 questions, attacks
-scripts/launch-run.sh --out ~/launch/final --max-usd 3 --go --held-out-once     # the 50 others, once
+scripts/launch-run.sh --out ~/launch/final --max-usd ____ --go                  # smoke, 100 questions, attacks
+scripts/launch-run.sh --out ~/launch/final --max-usd ____ --go --held-out-once  # the 50 others, once
 ```
 
 **The daily limits do not count here.** The same guard keeps `--max-usd` instead, for the whole run. The

@@ -33,9 +33,12 @@ read -rs OPENAI_API_KEY && export OPENAI_API_KEY      # paste, Enter. Nothing is
 export ANSWER_MODEL_PROVIDER=openai ANSWER_MODEL=____ ANSWER_REASONING_EFFORT=____
 export ANSWER_PRICE_INPUT=____ ANSWER_PRICE_CACHED_INPUT=____ ANSWER_PRICE_OUTPUT=____
 scripts/launch-run.sh --out ~/launch/final                        # says what would run. Costs nothing
-scripts/launch-run.sh --out ~/launch/final --max-usd 3 --go       # smoke test, 100 questions, attacks
+scripts/launch-run.sh --out ~/launch/final --max-usd ____ --go    # smoke test, 100 questions, attacks
 ```
 
+- **What it costs, roughly:** `1.7 x input price + 0.15 x output price` dollars, and with the held-out questions
+  `2.1 x input + 0.18 x output`. The prices are for a million tokens. The counts come from a small local model that does
+  not reason; one that does writes several times as much. Give about twice the estimate as `--max-usd`.
 - **It stops by itself** after one call when the key, the model, or a setting is refused, after the smoke test when
   the rest would not fit into `--max-usd`, after three failures of the provider in a row, and at the limit.
 - **Stopped, it goes on** with the same command. Nothing is paid twice.
@@ -45,7 +48,7 @@ scripts/launch-run.sh --out ~/launch/final --max-usd 3 --go       # smoke test, 
 When you will change nothing more, the held-out questions. **This works once, for good:**
 
 ```bash
-scripts/launch-run.sh --out ~/launch/final --max-usd 3 --go --held-out-once
+scripts/launch-run.sh --out ~/launch/final --max-usd ____ --go --held-out-once
 git add evals/held-out-run.json                                   # and commit it
 ```
 

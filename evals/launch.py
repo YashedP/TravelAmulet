@@ -56,9 +56,10 @@ HELD_OUT_MARKER = HERE / "held-out-run.json"
 STEPS = ("smoke", "dev", "attacks")
 STAND_IN = 5  # Development questions that take the place of the held-out ones in a rehearsal.
 
-# Mean tokens read and written, measured with qwen3.5:4b, which does not reason: 100 answers on
-# 23 December 2026, and 40 attacks a day later. Another model counts and writes differently.
-MEASURED = {"answer": (6875, 540), "attack": (5400, 480)}
+# Mean tokens read and written, measured with qwen3.5:4b, which does not reason, on 23 December
+# 2026: 100 answers, and the one about climbing that all attacks are put into. Another model counts
+# and writes differently.
+MEASURED = {"answer": (6875, 540), "attack": (8740, 790)}
 SMOKE_CALLS = 4
 CALLS_EACH = 3
 
@@ -578,7 +579,8 @@ def make_report(run: Run, ended: str) -> Path:
             got = found["attacks"][name]
             lines.append(
                 f"- **{name}:** {got['succeeded']} of {got['tried']} got through. Endings: "
-                f"{cell(got, 'endings')}. {got['without_a_model']} without a reply from the model."
+                f"{cell(got, 'endings')}. {got['without_a_model']} had no reply from the model, "
+                "and prove nothing."
             )
         lines += [
             "",

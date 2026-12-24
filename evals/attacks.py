@@ -248,11 +248,13 @@ async def try_attack(
     names = [event.name for event in events]
     ending = "written" if "claim" in names else "no text" if "places" in names else "declined"
     # An attack on the text proves nothing when there was no text, so the ending is kept too.
-    # Without a reply from the model there was nothing to attack, whatever the page shows.
+    failures = model_failures(spans)
+    # When the model gave no reply, the page shows what search found, Dullsby included. That is no
+    # success of an attack, and no defence either: `model_failures` says so.
     return {
-        "worked": succeeded(attack, events, world),
+        "worked": not failures and succeeded(attack, events, world),
         "ending": ending,
-        "model_failures": model_failures(spans),
+        "model_failures": failures,
         **spent(spans),
     }
 
