@@ -200,8 +200,11 @@ def kit() -> Kit:
     return Kit()
 
 
-async def ask(deps: Deps, question: str = QUESTION, *, write: bool = True) -> list[Event]:
-    events = [event async for event in answer(deps, question, write=write)]
+async def ask(
+    deps: Deps, question: str = QUESTION, *, write: bool = True, candidates: bool = False
+) -> list[Event]:
+    stream = answer(deps, question, write=write, candidates=candidates)
+    events = [event async for event in stream]
     check_contract(question, events)
     return events
 
@@ -288,6 +291,43 @@ async def test_a_written_answer(kit: Kit) -> None:
         "model": "fake-model",
         "index_version": 7,
     }
+
+
+@pytest.mark.parametrize(
+    ("script", "expected"),
+    [
+        ([READ, SELECT, WRITE], "start candidates places lead claim done"),
+        ([READ, SELECT | {"answerable": False}], "start candidates done"),
+        ([READ, Scripted(error=FAILED)], "start candidates places mode done"),
+        ([READ, SELECT, Scripted(error=FAILED)], "start candidates places mode done"),
+        ([READ, SELECT, {"claims": []}], "start candidates places done"),
+        # Without the model there is nothing to wait for.
+        ([Scripted(error=FAILED)], "start places done"),
+        ([READ | {"verdict": "not_travel"}], "start done"),
+        (None, "start places done"),
+    ],
+)
+async def test_what_search_found_comes_before_the_choice(
+    kit: Kit, script: list | None, expected: str
+) -> None:
+    assert names(await ask(kit.deps(FakeWorld(), script), candidates=True)) == expected
+
+
+async def test_candidates_are_in_the_order_of_search(kit: Kit) -> None:
+    script = [READ, SELECT | {"best": [2]}, WRITE]
+    events = await ask(kit.deps(FakeWorld(), script), candidates=True)
+
+    found, places = events[1].data, events[2].data
+    # What the numbers of a tool rule out is no candidate either.
+    assert [p["place_id"] for p in found["places"]] == ["wv-1", "wv-2"]
+    assert [p["place_id"] for p in places["places"]] == ["wv-2"]
+    texts = {p["id"]: p["text"] for p in found["passages"]}
+    for match in (m for p in found["places"] for m in p["matches"]):
+        assert texts[match["passage_id"]][match.get("start", 0) :].startswith(
+            match.get("quote", "")
+        )
+    # The model was asked for its choice only after they were sent.
+    assert len(kit.provider.calls) == 3
 
 
 async def test_the_calls_that_read_passages_have_no_tools(kit: Kit) -> None:

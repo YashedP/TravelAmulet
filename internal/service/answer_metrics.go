@@ -72,22 +72,24 @@ func (r *answerResult) reason() string {
 
 // answerMetrics counts answers. Every label value is from a short fixed list.
 type answerMetrics struct {
-	answers  metric.Int64Counter
-	cache    metric.Int64Counter
-	limits   metric.Int64Counter
-	duration metric.Float64Histogram
-	places   metric.Float64Histogram
+	answers    metric.Int64Counter
+	cache      metric.Int64Counter
+	limits     metric.Int64Counter
+	duration   metric.Float64Histogram
+	places     metric.Float64Histogram
+	candidates metric.Float64Histogram
 }
 
 func newAnswerMetrics() answerMetrics {
 	seconds := []float64{0.05, 0.1, 0.25, 0.5, 1, 2, 3, 5, 8, 13, 20, 30, 45, 60, 90}
 
 	return answerMetrics{
-		answers:  telemetry.Counter("travelamulet.answers", "Questions asked, by how the answer ended"),
-		cache:    telemetry.Counter("travelamulet.answer.cache", "Lookups in the answer cache"),
-		limits:   telemetry.Counter("travelamulet.answer.limited", "Questions over a visitor's limit"),
-		duration: telemetry.Histogram("travelamulet.answer.duration", "Time until an answer is complete", "s", seconds...),
-		places:   telemetry.Histogram("travelamulet.answer.time_to_places", "Time until the places are sent", "s", seconds...),
+		answers:    telemetry.Counter("travelamulet.answers", "Questions asked, by how the answer ended"),
+		cache:      telemetry.Counter("travelamulet.answer.cache", "Lookups in the answer cache"),
+		limits:     telemetry.Counter("travelamulet.answer.limited", "Questions over a visitor's limit"),
+		duration:   telemetry.Histogram("travelamulet.answer.duration", "Time until an answer is complete", "s", seconds...),
+		places:     telemetry.Histogram("travelamulet.answer.time_to_places", "Time until the places are sent", "s", seconds...),
+		candidates: telemetry.Histogram("travelamulet.answer.time_to_candidates", "Time until the places that the model has yet to choose from are sent", "s", seconds...),
 	}
 }
 

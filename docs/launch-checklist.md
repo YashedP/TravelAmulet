@@ -123,7 +123,7 @@ monthly limit at OpenAI holds for everything, so set it first.
 - [ ] Ask one question, and find its trace in Tempo: `answer` with the ending `written`, and
       below it three spans `chat MODEL` with tokens, cost, and prompt version.
       `travelamulet_model_cost` is in Prometheus.
-- [ ] `GET /v2/answers/version` names the model, and the same question asked again comes from the
+- [ ] `GET /v3/answers/version` names the model, and the same question asked again comes from the
       Go API's cache.
 - [ ] Search the logs for a word of that question. There should be no hit.
 - [ ] The page credits Wikivoyage, Open-Meteo, and the US Department of State.

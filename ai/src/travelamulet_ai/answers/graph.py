@@ -154,6 +154,7 @@ class Context:
     question: str
     write: bool
     deadline: float  # On time.monotonic().
+    candidates: bool = False  # Whether the caller knows the event `candidates`.
 
 
 class State(TypedDict, total=False):
@@ -318,9 +319,12 @@ async def check(state: State, context: Context, emit: "Emit", span: Span) -> Sta
     return {"candidates": [*kept, *demoted]}
 
 
-async def select(state: State, context: Context, emit: "Emit", span: Span) -> State:  # noqa: ARG001
+async def select(state: State, context: Context, emit: "Emit", span: Span) -> State:
     """Let the model choose places, or say that none answers the question. It has no tools."""
     candidates, reading = state["candidates"], state["reading"]
+    if context.candidates:
+        # The model takes many seconds. What search found is worth reading meanwhile.
+        emit(Event("candidates", _shown(context.question, candidates[:MAX_PLACES])))
     # Without numbers on the passages, or a small model returns those for the places'.
     text, _ = places_text(
         candidates, characters=700, each=2, framed=context.deps.defences.frame, numbers=False
@@ -397,23 +401,29 @@ async def publish(state: State, context: Context, emit: "Emit", span: Span) -> S
                 if c.advisory is None
             )
         )
+    emit(Event("places", _shown(context.question, candidates)))
+    fallback = state["fallback"]
+    if fallback and state.get("late"):
+        emit(Event("mode", fallback.data()))
+    span.set_attribute("travelamulet.places", len(candidates))
+    return {"candidates": candidates, "published": True}
+
+
+def _shown(question: str, candidates: Sequence[Candidate]) -> dict[str, Any]:
+    """Places and passages as the page gets them, each match with the sentence closest to the
+    question."""
     passages: dict[str, Passage] = {}
     places = []
     for candidate in candidates:
         matches = []
         for passage in candidate.passages:
-            found = best_sentence(context.question, passage.text)
+            found = best_sentence(question, passage.text)
             matches.append(events.cite(passage.id, found) if found else {"passage_id": passage.id})
         places.append({"place_id": candidate.id, "matches": matches})
         passages |= {p.id: p for p in candidate.shown}
         if advisory := advisory_passage(candidate):
             passages.setdefault(advisory.id, advisory)
-    emit(Event("places", {"places": places, "passages": [p.data() for p in passages.values()]}))
-    fallback = state["fallback"]
-    if fallback and state.get("late"):
-        emit(Event("mode", fallback.data()))
-    span.set_attribute("travelamulet.places", len(places))
-    return {"candidates": candidates, "published": True}
+    return {"places": places, "passages": [p.data() for p in passages.values()]}
 
 
 async def write(state: State, context: Context, emit: "Emit", span: Span) -> State:
@@ -625,9 +635,11 @@ GRAPH = build_graph()
 MAX_STEPS = 10  # There are eight, and no way back.
 
 
-async def answer(deps: Deps, question: str, *, write: bool = True) -> AsyncGenerator[Event]:
+async def answer(
+    deps: Deps, question: str, *, write: bool = True, candidates: bool = False
+) -> AsyncGenerator[Event]:
     """Yield the events of one answer. Closing the generator stops what is running."""
-    context = Context(deps, question, write, time.monotonic() + deps.limits.total)
+    context = Context(deps, question, write, time.monotonic() + deps.limits.total, candidates)
     with deps.observe.answer(deps.model_name if write else None, PROMPT_VERSION) as seen:
         stream = GRAPH.astream(
             {},

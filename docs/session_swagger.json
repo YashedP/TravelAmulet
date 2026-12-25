@@ -3190,7 +3190,7 @@
         },
         "/v1/answers": {
             "post": {
-                "description": "Answers with server-sent events, each with an id, a name, and one line of JSON: `answer` (model.AnswerStart), `places` (model.AnswerPlaces), any number of `lead` (model.LeadSegment) and then `claim` (model.Claim), and `done` (model.AnswerDone). `mode` (model.AnswerModeChange) before `done` means that the model failed: drop what was written. `error` (model.AnswerFailure) ends the stream instead of `done`: `search_timeout` and `search_unavailable` are worth another try, and `counted` says whether this one used up a question. Comment lines keep a quiet stream open. Open to visitors who are not signed in.",
+                "description": "Answers with server-sent events, each with an id, a name, and one line of JSON: `answer` (model.AnswerStart), at most one `candidates` (model.AnswerPlaces, what search found and the model has not judged yet, only when `mode` is `written`), `places` (model.AnswerPlaces), any number of `lead` (model.LeadSegment) and then `claim` (model.Claim), and `done` (model.AnswerDone). `mode` (model.AnswerModeChange) before `done` means that the model failed: drop what was written. `error` (model.AnswerFailure) ends the stream instead of `done`: `search_timeout` and `search_unavailable` are worth another try, and `counted` says whether this one used up a question. Comment lines keep a quiet stream open. Open to visitors who are not signed in.",
                 "requestBody": {
                     "content": {
                         "application/json": {
