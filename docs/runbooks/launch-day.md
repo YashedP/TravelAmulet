@@ -163,7 +163,8 @@ kubectl -n travelamulet get rollout ai -w
 - [ ] **Search the logs** for a word of your question. There is no hit.
 - [ ] **After an hour:** the cost so far, times the hours left until midnight UTC, against `ANSWER_DAILY_COST_USD`.
 - [ ] **`TravelAmuletErrorBudgetBurn` with `slo=answers` stays quiet.** [Its rule](#the-rule-for-the-first-places) counts the
-      candidates. When it speaks, they are late too: the step `read` is slow.
+      candidates. When it speaks, answers fail or the candidates are late. Look at the step `read` first, then at
+      [the other causes](slo-answers.md#likely-causes).
 
 ### Places First
 
