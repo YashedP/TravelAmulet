@@ -78,6 +78,8 @@ type answerMetrics struct {
 	duration   metric.Float64Histogram
 	places     metric.Float64Histogram
 	candidates metric.Float64Histogram
+	// first is what the reliability target counts: whichever of the two came first.
+	first metric.Float64Histogram
 }
 
 func newAnswerMetrics() answerMetrics {
@@ -90,6 +92,7 @@ func newAnswerMetrics() answerMetrics {
 		duration:   telemetry.Histogram("travelamulet.answer.duration", "Time until an answer is complete", "s", seconds...),
 		places:     telemetry.Histogram("travelamulet.answer.time_to_places", "Time until the places are sent", "s", seconds...),
 		candidates: telemetry.Histogram("travelamulet.answer.time_to_candidates", "Time until the places that the model has yet to choose from are sent", "s", seconds...),
+		first:      telemetry.Histogram("travelamulet.answer.time_to_first_places", "Time until a visitor has any places to read", "s", seconds...),
 	}
 }
 

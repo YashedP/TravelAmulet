@@ -55,6 +55,9 @@ func TestAnswerTelemetry(t *testing.T) {
 	ai.script("slow "+secret, events(sse("start", startNoModel), sse("error", `{"code":"timeout"}`)))
 	v.ask(api, "slow "+secret)
 
+	ai.script("chosen "+secret, events(sse("start", startWritten), sse("candidates", oneLine(threePlaces)), sse("places", oneLine(threePlaces)), sse("lead", lead0), sse("done", doneAnswered)))
+	v.ask(api, "chosen "+secret)
+
 	var trace string
 
 	for _, span := range spans.GetSpans() {
@@ -110,13 +113,15 @@ func TestAnswerTelemetry(t *testing.T) {
 		}
 	}
 
-	if cache["hit"] != 1 || cache["miss"] != 3 {
+	if cache["hit"] != 1 || cache["miss"] != 4 {
 		t.Errorf("cache metric = %v", cache)
 	}
 
-	if failures["failed timeout"] != 1 || failures["failed search_unavailable"] != 1 || failures["answered none"] != 2 {
+	if failures["failed timeout"] != 1 || failures["failed search_unavailable"] != 1 || failures["answered none"] != 3 {
 		t.Errorf("answers metric = %v", failures)
 	}
+
+	checkFirstPlaces(t, metrics)
 
 	debugging := startAPI(t, dsn, ai.URL, func(cfg *config.Config) { cfg.AskTraceQuestions = true })
 
@@ -125,5 +130,26 @@ func TestAnswerTelemetry(t *testing.T) {
 
 	if !strings.Contains(fmt.Sprint(spans.GetSpans()), secret) {
 		t.Error("the debug setting put no question on a span")
+	}
+}
+
+// checkFirstPlaces expects that the answer with candidates and then places has
+// one first time, and not two.
+func checkFirstPlaces(t *testing.T, metrics metricdata.ResourceMetrics) {
+	t.Helper()
+
+	timed := map[string]uint64{}
+
+	for _, scope := range metrics.ScopeMetrics {
+		for _, metric := range scope.Metrics {
+			if times, ok := metric.Data.(metricdata.Histogram[float64]); ok && len(times.DataPoints) == 1 {
+				timed[metric.Name] = times.DataPoints[0].Count
+			}
+		}
+	}
+
+	places, first := timed["travelamulet.answer.time_to_places"], timed["travelamulet.answer.time_to_first_places"]
+	if timed["travelamulet.answer.time_to_candidates"] != 1 || places == 0 || first != places {
+		t.Errorf("times = %v, want one with candidates, and as many first places as places", timed)
 	}
 }
