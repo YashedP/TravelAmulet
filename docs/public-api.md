@@ -210,8 +210,8 @@ because two programs write places and only one rule must exist.
 
   | `climate_reason` | It means | `climate_retry_at` |
   | --- | --- | --- |
-  | `queued` | It is being read. A visit a minute later usually finds it | `null` |
-  | `daily_limit` | The source's free allowance for today is used up. Nothing new comes before `climate_retry_at` | The next midnight UTC, such as `2026-12-26T00:00:00Z` |
+  | `queued` | It is on the list. A visit a minute later usually finds it. It takes longer after a failure, many requests at once, or midnight | `null` |
+  | `daily_limit` | The source's free allowance for today is used up. Do not expect it before `climate_retry_at` | The next midnight UTC, such as `2026-12-26T00:00:00Z` |
   | `failed` | Something on our side failed, or too many places wait. Promise nothing | `null` |
 
   Treat a value you do not know like `failed`. In an answer or a trip, both fields are from when it was written.

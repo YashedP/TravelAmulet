@@ -80,7 +80,7 @@ func (c *Client) Hello(ctx context.Context) (model.ServiceInfo, error) {
 	return info, nil
 }
 
-// getJSON decodes the reply of a GET into value when the status is 200, and
+// getJSON decodes the reply of a GET into value when the status is 200 or 202, and
 // returns the status.
 func (c *Client) getJSON(ctx context.Context, path string, timeout time.Duration, value any) (int, error) {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
@@ -98,7 +98,6 @@ func (c *Client) getJSON(ctx context.Context, path string, timeout time.Duration
 
 	defer func() { _ = response.Body.Close() }()
 
-	// 202 is an answer too: why a climate is not there yet.
 	if response.StatusCode != http.StatusOK && response.StatusCode != http.StatusAccepted {
 		return response.StatusCode, nil
 	}

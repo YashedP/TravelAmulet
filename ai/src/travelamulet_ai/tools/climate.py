@@ -11,7 +11,7 @@ import logging
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 import httpx2
@@ -45,6 +45,10 @@ MAX_REQUESTS = 200
 # How long a copy of the service has for one request before another may take it.
 LEASE_SECONDS = 60
 IDLE_SECONDS = 60
+
+# Open-Meteo's day can start a little after ours. A refusal this early is about yesterday, and must
+# not end today.
+LATE_RESET = timedelta(minutes=5)
 
 # An article about one of these is about too much or too little to have a climate.
 NO_CLIMATE_KINDS = ("continent", "topic", "itinerary")
@@ -241,7 +245,7 @@ class ClimateTool:
         except SourceError as error:
             self._paused_until = self._clock() + PAUSE_SECONDS[error.reason]
             self._pause_reason = error.reason
-            if error.whole_day:
+            if error.whole_day and now >= next_reset(now) - timedelta(days=1) + LATE_RESET:
                 # Others behind our address use the same allowance, so our own count can be lower.
                 await self._usage.exhaust(now.date(), METER, self._daily_calls)
             raise

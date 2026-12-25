@@ -81,7 +81,8 @@ such a place without its climate, and a later visit finds it.
   200 places wait, about what a day allows. The next ones hear `source_limit`.
 - **When the day's allowance is used up,** the reason is `daily_limit` and not `pending`, and `retry_at` is the next
   midnight UTC. The place stays on the list. Our own counter knows it, and when Open-Meteo itself refuses for the day,
-  the counter is set to its limit, so every copy knows. The last places of a long list take longer than a minute after midnight.
+  the counter is set to its limit, so every copy knows. After midnight the first place
+  can take ten more minutes, because the reader rests that long after a limit.
 - **A failed place** is tried again after 1, 4, 16, 64, and 256 minutes, and dropped after a day.
 - **The price:** a question such as "warm in January" cannot check a place that nobody asked about before.
   The answer then says that the usual weather is not known for it.

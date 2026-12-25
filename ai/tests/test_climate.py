@@ -369,6 +369,9 @@ async def test_the_list_is_bounded(
     assert requests_of(database) == ["wv-4"]
 
 
+DAILY = "Daily API request limit exceeded. Please try again tomorrow."
+
+
 def assert_nothing_more_today(result: ClimateResult) -> None:
     now = datetime.now(UTC)
     assert (result.status, result.reason, result.climate) == ("unavailable", "daily_limit", None)
@@ -405,15 +408,26 @@ async def test_a_visitor_hears_when_the_day_is_used_up(
 
 @pytest.mark.usefixtures("places")
 @pytest.mark.parametrize(
-    ("said", "reason"),
+    ("said", "late_reset", "reason"),
     [
-        ("Daily API request limit exceeded. Please try again tomorrow.", "daily_limit"),
-        ("Hourly API request limit exceeded. Please try again in the next hour.", "pending"),
+        (DAILY, timedelta(0), "daily_limit"),
+        (DAILY, timedelta(days=1), "pending"),  # Too early in the day to be about today.
+        (
+            "Hourly API request limit exceeded. Please try again in the next hour.",
+            timedelta(0),
+            "pending",
+        ),
     ],
 )
 async def test_the_source_can_end_the_day_too(
-    connect: Connect, source: Source, said: str, reason: str
+    connect: Connect,
+    source: Source,
+    monkeypatch: pytest.MonkeyPatch,
+    said: str,
+    late_reset: timedelta,
+    reason: str,
 ) -> None:
+    monkeypatch.setattr("travelamulet_ai.tools.climate.LATE_RESET", late_reset)
     source.answer = lambda: httpx2.Response(429, json={"error": True, "reason": said})
     tool = source.tool(connect)
     await tool.get("wv-4")
