@@ -36,20 +36,25 @@ Not needed: images, audio, hosted tools, storage of replies (`store` is off), or
 
 ## Speed, And The 3 Seconds
 
-The [target](reliability.md) says that the first places come within 3 seconds. **Two of the three calls run
-before the places:**
+The [target](reliability.md#written-answers-and-the-3-seconds) says that the first places come within 3 seconds. **One of the three calls runs
+before the first places, and two before the choice:**
 
 ```text
-read (call 1) -> search, 1.4 s -> check -> select (call 2) -> gather, 0.2 s -> PLACES -> write (call 3)
+read (call 1) -> search, 1.4 s -> check -> CANDIDATES -> select (call 2) -> gather, 0.2 s -> PLACES -> write (call 3)
 ```
 
-Search and the smaller steps take about 1.6 seconds, so **the first two calls together have about 1.4 seconds**.
-Both are short: about 1,500 tokens in and 200 out, then 3,300 in and 100 out. A model that thinks first will not make
-it. The third call is the long one, and the visitor reads the places meanwhile.
+Search and check take about 1.6 seconds, so **the first call has about 1.4 seconds**. It is short: about 1,500 tokens in and 200 out. A model
+that thinks first may not make it. The second call, 3,300 in and 100 out, decides how long the visitor reads places that nobody has judged. The third is
+the long one, and the visitor reads the choice meanwhile.
 
-So look at three rows of the report, in this order: "Places within 3 seconds", "Seconds for `read`" and
-"for `select`". When every candidate misses the target, that is a decision and not a bug: accept a later
-first place for written answers, or change the steps so that the places of the search come first.
+So look at "Seconds for `read`" first, and then at "for `select`". **The report's "Places within 3 seconds" means the choice** and not the
+first places. Those are in the answers it kept:
+
+```bash
+jq -s '[.[].seconds_to | .candidates // .places | values] | (map(select(. <= 3)) | length) / length' ~/launch/a/dev/results.jsonl
+```
+
+When every candidate model misses the target, that is a decision and not a bug: a faster model, a lower effort, or a later target.
 
 ## Comparing Two Models
 

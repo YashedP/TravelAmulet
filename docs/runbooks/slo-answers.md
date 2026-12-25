@@ -33,7 +33,7 @@ Failed questions raise [an alert of their own](questions-failed.md) much earlier
 
 ## Likely Causes
 
-- **Written answers were turned on.** Their places wait for two calls of the model ([the 3 seconds](../reliability.md#written-answers-and-the-3-seconds)). In "Time of each step", `read` and `select` are then the slow ones.
+- **Written answers were turned on, and the rule still counts the choice.** It comes after two calls of the model, while the visitor already reads the candidates ([the 3 seconds](../reliability.md#written-answers-and-the-3-seconds)). Look at `travelamulet_answer_time_to_first_places` before anything else. When that is late too, the step `read` is slow.
 - **Not Open-Meteo any more.** Until 24 December 2026 an answer waited up to 3 seconds for the climate of a new place. Now [nobody waits for it](../tools.md#nobody-waits-for-it).
 - **The laptop is away.** The AI service then runs on `amulet`, where about two answers in three take over 3 seconds ([drill](../failure-drills.md#what-the-site-is-like-without-the-laptop)). When the laptop is back, [move it back by hand](node-not-ready.md#afterwards).
 - **Many questions at once.** Re-ranking runs one at a time and manages about 50 a minute. More than that are answered without it, and from about 150 a minute answers are late ([Load test](../load-test.md)).

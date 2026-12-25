@@ -13,7 +13,7 @@ order: 11
 | Target | A good event | Proposed | Measured when it was chosen |
 | --- | --- | --- | --- |
 | `availability` | The API answered with anything but 500 to 599 | 99% | None on places, changes, or answers in the first day. A 500 came from sign-in mail, which has no key yet, and a 502 from `/v1/hello` |
-| `answers` | The first places came within 3 seconds | 95% | Half within 1.6 s. Missed for places without a stored climate until 24 December, when [answers stopped waiting for it](load-test.md#a-question-about-a-new-place). Still missed [while the workers are busy](load-test.md#while-the-workers-are-busy) |
+| `answers` | The first places came within 3 seconds, [judged or not](#written-answers-and-the-3-seconds) | 95% | Half within 1.6 s. Missed for places without a stored climate until 24 December, when [answers stopped waiting for it](load-test.md#a-question-about-a-new-place). Still missed [while the workers are busy](load-test.md#while-the-workers-are-busy) |
 | `freshness` | An edit was searchable within 10 minutes | 99% | 95% within 16 seconds, the slowest 119 |
 | `pipeline` | A minute in which nothing was stuck | 99% | No bad minute in the first hours |
 
@@ -22,17 +22,29 @@ All look back 30 days. Where the numbers come from:
 - **99% and not 99.9%:** one VM, one database, and a laptop on Wi-Fi whose loss still costs a minute and a half. 99.9% would leave 43 minutes a month, and
   one evening's repair takes longer. A target that is always missed teaches people to ignore it.
 - **3 seconds** is about twice the usual time, and the point where people start to doubt that something is
-  happening. A written answer comes later and has no target yet.
+  happening. The text of a written answer comes later and has no target yet.
 - **10 minutes** is far above what is measured. It is what a visitor would notice.
 
 ### Written Answers And The 3 Seconds
 
-The numbers above are from search results. **A written answer shows its places only after two calls of the model**, so
-with a model many answers will miss the 3 seconds, and the alert for `answers` will speak without a fault.
-[The launch run](../evals/README.md#the-launch-run) says how many: "Places within 3 seconds".
+The numbers above are from search results. A written answer shows places twice: first
+the [candidates](public-api.md#candidates), which search found, and then the choice of the model.
 
-The owner then decides: a target of its own for written answers, or places that come before the model has chosen. The
-API's metric does not say yet which kind an answer was. The AI service's does (`mode`).
+**"The first places" are the first ones a visitor can read,** so candidates count. That is what the target is for: 3 seconds is when people
+doubt that something is happening.
+
+| Metric of the API | Measured at | One value for |
+| --- | --- | --- |
+| `travelamulet.answer.time_to_first_places` | `candidates` or `places`, whichever comes first | Each answer that showed places, except from the cache, which none of the three counts. **This is the target** |
+| `travelamulet.answer.time_to_places` | `places`: the choice, or the results of a search without a model | Each answer with that event |
+| `travelamulet.answer.time_to_candidates` | `candidates` | Each written answer that had them |
+
+**The rule still reads the second one.** Without a model all is the same, because then there are no candidates. With one, it would call most
+written answers late. [The change is written down](runbooks/launch-day.md#pending-the-rule-for-the-first-places) and waits for the owner.
+
+**Candidates can be late too.** One call of the model, `read`, comes before the search. That leaves it about 1.4 seconds. If a
+model needs longer, the alert speaks with the new rule as well, and rightly.
+[Choosing the model](launch-model-choice.md#speed-and-the-3-seconds) says how to measure it beforehand.
 
 ## The Error Budget
 

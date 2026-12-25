@@ -131,14 +131,67 @@ monthly limit at OpenAI holds for everything, so set it first.
       table tonight in Rome", declined with the reason; a price limit, with "Not checked" below.
 - [ ] Median and 95% of `hybrid_rerank` over the development questions are not above
       [the last numbers](search-quality.md#time), 1.2 s and 1.6 s, one question at a time.
-- [ ] Change the texts that say written answers are not live: `content/legal/privacy.md`, `content/docs/introduction.md`,
-      both READMEs, and in the website `writtenAnswers` in `src/config/site.ts`.
+- [ ] [Places first](runbooks/launch-day.md#places-first): `candidates` comes before `places`, and the page moves once.
+- [ ] The three merges are done, in [their order](runbooks/launch-day.md#4-turn-it-on), and no
+      [text](runbooks/launch-day.md#the-texts-that-change) says any more that written answers are not live.
+- [ ] The owner has decided about [the rule for the first places](runbooks/launch-day.md#pending-the-rule-for-the-first-places).
 - [ ] **Undo:** [the one command and the merge](runbooks/launch-day.md#turn-it-off). Try the command once in the first
       days, when few people look.
 
 ## 7. When Email Works
 
-- [ ] Put the real `RESEND_API_KEY` in the secret `api-secrets` and set `EMAIL_FROM` and `SUPPORT_EMAIL`.
-- [ ] `GET /v1/session` says `email_enabled: true`. The sign-in page then opens by itself, with no
-      setting on the website.
-- [ ] Sign in with a code, save a trip, and open it again.
+This opens sign-in by email. **Not before the model is live:** only written answers can be saved, so until then an account has nothing to keep.
+
+**Before:**
+
+- [ ] The sending domain is verified at Resend. A real key begins with `re_`, and only such a key opens sign-in.
+- [ ] An address that visitors may write to, and that is nobody's personal one. Without one leave `SUPPORT_EMAIL` out:
+      `GET /v1/session` then has no `support_email`, and the website shows none.
+- [ ] The texts, ready in a pull request:
+
+| Repository, file | What is not true any more |
+| --- | --- |
+| This one, `content/legal/privacy.md`, "Accounts" | "Sign-in is not open yet. When it is, ...". **Add Resend,** which receives the address of everybody who asks for a code. The date at the top |
+| This one, `content/legal/terms.md` and `content/legal/cookies.md` | "Sign-in is not open yet", and their dates |
+| This one, `content/docs/introduction.md`, "Accounts" | "Sign-in is not open yet" |
+| Website, `src/components/travel/how-it-works.tsx`, "Not yet" | "Sign-in and saved trips are closed too" |
+
+The page "Sign-in is not open yet" and the button Save need nothing: the website reads `email_enabled`.
+
+**The switch,** in one pull request with the texts, because sign-in opens as soon as the new version starts:
+
+- [ ] Seal the key into the secret `api-secrets`: [the second command](platform.md#add-or-change-a-secret), with `RESEND_API_KEY`.
+- [ ] `EMAIL_FROM=...` and, if there is one, `SUPPORT_EMAIL=...` as two lines for the ConfigMap `api` in `deploy/overlays/home/kustomization.yaml`.
+      Without `EMAIL_FROM` the API sends as `noreply@example.com`, which Resend refuses.
+- [ ] Merge, wait for the release, and then the website's pull request.
+
+**After:**
+
+- [ ] `curl -s https://travelamulet-api.yashjani.com/v1/session | jq .public_config` says `email_enabled: true`, and `support_email` is
+      right or missing. Still `false`: the pod started before the secret was there. [Restart it](platform.md#add-or-change-a-secret).
+- [ ] **One real try, signed out, in a private window:** ask a question, press Save on the written answer, enter an address that has no account
+      yet. The code arrives within a minute and not as spam. Enter it and a name. You are back at the same answer, and it says "Saved".
+- [ ] The trip is in Saved trips. Sign out, sign in again with the same address, and open it.
+- [ ] Delete that account in its settings.
+- [ ] Search the API's log for the code. There is no hit.
+
+**Undo:** seal any value that does not begin with `re_`, and merge. Sessions go on, and no new code is sent.
+
+## 8. When Google Or GitHub Opens
+
+Each is independent of the other. Google and GitHub work without email.
+
+- [ ] A model is connected, as above.
+- [ ] **The website has its two changes,** or a visitor who came to save an answer loses it on the way
+      ([Signing in to save](public-api.md#signing-in-to-save)). The API's half is live since 25 December 2026.
+  1. `src/components/auth/oauth-buttons.tsx`: add `?save=ANSWER_ID` to both links when an answer is to be saved.
+  2. `src/app/(auth)/auth/complete/page.tsx` and `src/components/auth/auth-complete-state.tsx`: read `save`, go to that answer, and
+     save it once. For a new account that is after the page that asks for a name.
+- [ ] An OAuth client at the provider. Its callback address is `https://travelamulet-api.yashjani.com/auth/google/callback`, or `/auth/github/callback`.
+- [ ] Google also shows an address for support on its consent screen. It is public, so not a personal one: a Google Group works.
+- [ ] The texts of part 7, if email has not opened first. The privacy page then names the provider and not Resend.
+- [ ] Seal **both** of its values into `api-secrets`, in one merge: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, or `GITHUB_CLIENT_ID` and
+      `GITHUB_CLIENT_SECRET`. The id alone already shows the button.
+- [ ] `google_oauth_enabled` or `github_oauth_enabled` is `true` in `GET /v1/session`.
+- [ ] **Three real tries from Save on a written answer:** with a new account, with the same account again, and one cancelled at the provider.
+      The first two end with the trip saved. After the third the page says that sign-in did not work, and "Back to sign in" still knows the answer.

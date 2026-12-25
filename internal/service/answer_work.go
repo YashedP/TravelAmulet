@@ -303,7 +303,9 @@ func (w *answerWork) sendCandidates(ctx context.Context, found *aiservice.Answer
 	w.complete = places.Complete
 
 	if !w.unattended {
-		w.service.metrics.candidates.Record(ctx, time.Since(w.begun).Seconds())
+		seconds := time.Since(w.begun).Seconds()
+		w.service.metrics.candidates.Record(ctx, seconds)
+		w.service.metrics.first.Record(ctx, seconds)
 	}
 
 	return nil
@@ -326,7 +328,12 @@ func (w *answerWork) sendPlaces(ctx context.Context, found *aiservice.AnswerPlac
 	w.placesSent = true
 
 	if !w.unattended {
-		w.service.metrics.places.Record(ctx, time.Since(w.begun).Seconds())
+		seconds := time.Since(w.begun).Seconds()
+		w.service.metrics.places.Record(ctx, seconds)
+
+		if w.candidates == nil {
+			w.service.metrics.first.Record(ctx, seconds)
+		}
 	}
 
 	return nil

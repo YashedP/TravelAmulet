@@ -290,7 +290,7 @@ hour. Several copies may do it at once.
 | Metric | Labels |
 | --- | --- |
 | `travelamulet.answers`, `travelamulet.answer.duration` | `mode`, `outcome`, `reason`, `cache`, `failure`, `partial` |
-| `travelamulet.answer.time_to_places`, `travelamulet.answer.time_to_candidates` | none |
+| `travelamulet.answer.time_to_places`, `travelamulet.answer.time_to_candidates`, `travelamulet.answer.time_to_first_places` | none. The last one is [the target's](reliability.md#written-answers-and-the-3-seconds) |
 | `travelamulet.answer.cache` | `result`: `hit` or `miss` |
 | `travelamulet.answer.example` | `result`: `replaced`, `kept`, or `none` |
 | `travelamulet.answer.limited` | `limit`: `rate` or `visitor_daily` |
