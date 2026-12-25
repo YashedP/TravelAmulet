@@ -205,12 +205,30 @@ took 3.6 to 4.9 seconds, while the embedding took 0.03 and vector search 0.2 to 
 | "Which countries in South America..." | 1,504 places | 33,584 | 3,933 | 0.05 s | 0.03 s |
 | "Where can I see the northern lights..." | none | 48,095 | 23,428 | 0.13 s | 0.06 s |
 
-A page that is not in memory costs about 0.2 ms, one after the other. Asked again an hour later, the second question still took
+A page that is not in memory costs about 0.2 ms, one after the other. Asked again an hour later, and minutes after it had been read from memory, the second question still took
 **7.1 seconds** with the old query, for 28,972 pages from the disk. That is why the same question failed and then worked: the first try had
 brought the pages into memory.
 
 **Why this page did not show it.** The questions here are sent without limits. An answer reads the region from the question and sends it
 as one. With the labelled regions the old query was slow too, but only the scores were written down.
+
+**Before and after,** through the service: the 93 development questions that search and seven of the reviewer's, each with the limits that an answer reads from
+it. Seconds in the service, median, 95%, and slowest. `/v1/search` leaves nothing out, so these are whole searches:
+
+| | Reviewer's 7 | Failed | Development 93 | Word search, development |
+| --- | --- | --- | --- | --- |
+| Before, two runs | 1.6, 5.0, 5.0 | 3 of 14 | 1.2, 1.7 to 1.9, 2.2 | 0.16, 0.42 to 0.47, 0.64 |
+| **After, two quiet runs** | 1.2 to 1.3, 1.7 to 1.8, 1.8 | 0 of 14 | 1.2 to 1.3, 1.6, 1.9 to 2.2 | 0.17, 0.43 to 0.46, 0.67 |
+| After, an hour and a half without questions | 0.9, 1.6, 1.6 | 0 of 7 | 1.4, 2.2, 3.1 | 0.21, 0.65, 0.94 |
+| After, a minute after PostgreSQL had restarted | 1.5, 2.8, 2.8 | 0 of 7 | 1.3, 2.1, 3.5 | 0.19, 0.63, 1.0 |
+| After, while another VM wrote 45 MB a second to the same disk | 1.2, 1.6, 1.6 | 0 of 7 | 1.4, 2.5, 3.9 | 0.28, 1.2, 2.9 |
+
+- **An ordinary question gained little.** The gain is that no question is far slower than the others.
+- **The reviewer's questions had been asked five minutes before the "hour and a half" run,** so only its development column shows cold searches. In
+  those first five minutes, cold and with a release running, all seven were answered, the slowest after 3.3 seconds and without re-ranking.
+- **The disk is the weak spot that is left.** It is shared with another VM of the same machine. In an answer, a list that takes longer than 1.5 seconds is now
+  [left out](answering.md#when-a-part-of-the-search-is-slow).
+- Runs during a release are not in the table. They were slower, because two copies of the service share the laptop.
 
 **The scores are the same** as before, to the last digit shown, on the development questions with and without limits.
 
