@@ -134,7 +134,7 @@ monthly limit at OpenAI holds for everything, so set it first.
 - [ ] [Places first](runbooks/launch-day.md#places-first): `candidates` comes before `places`, and the page moves once.
 - [ ] The three merges are done, in [their order](runbooks/launch-day.md#4-turn-it-on), and no
       [text](runbooks/launch-day.md#the-texts-that-change) says any more that written answers are not live.
-- [ ] The owner has decided about [the rule for the first places](runbooks/launch-day.md#pending-the-rule-for-the-first-places).
+- [x] [The rule for the first places](runbooks/launch-day.md#the-rule-for-the-first-places) is live since 25 December 2026.
 - [ ] **Undo:** [the one command and the merge](runbooks/launch-day.md#turn-it-off). Try the command once in the first
       days, when few people look.
 

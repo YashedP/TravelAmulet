@@ -162,8 +162,9 @@ kubectl -n travelamulet get rollout ai -w
       "Not checked".
 - [ ] **Search the logs** for a word of your question. There is no hit.
 - [ ] **After an hour:** the cost so far, times the hours left until midnight UTC, against `ANSWER_DAILY_COST_USD`.
-- [ ] **`TravelAmuletErrorBudgetBurn` with `slo=answers` may speak.** Until [its rule is changed](#pending-the-rule-for-the-first-places)
-      it does not see the candidates, and counts most written answers as late. Compare with the first places before you look for a fault.
+- [ ] **`TravelAmuletErrorBudgetBurn` with `slo=answers` stays quiet.** [Its rule](#the-rule-for-the-first-places) counts the
+      candidates. When it speaks, answers fail or the candidates are late. Look at the step `read` first, then at
+      [the other causes](slo-answers.md#likely-causes).
 
 ### Places First
 
@@ -193,7 +194,7 @@ rm $JAR
       **one** move, and the text fills in.
 - [ ] **Once more, and scroll while it checks:** now no row moves by itself. The button "Show in order of fit" does it.
 - [ ] **After a reload** the same places stand there at once, in the final order.
-- [ ] **On the dashboard,** "Time until the first places" shows the *choice* until the rule below is applied. The first places are in Explore, Prometheus:
+- [ ] **On the dashboard,** "Time until the first places" stays under 3 seconds. The same numbers for the last hour, in Explore, Prometheus:
 
   ```promql
   # Half and 95% of the answers that were not cached had something to read after
@@ -207,39 +208,17 @@ rm $JAR
 - [ ] **In a trace** of the span `answer`, the event `candidates sent` comes before `places sent`. When candidates are late too, the step `read`
       is slow: it is the only call of the model before them.
 
-### Pending: The Rule For The First Places
+### The Rule For The First Places
 
-**Not applied. It waits for the owner,** because this rule's alerts reach the owner's phone. Best before the launch: without a model
-both rules give the same numbers, so nothing changes until then.
+**Done on 25 December 2026.** Nothing is left to do here before the launch.
 
-The target says "the first places came within 3 seconds". The rule reads `travelamulet_answer_time_to_places`, which is the time of the
-event `places`. For a written answer that is the model's *choice*, and the candidates that the visitor has been reading since are not counted.
-The API now also measures `travelamulet_answer_time_to_first_places`: one value for each answer that was not cached, at `candidates` or `places`, whichever comes first.
+The target says "the first places came within 3 seconds". Its rule in the monitoring stack read `travelamulet_answer_time_to_places`,
+which for a written answer is the model's *choice*. It now reads `travelamulet_answer_time_to_first_places`: one value for each answer that was
+not cached, at `candidates` or `places`, whichever comes first. The dashboard's panels "Slowest 5% wait for places over" and "Time until the first places" read it too.
 
-In the monitoring stack's repository, `prometheus/rules/travelamulet-slo.yml`, two records change. Only the metric's name is new:
-
-```yaml
-      - record: travelamulet:answers_with_places:count1m
-        expr: |
-          sum(
-            (travelamulet_answer_time_to_first_places_seconds_count{service_name="travelamulet-api"}
-              - last_over_time(travelamulet_answer_time_to_first_places_seconds_count{service_name="travelamulet-api"}[1h] offset 1m) >= 0)
-            or travelamulet_answer_time_to_first_places_seconds_count{service_name="travelamulet-api"}
-          ) or vector(0)
-      - record: travelamulet:answers_in_time:count1m
-        expr: |
-          sum(
-            (travelamulet_answer_time_to_first_places_seconds_bucket{service_name="travelamulet-api", le="3"}
-              - last_over_time(travelamulet_answer_time_to_first_places_seconds_bucket{service_name="travelamulet-api", le="3"}[1h] offset 1m) >= 0)
-            or travelamulet_answer_time_to_first_places_seconds_bucket{service_name="travelamulet-api", le="3"}
-          ) or vector(0)
-```
-
-- **The same new name** in the input series of `prometheus/tests/travelamulet-slo_test.yml`, and in the dashboard's panels "Slowest 5% wait
-  for places over" and "Time until the first places". A further panel "Time until the choice" can keep the old metric.
-- **Before it is applied,** ask Prometheus for `travelamulet_answer_time_to_first_places_seconds_count`. It has to be there, or the target sees no answers but failed ones.
-- **Nothing else changes:** the 3 seconds, the 95%, the burn rates, and failed answers, which still count as late.
-- **The choice then has no target.** After a week, look at its time and decide whether it needs one.
+- **Nothing else changed:** the 3 seconds, the 95%, the burn rates, and failed answers, which still count as late.
+- **Without a model** both metrics have the same value, so no number moved on that day.
+- **The choice has no target.** A week after the launch, look at `travelamulet_answer_time_to_places` and decide whether it needs one.
 
 ## The Limits
 
