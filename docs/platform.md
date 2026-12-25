@@ -209,7 +209,7 @@ It has no password, so it works only from inside the pod, which is where `kubect
   process has for itself and not the shared buffers. `work_mem` would not have helped: it does not
   count what `string_agg` and `array_agg` collect. The same query was tried in a container with these files,
   as all three roles: "out of memory" after 0.3 seconds, and no restart.
-- **It holds for one process at a time.** Several such queries at the same moment can still pass the container's 1.5 GiB.
+- **It holds for one process at a time.** Several such queries at the same moment can still pass the container's 2.25 GiB.
 - **The roles' limits are in `deploy/platform/postgres/roles.sql`.** The Job `postgres-roles` runs it
   after each sync, so an existing and a rebuilt database get the same. Is it done?
   `kubectl -n platform get job postgres-roles`. **Argo CD can show `Synced` and `Healthy` while this Job
@@ -217,7 +217,13 @@ It has no password, so it works only from inside the pod, which is where `kubect
   jsonpath='{.status.operationState.phase}'` does.
 - **A job that needs longer says so itself:** the commands for loading and embedding do, and
   [migrations](guides/postgresql.md) have to.
-- **The container may use 1.5 GiB, and 768 MB of it are PostgreSQL's own shared buffers,** since 24 December 2026, 16:49 UTC. It
+- **The container may use 2.25 GiB, for files that were read.** The kernel counts them against the limit too. Searches read about 1.8 GB of
+  tables and indexes: passages, their long columns, vectors, and both search indexes. With 1.5 GiB only 600 MB were left for that beside the shared buffers,
+  so pages were dropped and read again: 8 million times in the two and a half hours in which this was measured, on 24 December 2026. The system takes these pages back when somebody
+  else needs the memory, so the higher limit does not take them away from Kafka or the API.
+- **After a restart PostgreSQL reads its shared buffers again** (`pg_prewarm`, in `shared_preload_libraries`). Every five minutes it writes down which
+  pages it holds. Without that, the first searches read the vector index from the disk.
+- **768 MB are PostgreSQL's own shared buffers,** since 24 December 2026, 16:49 UTC. The container had 1.5 GiB from then on. Before, it
   had 1 GiB and 384 MB, and one vector index has 465 MB. Everything measured before that, such as the
   [change of the embedding model](model-switch.md) an hour earlier, ran with the old values. Measured that day, three runs of the 100 development questions each, one question at
   a time:
@@ -330,7 +336,7 @@ used file cache too, which the system can take back.
 | | **All of the cluster's part** | **748** | | | **3,500 to 4,100** |
 
 Kafka, the live updates, and KEDA came later: [their memory](live-updates.md#measured). PostgreSQL's limit is
-[1.5 GiB now](#limits-in-the-database), and the k3s server's target [was raised](#the-control-planes-memory). The rest of this section is
+[2.25 GiB now](#limits-in-the-database), and the k3s server's target [was raised](#the-control-planes-memory). The rest of this section is
 as it was on that first day.
 
 **The platform alone is not under the 2,200 MB gate.** Without the API and the
