@@ -35,9 +35,9 @@ patches:
 # branch deployed. Keep the quotes: a commit SHA can look like a number.
 images:
   - name: ghcr.io/yashedp/travelamulet-api
-    newTag: "41bbdafdc6d47b373f29aee8fec86318094b002a"
+    newTag: "76580145014b907c67d2528fcd1148e7514321ab"
   - name: ghcr.io/yashedp/travelamulet-ai
-    newTag: "41bbdafdc6d47b373f29aee8fec86318094b002a"
+    newTag: "76580145014b907c67d2528fcd1148e7514321ab"
 
 # Old values stay: during a release, and after one that was taken back, the old
 # version's pods need them to start. A few hundred bytes each.
