@@ -32,7 +32,7 @@ such as `/v4/answers`.
 
 **Python answers version 2 as well,** without `candidates`, and Go asks for it when version 3 is missing. A release
 replaces the two sides minutes apart and a visitor can meet both, so each has to work with the one before. Version 2 can go
-once `deploy/base/releases.yaml`, whose checks still ask for it, and Go no longer name it.
+in any later release, together with what asks for it in `internal/aiservice/answers.go`.
 
 ## Who Does What
 

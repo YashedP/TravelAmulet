@@ -83,7 +83,7 @@ export function setup() {
 
 export default function (headers) {
   if (mix === 'reads') read();
-  else ask(base + (toAi ? '/v2/answers' : '/v1/answers'), headers); // the internal path, docs/internal-api.md
+  else ask(base + (toAi ? '/v3/answers' : '/v1/answers'), headers); // the internal path, docs/internal-api.md
 }
 
 export function handleSummary(data) {
