@@ -36,7 +36,7 @@ type ClimateReason string
 const (
 	// ClimateQueued is read in the background, usually within a minute.
 	ClimateQueued ClimateReason = "queued"
-	// ClimateDailyLimit is not read before climate_retry_at: the source's free allowance for today is used up.
+	// ClimateDailyLimit is not expected before climate_retry_at: the source's free allowance for today is used up.
 	ClimateDailyLimit ClimateReason = "daily_limit"
 	// ClimateFailed is a failure on our side. Nobody knows when it passes.
 	ClimateFailed ClimateReason = "failed"
