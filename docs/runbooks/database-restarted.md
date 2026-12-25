@@ -10,7 +10,7 @@ order: 12
 
 **What it means.** The PostgreSQL container ended and Kubernetes started it again within the last 15 minutes. A deploy does not raise this.
 
-**What the visitor sees.** 2 to 4 seconds of errors, and a few slower answers. An edit of that moment is searchable some seconds later than usual.
+**What the visitor sees.** 2 to 4 seconds of errors, and a few slower answers: up to about 3 seconds for the first ones. PostgreSQL reads [what it had in memory](../platform.md#limits-in-the-database) again by itself. An edit of that moment is searchable some seconds later than usual.
 
 ## First Checks
 

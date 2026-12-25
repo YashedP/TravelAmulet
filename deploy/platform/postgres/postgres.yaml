@@ -108,8 +108,8 @@ spec:
               cpu: 100m
               memory: 256Mi
             # What is left beside the shared buffers holds files that were read, and the
-            # system takes that back when others need it. With 1536Mi too little was left:
-            # the same pages were dropped and read again all the time.
+            # system takes that back when others need it. Now the VM's own memory is the
+            # tighter limit: docs/platform.md, "Limits in the database".
             limits:
               memory: 2304Mi
           securityContext:

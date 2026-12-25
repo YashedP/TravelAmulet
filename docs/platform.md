@@ -217,12 +217,14 @@ It has no password, so it works only from inside the pod, which is where `kubect
   jsonpath='{.status.operationState.phase}'` does.
 - **A job that needs longer says so itself:** the commands for loading and embedding do, and
   [migrations](guides/postgresql.md) have to.
-- **The container may use 2.25 GiB, for files that were read.** The kernel counts them against the limit too. Searches read about 1.8 GB of
-  tables and indexes: passages, their long columns, vectors, and both search indexes. With 1.5 GiB only 600 MB were left for that beside the shared buffers,
-  so pages were dropped and read again: 8 million times in the two and a half hours in which this was measured, on 24 December 2026. The system takes these pages back when somebody
-  else needs the memory, so the higher limit does not take them away from Kafka or the API.
+- **The container may use 2.25 GiB,** since 25 December 2026, 00:46 UTC. The kernel counts files that were read against the limit too, and searches read
+  about 1.8 GB of tables and indexes. With 1.5 GiB, 600 MB were left for them beside the shared buffers, and now it is 900.
+  **That changed nothing that can be measured:** a search still reads about 3,800 pages of 4 KB again that had been in memory before. `amulet` itself has
+  no more room, and the system takes such pages first. What would help is more memory for the VM, or fewer pages for each search. The higher
+  limit takes nothing from others, so it stays.
 - **After a restart PostgreSQL reads its shared buffers again** (`pg_prewarm`, in `shared_preload_libraries`). Every five minutes it writes down which
-  pages it holds. Without that, the first searches read the vector index from the disk.
+  pages it holds. Without that, the first searches read the vector index from the disk. It was tried in a container, where 263 MB were back within three seconds,
+  and not yet on the cluster: the restart that turned it on had no list to read.
 - **768 MB are PostgreSQL's own shared buffers,** since 24 December 2026, 16:49 UTC. The container had 1.5 GiB from then on. Before, it
   had 1 GiB and 384 MB, and one vector index has 465 MB. Everything measured before that, such as the
   [change of the embedding model](model-switch.md) an hour earlier, ran with the old values. Measured that day, three runs of the 100 development questions each, one question at
