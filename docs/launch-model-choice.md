@@ -48,10 +48,10 @@ that thinks first may not make it. The second call, 3,300 in and 100 out, decide
 the long one, and the visitor reads the choice meanwhile.
 
 So look at "Seconds for `read`" first, and then at "for `select`". **The report's "Places within 3 seconds" means the choice** and not the
-first places. Those are in the answers it kept:
+first places. The run does not ask for candidates, but they are sent as soon as `check` is done, and the time of each step is kept:
 
 ```bash
-jq -s '[.[].seconds_to | .candidates // .places | values] | (map(select(. <= 3)) | length) / length' ~/launch/a/dev/results.jsonl
+jq -s '[.[].steps | select(.select) | .read + .search + .check] | (map(select(. <= 3)) | length) / length' ~/launch/a/dev/results.jsonl
 ```
 
 When every candidate model misses the target, that is a decision and not a bug: a faster model, a lower effort, or a later target.

@@ -106,6 +106,7 @@ Search for the words, because line numbers move.
 | This one, `content/docs/introduction.md` | "This is search, not advice", and "Written answers ... are built but not switched on" |
 | This one, `README.md` | "Today every answer is search only", "at launch" in the drawing, "without a language model unless it says so" above the numbers, and "Written answers in production" in the list of what is missing |
 | This one, `ai/README.md`, `docs/runbooks/budget-nearly-used.md` | "which is how it runs until launch", "no model is connected yet" |
+| This one, `docs/model-interface.md`, `docs/answering.md` | "what is deployed until launch", "Search only, which is live" |
 | Website, `src/config/site.ts` | `writtenAnswers: false`. **It also removes** the home page's "Written answers are not switched on yet", in `src/components/travel/home.tsx` |
 | Website, `src/components/travel/how-it-works.tsx`, the steps | "Once a model is connected, three more steps follow": the steps 5 to 7 are live. "You get today's page" |
 | The same file, "Live today" and "Not yet" | Written answers move to the left. Sign-in and saved trips stay on the right until [sign-in opens](../launch-checklist.md#7-when-email-works) |
@@ -182,6 +183,7 @@ rm $JAR
 | --- | --- |
 | `answer`, `candidates`, `places`, `lead`..., `claim`..., `done` | **Right.** `candidates` once, seconds before `places` |
 | `answer`, `candidates`, `done` | Right too: the model found that none of them fits |
+| `answer`, `done` | Right for "a free table tonight in Rome": declined before there were places to choose from |
 | `answer`, `candidates`, `places`, `mode`, `done` | The model failed, and the visitor kept the search results. Once is no fault. Often: look at the failed calls |
 | `answer`, `places`, `lead`... | Written, but without candidates. Look for `candidates not shown` in the API's log |
 | `answer`, `places`, `done` | No model: `mode` in `answer` is `search_only` |
@@ -197,8 +199,8 @@ rm $JAR
   # Half and 95% of the answers that were not cached had something to read after
   histogram_quantile(0.5,  sum by (le) (increase(travelamulet_answer_time_to_first_places_seconds_bucket{service_name="travelamulet-api"}[1h])))
   histogram_quantile(0.95, sum by (le) (increase(travelamulet_answer_time_to_first_places_seconds_bucket{service_name="travelamulet-api"}[1h])))
-  # Written answers that were not cached, and how many had candidates, since the API started. Nearly the same is right
-  sum(travelamulet_answers_total{service_name="travelamulet-api", mode="written", cache="miss"})
+  # Since the API started: written answers that were not cached, and how many had candidates. The second is the same or a little higher
+  sum(travelamulet_answers_total{service_name="travelamulet-api", mode="written", cache="miss", outcome="answered"})
   sum(travelamulet_answer_time_to_candidates_seconds_count{service_name="travelamulet-api"})
   ```
 

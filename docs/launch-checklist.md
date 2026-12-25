@@ -175,7 +175,9 @@ The page "Sign-in is not open yet" and the button Save need nothing: the website
 - [ ] Delete that account in its settings.
 - [ ] Search the API's log for the code. There is no hit.
 
-**Undo:** seal any value that does not begin with `re_`, and merge. Sessions go on, and no new code is sent.
+**Undo:** seal any value that does not begin with `re_`, merge, wait until Argo CD is Synced, and
+[restart the API](platform.md#add-or-change-a-secret). **A changed secret alone starts no release,** so without the restart the codes go on.
+Then `email_enabled` is `false`. Whoever is signed in stays signed in.
 
 ## 8. When Google Or GitHub Opens
 
@@ -183,7 +185,7 @@ Each is independent of the other. Google and GitHub work without email.
 
 - [ ] A model is connected, as above.
 - [ ] **The website has its two changes,** or a visitor who came to save an answer loses it on the way
-      ([Signing in to save](public-api.md#signing-in-to-save)). The API's half is live since 25 December 2026.
+      ([Signing in to save](public-api.md#signing-in-to-save)). The API's half is done: `docs/session_swagger.yaml` has `save` at both links.
   1. `src/components/auth/oauth-buttons.tsx`: add `?save=ANSWER_ID` to both links when an answer is to be saved.
   2. `src/app/(auth)/auth/complete/page.tsx` and `src/components/auth/auth-complete-state.tsx`: read `save`, go to that answer, and
      save it once. For a new account that is after the page that asks for a name.
@@ -192,6 +194,7 @@ Each is independent of the other. Google and GitHub work without email.
 - [ ] The texts of part 7, if email has not opened first. The privacy page then names the provider and not Resend.
 - [ ] Seal **both** of its values into `api-secrets`, in one merge: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, or `GITHUB_CLIENT_ID` and
       `GITHUB_CLIENT_SECRET`. The id alone already shows the button.
+- [ ] [Restart the API](platform.md#add-or-change-a-secret) when that merge changed only the secret: it starts no release.
 - [ ] `google_oauth_enabled` or `github_oauth_enabled` is `true` in `GET /v1/session`.
 - [ ] **Three real tries from Save on a written answer:** with a new account, with the same account again, and one cancelled at the provider.
       The first two end with the trip saved. After the third the page says that sign-in did not work, and "Back to sign in" still knows the answer.
