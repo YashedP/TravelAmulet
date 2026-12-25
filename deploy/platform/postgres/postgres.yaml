@@ -49,6 +49,10 @@ spec:
             - shared_buffers=768MB
             - -c
             - effective_cache_size=1GB
+            # Writes down every five minutes which pages the shared buffers hold, and
+            # reads them again after a restart, before anybody asks for them.
+            - -c
+            - shared_preload_libraries=pg_prewarm
             - -c
             - work_mem=8MB
             - -c
@@ -103,8 +107,11 @@ spec:
             requests:
               cpu: 100m
               memory: 256Mi
+            # What is left beside the shared buffers holds files that were read, and the
+            # system takes that back when others need it. With 1536Mi too little was left:
+            # the same pages were dropped and read again all the time.
             limits:
-              memory: 1536Mi
+              memory: 2304Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
