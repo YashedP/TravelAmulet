@@ -14,6 +14,7 @@ import (
 
 	"golang.org/x/oauth2"
 
+	"github.com/YashedP/TravelAmulet/internal/api"
 	"github.com/YashedP/TravelAmulet/internal/authtoken"
 	"github.com/YashedP/TravelAmulet/internal/config"
 	"github.com/YashedP/TravelAmulet/internal/ctxkeys"
@@ -49,6 +50,10 @@ func (s *saveService) CreateSession(ctx context.Context, userID string, info ide
 	}
 
 	return s.callbackAuthService.CreateSession(ctx, userID, info)
+}
+
+func (s *saveService) StartRecentAuthOAuth(context.Context, string, model.OAuthProvider) error {
+	return nil
 }
 
 func startSignIn(t *testing.T, handler *authHandler, provider, query string) *httptest.ResponseRecorder {
@@ -130,8 +135,38 @@ func TestOAuthStartFailureKeepsTheAnswer(t *testing.T) {
 	}
 }
 
-// Hypothesis: an ending of the sign-in loses the answer, or a flow that is no
-// sign-in, or a cookie this API did not write, puts one into the redirect.
+// Connecting an account and confirming who one is are no sign-in.
+func TestOtherOAuthFlowsNeverCarryAnAnswer(t *testing.T) {
+	t.Parallel()
+
+	handler := oauthStateTestHandler()
+	handler.authService = &saveService{}
+
+	for name, start := range map[string]api.HandlerFunc{
+		"connect":     handler.APIStartOAuthConnect,
+		"recent auth": handler.APIStartRecentAuthOAuth,
+	} {
+		ctx := ctxkeys.Set(context.Background(), ctxkeys.Principal, *sessionPrincipal(ownerUserID, ownerSessionID))
+		request := httptest.NewRequestWithContext(ctx, http.MethodPost, "/?save="+savedAnswerID, nil)
+		request.SetPathValue("provider", "google")
+
+		response := httptest.NewRecorder()
+		if err := start(response, request); err != nil {
+			t.Fatalf("%s: error = %v", name, err)
+		}
+
+		envelope, err := handler.decodeOAuthState(response.Result().Cookies()[0].Value)
+		if err != nil {
+			t.Fatalf("%s: decodeOAuthState() error = %v", name, err)
+		}
+		if envelope.SaveAnswerID != "" {
+			t.Fatalf("%s: saved in state = %q, want none", name, envelope.SaveAnswerID)
+		}
+	}
+}
+
+// Hypothesis: an ending of the sign-in loses the answer, or a cookie that this
+// API did not write puts one into the redirect.
 func TestOAuthCallbackReturnsTheAnswerToSave(t *testing.T) {
 	t.Parallel()
 
