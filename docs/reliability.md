@@ -39,11 +39,11 @@ doubt that something is happening.
 | `travelamulet.answer.time_to_places` | `places`: the choice, or the results of a search without a model | Each answer with that event |
 | `travelamulet.answer.time_to_candidates` | `candidates` | Each written answer that had them |
 
-**The rule still reads the second one.** Without a model all is the same, because then there are no candidates. With one, it would call most
-written answers late. [The change is written down](runbooks/launch-day.md#pending-the-rule-for-the-first-places) and waits for the owner.
+**The rule reads the first one** since [25 December 2026](runbooks/launch-day.md#the-rule-for-the-first-places). Before, it read the second, which
+would call most written answers late. Without a model both are the same, because then there are no candidates.
 
 **Candidates can be late too.** One call of the model, `read`, comes before the search. That leaves it about 1.4 seconds. If a
-model needs longer, the alert speaks with the new rule as well, and rightly.
+model needs longer, the alert speaks, and rightly.
 [Choosing the model](launch-model-choice.md#speed-and-the-3-seconds) says how to measure it beforehand.
 
 ## The Error Budget
