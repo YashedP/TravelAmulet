@@ -66,7 +66,7 @@ spec:
                         answer() {
                           # A stream that broke has status 200 too, so the last event decides.
                           curl -s -m 15 -H 'content-type: application/json' \
-                            -d "{\"question\": \"$3\", \"write\": false}" "http://$2:8000/v2/answers" |
+                            -d "{\"question\": \"$3\", \"write\": false}" "http://$2:8000/v3/answers" |
                             grep -q '^event: done'
                           note "$1" answer $?
                         }
@@ -139,14 +139,14 @@ spec:
           address: "{{args.prometheus}}"
           query: |
             (
-              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v3/answers", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v3/answers", http_response_status_code=~"5.."} offset 5m) or vector(0)))
               + ((sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.version}}-.+", travelamulet_ending="error"}) or vector(0)) - (sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.version}}-.+", travelamulet_ending="error"} offset 5m) or vector(0)))
-            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v2/answers"} offset 5m) or vector(0))) >= 20)
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v3/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.version}}-.+", http_route="/v3/answers"} offset 5m) or vector(0))) >= 20)
             -
             (
-              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers", http_response_status_code=~"5.."} offset 5m) or vector(0)))
+              ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v3/answers", http_response_status_code=~"5.."}) or vector(0)) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v3/answers", http_response_status_code=~"5.."} offset 5m) or vector(0)))
               + ((sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.old}}-.+", travelamulet_ending="error"}) or vector(0)) - (sum(travelamulet_answer_duration_seconds_count{instance=~"ai-{{args.old}}-.+", travelamulet_ending="error"} offset 5m) or vector(0)))
-            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v2/answers"} offset 5m) or vector(0))) >= 20)
+            ) / ((sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v3/answers"}) - (sum(http_server_request_duration_seconds_count{instance=~"ai-{{args.old}}-.+", http_route="/v3/answers"} offset 5m) or vector(0))) >= 20)
 
     # Answers whose places took over 3 seconds: the old version's share in time, less the
     # new one's. Only answers without a text: with one, the places wait for two calls of
