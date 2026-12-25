@@ -65,6 +65,16 @@ class DailyUsage:
                     raise psycopg.Rollback(transaction)
         return exhausted
 
+    async def exhaust(self, day: date, meter: str, limit: int) -> None:
+        """Count a meter as used up, because the other side says so. It never goes down."""
+        async with self._connect() as connection:
+            await connection.execute(
+                """INSERT INTO daily_usage AS u (day, meter, amount) VALUES (%s, %s, %s)
+                   ON CONFLICT (day, meter) DO UPDATE
+                   SET amount = greatest(u.amount, excluded.amount)""",
+                (day, meter, limit),
+            )
+
     async def adjust(self, day: date, changes: Mapping[str, int]) -> None:
         """Correct amounts taken earlier, up or down, without looking at a limit."""
         async with self._connect() as connection, connection.transaction():

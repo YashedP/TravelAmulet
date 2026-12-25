@@ -107,6 +107,56 @@ func TestPlacePage(t *testing.T) {
 	}
 }
 
+func TestPlacePageSaysWhyTheClimateIsMissing(t *testing.T) {
+	t.Parallel()
+
+	ai := newFakeAI(t)
+	api, _ := startSeeded(t, ai, nil)
+	v := newVisitor(t, api, "203.0.113.21")
+
+	for _, test := range []struct {
+		name, reply     string
+		status          int
+		reason, retryAt any
+	}{
+		{"queued", `{"status":"unavailable","reason":"pending","retry_at":null}`, http.StatusAccepted, "queued", nil},
+		{"an AI service from before the reason", `{"status":"unavailable","reason":"pending"}`, http.StatusAccepted, "queued", nil},
+		{"the day is used up", `{"status":"unavailable","reason":"daily_limit","retry_at":"2026-12-26T00:00:00Z"}`, http.StatusAccepted, "daily_limit", "2026-12-26T00:00:00Z"},
+		{"a failure", `{"status":"unavailable","reason":"storage_unavailable"}`, http.StatusServiceUnavailable, "failed", nil},
+	} {
+		ai.mu.Lock()
+		ai.climate, ai.climateReply = test.status, test.reply
+		ai.mu.Unlock()
+
+		var page map[string]any
+
+		header := v.json(api, http.MethodGet, "/v1/places/lisbon", "", http.StatusOK, &page)
+
+		place := page["place"].(map[string]any)
+		if place["climate"] != nil || place["climate_status"] != "unavailable" || place["climate_reason"] != test.reason || place["climate_retry_at"] != test.retryAt {
+			t.Errorf("%s: place = %v", test.name, place)
+		}
+
+		if header.Get("Cache-Control") != "private, no-store" {
+			t.Errorf("%s: Cache-Control = %q", test.name, header.Get("Cache-Control"))
+		}
+	}
+
+	ai.mu.Lock()
+	ai.climate, ai.climateReply = http.StatusOK, ""
+	ai.mu.Unlock()
+
+	for _, id := range []string{"lisbon", "tromso"} { // One with a climate, and one without a spot.
+		var page map[string]any
+		v.json(api, http.MethodGet, "/v1/places/"+id, "", http.StatusOK, &page)
+
+		place := page["place"].(map[string]any)
+		if reason, ok := place["climate_reason"]; !ok || reason != nil || place["climate_retry_at"] != nil {
+			t.Errorf("%s: reason = %v, retry at = %v", id, reason, place["climate_retry_at"])
+		}
+	}
+}
+
 func TestFeaturedPlacesAndChanges(t *testing.T) {
 	t.Parallel()
 

@@ -806,16 +806,16 @@ func TestOnlyFullAnswersAreCached(t *testing.T) {
 	}
 
 	ai.mu.Lock()
-	ai.climate = http.StatusAccepted // Not read yet.
+	ai.climate, ai.climateReply = http.StatusAccepted, `{"status":"unavailable","climate":null,"reason":"pending","retry_at":null}`
 	ai.mu.Unlock()
 
 	first := v.ask(api, "no climate for now")
-	if place := first[1].data["places"].([]any)[0].(map[string]any)["place"].(map[string]any); place["climate"] != nil || place["climate_status"] != "unavailable" {
+	if place := first[1].data["places"].([]any)[0].(map[string]any)["place"].(map[string]any); place["climate"] != nil || place["climate_status"] != "unavailable" || place["climate_reason"] != "queued" {
 		t.Errorf("place = %v", place)
 	}
 
 	ai.mu.Lock()
-	ai.climate = http.StatusOK
+	ai.climate, ai.climateReply = http.StatusOK, ""
 	ai.mu.Unlock()
 
 	if got := v.ask(api, "no climate for now"); got[0].data["cached"] != false {

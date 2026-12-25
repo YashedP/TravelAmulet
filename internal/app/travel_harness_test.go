@@ -423,7 +423,9 @@ type fakeAI struct {
 	traces   []string
 	prompt   string
 	climate  int
-	search   http.HandlerFunc
+	// climateReply replaces the usual reply for every place.
+	climateReply string
+	search       http.HandlerFunc
 	// behind is an AI service of the release before, set before the first question.
 	behind bool
 }
@@ -508,6 +510,12 @@ func newFakeAI(t *testing.T) *fakeAI {
 		defer ai.mu.Unlock()
 
 		w.WriteHeader(ai.climate)
+
+		if ai.climateReply != "" {
+			_, _ = io.WriteString(w, ai.climateReply)
+
+			return
+		}
 
 		if r.PathValue("id") != "wv-19798" {
 			_, _ = io.WriteString(w, `{"status":"unavailable","climate":null,"reason":"no_location","message":"x"}`)

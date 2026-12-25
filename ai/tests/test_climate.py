@@ -2,6 +2,7 @@ import asyncio
 import json
 from collections.abc import Callable
 from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx2
@@ -9,7 +10,13 @@ import psycopg
 import pytest
 
 from travelamulet_ai.daily_usage import Connect, connector
-from travelamulet_ai.tools.climate import METER, PAUSE_SECONDS, ClimateTool, fahrenheit
+from travelamulet_ai.tools.climate import (
+    METER,
+    PAUSE_SECONDS,
+    ClimateResult,
+    ClimateTool,
+    fahrenheit,
+)
 from travelamulet_ai.tools.open_meteo import CALLS_PER_PLACE, SourceError, summarize
 
 pytestmark = pytest.mark.anyio
@@ -360,6 +367,75 @@ async def test_the_list_is_bounded(
     assert (await tool.get("wv-5")).reason == "source_limit"
     assert (await tool.get("wv-4")).reason == "pending"
     assert requests_of(database) == ["wv-4"]
+
+
+DAILY = "Daily API request limit exceeded. Please try again tomorrow."
+
+
+def assert_nothing_more_today(result: ClimateResult) -> None:
+    now = datetime.now(UTC)
+    assert (result.status, result.reason, result.climate) == ("unavailable", "daily_limit", None)
+    assert result.retry_at is not None
+    assert now < result.retry_at <= now + timedelta(days=1)
+    assert result.retry_at.time() == datetime.min.time()
+
+
+@pytest.mark.usefixtures("places")
+async def test_a_visitor_hears_when_the_day_is_used_up(
+    connect: Connect,
+    source: Source,
+    database: psycopg.Connection,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    tool = source.tool(connect, daily_calls=2 * CALLS_PER_PLACE - 1)
+    waiting = await tool.get("wv-4")
+    assert (waiting.reason, waiting.retry_at) == ("pending", None)
+    assert await tool.fill_one()
+
+    # The place is still on the list, and is read after midnight.
+    assert_nothing_more_today(await tool.get("wv-5"))
+    assert requests_of(database) == ["wv-5"]
+    # What is stored, and what can never have a climate, is not affected.
+    assert (await tool.get("wv-4")).status == "ok"
+    assert (await tool.get("wv-10")).reason == "no_location"
+    # The day is the reason, also for a place that the full list has no room for.
+    monkeypatch.setattr("travelamulet_ai.tools.climate.MAX_REQUESTS", 1)
+    assert_nothing_more_today(await tool.get("wv-6"))
+
+    database.execute("UPDATE daily_usage SET day = day - 1")
+    assert (await tool.get("wv-5")).reason == "pending"
+
+
+@pytest.mark.usefixtures("places")
+@pytest.mark.parametrize(
+    ("said", "late_reset", "reason"),
+    [
+        (DAILY, timedelta(0), "daily_limit"),
+        (DAILY, timedelta(days=1), "pending"),  # Too early in the day to be about today.
+        (
+            "Hourly API request limit exceeded. Please try again in the next hour.",
+            timedelta(0),
+            "pending",
+        ),
+    ],
+)
+async def test_the_source_can_end_the_day_too(
+    connect: Connect,
+    source: Source,
+    monkeypatch: pytest.MonkeyPatch,
+    said: str,
+    late_reset: timedelta,
+    reason: str,
+) -> None:
+    monkeypatch.setattr("travelamulet_ai.tools.climate.LATE_RESET", late_reset)
+    source.answer = lambda: httpx2.Response(429, json={"error": True, "reason": said})
+    tool = source.tool(connect)
+    await tool.get("wv-4")
+    with pytest.raises(SourceError):
+        await tool.fill_one()
+
+    # Another copy of the service knows it as well.
+    assert (await source.tool(connect).get("wv-5")).reason == reason
 
 
 @pytest.mark.usefixtures("places")

@@ -11,14 +11,14 @@ import logging
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Literal
 
 import httpx2
 import psycopg
 from pydantic import BaseModel
 
-from travelamulet_ai.daily_usage import Connect, DailyUsage
+from travelamulet_ai.daily_usage import Connect, DailyUsage, next_reset
 from travelamulet_ai.tools.open_meteo import (
     CALLS_PER_PLACE,
     FIRST_YEAR,
@@ -46,6 +46,10 @@ MAX_REQUESTS = 200
 LEASE_SECONDS = 60
 IDLE_SECONDS = 60
 
+# Open-Meteo's day can start a little after ours. A refusal this early is about yesterday, and must
+# not end today.
+LATE_RESET = timedelta(minutes=5)
+
 # An article about one of these is about too much or too little to have a climate.
 NO_CLIMATE_KINDS = ("continent", "topic", "itinerary")
 LARGE_KINDS = ("country", "region")
@@ -72,6 +76,7 @@ type ClimateFailure = Literal[
     "unknown_place",
     "no_location",  # The place has no coordinates, or is not one spot on the map.
     "pending",  # Not read yet. It is on the list.
+    "daily_limit",  # Not read yet, and today's allowance is used up.
     "source_unavailable",
     "source_limit",
     "storage_unavailable",
@@ -81,6 +86,7 @@ MESSAGES: dict[ClimateFailure, str] = {
     "unknown_place": "There is no place with this id.",
     "no_location": "The climate of this place is unknown: it is not one spot on the map.",
     "pending": "The climate of this place is not known yet. It is being looked up.",
+    "daily_limit": "The climate of this place is not known yet. No more can be looked up today.",
     "source_unavailable": "The climate of this place is unknown right now. The source failed.",
     "source_limit": "The climate of this place is unknown today. The source's limit is reached.",
     "storage_unavailable": "The climate of this place is unknown right now. Storage failed.",
@@ -118,6 +124,8 @@ class ClimateResult(BaseModel):
     climate: Climate | None = None
     reason: ClimateFailure | None = None
     message: str | None = None
+    # Only with `daily_limit`: when places are read again.
+    retry_at: datetime | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -180,16 +188,32 @@ class ClimateTool:
         except psycopg.Error as error:
             logger.warning("climate storage failed", extra={"error_type": type(error).__name__})
             reason = "storage_unavailable"
-        return ClimateResult(status="unavailable", reason=reason, message=MESSAGES[reason])
+        retry_at = next_reset(datetime.now(UTC)) if reason == "daily_limit" else None
+        return ClimateResult(
+            status="unavailable", reason=reason, message=MESSAGES[reason], retry_at=retry_at
+        )
 
     async def _stored_or_requested(self, place_id: str) -> Climate:
         async with self._connect() as connection:
             if stored := await _load(connection, place_id):
                 return stored
             reason = await _request(connection, place_id)
-        if reason == "pending":
-            self._requested.set()
+            if reason == "pending":
+                self._requested.set()
+            # A full list is usually the end of a day's allowance too, and then that is the reason.
+            if reason in ("pending", "source_limit") and await self._day_is_used_up(connection):
+                reason = "daily_limit"
         raise _Unknown(reason)
+
+    async def _day_is_used_up(self, connection: psycopg.AsyncConnection) -> bool:
+        """Whether today's allowance is too small for one more place."""
+        row = await (
+            await connection.execute(
+                "SELECT amount FROM daily_usage WHERE day = %s AND meter = %s",
+                (datetime.now(UTC).date(), METER),
+            )
+        ).fetchone()
+        return (row[0] if row else 0) + CALLS_PER_PLACE > self._daily_calls
 
     async def _read_now(self, place_id: str) -> Climate:
         async with self._connect() as connection:
@@ -221,6 +245,9 @@ class ClimateTool:
         except SourceError as error:
             self._paused_until = self._clock() + PAUSE_SECONDS[error.reason]
             self._pause_reason = error.reason
+            if error.whole_day and now >= next_reset(now) - timedelta(days=1) + LATE_RESET:
+                # Others behind our address use the same allowance, so our own count can be lower.
+                await self._usage.exhaust(now.date(), METER, self._daily_calls)
             raise
         async with self._connect() as connection:
             await _store(connection, spot, months)

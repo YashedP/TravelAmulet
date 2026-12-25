@@ -34,9 +34,17 @@ class MonthMeans(BaseModel):
 
 
 class SourceError(Exception):
-    def __init__(self, reason: Literal["source_unavailable", "source_limit"], detail: str) -> None:
+    def __init__(
+        self,
+        reason: Literal["source_unavailable", "source_limit"],
+        detail: str,
+        *,
+        whole_day: bool = False,
+    ) -> None:
         super().__init__(detail)
         self.reason: Literal["source_unavailable", "source_limit"] = reason
+        # The source gives nothing more until midnight UTC. Its other limits pass within the hour.
+        self.whole_day = whole_day
 
 
 async def fetch_year(
@@ -56,7 +64,12 @@ async def fetch_year(
             },
         )
         if response.status_code == 429:
-            raise SourceError("source_limit", "Open-Meteo's limit is reached")
+            # "Daily API request limit exceeded. Please try again tomorrow."
+            raise SourceError(
+                "source_limit",
+                "Open-Meteo's limit is reached",
+                whole_day="daily api request limit" in response.text.lower(),
+            )
         if response.status_code != 200:
             raise SourceError("source_unavailable", f"Open-Meteo answered {response.status_code}")
         body = response.json()

@@ -111,8 +111,9 @@ func (c *Client) Search(ctx context.Context, question string, places, passagesPe
 }
 
 type climateResult struct {
-	Status  string  `json:"status"`
-	Reason  *string `json:"reason"`
+	Status  string          `json:"status"`
+	Reason  *string         `json:"reason"`
+	RetryAt *timestamp.Time `json:"retry_at"`
 	Climate *struct {
 		At        *string              `json:"at"`
 		Months    []model.ClimateMonth `json:"months"`
@@ -123,42 +124,65 @@ type climateResult struct {
 	} `json:"climate"`
 }
 
+// PlaceClimate is a place's typical year, or why there is none. Reason is set
+// when the status is unavailable, and RetryAt when the reason is daily_limit.
+type PlaceClimate struct {
+	Climate *model.Climate
+	Status  model.ClimateStatus
+	Reason  *model.ClimateReason
+	RetryAt *timestamp.Time
+}
+
+func noClimate(reason model.ClimateReason) PlaceClimate {
+	return PlaceClimate{Status: model.ClimateUnavailable, Reason: &reason}
+}
+
 // Climate returns a place's typical year, or why there is none. Every failure
 // is the status "unavailable".
-func (c *Client) Climate(ctx context.Context, placeID string) (*model.Climate, model.ClimateStatus, error) {
+func (c *Client) Climate(ctx context.Context, placeID string) (PlaceClimate, error) {
 	var result climateResult
 
 	status, err := c.getJSON(ctx, placePath(placeID, "climate"), placeFactTimeout, &result)
 	if err != nil {
-		return nil, model.ClimateUnavailable, fmt.Errorf("%w: climate: %w", ErrUnavailable, err)
+		return noClimate(model.ClimateFailed), fmt.Errorf("%w: climate: %w", ErrUnavailable, err)
 	}
 
-	// Nobody has read this place's climate yet. The AI service does so now, and
-	// the next visitor gets it.
+	// Nobody has read this place's climate yet. The AI service does so in the
+	// background, now or when the source's next day begins.
 	if status == http.StatusAccepted {
-		return nil, model.ClimateUnavailable, nil
+		if result.Reason != nil && *result.Reason == string(model.ClimateDailyLimit) {
+			found := noClimate(model.ClimateDailyLimit)
+			found.RetryAt = result.RetryAt
+
+			return found, nil
+		}
+
+		return noClimate(model.ClimateQueued), nil
 	}
 
 	if status != http.StatusOK {
-		return nil, model.ClimateUnavailable, fmt.Errorf("%w: climate: %w: %d", ErrUnavailable, errUnexpectedStatus, status)
+		return noClimate(model.ClimateFailed), fmt.Errorf("%w: climate: %w: %d", ErrUnavailable, errUnexpectedStatus, status)
 	}
 
 	if result.Status != statusOK {
-		return nil, model.ClimateNoLocation, nil
+		return PlaceClimate{Status: model.ClimateNoLocation}, nil
 	}
 
 	if result.Climate == nil || len(result.Climate.Months) != int(time.December) {
-		return nil, model.ClimateUnavailable, fmt.Errorf("%w: climate without twelve months", ErrUnavailable)
+		return noClimate(model.ClimateFailed), fmt.Errorf("%w: climate without twelve months", ErrUnavailable)
 	}
 
-	return &model.Climate{
-		At:        result.Climate.At,
-		Months:    result.Climate.Months,
-		FirstYear: result.Climate.FirstYear,
-		LastYear:  result.Climate.LastYear,
-		Source:    result.Climate.Source,
-		SourceURL: result.Climate.SourceURL,
-	}, model.ClimateOK, nil
+	return PlaceClimate{
+		Climate: &model.Climate{
+			At:        result.Climate.At,
+			Months:    result.Climate.Months,
+			FirstYear: result.Climate.FirstYear,
+			LastYear:  result.Climate.LastYear,
+			Source:    result.Climate.Source,
+			SourceURL: result.Climate.SourceURL,
+		},
+		Status: model.ClimateOK,
+	}, nil
 }
 
 type advisoryResult struct {
