@@ -204,7 +204,17 @@ because two programs write places and only one rule must exist.
   `null` for a country.
 - `climate_status` and `advisory_status` say why something is missing. `none_found` does not mean
   safe, and `unavailable` can pass. A climate that nobody has read yet is `unavailable` too: it is
-  [read in the background](tools.md#nobody-waits-for-it), and a visit a minute later usually finds it.
+  [read in the background](tools.md#nobody-waits-for-it).
+- **`climate_reason`** says what to expect of a climate that is `unavailable`. It is `null` with every other status, and
+  missing in trips saved before 25 December 2026.
+
+  | `climate_reason` | It means | `climate_retry_at` |
+  | --- | --- | --- |
+  | `queued` | It is being read. A visit a minute later usually finds it | `null` |
+  | `daily_limit` | The source's free allowance for today is used up. Nothing new comes before `climate_retry_at` | The next midnight UTC, such as `2026-12-26T00:00:00Z` |
+  | `failed` | Something on our side failed, or too many places wait. Promise nothing | `null` |
+
+  Treat a value you do not know like `failed`. In an answer or a trip, both fields are from when it was written.
 - `climate.source` must be shown and linked next to the numbers: the licence asks for it.
 - **Passages:** up to 12. The introduction, what the answer cites, one from each useful section, and
   then more of them.

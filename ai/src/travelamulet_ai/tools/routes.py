@@ -11,6 +11,7 @@ from travelamulet_ai.tools.toolbox import Toolbox
 STATUS_BY_REASON = {
     # Not an error, and not the last word either: only 200 is.
     "pending": status.HTTP_202_ACCEPTED,
+    "daily_limit": status.HTTP_202_ACCEPTED,
     "unknown_place": status.HTTP_404_NOT_FOUND,
     "source_unavailable": status.HTTP_503_SERVICE_UNAVAILABLE,
     "source_limit": status.HTTP_503_SERVICE_UNAVAILABLE,

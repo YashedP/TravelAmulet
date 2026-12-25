@@ -26,8 +26,20 @@ const (
 	ClimateOK ClimateStatus = "ok"
 	// ClimateNoLocation is a place that is not one spot on the map.
 	ClimateNoLocation ClimateStatus = "no_location"
-	// ClimateUnavailable is a failure that can pass.
+	// ClimateUnavailable can pass. ClimateReason says when.
 	ClimateUnavailable ClimateStatus = "unavailable"
+)
+
+// ClimateReason says why a climate is unavailable.
+type ClimateReason string
+
+const (
+	// ClimateQueued is read in the background, usually within a minute.
+	ClimateQueued ClimateReason = "queued"
+	// ClimateDailyLimit is not read before climate_retry_at: the source's free allowance for today is used up.
+	ClimateDailyLimit ClimateReason = "daily_limit"
+	// ClimateFailed is a failure on our side. Nobody knows when it passes.
+	ClimateFailed ClimateReason = "failed"
 )
 
 // AdvisoryStatus says why an advisory is there or missing.
@@ -81,17 +93,21 @@ type Advisory struct {
 
 // Place is a place with its climate and advisory. ID is its page address.
 type Place struct {
-	ID             string         `json:"id"`
-	Name           string         `json:"name"`
-	Kind           PlaceKind      `json:"kind"`
-	Region         *string        `json:"region"`
-	Country        *string        `json:"country"`
-	ArticleURL     string         `json:"article_url"`
-	RevisedAt      timestamp.Time `json:"revised_at"`
-	Climate        *Climate       `json:"climate"`
-	ClimateStatus  ClimateStatus  `json:"climate_status"`
-	Advisory       *Advisory      `json:"advisory"`
-	AdvisoryStatus AdvisoryStatus `json:"advisory_status"`
+	ID            string         `json:"id"`
+	Name          string         `json:"name"`
+	Kind          PlaceKind      `json:"kind"`
+	Region        *string        `json:"region"`
+	Country       *string        `json:"country"`
+	ArticleURL    string         `json:"article_url"`
+	RevisedAt     timestamp.Time `json:"revised_at"`
+	Climate       *Climate       `json:"climate"`
+	ClimateStatus ClimateStatus  `json:"climate_status"`
+	// Null unless the status is unavailable. An answer or a trip from before it has none.
+	ClimateReason *ClimateReason `json:"climate_reason"`
+	// Null unless the reason is daily_limit.
+	ClimateRetryAt *timestamp.Time `json:"climate_retry_at"`
+	Advisory       *Advisory       `json:"advisory"`
+	AdvisoryStatus AdvisoryStatus  `json:"advisory_status"`
 }
 
 // Passage is a piece of a source. Cites count code points in Text.

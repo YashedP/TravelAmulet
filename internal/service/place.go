@@ -27,7 +27,7 @@ const (
 )
 
 type placeAIClient interface {
-	Climate(ctx context.Context, placeID string) (*model.Climate, model.ClimateStatus, error)
+	Climate(ctx context.Context, placeID string) (aiservice.PlaceClimate, error)
 	Advisory(ctx context.Context, placeID string) (*model.Advisory, model.AdvisoryStatus, error)
 }
 
@@ -323,9 +323,10 @@ func (s *PlaceService) withFacts(ctx context.Context, row *repository.PlaceRow) 
 	var reads sync.WaitGroup
 
 	reads.Go(func() {
-		var err error
+		found, err := s.ai.Climate(ctx, row.ID)
+		place.Climate, place.ClimateStatus = found.Climate, found.Status
+		place.ClimateReason, place.ClimateRetryAt = found.Reason, found.RetryAt
 
-		place.Climate, place.ClimateStatus, err = s.ai.Climate(ctx, row.ID)
 		if err != nil {
 			slog.WarnContext(ctx, "climate not read", "error", err)
 		}

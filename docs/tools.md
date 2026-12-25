@@ -79,6 +79,9 @@ such a place without its climate, and a later visit finds it.
   that ends meanwhile leaves the request, and another takes it after that minute. A country asks for its town and copies the result.
 - **The limits hold across copies:** the counter for the day, and another of 4,500 calls an hour. At most
   200 places wait, about what a day allows. The next ones hear `source_limit`.
+- **When the day's allowance is used up,** the reason is `daily_limit` and not `pending`, and `retry_at` is the next
+  midnight UTC. The place stays on the list. Our own counter knows it, and when Open-Meteo itself refuses for the day,
+  the counter is set to its limit, so every copy knows. The last places of a long list take longer than a minute after midnight.
 - **A failed place** is tried again after 1, 4, 16, 64, and 256 minutes, and dropped after a day.
 - **The price:** a question such as "warm in January" cannot check a place that nobody asked about before.
   The answer then says that the usual weather is not known for it.
@@ -154,18 +157,18 @@ For the website's place pages, reached only by the Go API:
 
 | Path | Reply |
 | --- | --- |
-| `GET /v1/places/{id}/climate` | `{"status", "climate", "reason", "message"}` |
+| `GET /v1/places/{id}/climate` | `{"status", "climate", "reason", "message", "retry_at"}` |
 | `GET /v1/places/{id}/advisory` | `{"status", "advisory", "reason", "message"}` |
 
 `id` is the one in `places`, such as `wv-19798`. 200 also means "there is none", with the
-reason. 202 is a climate that nobody has read yet (`pending`). 404 is an unknown place, and 503 a
+reason. 202 is a climate that nobody has read yet (`pending`, or `daily_limit` with `retry_at`). 404 is an unknown place, and 503 a
 failure that can pass, with `Retry-After`.
 
 ## What The Visitor Sees
 
 | Failure | Climate | Advisory |
 | --- | --- | --- |
-| The source is down, slow, or over its limit | Stored places are unaffected. A new one says that its climate is unknown and stays on the list | The last copy, with its age |
+| The source is down, slow, or over its limit | Stored places are unaffected. A new one says that its climate is unknown and stays on the list. When the day is used up, the API says [until when](public-api.md#places) | The last copy, with its age |
 | The source sends nonsense | Unknown; nothing is stored | The last copy, with its age |
 | The database is down | Unknown | Unknown |
 | There is no such fact | Unknown: not one spot on the map | "No advisory was found", never "safe" |

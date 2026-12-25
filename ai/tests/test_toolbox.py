@@ -165,6 +165,7 @@ def test_the_endpoints(toolbox: Toolbox) -> None:
         ("unknown_place", 404),
         ("no_location", 200),
         ("pending", 202),
+        ("daily_limit", 202),
         ("source_limit", 503),
         ("storage_unavailable", 503),
     ):

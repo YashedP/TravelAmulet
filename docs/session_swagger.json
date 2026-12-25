@@ -802,6 +802,19 @@
                 },
                 "type": "object"
             },
+            "model.ClimateReason": {
+                "enum": [
+                    "queued",
+                    "daily_limit",
+                    "failed"
+                ],
+                "type": "string",
+                "x-enum-varnames": [
+                    "ClimateQueued",
+                    "ClimateDailyLimit",
+                    "ClimateFailed"
+                ]
+            },
             "model.ClimateStatus": {
                 "enum": [
                     "ok",
@@ -1330,6 +1343,14 @@
                     },
                     "climate": {
                         "$ref": "#/components/schemas/model.Climate"
+                    },
+                    "climate_reason": {
+                        "$ref": "#/components/schemas/model.ClimateReason",
+                        "description": "Null unless the status is unavailable. An answer or a trip from before it has none."
+                    },
+                    "climate_retry_at": {
+                        "description": "Null unless the reason is daily_limit.",
+                        "type": "string"
                     },
                     "climate_status": {
                         "$ref": "#/components/schemas/model.ClimateStatus"

@@ -98,7 +98,8 @@ func (c *Client) getJSON(ctx context.Context, path string, timeout time.Duration
 
 	defer func() { _ = response.Body.Close() }()
 
-	if response.StatusCode != http.StatusOK {
+	// 202 is an answer too: why a climate is not there yet.
+	if response.StatusCode != http.StatusOK && response.StatusCode != http.StatusAccepted {
 		return response.StatusCode, nil
 	}
 
