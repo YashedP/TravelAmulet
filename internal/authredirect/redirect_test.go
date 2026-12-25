@@ -33,6 +33,21 @@ func TestRedirectURLs(t *testing.T) {
 			want: "https://app.example.test/auth/recent/complete?recent_auth_error=oauth_exchange_failed",
 		},
 		{
+			name: "sign-in success with an answer to save",
+			got:  authredirect.SignInSuccess(cfg, authredirect.ResultOAuth, "0476a890-86e5-4745-979a-4450c59fdbe5"),
+			want: "https://app.example.test/auth/complete?auth=oauth&save=0476a890-86e5-4745-979a-4450c59fdbe5",
+		},
+		{
+			name: "sign-in error with nothing to save",
+			got:  authredirect.SignInError(cfg, authredirect.ErrorOAuthFailed, ""),
+			want: "https://app.example.test/auth/complete?auth_error=oauth_failed",
+		},
+		{
+			name: "the answer to save is encoded",
+			got:  authredirect.SignInError(cfg, authredirect.ErrorOAuthFailed, "a&auth=oauth#//evil"),
+			want: "https://app.example.test/auth/complete?auth_error=oauth_failed&save=a%26auth%3Doauth%23%2F%2Fevil",
+		},
+		{
 			name: "query value is encoded",
 			got:  authredirect.Error(cfg, authredirect.ErrorCode("needs review")),
 			want: "https://app.example.test/auth/complete?auth_error=needs+review",

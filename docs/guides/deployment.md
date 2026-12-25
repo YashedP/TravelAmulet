@@ -97,7 +97,7 @@ These settings are not secret and live in the `api` ConfigMap:
 | `APP_URL`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` | `deploy/overlays/home` |
 | `TRUSTED_PROXY_CIDRS`, `CLIENT_IP_HEADER_STRATEGY` | `deploy/overlays/home`; [The visitor's address](../platform.md#the-visitors-address) explains them |
 | `ASK_*`, `TRIPS_PER_USER` | Not set: the [defaults](../configuration.md#questions-and-trips) apply |
-| `EMAIL_FROM`, `SUPPORT_EMAIL` | Not set yet. Set them with the email domain |
+| `EMAIL_FROM`, `SUPPORT_EMAIL` | Not set yet. Set them with the email domain. Until then `GET /v1/session` has no `support_email` |
 
 The AI service and the CronJob `advisory-refresh`, which uses its image, take the database's
 address from `DB_CONNECTION`: see [Tools](../tools.md#us-travel-advisory).

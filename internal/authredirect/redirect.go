@@ -14,6 +14,7 @@ const (
 	authErrorQuery          = "auth_error"
 	recentAuthCompleteQuery = "recent_auth"
 	recentAuthErrorQuery    = "recent_auth_error"
+	saveQuery               = "save"
 )
 
 type AuthResult string
@@ -48,6 +49,17 @@ func Error(cfg *config.Config, code ErrorCode) string {
 	return withQuery(cfg.FrontendURLFor(authCompletePath), authErrorQuery, code)
 }
 
+// SignInSuccess is Success with the answer the visitor signed in to save. An
+// empty id adds nothing.
+func SignInSuccess(cfg *config.Config, value AuthResult, saveAnswerID string) string {
+	return withSave(Success(cfg, value), saveAnswerID)
+}
+
+// SignInError is Error with the answer that was not saved. An empty id adds nothing.
+func SignInError(cfg *config.Config, code ErrorCode, saveAnswerID string) string {
+	return withSave(Error(cfg, code), saveAnswerID)
+}
+
 func RecentSuccess(cfg *config.Config, value AuthResult) string {
 	return withQuery(cfg.FrontendURLFor(recentAuthCompletePath), recentAuthCompleteQuery, value)
 }
@@ -61,4 +73,12 @@ func withQuery[T ~string](path, key string, value T) string {
 	values.Set(key, string(value))
 
 	return path + "?" + values.Encode()
+}
+
+func withSave(address, answerID string) string {
+	if answerID == "" {
+		return address
+	}
+
+	return address + "&" + url.Values{saveQuery: {answerID}}.Encode()
 }

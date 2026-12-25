@@ -85,11 +85,12 @@ type Config struct {
 	// Application
 	AppName string
 	// Version is APP_VERSION, which the image build sets to the commit SHA.
-	Version      string
-	AppEnv       string
-	AppURL       string
-	FrontendURL  string
-	Port         string
+	Version     string
+	AppEnv      string
+	AppURL      string
+	FrontendURL string
+	Port        string
+	// SupportEmail is SUPPORT_EMAIL, where visitors can write. Empty when there is none.
 	SupportEmail string
 	ContentPath  string
 	// EnvFileLoaded reports whether a .env file was read. False is normal in a
@@ -201,7 +202,7 @@ func Load() (*Config, error) {
 		AppURL:       appURL,
 		FrontendURL:  frontendURL,
 		Port:         envString("PORT", "8090"),
-		SupportEmail: envString("SUPPORT_EMAIL", "hello@example.com"),
+		SupportEmail: envString("SUPPORT_EMAIL", ""),
 		ContentPath:  envString("CONTENT_PATH", "content"),
 
 		EnvFileLoaded: envFileLoaded,
