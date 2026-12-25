@@ -36,8 +36,8 @@ type PassageRow struct {
 	Text        string `db:"text"`
 }
 
-// AncestorRow is a step on the way down to a place.
-type AncestorRow struct {
+// PlaceName is a place that is only named: a step on the way down to one, or one inside it.
+type PlaceName struct {
 	Slug  string `db:"slug"`
 	Title string `db:"title"`
 	Kind  string `db:"kind"`
@@ -66,6 +66,9 @@ type ChangeRow struct {
 	Slug         string         `db:"slug"`
 	Title        string         `db:"title"`
 	Kind         string         `db:"kind"`
+	// SearchableAt and Bot are nil when nobody knows.
+	SearchableAt *timestamp.Time `db:"searchable_at"`
+	Bot          *bool           `db:"bot"`
 }
 
 // ChangeBoundary is the last change of the page before.
@@ -80,8 +83,9 @@ type ChangeBoundary struct {
 type PlaceRepository interface {
 	BySlug(ctx context.Context, slug string) (*PlaceRow, error)
 	ByIDs(ctx context.Context, ids []string) (map[string]*PlaceRow, error)
-	Ancestors(ctx context.Context, id string) ([]AncestorRow, error)
+	Ancestors(ctx context.Context, id string) ([]PlaceName, error)
 	Passages(ctx context.Context, id string) ([]PassageRow, error)
+	Inside(ctx context.Context, id string, kinds []string, limit int) ([]PlaceName, error)
 	StoredClimates(ctx context.Context, ids []string) (map[string]StoredClimateRow, error)
 	Changes(ctx context.Context, before *ChangeBoundary, limit int) ([]ChangeRow, error)
 	ChangesCompleteSince(ctx context.Context) (*timestamp.Time, error)
@@ -134,8 +138,8 @@ func (r *placeRepository) ByIDs(ctx context.Context, ids []string) (map[string]*
 }
 
 // Ancestors returns the way down to a place, the place itself last.
-func (r *placeRepository) Ancestors(ctx context.Context, id string) ([]AncestorRow, error) {
-	var rows []AncestorRow
+func (r *placeRepository) Ancestors(ctx context.Context, id string) ([]PlaceName, error) {
+	var rows []PlaceName
 	if err := r.db.SelectContext(ctx, &rows, `
 		WITH RECURSIVE up AS (
 			SELECT slug, title, kind, parent_id, 0 AS depth FROM places WHERE id = $1
@@ -146,6 +150,23 @@ func (r *placeRepository) Ancestors(ctx context.Context, id string) ([]AncestorR
 		SELECT slug, title, kind FROM up ORDER BY depth DESC
 	`, id); err != nil {
 		return nil, fmt.Errorf("get ancestors of place: %w", err)
+	}
+
+	return rows, nil
+}
+
+// Inside returns the places directly below one: those with a climate first, and
+// then those with the most to read.
+func (r *placeRepository) Inside(ctx context.Context, id string, kinds []string, limit int) ([]PlaceName, error) {
+	var rows []PlaceName
+	if err := r.db.SelectContext(ctx, &rows, `
+		SELECT p.slug, p.title, p.kind
+		FROM places p LEFT JOIN place_climates c ON c.place_id = p.id
+		WHERE p.parent_id = $1 AND p.kind = ANY($2)
+		ORDER BY c.place_id IS NULL, (SELECT count(*) FROM passages WHERE place_id = p.id) DESC, p.title
+		LIMIT $3
+	`, id, kinds, limit); err != nil {
+		return nil, fmt.Errorf("get places inside place: %w", err)
 	}
 
 	return rows, nil
@@ -205,7 +226,11 @@ func (r *placeRepository) StoredClimates(ctx context.Context, ids []string) (map
 func (r *placeRepository) Changes(ctx context.Context, before *ChangeBoundary, limit int) ([]ChangeRow, error) {
 	// The inner join leaves out deleted articles, and pages that are none.
 	const columns = `
-		SELECT c.id, c.change_key, c.edited_at, c.bytes_changed, c.section, c.note, p.slug, p.title, p.kind
+		SELECT c.id, c.change_key, c.edited_at, c.bytes_changed, c.section, c.note, p.slug, p.title, p.kind,
+		       -- A migration put in the first rows, with one time for everything.
+		       CASE WHEN c.read_at <> c.stored_at THEN c.searchable_at END AS searchable_at,
+		       -- The notes also tell of edits from before the flag was kept.
+		       CASE WHEN c.note LIKE '%#IABot%' THEN TRUE ELSE c.bot END AS bot
 		FROM article_changes c JOIN places p ON p.page_id = c.page_id
 		WHERE c.searchable_at IS NOT NULL`
 

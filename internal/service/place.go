@@ -18,6 +18,7 @@ import (
 
 const (
 	pagePassages    = 12
+	placesInside    = 6
 	introduction    = "Introduction"
 	sectionDivider  = " > "
 	advisorySection = "Advisory"
@@ -73,7 +74,18 @@ func (s *PlaceService) Page(ctx context.Context, slug string, answer *model.Answ
 		return nil, fmt.Errorf("find passages: %w", err)
 	}
 
+	inside, err := s.places.Inside(ctx, row.ID, kindsWithPage(), placesInside)
+	if err != nil {
+		return nil, fmt.Errorf("find places inside place: %w", err)
+	}
+
 	page := &PlacePage{}
+	page.Inside = make([]model.PlaceLink, 0, len(inside))
+
+	for _, place := range inside {
+		page.Inside = append(page.Inside, model.PlaceLink{ID: place.Slug, Name: placeName(place.Title)})
+	}
+
 	page.Breadcrumb = breadcrumb(ancestors)
 	page.Passages = []model.Passage{}
 	page.Cites = []model.Cite{}
@@ -201,6 +213,9 @@ func (s *PlaceService) Changes(ctx context.Context, cursor string, limit int) (*
 			Bytes:    row.BytesChanged,
 			EditedAt: row.EditedAt,
 			URL:      changePage(row.Key),
+
+			SearchableAt: row.SearchableAt,
+			Bot:          row.Bot,
 		}
 
 		if hasPage(row.Kind) {
@@ -434,6 +449,10 @@ func sectionAnchor(sectionPath string) string {
 	return "#" + (&url.URL{Fragment: strings.ReplaceAll(heading, " ", "_")}).EscapedFragment()
 }
 
+func kindsWithPage() []string {
+	return []string{"city", "district", "park", "region", "country"}
+}
+
 func hasPage(kind string) bool {
 	return placeKind(kind) != ""
 }
@@ -480,7 +499,7 @@ func regionOf(row *repository.PlaceRow) *string {
 	}
 }
 
-func breadcrumb(ancestors []repository.AncestorRow) []model.Crumb {
+func breadcrumb(ancestors []repository.PlaceName) []model.Crumb {
 	crumbs := make([]model.Crumb, 0, len(ancestors))
 
 	for _, step := range ancestors {

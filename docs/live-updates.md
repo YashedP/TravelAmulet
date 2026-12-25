@@ -231,6 +231,9 @@ and a note, before it reaches `wikivoyage.page-changes` or the database:
    ones that turn text around.
 6. One line, at most 200 characters. Without a single letter it is empty.
 
+Whether a bot made the edit goes along as `bot`: the feed's own flag, or `#IABot` in the summary, looked for
+before anything is removed.
+
 The result is plain text. It must still be shown as text and never as HTML, and never be given to a
 model. **What this cannot do is judge the words:** a signed-in editor can write something rude, and
 it is shown until 90 days have passed or someone deletes the row in `article_changes`. The raw topic

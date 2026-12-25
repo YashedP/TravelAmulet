@@ -191,6 +191,8 @@ because two programs write places and only one rule must exist.
 - `climate.source` must be shown and linked next to the numbers: the licence asks for it.
 - **Passages:** up to 12. The introduction, what the answer cites, one from each useful section, and
   then more of them.
+- **`inside`:** up to six places directly below this one that have a page: those with a stored climate first,
+  and then those with the most passages. `[]` when there are none.
 - **Kept by browsers and caches** for 5 minutes, with an `ETag`. Not with `answer`, and not while a
   climate or advisory is `unavailable`. These routes set no cookie, because a cache would give one
   visitor's CSRF token to others.
@@ -208,6 +210,11 @@ explains how it gets here.
 
 - **`id`** is opaque. `url` leads to what the edit changed, or to the log entry of a move or restore.
 - **`bytes`** is the change of the page's size in bytes, and `null` for a move or restore.
+- **`searchable_at`** is when search knew the change. Less `edited_at`, which has whole seconds, it is the delay. It is
+  `null` for what did not come from the live feed: before `complete_since`, the stored time is that of a load.
+- **`bot`** is `true` when the feed marked the edit as a bot's, or when its summary names InternetArchiveBot, which
+  checks links and is not always marked. It is `null` for most changes stored before 25 December 2026, when the flag was
+  not kept yet: nobody knows.
 - **`section`** is the section that the editor chose to edit.
 - **`note`** is the editor's own summary, cleaned: plain text on one line, at most 200 characters, with
   no markup, link, or address. It is `null` when there was none, when the editor was not signed in, or

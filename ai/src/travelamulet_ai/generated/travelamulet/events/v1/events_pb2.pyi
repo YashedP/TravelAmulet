@@ -57,7 +57,7 @@ class WikiEdit(_message.Message):
     def __init__(self, event_id: _Optional[str] = ..., wiki: _Optional[str] = ..., type: _Optional[str] = ..., namespace: _Optional[int] = ..., title: _Optional[str] = ..., revision_id: _Optional[int] = ..., previous_revision_id: _Optional[int] = ..., length: _Optional[int] = ..., previous_length: _Optional[int] = ..., comment: _Optional[str] = ..., minor: _Optional[bool] = ..., bot: _Optional[bool] = ..., anonymous: _Optional[bool] = ..., log_id: _Optional[int] = ..., log_type: _Optional[str] = ..., log_action: _Optional[str] = ..., log_target: _Optional[str] = ..., edited_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., read_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., feed_topic: _Optional[str] = ..., feed_offset: _Optional[int] = ...) -> None: ...
 
 class PageChange(_message.Message):
-    __slots__ = ("kind", "change_key", "title", "new_title", "page_id", "revision_id", "previous_revision_id", "bytes_changed", "section", "note", "edited_at", "read_at")
+    __slots__ = ("kind", "change_key", "title", "new_title", "page_id", "revision_id", "previous_revision_id", "bytes_changed", "section", "note", "edited_at", "read_at", "bot")
     class Kind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         KIND_UNSPECIFIED: _ClassVar[PageChange.Kind]
@@ -82,6 +82,7 @@ class PageChange(_message.Message):
     NOTE_FIELD_NUMBER: _ClassVar[int]
     EDITED_AT_FIELD_NUMBER: _ClassVar[int]
     READ_AT_FIELD_NUMBER: _ClassVar[int]
+    BOT_FIELD_NUMBER: _ClassVar[int]
     kind: PageChange.Kind
     change_key: str
     title: str
@@ -94,7 +95,8 @@ class PageChange(_message.Message):
     note: str
     edited_at: _timestamp_pb2.Timestamp
     read_at: _timestamp_pb2.Timestamp
-    def __init__(self, kind: _Optional[_Union[PageChange.Kind, str]] = ..., change_key: _Optional[str] = ..., title: _Optional[str] = ..., new_title: _Optional[str] = ..., page_id: _Optional[int] = ..., revision_id: _Optional[int] = ..., previous_revision_id: _Optional[int] = ..., bytes_changed: _Optional[int] = ..., section: _Optional[str] = ..., note: _Optional[str] = ..., edited_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., read_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ...) -> None: ...
+    bot: bool
+    def __init__(self, kind: _Optional[_Union[PageChange.Kind, str]] = ..., change_key: _Optional[str] = ..., title: _Optional[str] = ..., new_title: _Optional[str] = ..., page_id: _Optional[int] = ..., revision_id: _Optional[int] = ..., previous_revision_id: _Optional[int] = ..., bytes_changed: _Optional[int] = ..., section: _Optional[str] = ..., note: _Optional[str] = ..., edited_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., read_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping[_Any, _Any]]] = ..., bot: _Optional[bool] = ...) -> None: ...
 
 class EmbeddingRequest(_message.Message):
     __slots__ = ("reason", "page_id", "revision_id", "requested_at")

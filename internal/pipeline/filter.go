@@ -63,6 +63,10 @@ func (f *Filter) publish(ctx context.Context, change *eventsv1.PageChange) error
 	return nil
 }
 
+// linkBot is in the summaries of InternetArchiveBot, which checks links. Wikivoyage
+// does not always mark its edits as a bot's.
+const linkBot = "#IABot"
+
 // selectChange returns what an edit means for our articles, or nil when it means
 // nothing.
 func selectChange(edit *eventsv1.WikiEdit) *eventsv1.PageChange {
@@ -71,6 +75,7 @@ func selectChange(edit *eventsv1.WikiEdit) *eventsv1.PageChange {
 	}
 
 	section, note := describeEdit(edit.GetComment(), edit.GetAnonymous())
+	bot := edit.GetBot() || strings.Contains(edit.GetComment(), linkBot)
 	change := &eventsv1.PageChange{
 		Title:              edit.GetTitle(),
 		RevisionId:         edit.GetRevisionId(),
@@ -79,6 +84,7 @@ func selectChange(edit *eventsv1.WikiEdit) *eventsv1.PageChange {
 		Note:               note,
 		EditedAt:           edit.GetEditedAt(),
 		ReadAt:             edit.GetReadAt(),
+		Bot:                &bot,
 	}
 
 	switch edit.GetType() {

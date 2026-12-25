@@ -517,7 +517,7 @@ func TestPipelineFromTheFeedToTheRequest(t *testing.T) {
 	}
 
 	var note string
-	if err := database.GetContext(t.Context(), &note, `SELECT concat_ws('|', section, note, bytes_changed) FROM article_changes`); err != nil || note != "See|new museum" {
+	if err := database.GetContext(t.Context(), &note, `SELECT concat_ws('|', section, note, bytes_changed, bot) FROM article_changes`); err != nil || note != "See|new museum|f" {
 		t.Errorf("change = %q, error = %v", note, err)
 	}
 }
@@ -600,6 +600,26 @@ func TestSelectChange(t *testing.T) {
 
 		if got != tt.want {
 			t.Errorf("%s: %q, want %q", name, got, tt.want)
+		}
+	}
+}
+
+func TestSelectChangeKnowsBots(t *testing.T) {
+	t.Parallel()
+
+	for name, tt := range map[string]struct {
+		edit *eventsv1.WikiEdit
+		want bool
+	}{
+		"a person":                      {&eventsv1.WikiEdit{Comment: "new museum"}, false},
+		"marked by the feed":            {&eventsv1.WikiEdit{Bot: true}, true},
+		"only its summary says so":      {&eventsv1.WikiEdit{Comment: "Rescuing 1 sources. #IABot (v2.0.9.8)"}, true},
+		"and the summary names someone": {&eventsv1.WikiEdit{Comment: "Rescuing 1 sources. #IABot (v2) ([[User:A|A]])"}, true},
+	} {
+		tt.edit.Wiki, tt.edit.Type, tt.edit.RevisionId = Wiki, "edit", 5
+
+		if change := selectChange(tt.edit); change.Bot == nil || change.GetBot() != tt.want {
+			t.Errorf("%s: bot = %v, want %v", name, change.Bot, tt.want)
 		}
 	}
 }

@@ -79,6 +79,9 @@ message PageChange {
   string note = 10;
   google.protobuf.Timestamp edited_at = 11;
   google.protobuf.Timestamp read_at = 12;
+  // A program made the edit: the feed says so, or the summary names one that does
+  // not say so itself. Unset in messages from before this field: nobody knows.
+  optional bool bot = 13;
 }
 
 // EmbeddingRequest asks the worker to make one page's passages and vectors match
