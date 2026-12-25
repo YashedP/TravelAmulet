@@ -1061,6 +1061,7 @@ components:
         google_oauth_enabled:
           type: boolean
         support_email:
+          description: Where visitors can write. Missing while no address is configured.
           type: string
       type: object
     model.SessionResponse:
@@ -1223,8 +1224,17 @@ paths:
   /auth/github:
     get:
       description: Starts a browser sign-in flow, stores an OAuth state cookie, and
-        redirects the browser to GitHub. Use POST /v1/account/oauth/{provider}/connect
+        redirects the browser to GitHub. With save, the id comes back as save on the
+        frontend handoff route, after a success and after an error. Use POST /v1/account/oauth/{provider}/connect
         to connect GitHub to an existing signed-in account.
+      parameters:
+      - description: The answer to save after signing in. Only a UUID in its usual
+          36-character form is kept; anything else is ignored
+        in: query
+        name: save
+        schema:
+          format: uuid
+          type: string
       responses:
         "307":
           description: Redirect to GitHub OAuth sign-in
@@ -1275,8 +1285,17 @@ paths:
   /auth/google:
     get:
       description: Starts a browser sign-in flow, stores an OAuth state cookie, and
-        redirects the browser to Google. Use POST /v1/account/oauth/{provider}/connect
+        redirects the browser to Google. With save, the id comes back as save on the
+        frontend handoff route, after a success and after an error. Use POST /v1/account/oauth/{provider}/connect
         to connect Google to an existing signed-in account.
+      parameters:
+      - description: The answer to save after signing in. Only a UUID in its usual
+          36-character form is kept; anything else is ignored
+        in: query
+        name: save
+        schema:
+          format: uuid
+          type: string
       responses:
         "307":
           description: Redirect to Google OAuth sign-in

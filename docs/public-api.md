@@ -258,6 +258,28 @@ explains how it gets here.
 - `DELETE` can be undone for 10 minutes with `/restore`. Then the row is deleted.
 - Another user's trip is `404 trip_not_found`, the same as one that does not exist.
 
+### Signing In To Save
+
+Signing in with Google or GitHub leaves the site, so the answer that a visitor wants to keep travels with it:
+
+1. The website links to `GET /auth/google?save=ANSWER_ID`, or `/auth/github?save=ANSWER_ID`.
+2. The id waits in the encrypted sign-in state. The provider does not see it, and nobody can read it in the cookie.
+3. The visitor comes back to `/auth/complete` on the website, with `save` as the last parameter:
+
+| How it ended | Address |
+| --- | --- |
+| Signed in, with a new account or an old one | `/auth/complete?auth=oauth&save=ANSWER_ID` |
+| Not signed in: cancelled, refused, expired, or failed | `/auth/complete?auth_error=CODE&save=ANSWER_ID` |
+
+- **The API saves nothing here.** The website does, with `POST /v1/trips`, as after a sign-in by email. After an
+  error nothing was saved, and `save` lets the page say so and offer another try.
+- **Only an answer's id is taken:** one UUID with its dashes, 36 characters. Anything else is ignored, and the sign-in
+  goes on without `save`. The address always begins with `FRONTEND_URL`.
+- **`save` is missing** when none was sent, or when the state cookie is gone, too old for the browser, or not ours.
+- **Without a redirect to `/auth/complete`:** too many tries are a `429`, and somebody who is signed in already is sent
+  to the website's app page. The website offers these links to signed-out visitors only.
+- Connecting an account and confirming one's identity have no `save`.
+
 ## Cleaning Up
 
 The API itself deletes expired answers, old counters, and deleted trips, at its start and every

@@ -65,10 +65,11 @@ type SessionResponse struct {
 }
 
 type SessionPublicConfig struct {
-	AppName            string `json:"app_name"`
-	AppEnv             string `json:"app_env"`
-	AppURL             string `json:"app_url"`
-	SupportEmail       string `json:"support_email"`
+	AppName string `json:"app_name"`
+	AppEnv  string `json:"app_env"`
+	AppURL  string `json:"app_url"`
+	// Where visitors can write. Missing while no address is configured.
+	SupportEmail       string `json:"support_email,omitempty"`
 	GoogleOAuthEnabled bool   `json:"google_oauth_enabled"`
 	GitHubOAuthEnabled bool   `json:"github_oauth_enabled"`
 	// False while the server has no real mail key: no code can arrive.

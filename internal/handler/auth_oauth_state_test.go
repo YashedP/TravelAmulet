@@ -29,7 +29,7 @@ func TestStartOAuthBindsPKCEAndGoogleNonce(t *testing.T) {
 	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/auth/google", nil)
 	response := httptest.NewRecorder()
 
-	authorizationURL, err := handler.startOAuth(response, request, model.OAuthProviderGoogle, oauthModeSignIn, "", "")
+	authorizationURL, err := handler.startOAuth(response, request, model.OAuthProviderGoogle, oauthStart{mode: oauthModeSignIn})
 	if err != nil {
 		t.Fatalf("startOAuth() error = %v", err)
 	}

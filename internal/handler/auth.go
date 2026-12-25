@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/github"
 	"golang.org/x/oauth2/google"
@@ -48,6 +49,7 @@ const (
 	oauthModeConnect        = "connect"
 	oauthModeRecentAuth     = "recent_auth"
 	emailAuthCodeLength     = 8
+	answerIDLength          = 36
 	// oauthProviderTimeout bounds each outbound provider step of a callback:
 	// the code exchange, and the identity lookup (ID-token verification or the
 	// GitHub API calls), so a slow provider cannot hold a request open.
@@ -250,6 +252,16 @@ type oauthStateEnvelope struct {
 	PKCEVerifier string         `json:"pkce_verifier"`
 	OIDCNonce    string         `json:"oidc_nonce,omitempty"`
 	ExpiresAt    timestamp.Time `json:"expires_at"`
+	// SaveAnswerID is the answer the visitor signs in to save. Sign-in mode only.
+	SaveAnswerID string `json:"save_answer_id,omitempty"`
+}
+
+// oauthStart is what a flow is started for, besides its provider.
+type oauthStart struct {
+	mode         string
+	userID       string
+	sessionID    string
+	saveAnswerID string
 }
 
 type oauthCallbackStateValidation struct {
@@ -322,24 +334,15 @@ func (v oauthCallbackStateValidation) validateSessionBinding() error {
 // GoogleAuth starts Google OAuth sign-in.
 //
 //	@Summary		Start Google OAuth sign-in
-//	@Description	Starts a browser sign-in flow, stores an OAuth state cookie, and redirects the browser to Google. Use POST /v1/account/oauth/{provider}/connect to connect Google to an existing signed-in account.
+//	@Description	Starts a browser sign-in flow, stores an OAuth state cookie, and redirects the browser to Google. With save, the id comes back as save on the frontend handoff route, after a success and after an error. Use POST /v1/account/oauth/{provider}/connect to connect Google to an existing signed-in account.
 //	@Tags			auth
 //	@Produce		plain
-//	@Success		307	"Redirect to Google OAuth sign-in"
-//	@Failure		429	{object}	api.Problem
+//	@Param			save	query	string	false	"The answer to save after signing in. Only a UUID in its usual 36-character form is kept; anything else is ignored"	Format(uuid)
+//	@Success		307		"Redirect to Google OAuth sign-in"
+//	@Failure		429		{object}	api.Problem
 //	@Router			/auth/google [get]
 func (h *authHandler) GoogleAuth(w http.ResponseWriter, r *http.Request) {
-	cfg := ctxkeys.Get(r.Context(), ctxkeys.Config)
-
-	authorizationURL, err := h.startOAuth(w, r, model.OAuthProviderGoogle, oauthModeSignIn, "", "")
-	if err != nil {
-		slog.ErrorContext(r.Context(), "start google oauth failed", "error", err)
-		http.Redirect(w, r, authErrorRedirectURL(cfg, authredirect.ErrorOAuthStartFailed), http.StatusSeeOther)
-
-		return
-	}
-
-	http.Redirect(w, r, authorizationURL, http.StatusTemporaryRedirect) //nolint:gosec // G710: startOAuth builds the URL from configured provider endpoints.
+	h.startOAuthSignIn(w, r, model.OAuthProviderGoogle)
 }
 
 // GoogleCallback handles the OAuth callback from Google.
@@ -361,24 +364,15 @@ func (h *authHandler) GoogleCallback(w http.ResponseWriter, r *http.Request) {
 // GitHubAuth starts GitHub OAuth sign-in.
 //
 //	@Summary		Start GitHub OAuth sign-in
-//	@Description	Starts a browser sign-in flow, stores an OAuth state cookie, and redirects the browser to GitHub. Use POST /v1/account/oauth/{provider}/connect to connect GitHub to an existing signed-in account.
+//	@Description	Starts a browser sign-in flow, stores an OAuth state cookie, and redirects the browser to GitHub. With save, the id comes back as save on the frontend handoff route, after a success and after an error. Use POST /v1/account/oauth/{provider}/connect to connect GitHub to an existing signed-in account.
 //	@Tags			auth
 //	@Produce		plain
-//	@Success		307	"Redirect to GitHub OAuth sign-in"
-//	@Failure		429	{object}	api.Problem
+//	@Param			save	query	string	false	"The answer to save after signing in. Only a UUID in its usual 36-character form is kept; anything else is ignored"	Format(uuid)
+//	@Success		307		"Redirect to GitHub OAuth sign-in"
+//	@Failure		429		{object}	api.Problem
 //	@Router			/auth/github [get]
 func (h *authHandler) GitHubAuth(w http.ResponseWriter, r *http.Request) {
-	cfg := ctxkeys.Get(r.Context(), ctxkeys.Config)
-
-	authorizationURL, err := h.startOAuth(w, r, model.OAuthProviderGitHub, oauthModeSignIn, "", "")
-	if err != nil {
-		slog.ErrorContext(r.Context(), "start github oauth failed", "error", err)
-		http.Redirect(w, r, authErrorRedirectURL(cfg, authredirect.ErrorOAuthStartFailed), http.StatusSeeOther)
-
-		return
-	}
-
-	http.Redirect(w, r, authorizationURL, http.StatusTemporaryRedirect) //nolint:gosec // G710: startOAuth builds the URL from configured provider endpoints.
+	h.startOAuthSignIn(w, r, model.OAuthProviderGitHub)
 }
 
 // GitHubCallback handles the OAuth callback from GitHub.
@@ -397,6 +391,39 @@ func (h *authHandler) GitHubCallback(w http.ResponseWriter, r *http.Request) {
 	h.oauthCallback(w, r, string(model.OAuthProviderGitHub), h.githubOAuthConfig, h.fetchGitHubIdentity)
 }
 
+// answerToSave reads the optional save parameter of a sign-in link: exactly one
+// answer id in the form this API writes them. Anything else is dropped, because
+// a wrong link should still sign the visitor in.
+func answerToSave(r *http.Request) string {
+	values := r.URL.Query()["save"]
+	if len(values) != 1 || len(values[0]) != answerIDLength {
+		return ""
+	}
+
+	id, err := uuid.Parse(values[0])
+	if err != nil {
+		return ""
+	}
+
+	return id.String()
+}
+
+//nolint:funcorder // OAuth helpers stay beside provider callbacks so the state flow is readable.
+func (h *authHandler) startOAuthSignIn(w http.ResponseWriter, r *http.Request, provider model.OAuthProvider) {
+	cfg := ctxkeys.Get(r.Context(), ctxkeys.Config)
+	save := answerToSave(r)
+
+	authorizationURL, err := h.startOAuth(w, r, provider, oauthStart{mode: oauthModeSignIn, saveAnswerID: save})
+	if err != nil {
+		slog.ErrorContext(r.Context(), "start oauth failed", "error", err, "provider", provider)
+		http.Redirect(w, r, authredirect.SignInError(cfg, authredirect.ErrorOAuthStartFailed, save), http.StatusSeeOther)
+
+		return
+	}
+
+	http.Redirect(w, r, authorizationURL, http.StatusTemporaryRedirect)
+}
+
 // generateOAuthRandomToken creates a cryptographically secure token for OAuth state or an OIDC nonce.
 func generateOAuthRandomToken() string {
 	bytes := make([]byte, oauthStateBytes)
@@ -410,7 +437,7 @@ func generateOAuthRandomToken() string {
 }
 
 //nolint:funcorder // OAuth helpers stay beside provider callbacks so the state flow is readable.
-func (h *authHandler) startOAuth(w http.ResponseWriter, r *http.Request, provider model.OAuthProvider, mode, userID, sessionID string) (string, error) {
+func (h *authHandler) startOAuth(w http.ResponseWriter, r *http.Request, provider model.OAuthProvider, start oauthStart) (string, error) {
 	oauthConfig, err := h.oauthConfig(provider)
 	if err != nil {
 		return "", err
@@ -421,10 +448,11 @@ func (h *authHandler) startOAuth(w http.ResponseWriter, r *http.Request, provide
 	envelope := oauthStateEnvelope{
 		State:        state,
 		Provider:     string(provider),
-		Mode:         mode,
+		Mode:         start.mode,
 		CSRFToken:    ctxkeys.Get(r.Context(), ctxkeys.CSRFToken),
-		UserID:       userID,
-		SessionID:    sessionID,
+		UserID:       start.userID,
+		SessionID:    start.sessionID,
+		SaveAnswerID: start.saveAnswerID,
 		PKCEVerifier: verifier,
 		ExpiresAt:    timestamp.Now().Add(oauthStateCookieMaxAge * time.Second),
 	}
@@ -548,7 +576,7 @@ func (h *authHandler) oauthCallback(
 
 	callback, envelope, ok := h.validateOAuthCallback(r, provider)
 	if !ok {
-		http.Redirect(w, r, authErrorRedirectURL(cfg, authredirect.ErrorOAuthStateInvalid), http.StatusSeeOther)
+		http.Redirect(w, r, authredirect.SignInError(cfg, authredirect.ErrorOAuthStateInvalid, h.savedInState(r)), http.StatusSeeOther)
 
 		return
 	}
@@ -583,7 +611,7 @@ func (h *authHandler) oauthCallback(
 
 	switch envelope.Mode {
 	case oauthModeSignIn:
-		h.completeOAuthSignIn(w, r, input)
+		h.completeOAuthSignIn(w, r, envelope, input)
 	case oauthModeConnect:
 		h.completeOAuthConnect(w, r, envelope, input)
 	case oauthModeRecentAuth:
@@ -591,6 +619,25 @@ func (h *authHandler) oauthCallback(
 	default:
 		http.Redirect(w, r, authErrorRedirectURL(cfg, authredirect.ErrorOAuthStateInvalid), http.StatusSeeOther)
 	}
+}
+
+// savedInState is the answer named in the state cookie of a callback that was
+// refused: a visitor who cancelled at the provider comes back without a code.
+// Only this API can write the cookie, and the id decides nothing.
+//
+//nolint:funcorder // OAuth helpers stay beside provider callbacks so the state flow is readable.
+func (h *authHandler) savedInState(r *http.Request) string {
+	value, ok := h.authCookies.OAuthState(r)
+	if !ok {
+		return ""
+	}
+
+	envelope, err := h.decodeOAuthState(value)
+	if err != nil {
+		return ""
+	}
+
+	return envelope.SaveAnswerID
 }
 
 // withProviderClient makes the oauth2 package send its requests through the
@@ -720,24 +767,24 @@ func (h *authHandler) oauthRefreshOwner(r *http.Request, envelope oauthStateEnve
 }
 
 //nolint:funcorder // OAuth helpers stay beside provider callbacks so the state flow is readable.
-func (h *authHandler) completeOAuthSignIn(w http.ResponseWriter, r *http.Request, input identity.OAuthIdentityInput) {
+func (h *authHandler) completeOAuthSignIn(w http.ResponseWriter, r *http.Request, envelope oauthStateEnvelope, input identity.OAuthIdentityInput) {
 	cfg := ctxkeys.Get(r.Context(), ctxkeys.Config)
 
 	user, err := h.authService.AuthenticateOAuth(r.Context(), input)
 	if err != nil {
 		slog.WarnContext(r.Context(), "oauth authentication failed", "error", err, "provider", input.Provider)
-		http.Redirect(w, r, authErrorRedirectURL(cfg, oauthErrorCode(err)), http.StatusSeeOther)
+		http.Redirect(w, r, authredirect.SignInError(cfg, oauthErrorCode(err), envelope.SaveAnswerID), http.StatusSeeOther)
 
 		return
 	}
 
 	if !h.startSession(w, r, user.ID, string(input.Provider)+" oauth") {
-		http.Redirect(w, r, authErrorRedirectURL(cfg, authredirect.ErrorOAuthSessionFailed), http.StatusSeeOther)
+		http.Redirect(w, r, authredirect.SignInError(cfg, authredirect.ErrorOAuthSessionFailed, envelope.SaveAnswerID), http.StatusSeeOther)
 
 		return
 	}
 
-	http.Redirect(w, r, authSuccessRedirectURL(cfg, authredirect.ResultOAuth), http.StatusSeeOther)
+	http.Redirect(w, r, authredirect.SignInSuccess(cfg, authredirect.ResultOAuth, envelope.SaveAnswerID), http.StatusSeeOther)
 }
 
 //nolint:funcorder // OAuth helpers stay beside provider callbacks so the state flow is readable.
@@ -791,7 +838,7 @@ func oauthCallbackErrorRedirectURL(cfg *config.Config, envelope oauthStateEnvelo
 		return recentAuthErrorRedirectURL(cfg, code)
 	}
 
-	return authErrorRedirectURL(cfg, code)
+	return authredirect.SignInError(cfg, code, envelope.SaveAnswerID)
 }
 
 func oauthErrorCode(err error) authredirect.ErrorCode {
@@ -1160,7 +1207,7 @@ func (h *authHandler) APIStartRecentAuthOAuth(w http.ResponseWriter, r *http.Req
 		return h.recentAuthError(w, err)
 	}
 
-	authorizationURL, err := h.startOAuth(w, r, provider, oauthModeRecentAuth, userID, sessionID)
+	authorizationURL, err := h.startOAuth(w, r, provider, oauthStart{mode: oauthModeRecentAuth, userID: userID, sessionID: sessionID})
 	if err != nil {
 		return fmt.Errorf("start recent auth oauth: %w", err)
 	}
@@ -1193,7 +1240,7 @@ func (h *authHandler) APIStartOAuthConnect(w http.ResponseWriter, r *http.Reques
 	userID := ctxkeys.Get(r.Context(), ctxkeys.Principal).Subject
 	sessionID := ctxkeys.Get(r.Context(), ctxkeys.Principal).SessionID
 
-	authorizationURL, err := h.startOAuth(w, r, model.OAuthProvider(path.Provider), oauthModeConnect, userID, sessionID)
+	authorizationURL, err := h.startOAuth(w, r, model.OAuthProvider(path.Provider), oauthStart{mode: oauthModeConnect, userID: userID, sessionID: sessionID})
 	if err != nil {
 		return fmt.Errorf("start oauth connect: %w", err)
 	}

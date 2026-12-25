@@ -37,6 +37,10 @@ func TestSetupRoutesRefusesCodesWithoutAMailKey(t *testing.T) {
 		t.Fatalf("session = %s, want email_enabled false", session.Body.String())
 	}
 
+	if !strings.Contains(session.Body.String(), `"support_email":"support@example.com"`) {
+		t.Fatalf("session = %s, want the configured support address", session.Body.String())
+	}
+
 	for _, path := range []string{"/v1/auth/email-challenges", "/v1/auth/password-reset/email-challenges"} {
 		request := httptest.NewRequestWithContext(context.Background(), http.MethodPost, path, strings.NewReader(`{"email":"reader@example.com"}`))
 		request.Header.Set("Content-Type", "application/json")
@@ -52,5 +56,20 @@ func TestSetupRoutesRefusesCodesWithoutAMailKey(t *testing.T) {
 		if response.Code != http.StatusServiceUnavailable || !strings.Contains(response.Body.String(), `"code":"email_not_configured"`) {
 			t.Fatalf("%s: status = %d, body = %s, want 503 email_not_configured", path, response.Code, response.Body.String())
 		}
+	}
+}
+
+// A made-up address would send visitors nowhere, so without one the field is missing.
+func TestSessionLeavesOutAMissingSupportAddress(t *testing.T) {
+	t.Parallel()
+
+	app := newSecurityRouteTestApp(t)
+	app.Cfg.SupportEmail = ""
+
+	session := httptest.NewRecorder()
+	routes.SetupRoutes(app).ServeHTTP(session, httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/v1/session", nil))
+
+	if body := session.Body.String(); !strings.Contains(body, `"public_config"`) || strings.Contains(body, "support_email") {
+		t.Fatalf("session = %s, want public_config without support_email", body)
 	}
 }
